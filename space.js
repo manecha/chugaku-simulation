@@ -149,7 +149,7 @@ $('ms2').insertAdjacentHTML('beforeend','<circle id="mh" r="38" fill="transparen
 const stop=()=>{M.play=0;M.key=''};
 spin('ms2','mh',CX,CY,(x,y)=>{stop();M.e=wrap(M.se,Math.atan2(y,x)/RAD,360)});
 NM.forEach(([,a],i)=>$('mn'+i).onclick=()=>{stop();M.e=wrap(M.se,a,360)});[18,0,6].forEach((v,i)=>$('mc'+i).onclick=()=>{stop();M.t=wrap(M.st,v,24)});
-inp('me',v=>{stop();M.e=wrap(M.se,v/29.5*360,360)});inp('mt',v=>{stop();M.t=wrap(M.st,v,24)});
+inp('me',v=>{stop();M.se=M.e=wrap(M.se,v/29.5*360,360)});inp('mt',v=>{stop();M.st=M.t=wrap(M.st,v,24)});
 $('m1d').onclick=()=>{stop();M.e+=360/29.5};$('mp1').onclick=()=>{M.play=M.play===1?0:1;M.e=M.se;M.key=''};$('mp2').onclick=()=>{M.play=M.play===2?0:2;M.t=M.st;M.key=''};
 animate($('ms2'),step);
 parts.moon={get:()=>({e:M.e,t:M.t}),start:d=>{if(d)Object.assign(M,d,{se:d.e,st:d.t});stop();step(0)}};
@@ -179,7 +179,7 @@ const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss
   now=full?'皆既月食':part?'部分月食':'欠けていない';msg='<b>月食</b>は、<b>太陽 → 地球 → 月</b>の順に並んだ<b>満月</b>のときに起こります。月が地球の影に入り、<b>東側（左側）から</b>欠けていきます。皆既月食の月は、赤黒く見えます。'}
  g+=T(50,404,'東','style="font-size:20px"')+T(470,404,'西','style="font-size:20px"')+T(260,404,now,'style="font-size:22px"');
  $('esD').innerHTML=o;$('evD').innerHTML=g;put('esay',msg);press($('eb0'),!M.lun);press($('eb1'),M.lun);$('ekw').style.opacity=M.lun?.4:1;$('ek').disabled=M.lun;setv('ep',M.ss,M.play);$('epo').textContent=now;$('eko').textContent=M.k>=1?'近い':'遠い';$('eplay').textContent=M.play?'止める':'月を動かす'};
-$('eb0').onclick=()=>{M.lun=false};$('eb1').onclick=()=>{M.lun=true};inp('ep',v=>{M.play=false;M.s=v;M.key=''});inp('ek',v=>M.k=v);$('ecen').onclick=()=>{M.play=false;M.s=0;M.key=''};$('eplay').onclick=()=>{M.play=!M.play;M.s=M.ss;M.key=''};
+$('eb0').onclick=()=>{M.lun=false};$('eb1').onclick=()=>{M.lun=true};inp('ep',v=>{M.play=false;M.s=M.ss=v;M.key=''});inp('ek',v=>M.k=v);$('ecen').onclick=()=>{M.play=false;M.s=0;M.key=''};$('eplay').onclick=()=>{M.play=!M.play;M.s=M.ss;M.key=''};
 animate($('es'),step);
 parts.eclipse={get:()=>({lun:M.lun,s:M.s,k:M.k}),start:d=>{if(d)Object.assign(M,d,{ss:d.s});M.play=false;M.key='';setv('ep',M.s,1);setv('ek',M.k,1);step(0)}};
 }
@@ -228,7 +228,7 @@ const side=()=>{const p=PL[M.n],big=Math.max(p[1],1),k=(p[0]==='土星'?88:112)/
  if(p[0]==='土星')g+=`<path d="M${x1-R*1.65} 205A${R*1.65} ${R*.42} 0 0 0 ${x1+R*1.65} 205" fill="none" stroke="#e6d6ab" stroke-width="13"/>`;
  g+=T(x1,205+Math.max(R,p[0]==='土星'?R:R)+32,p[0]);if(M.n!==2)g+=`<circle cx="${Math.max(x2,p[0]==='土星'?x1+R*1.65+30:0)}" cy="205" r="${r}" fill="#4aa8e8" stroke="#fff"/>`+T(Math.max(x2,p[0]==='土星'?x1+R*1.65+30:0),205+r+28,'地球','style="font-size:14px"');
  $('pvD').innerHTML=g;cells('pcell',[['直径（地球＝1）',p[1]],['太陽からの距離（地球＝1）',p[2]],['公転周期',p[3]+'年'],['平均密度',p[4]+' g/cm³']]);
- $('psay').innerHTML=`<b>${p[0]}</b>（${M.n<4?'地球型惑星':'木星型惑星'}）：${p[6]}`;PL.forEach((_,i)=>press($('pl'+i),i===M.n));press($('pin2'),!M.out);press($('pout'),M.out);$('pplay').textContent=M.play?'止める':'動かす'};
+ $('plsay').innerHTML=`<b>${p[0]}</b>（${M.n<4?'地球型惑星':'木星型惑星'}）：${p[6]}`;PL.forEach((_,i)=>press($('pl'+i),i===M.n));press($('pin2'),!M.out);press($('pout'),M.out);$('pplay').textContent=M.play?'止める':'動かす'};
 PL.forEach((_,i)=>$('pl'+i).onclick=()=>{M.n=i;if(i<2)M.out=false;if(i>3)M.out=true;side();step(0)});$('pin2').onclick=()=>{M.out=false;side();step(0)};$('pout').onclick=()=>{M.out=true;side();step(0)};$('pplay').onclick=()=>{M.play=!M.play;side()};
 inp('psp',v=>M.v=v);
 animate($('ps2'),step);

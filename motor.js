@@ -74,7 +74,7 @@ $('view').onclick=()=>{M.front^=1;drawMotor()};
 all('[data-c]').forEach(e=>e.onclick=()=>{M.comm=+e.dataset.c;drawMotor()});
 $('th').oninput=()=>{stop();M.th=$('th').value*Math.PI/180;drawMotor()};
 $('i2').oninput=$('b2').oninput=drawMotor;$('flip2').onclick=()=>{M.pole*=-1;drawMotor()};
-let seen=true,last=0;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('ms'));
+let seen=true,last=0;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('ms').closest('section'));
 function tick(t){const dt=Math.min(.04,(t-last)/1000);last=t;
  if(M.play&&seen){for(let n=0;n<4;n++){const h=dt/4,{I,B}=val();if(M.comm&&I&&Math.abs(M.w)<.3&&Math.abs(Math.cos(M.th))<.1)M.w=-.5*Math.sign(I*B);M.w+=(torque()*.55-M.w*1.3)*h;M.th+=M.w*h}
   M.ph=(M.ph+dt*Math.abs(val().I)*.5)%3;drawMotor()}

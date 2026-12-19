@@ -62,7 +62,7 @@ const step=dt=>{
  for(const[i,v]of[['o18',18],['o0',0],['o6',6]])press($(i),Math.abs(((tt-v+36)%24)-12)<.1)};
 const stop=()=>{M.play=0;lab()},lab=()=>{$('oday').textContent=M.play===1?'止める':'1日を動かす';$('oyear').textContent=M.play===2?'止める':'1年を動かす'};
 const go=(k,v,per)=>{M[k]+=((v-M[k])%per+per*1.5)%per-per/2}; // 近いほうへ回る
-$('om').oninput=()=>{stop();go('m',+$('om').value,12)};$('ot').oninput=()=>{stop();go('t',+$('ot').value,24)};
+$('om').oninput=()=>{stop();go('m',+$('om').value,12);M.sm=M.m};$('ot').oninput=()=>{stop();go('t',+$('ot').value,24);M.st=M.t};
 $('omp').onclick=()=>{document.activeElement.blur();stop();M.m+=1};$('otm').onclick=()=>{document.activeElement.blur();stop();M.t-=2};$('otp').onclick=()=>{document.activeElement.blur();stop();M.t+=2};
 const SE=[2.65,5.65,8.65,11.65];SE.forEach((v,i)=>$('ose'+i).onclick=()=>{stop();go('m',v,12)});
 for(const[i,v]of[['o18',18],['o0',24],['o6',30]])$(i).onclick=()=>{stop();go('t',v,24)};

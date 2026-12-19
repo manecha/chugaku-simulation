@@ -3,9 +3,9 @@
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// 画面に見えている図だけを毎フレーム動かす
+// 開いているページの図だけを毎フレーム動かす（図が画面の外に出ていても、バーの数値は変わるようにページ単位で見る）
 const loops=[];
-function animate(svg,step){const o={step,on:false};new IntersectionObserver(e=>o.on=e.at(-1).isIntersecting).observe(svg);loops.push(o)}
+function animate(svg,step){const o={step,on:false};new IntersectionObserver(e=>o.on=e.at(-1).isIntersecting).observe(svg.closest('section')||svg);loops.push(o)}
 {let last=0;const f=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;for(const o of loops)if(o.on)o.step(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
 // 目標の値へなめらかに近づける
 const ease=(v,to,dt,s=9)=>Math.abs(to-v)<.002?to:v+(to-v)*(1-Math.exp(-dt*s));
