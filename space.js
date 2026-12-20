@@ -13,11 +13,24 @@ const half=(x,y,r,ang,lit,dark='#0a1120')=>`<g transform="translate(${x} ${y}) r
 function spin(id,hit,x,y,fn){const v=$(id);let on=false;const a=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());return fn(p.x-x,y-p.y)};
  v.addEventListener('pointerdown',e=>{if(e.target.id!==hit)return;e.preventDefault();on=true;v.setPointerCapture(e.pointerId)});v.addEventListener('pointermove',e=>{if(on)a(e)});const u=()=>on=false;v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
 // 図の中の部品（hit）をつかんで動かす
-function dragOn(id,hit,fn,down){const v=$(id),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let on=false;
- v.addEventListener('pointerdown',e=>{if(e.target.id!==hit)return;e.preventDefault();on=true;v.setPointerCapture(e.pointerId);down?.(pt(e))});v.addEventListener('pointermove',e=>{if(on)fn(pt(e))});const u=()=>on=false;v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
+function dragOn(id,hit,fn,down,up){const v=$(id),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let on=false;
+ v.addEventListener('pointerdown',e=>{if(e.target.id!==hit)return;e.preventDefault();on=true;v.setPointerCapture(e.pointerId);down?.(pt(e))});v.addEventListener('pointermove',e=>{if(on)fn(pt(e))});const u=()=>{if(on){on=false;up?.()}};v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
 const wrap=(now,v,per)=>now+((v-now)%per+per*1.5)%per-per/2; // 近いほうへ回る値
-const inp=(id,fn)=>{$(id).oninput=()=>fn(+$(id).value)};
-const setv=(id,v,force)=>{if(force||document.activeElement!==$(id))$(id).value=v};
+// バー。段が粗いものは、つまみが指になめらかについてきて、放すと近い目盛りに収まる
+// fn：目盛りに合わせた値　live：指の位置そのままの値（放したら null）
+const inp=(id,fn,live)=>{const e=$(id),st=+e.step||1,mn=+e.min,mx=+e.max,hold=()=>e.held=true,off=n=>e.addEventListener(n,()=>end(),{passive:true});
+ e.addEventListener('pointerdown',hold);e.addEventListener('touchstart',hold,{passive:true});let end=()=>e.held=false;off('touchend');off('touchcancel');off('change');e.addEventListener('pointerup',v=>{if(v.pointerType==='mouse')end()});
+ if((mx-mn)/st>60){e.oninput=()=>fn(+e.value);return}
+ const sn=v=>+clamp(mn+Math.round((v-mn)/st)*st,mn,mx).toFixed(6);let last=null,raf=0;e.step=st/100;e.dataset.st=st;
+ e.oninput=()=>{cancelAnimationFrame(raf);const v=sn(+e.value),a=e.held;if(a)live?.(+e.value);if(a&&v===last)return;last=v;fn(v)};
+ end=()=>{if(!e.held)return;live?.(null);last=null;cancelAnimationFrame(raf);const to=sn(+e.value),go=()=>{const v=+e.value,d=to-v;if(Math.abs(d)<st*.03||calm){e.value=to;e.held=false}else{e.value=v+d*.3;raf=requestAnimationFrame(go)}};go()};
+ e.addEventListener('pointerdown',()=>cancelAnimationFrame(raf));
+ e.addEventListener('keydown',k=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[k.key];if(!d)return;k.preventDefault();e.value=sn(sn(+e.value)+d*st);last=null;fn(+e.value)})};
+// 図の動き。T は目盛りに合わせた値、R は指で動かしている間の値、V は画面に出す値（なめらかに近づく）
+const glide=()=>{const g={V:{},R:{},hold(k,v){g.R[k]=v},free(...k){for(const i of k)delete g.R[i]},clear(){g.V={};g.R={}},
+ step(T,dt){for(const k in T){const r=g.R[k],to=r??T[k];g.V[k]=k in g.V&&!calm?ease(g.V[k],to,dt,r===undefined?12:32):to}return Object.values(g.V).map(v=>v.toFixed(3)).join()},
+ live:k=>v=>v===null?g.free(k):g.hold(k,v)};return g};
+const setv=(id,v,force)=>{const e=$(id);if(force||document.activeElement!==e&&!e.held)e.value=v};
 const hm=t=>{const m=Math.round(t*60);return`${Math.floor(m/60)}時${String(m%60).padStart(2,'0')}分`};
 const cells=(id,a)=>{const h=a.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');if($(id).dataset.h!==h){$(id).innerHTML=h;$(id).dataset.h=h}};
 const put=(id,h)=>{if($(id).dataset.h!==h){$(id).innerHTML=h;$(id).dataset.h=h}};
@@ -166,14 +179,14 @@ const M={lun:false,s:-.2,ss:-.2,k:1.06,play:false,key:''};
 $('es').insertAdjacentHTML('beforeend','<circle id="emh" r="42" fill="transparent" class="grab"/>');$('ev').insertAdjacentHTML('beforeend','<circle id="evh" r="92" fill="transparent" class="grab"/>');
 const mvE=v=>{M.play=false;M.s=M.ss=clamp(v,-1,1);M.key=''};let g0=0;
 dragOn('es','emh',p=>mvE(M.lun?(215-p.y)/60:(p.y-215)/45));dragOn('ev','evh',p=>mvE((260-(p.x-g0))/(M.lun?430:440)),p=>g0=p.x-(260-M.ss*(M.lun?430:440)));
-const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss,M.s,dt,8);const k=[M.lun,M.ss.toFixed(4),M.k].join();if(k===M.key)return;M.key=k;const s=M.ss,Y=215;let o='',g='',msg,now;
+const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss,M.s,dt,8);M.sk=ease(M.sk??M.k,M.k,dt,12);const k=[M.lun,M.ss.toFixed(4),M.k,M.sk.toFixed(4)].join();if(k===M.key)return;M.key=k;const s=M.ss,Y=215;let o='',g='',msg,now;
  if(!M.lun){ // 日食：太陽・月・地球
-  const ex=440,mx=ex-78-(1.1-M.k)*260,my=Y+s*45,r=13,SR=44,sx=66,tip=mx+(mx-sx)*r/(SR-r),er=34;
+  const ex=440,mx=ex-78-(1.1-M.sk)*260,my=Y+s*45,r=13,SR=44,sx=66,tip=mx+(mx-sx)*r/(SR-r),er=34;
   const ln=(y0,y1,x)=>y0+(y1-y0)*(x-sx)/(mx-sx),X=520; // 太陽のふちと月のふちを結ぶ線
   const q=Math.min(tip,ex); // 影の先（地球まで）
   o+=`<path d="M${mx} ${my-r}L${X} ${ln(Y+SR,my-r,X)}V${ln(Y-SR,my+r,X)}L${mx} ${my+r}Z" fill="#000" opacity=".35"/><path d="M${mx} ${my-r}L${q} ${ln(Y-SR,my-r,q)}V${ln(Y+SR,my+r,q)}L${mx} ${my+r}Z" fill="#000" opacity=".85"/>`;
   o+=sunDisc('es',sx,Y,SR)+`<path d="M${ex-78} ${Y-110}A135 135 0 0 0 ${ex-78} ${Y+110}" fill="none" stroke="#7f93bd" stroke-width="2" stroke-dasharray="5 6"/>`+half(ex,Y,er,180,'#4aa8e8')+`<circle cx="${ex-er}" cy="${Y}" r="6" fill="#ff6b7a" stroke="#fff" stroke-width="2"/>`+half(mx,my,r,180,'#fff3c4')+T(sx,Y+80,'太陽')+T(mx,my+(s>0?36:-24),'月')+T(ex,Y+62,'地球');
-  const R=86,mr=R*M.k,d=-s*440,cov=Math.abs(d)<Math.abs(mr-R),full=cov&&M.k>=1,ring=cov&&M.k<1,part=!cov&&Math.abs(d)<R+mr;
+  const R=86,mr=R*M.sk,d=-s*440,cov=Math.abs(d)<Math.abs(mr-R),full=cov&&M.k>=1,ring=cov&&M.k<1,part=!cov&&Math.abs(d)<R+mr;
   const dark=full?1:clamp(1-Math.abs(d)/(R+mr),0,1)*.55;g+=`<rect width="520" height="430" fill="#6fbdf0" opacity="${(1-dark).toFixed(2)}"/>`;
   if(full)g+=`<circle cx="260" cy="205" r="165" fill="url(#cor)"/>`;g+=`<circle cx="260" cy="205" r="${R}" fill="#ffd84a"/><circle cx="${260+d}" cy="205" r="${mr}" fill="${full?'#05080f':'#22304f'}"/>`;
   now=full?'皆既日食':ring?'金環日食':part?'部分日食':'欠けていない';msg=`<b>日食</b>は、<b>太陽 → 月 → 地球</b>の順に並んだ<b>新月</b>のときに起こります。月が太陽をかくし、太陽の<b>西側（右側）から</b>欠けていきます。${M.k<1?'月が遠いと太陽をかくしきれず、金環日食になります。':''}`;
@@ -185,10 +198,10 @@ const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss
   g+=`<clipPath id="lm"><circle cx="${260+d}" cy="205" r="${R}"/></clipPath><circle cx="260" cy="205" r="${SH}" fill="none" stroke="#7f93bd" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${260+d}" cy="205" r="${R}" fill="#fff3c4"/><g clip-path="url(#lm)"><circle cx="260" cy="205" r="${SH}" fill="${full?'#a8452c':'#4a2018'}" opacity="${full?1:.93}"/></g>`+T(260,52,'点線：地球の影','style="font-size:14px"');
   now=full?'皆既月食':part?'部分月食':'欠けていない';msg='<b>月食</b>は、<b>太陽 → 地球 → 月</b>の順に並んだ<b>満月</b>のときに起こります。月が地球の影に入り、<b>東側（左側）から</b>欠けていきます。皆既月食の月は、赤黒く見えます。'}
  g+=T(50,404,'東','style="font-size:20px"')+T(470,404,'西','style="font-size:20px"')+T(260,404,now,'style="font-size:22px"');
- $('esD').innerHTML=o;$('evD').innerHTML=g;{const a=$('emh'),c=$('evh');a.setAttribute('cx',M.lun?430:440-78-(1.1-M.k)*260);a.setAttribute('cy',Y-s*(M.lun?60:-45));c.setAttribute('cx',260-s*(M.lun?430:440));c.setAttribute('cy',205)}put('esay',msg);press($('eb0'),!M.lun);press($('eb1'),M.lun);$('ekw').style.opacity=M.lun?.4:1;$('ek').disabled=M.lun;setv('ep',M.ss,M.play);$('epo').textContent=now;$('eko').textContent=M.k>=1?'近い':'遠い';$('eplay').textContent=M.play?'止める':'月を動かす'};
+ $('esD').innerHTML=o;$('evD').innerHTML=g;{const a=$('emh'),c=$('evh');a.setAttribute('cx',M.lun?430:440-78-(1.1-M.sk)*260);a.setAttribute('cy',Y-s*(M.lun?60:-45));c.setAttribute('cx',260-s*(M.lun?430:440));c.setAttribute('cy',205)}put('esay',msg);press($('eb0'),!M.lun);press($('eb1'),M.lun);$('ekw').style.opacity=M.lun?.4:1;$('ek').disabled=M.lun;setv('ep',M.ss,M.play);$('epo').textContent=now;$('eko').textContent=M.k>=1?'近い':'遠い';$('eplay').textContent=M.play?'止める':'月を動かす'};
 $('eb0').onclick=()=>{M.lun=false};$('eb1').onclick=()=>{M.lun=true};inp('ep',v=>{M.play=false;M.s=M.ss=v;M.key=''});inp('ek',v=>M.k=v);$('ecen').onclick=()=>{M.play=false;M.s=0;M.key=''};$('eplay').onclick=()=>{M.play=!M.play;M.s=M.ss;M.key=''};
 animate($('es'),step);
-parts.eclipse={get:()=>({lun:M.lun,s:M.s,k:M.k}),start:d=>{if(d)Object.assign(M,d,{ss:d.s});M.play=false;M.key='';setv('ep',M.s,1);setv('ek',M.k,1);step(0)}};
+parts.eclipse={get:()=>({lun:M.lun,s:M.s,k:M.k}),start:d=>{if(d)Object.assign(M,d,{ss:d.s,sk:d.k});M.play=false;M.key='';setv('ep',M.s,1);setv('ek',M.k,1);step(0)}};
 }
 
 /* ---- 8. 金星の見え方 ---- */

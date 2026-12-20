@@ -45,7 +45,7 @@ const deg=v=>`${Math.abs(v)<.05?0:+Math.abs(v).toFixed(1)}°`;
 $('an').insertAdjacentHTML('beforeend','<circle id="anh" r="52" fill="transparent" class="grab"/>');
 // 星座を指で動かすと、時刻のちがいが変わる（30分きざみ）
 dragOn('an','anh',p=>{const N=M.north,a=Math.atan2((N?212:352)-p.y,N?p.x-260:260-p.x)/RAD,now=M.sb+M.d/DY*360+M.h*15;M.h=clamp(Math.round((M.h+near180(a-now)/15)*2)/2,-12,12);setv('ahr',M.h,1)});
-const step=dt=>{M.sh=ease(M.sh,M.h,dt,7);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb,M.b,dt,7);const k=[M.sh.toFixed(3),M.sd.toFixed(2),M.sb.toFixed(2),M.north,M.h,M.d].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.sh=ease(M.sh,M.h,dt,9);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb,M.b,dt,7);const k=[M.sh.toFixed(3),M.sd.toFixed(2),M.sb.toFixed(2),M.north,M.h,M.d].join();if(k===M.key)return;M.key=k;
  const A=M.sd/DY*360,H=M.sh*15,N=M.north,cx=260,cy=N?212:352,R=N?128:226,c=CON[N?'北斗七星':'オリオン座'],kS=N?3.1:3.2;
  // p：もとの位置から動いた角度。北の空は反時計回り、南の空は東（左）から西（右）
  const P=(p,r=R)=>N?[cx+r*cosD(M.sb+p),cy-r*sinD(M.sb+p)]:[cx-r*cosD(M.sb+p),cy-r*sinD(M.sb+p)];
@@ -69,7 +69,7 @@ const step=dt=>{M.sh=ease(M.sh,M.h,dt,7);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb
  put('asx',z&&d>1?`${nm(d)}後の同じ位置に見えるのは、<b>${hh(h)}早い時刻</b>です。年周運動で進んだ分を、日周運動でもどしています。`:N?'<b>北の空</b>：北極星を中心に、日周運動も年周運動も<b>反時計回り</b>に動きます。':'<b>南の空</b>：日周運動も年周運動も、<b>東から西へ</b>（左から右へ）動きます。');
  $('aho').textContent=h?`${hh(h)}${h<0?'前':'後'}`:'同じ時刻';$('ado').textContent=d?nm(d)+'後':'同じ日';press($('as0'),!N);press($('as1'),N);
  (N?BB:BN).forEach(([n,v],i)=>{const b=$('ab'+i);if(b.textContent!==n)b.textContent=n;press(b,M.b===v)});[1,2,6].forEach((v,i)=>press($('ah'+i),h===v));[1,30.4,91.2].forEach((v,i)=>press($('am'+i),Math.abs(d-[1,DY/12,DY/4][i])<.3))};
-inp('ahr',v=>{M.h=M.sh=v});inp('adr',v=>{M.d=M.sd=v});
+inp('ahr',v=>{M.h=v});inp('adr',v=>{M.d=M.sd=v});
 [1,2,6].forEach((v,i)=>$('ah'+i).onclick=()=>{M.h=v;setv('ahr',v,1)});[1,DY/12,DY/4].forEach((v,i)=>$('am'+i).onclick=()=>{M.d=v;setv('adr',v,1)});
 $('as0').onclick=()=>{M.north=false;M.b=M.sb=0;M.key=''};$('as1').onclick=()=>{M.north=true;M.b=M.sb=0;M.key=''};[0,1,2].forEach(i=>$('ab'+i).onclick=()=>M.b=(M.north?BB:BN)[i][1]);
 $('aback').onclick=()=>{if(M.d<1){M.d=DY/12;setv('adr',M.d,1)}M.h=-(M.d*24/DY);setv('ahr',M.h,1)};$('azero').onclick=()=>{M.h=M.d=0;setv('ahr',0,1);setv('adr',0,1)};

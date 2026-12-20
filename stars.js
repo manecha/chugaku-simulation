@@ -90,8 +90,8 @@ const draw=()=>{const w=cv.clientWidth;if(!w)return;const dpr=Math.min(2,deviceP
  const g=cx.createLinearGradient(0,0,0,HH);g.addColorStop(0,'#0b1428');g.addColorStop(1,'#223262');cx.fillStyle=g;cx.fillRect(0,0,W,HH);
  const a=M.saz,p=33,S=196,F=[sinD(a)*cosD(p),cosD(a)*cosD(p),sinD(p)],Rr=[cosD(a),-sinD(a),0],U=[-sinD(a)*sinD(p),-cosD(a)*sinD(p),cosD(p)],dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
  const pj=v=>{const d=dot(v,F);if(d<-.35)return null;const q=2/(1+d)*S;return[W/2+dot(v,Rr)*q,HH/2+10-dot(v,U)*q]};
- const now=lst(M.t),n=Math.ceil(M.len*4);
- const trail=(ra,de,c,lw)=>{if(!n)return;cx.beginPath();let on=false;for(let i=0;i<=n;i++){const q=pj(vec(ra,de,now-15*M.len*i/n));if(!q){on=false;continue}on?cx.lineTo(...q):cx.moveTo(...q);on=true}cx.strokeStyle=c;cx.lineWidth=lw;cx.stroke()};
+ const now=lst(M.t),n=Math.ceil(M.sl*4);
+ const trail=(ra,de,c,lw)=>{if(!n)return;cx.beginPath();let on=false;for(let i=0;i<=n;i++){const q=pj(vec(ra,de,now-15*M.sl*i/n));if(!q){on=false;continue}on?cx.lineTo(...q):cx.moveTo(...q);on=true}cx.strokeStyle=c;cx.lineWidth=lw;cx.stroke()};
  const star=(ra,de,m,c='#fff')=>{const q=pj(vec(ra,de,now));if(!q)return;cx.beginPath();cx.arc(q[0],q[1],m*1.25,0,7);cx.fillStyle=c;cx.fill();return q};
  for(const s of bg)trail(s[0],s[1],'rgba(190,210,255,.28)',1);for(const s of bg)star(s[0],s[1],s[2],'rgba(255,255,255,.8)');
  cx.font='700 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';cx.textAlign='center';
@@ -128,7 +128,7 @@ const sphere=()=>{const now=lst(M.t),ring=[];for(let d=0;d<=360;d+=8)ring.push(f
 const TX={北:'<b>北の空</b>：北極星をほぼ中心に、<b>反時計回り</b>に回ります。',東:'<b>東の空</b>：<b>右ななめ上</b>へのぼっていきます。',南:'<b>南の空</b>：東から西へ（<b>左から右へ</b>）、弧をえがいて動きます。',西:'<b>西の空</b>：<b>右ななめ下</b>へしずんでいきます。'};
 const step=dt=>{if(M.play){M.t+=dt*1.1;if(M.t>30)M.t=18}
  let z=M.saz+near180(M.az-M.saz);M.saz=calm?M.az:((ease(M.saz,z,dt,5)%360)+360)%360;
- const k=[M.t.toFixed(3),M.saz.toFixed(2),M.phi,M.len,M.sea,cv.clientWidth].join();if(k===M.key)return;M.key=k;draw();sphere();
+ const k=[M.t.toFixed(3),M.saz.toFixed(2),M.phi,M.len,M.sea,(M.sl=ease(M.sl??M.len,M.len,dt,12)).toFixed(2),cv.clientWidth].join();if(k===M.key)return;M.key=k;draw();sphere();
  if(M.play||document.activeElement!==$('st'))$('st').value=M.t;$('sto').textContent=clockText(M.t);
  const d=['北','東','南','西'][Math.round(M.saz/90)%4],s=TX[d]+' 地球の自転のため、どの星も<b>1時間に約15°</b>動いて見えます。';if(s!==M.msg){$('stx').innerHTML=M.msg=s;for(const[i,n]of[['sE','東'],['sS','南'],['sW','西'],['sN','北']])press($(i),n===d)}};
 const lab=()=>{$('spl').textContent=M.play?'止める':'時間を動かす';$('sfo').textContent=`北緯${M.phi}°`;$('slo').textContent=M.len?`${M.len}時間分`:'なし';for(const s of'春夏秋冬')press($('sea'+'春夏秋冬'.indexOf(s)),s===M.sea)};
@@ -138,5 +138,5 @@ $('spl').onclick=()=>{M.play=!M.play;lab()};$('st').oninput=()=>{M.play=false;M.
 let dg=null;cv.addEventListener('pointerdown',v=>{dg=[v.clientX,M.saz];cv.setPointerCapture(v.pointerId)});
 cv.addEventListener('pointermove',v=>{if(dg)M.az=M.saz=((dg[1]-(v.clientX-dg[0])*.2)%360+360)%360});const up=()=>dg=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 animate(cv,step);
-parts.daily={get:()=>({t:M.t,az:M.az,phi:M.phi,len:M.len,sea:M.sea}),start:d=>{if(d)Object.assign(M,d,{saz:d.az});M.play=false;M.key='';$('st').value=M.t;$('sf').value=M.phi;$('sl').value=M.len;lab();step(0)}};
+parts.daily={get:()=>({t:M.t,az:M.az,phi:M.phi,len:M.len,sea:M.sea}),start:d=>{if(d)Object.assign(M,d,{saz:d.az});M.play=false;M.sl=M.len;M.key='';$('st').value=M.t;$('sf').value=M.phi;$('sl').value=M.len;lab();step(0)}};
 }

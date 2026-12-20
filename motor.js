@@ -10,7 +10,7 @@ const dirI=i=>i>0?'手前向き':i<0?'奥向き':'なし';
 
 /* ---- 2. モーター ---- */
 const M={th:30*Math.PI/180,w:0,comm:1,pole:1,front:0,play:!matchMedia('(prefers-reduced-motion:reduce)').matches,ph:0};
-const val=()=>({I:+$('i2').value,B:+$('b2').value*M.pole});
+const raw=()=>({I:+$('i2').value,B:+$('b2').value*M.pole}),val=()=>({I:M.ei??raw().I,B:M.eb??raw().B}); // ei, eb：なめらかに近づく電流と磁石の強さ
 // 辺Aの電流（+:手前 / -:奥）。整流子ありなら、右側にある辺がいつも -I になる
 const iA=I=>{const c=Math.cos(M.th);return M.comm?(Math.abs(c)<.07?0:-I*Math.sign(c)):-I};
 const torque=()=>{const{I,B}=val();return 2*Math.cos(M.th)*iA(I)*B};
@@ -56,7 +56,7 @@ function drawMotor(){
  $('ms').innerHTML=o+top;
  const deg=((Math.round(M.th*180/Math.PI)%360)+360)%360;
  if(document.activeElement!==$('th')||M.play)$('th').value=deg;
- $('tho').textContent=deg+'°';$('i2o').textContent=I||'0';$('b2o').textContent=Math.abs(B);
+ $('tho').textContent=deg+'°';$('i2o').textContent=raw().I||'0';$('b2o').textContent=Math.abs(raw().B);
  $('play').textContent=M.play?'止める':'動かす';$('view').textContent=M.front?'ななめから見る':'正面から見る';
  all('[data-c]').forEach(e=>press(e,+e.dataset.c===M.comm));
  const T=torque(),fd=ia*B,ud=f=>f>0?'上向き':f<0?'下向き':'なし';
@@ -75,13 +75,13 @@ all('[data-c]').forEach(e=>e.onclick=()=>{M.comm=+e.dataset.c;drawMotor()});
 $('th').oninput=()=>{stop();M.th=$('th').value*Math.PI/180;drawMotor()};
 $('i2').oninput=$('b2').oninput=drawMotor;$('flip2').onclick=()=>{M.pole*=-1;drawMotor()};
 let seen=true,last=0;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('ms').closest('section'));
-function tick(t){const dt=Math.min(.04,(t-last)/1000);last=t;
+function tick(t){const dt=Math.min(.04,(t-last)/1000);last=t;{const w=raw(),i=M.ei??w.I,b=M.eb??w.B;M.ei=ease(i,w.I,dt,10);M.eb=ease(b,w.B,dt,10);if(seen&&!M.play&&(i!==M.ei||b!==M.eb))drawMotor()}
  if(M.play&&seen){for(let n=0;n<4;n++){const h=dt/4,{I,B}=val();if(M.comm&&I&&Math.abs(M.w)<.3&&Math.abs(Math.cos(M.th))<.1)M.w=-.5*Math.sign(I*B);M.w+=(torque()*.55-M.w*1.3)*h;M.th+=M.w*h}
   M.ph=(M.ph+dt*Math.abs(val().I)*.5)%3;drawMotor()}
  requestAnimationFrame(tick)}
 
 const ids=['i2','b2'];
 parts.motor={get:()=>({v:ids.map(i=>$(i).value),M:{...M,s:''}}),start:d=>{
- if(d){ids.forEach((i,n)=>$(i).value=d.v[n]);Object.assign(M,d.M)}
+ if(d){ids.forEach((i,n)=>$(i).value=d.v[n]);Object.assign(M,d.M)}M.ei=raw().I;M.eb=raw().B;
  drawMotor();if(!last)requestAnimationFrame(t=>{last=t;tick(t)})}};
 }

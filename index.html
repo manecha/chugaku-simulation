@@ -40,7 +40,7 @@
 [data-view=line] .jeqn{font-size:26px;line-height:1.5;min-height:59px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}[data-view=line] .jeqn.lb{display:block}
 [data-view=line] .j3 b{font-size:18px}.lst{background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 16px;display:grid;gap:8px;font-size:18px;min-height:56px;align-content:center}
 .ltb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}.ltb td,.ltb th{border:2px solid var(--line);padding:2px;height:40px;line-height:1.2}.ltb th{background:var(--c);width:24%}
-[data-view=line] label{min-height:30px}
+.rng{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#233b47;border:3px solid var(--r);border-radius:14px;padding:8px 16px;min-height:60px}.rng span{font-weight:900;color:var(--r)}.rng b{font-size:24px;color:var(--r)}[data-view=line] label{min-height:30px}
 @media(min-width:960px){[data-view=line] .ctl{gap:10px}}
 </style>
 <div class="head"><h1>一次関数</h1><div class="tabs"><div class="grp"><span>グラフの見方</span><div><a href="#tank">一次関数とは</a><a href="#linear">傾きと切片</a><a href="#rate">変化の割合</a><a href="#domain">変域</a></div></div><div class="grp"><span>直線の式</span><div><a href="#twopt">2点から式へ</a><a href="#cross">交点と連立方程式</a></div></div><div class="grp"><span>利用</span><div><a href="#chase">追いつく問題</a></div></div></div></div>
@@ -57,17 +57,17 @@
 <div class="lab"><svg id="lc1" viewBox="0 0 620 450" role="img" aria-label="直線の上の2点と、増加量"></svg>
 <div class="ctl"><p class="jeqn wide" id="lceq"></p><div class="j3 wide" id="lccell" style="grid-template-columns:1fr 1fr 1.7fr"></div><p class="say wide" id="lcsay"></p><div class="wide"><label for="lca">傾き <i class="v">a</i> <output id="lcao"></output></label><input type="range" id="lca" min="-3" max="3" step="0.5" value="2"></div></div></div></section>
 
-<section data-tab="domain" hidden><h2 data-reset="domain">変域は、両はしの点で決まる</h2><p>赤い○を指で左右に動かして、<i class="v">x</i>の変域を変えよう。</p>
-<div class="lab"><svg id="ld1" viewBox="0 0 620 450" role="img" aria-label="xの変域とyの変域を色で表したグラフ"></svg>
-<div class="ctl"><p class="jeqn wide" id="ldeq"></p><p class="jeqn wide lb" id="ldr"></p><p class="say wide" id="ldsay"></p><div class="j2 wide"><div><label for="lda">傾き <output id="ldao"></output></label><input type="range" id="lda" min="-3" max="3" step="0.5" value="1"></div><div><label for="ldc">切片 <output id="ldco"></output></label><input type="range" id="ldc" min="-5" max="5" step="1" value="1"></div></div></div></div></section>
+<section data-tab="domain" hidden><h2 data-reset="domain">xの変域が決まると、yの変域も決まる</h2><p>オレンジの○で<i class="v">x</i>の変域、紫の○で<i class="v">y</i>の変域を、軸にそって動かせます。</p>
+<div class="lab"><svg id="ld1" viewBox="0 0 620 450" role="img" aria-label="x軸の上にxの変域、y軸の上にyの変域を表したグラフ"></svg>
+<div class="ctl"><p class="jeqn wide" id="ldeq"></p><div class="rng wide" style="--r:#c85a00"><span><i class="v">x</i>の変域</span><b id="ldx"></b></div><div class="rng wide" style="--r:#7433c9"><span><i class="v">y</i>の変域</span><b id="ldy"></b></div><p class="say wide" id="ldsay"></p><div class="j2 wide"><div><label for="lda">傾き <output id="ldao"></output></label><input type="range" id="lda" min="-3" max="3" step="0.5" value="1"></div><div><label for="ldc">切片 <output id="ldco"></output></label><input type="range" id="ldc" min="-5" max="5" step="1" value="1"></div></div></div></div></section>
 
 <section data-tab="twopt" hidden><h2 data-reset="twopt">2点が分かれば、式が求められる</h2><p>赤い2つの○は、指で好きな所へ動かせます。</p>
 <div class="lab"><svg id="le1" viewBox="0 0 620 450" role="img" aria-label="2点を通る直線"></svg>
 <div class="ctl"><button id="len" class="main wide">① 傾きを求める</button><div class="lst wide" id="lest"></div><button id="lerd" class="wide">別の2点にする</button><p class="say wide"><b>傾き → 切片</b>の順に求めます。切片は、通る点の座標を式に代入すれば分かります。</p></div></div></section>
 
-<section data-tab="cross" hidden><h2 data-reset="cross">2直線の交点は、連立方程式の解</h2><p>直線を動かして、交点がどう変わるかを見よう。</p>
+<section data-tab="cross" hidden><h2 data-reset="cross">2直線の交点は、連立方程式の解</h2><p>直線についた○を指で動かすと、直線が<b>上下に動いたり、かたむいたり</b>します。</p>
 <div class="lab"><svg id="lf1" viewBox="0 0 620 450" role="img" aria-label="2本の直線と交点"></svg>
-<div class="ctl"><p class="jeqn wide lb" id="lfeq"></p><p class="jeqn wide" id="lfr"></p><p class="say wide" id="lfsay"></p><div class="j2 wide"><div><label for="lfa">①の傾き <output id="lfao"></output></label><input type="range" id="lfa" min="-3" max="3" step="0.5" value="1"></div><div><label for="lfc">①の切片 <output id="lfco"></output></label><input type="range" id="lfc" min="-5" max="5" step="1" value="1"></div><div><label for="lfd">②の傾き <output id="lfdo"></output></label><input type="range" id="lfd" min="-3" max="3" step="0.5" value="-1"></div><div><label for="lfe">②の切片 <output id="lfeo"></output></label><input type="range" id="lfe" min="-5" max="5" step="1" value="5"></div></div><button id="lfk" class="wide">計算でも確かめる</button><p class="lst wide" id="lfw" hidden style="display:block"></p></div></div></section>
+<div class="ctl"><p class="jeqn lb wide" id="lfeq"></p><p class="jeqn wide" id="lfr"></p><p class="say wide" id="lfsay"></p><button id="lfk" class="wide">計算でも確かめる</button><p class="lst wide" id="lfw" hidden style="display:block"></p></div></div></section>
 
 <section data-tab="chase" hidden><h2 data-reset="chase">グラフの交点が、追いつく所</h2><p>弟は分速60mで駅へ歩きます。兄は、あとから走って追いかけます。</p>
 <div class="duo"><svg id="lg1" viewBox="0 0 520 430" role="img" aria-label="家から駅へ進む弟と兄"></svg><svg id="lg2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
@@ -481,5 +481,5 @@
 
 </main>
 
-<script src="common.js?v=3479d33c"></script><script src="fields.js?v=92a784da"></script><script src="force.js?v=46d1385f"></script><script src="induction.js?v=b16aebbc"></script><script src="motor.js?v=ab2ad396"></script><script src="stars.js?v=b92a0c8c"></script><script src="space.js?v=dd98ef61"></script><script src="angle.js?v=3bed29a7"></script><script src="quake.js?v=d131a30b"></script><script src="chem.js?v=7a7913a1"></script><script src="circuit.js?v=02883e73"></script><script src="motion.js?v=fcc18166"></script><script src="linear.js?v=834a5c70"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
+<script src="common.js?v=3479d33c"></script><script src="fields.js?v=92a784da"></script><script src="force.js?v=46d1385f"></script><script src="induction.js?v=b16aebbc"></script><script src="motor.js?v=765bfe16"></script><script src="stars.js?v=3bc082a0"></script><script src="space.js?v=35accce9"></script><script src="angle.js?v=5123afc9"></script><script src="quake.js?v=86c4fc67"></script><script src="chem.js?v=7a7913a1"></script><script src="circuit.js?v=02883e73"></script><script src="motion.js?v=c645b606"></script><script src="linear.js?v=102b83de"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
 </body></html>
