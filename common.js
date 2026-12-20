@@ -36,7 +36,7 @@ const goto=id=>scrollTo(0,$(id).getBoundingClientRect().top+scrollY-64);
 // 各単元の状態を保存・復元して開始する
 const parts={};
 // リセット：開いたときの状態（init）に戻す
-function reset(k){const p=parts[k];p.start(structuredClone(p.init));if(k==='linear')quizReset.lq?.();if(k==='wire')reset('wire2')}
+function reset(k){const p=parts[k];p.start(structuredClone(p.init));if(k==='wire')reset('wire2')}
 function boot(){
  const hot=window.claude?.hot;
  hot?.snapshot?.(()=>Object.fromEntries(Object.entries(parts).map(([k,p])=>[k,p.get()])));

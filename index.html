@@ -26,39 +26,53 @@
 <div class="home">
 <div class="math"><h1>数学</h1>
 <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M30 190H380M100 220V15" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M50 205L330 30" stroke="var(--s2)" stroke-width="9" stroke-linecap="round"/><path d="M162 135H258V75" fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="135" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><circle cx="258" cy="75" r="13" fill="var(--f)" stroke="var(--ink)" stroke-width="5"/></svg>
-<ul><li><span>一次関数<small>中2・準備中</small></span></li><li><span>関数 y = ax²<small>中3・準備中</small></span></li><li><span>動く点と面積<small>中2・準備中</small></span></li><li><span>空間図形の切断<small>中1〜3・準備中</small></span></li></ul></div>
+<ul><li><a href="#tank">一次関数<small>中2</small></a></li><li><span>関数 y = ax²<small>中3・準備中</small></span></li><li><span>動く点と面積<small>中2・準備中</small></span></li><li><span>空間図形の切断<small>中1〜3・準備中</small></span></li></ul></div>
 <div class="sci"><h1>理科</h1>
 <svg viewBox="0 0 400 230" aria-hidden="true"><g stroke="var(--field)" stroke-width="4" fill="none" stroke-dasharray="2 11" stroke-linecap="round"><path d="M95 80H305M95 115H305M95 150H305"/></g><rect x="20" y="45" width="72" height="140" rx="10" fill="var(--n)"/><rect x="308" y="45" width="72" height="140" rx="10" fill="var(--s)"/><text x="56" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">N</text><text x="344" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">S</text><path d="M135 145L265 85" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/><g fill="var(--bg)" stroke="var(--a)" stroke-width="6"><circle cx="135" cy="145" r="19"/><circle cx="265" cy="85" r="19"/></g><circle cx="135" cy="145" r="6" fill="var(--a)"/><path d="M256 76l18 18m0-18l-18 18" stroke="var(--a)" stroke-width="5"/><g fill="var(--f)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"><path d="M129 120V88H117L135 62L153 88H141V120Z"/><path d="M259 110V142H247L265 168L283 142H271V110Z"/></g></svg>
 <ul><li><a href="#quake">地震<small>中1</small></a></li><li><a href="#bulbs">電流と回路<small>中2</small></a></li><li><a href="#magnet">電流と磁界<small>中2</small></a></li><li><a href="#atom">化学変化とイオン<small>中3</small></a></li><li><a href="#place">地球と宇宙<small>中3</small></a></li><li><a href="#fline">力と運動<small>中3</small></a></li></ul></div>
 </div></main>
 
 <!-- 数学：一次関数 -->
-<main data-view="linear-wip" class="math" hidden>
+<main data-view="line" class="math unit" hidden>
 <style>
-:root{--s2:light-dark(#1373a8,#6cc7f2)}
-.v{font-family:"Times New Roman",serif;font-style:italic;font-size:1.1em;font-weight:inherit}
+.v{font-family:"Times New Roman",serif!important;font-style:italic;font-size:1.1em;font-weight:inherit}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.75em;line-height:1.15}.fr i{font-style:normal;padding:0 3px}.fr i+i{border-top:2px solid}
-#leq{font-size:clamp(30px,4.6vw,42px);font-weight:900;line-height:1;height:78px;display:flex;align-items:center;gap:.22em;white-space:pre}
-/* 分数になっても、まわりの大きさや位置が変わらないようにする */
-#leq .co{width:1.35em;text-align:right}
-#lsay span:not(.fr){display:flex;align-items:center;height:38px;white-space:pre;line-height:1}
-#lms{height:44px;display:flex;align-items:center;white-space:pre;line-height:1}#ltb td,#ltb th{line-height:1}
-#ltb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}#ltb td,#ltb th{border:2px solid var(--line);padding:0 2px;height:50px}#ltb th{background:var(--c)}
-#ha,#hb{fill:transparent;touch-action:none;cursor:ns-resize}.fig{max-width:620px;width:100%;margin:auto}@media(min-width:960px){.fig{max-width:min(620px,calc(100vh - 180px));margin:0 auto}}
+[data-view=line] .jeqn{font-size:26px;line-height:1.5;min-height:59px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}[data-view=line] .jeqn.lb{display:block}
+[data-view=line] .j3 b{font-size:18px}.lst{background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 16px;display:grid;gap:8px;font-size:18px;min-height:56px;align-content:center}
+.ltb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}.ltb td,.ltb th{border:2px solid var(--line);padding:2px;height:40px;line-height:1.2}.ltb th{background:var(--c);width:24%}
+[data-view=line] label{min-height:30px}
+@media(min-width:960px){[data-view=line] .ctl{gap:10px}}
 </style>
-<div class="head"><h1 data-reset="linear">一次関数</h1><p>直線の2つの丸を、指で上下に動かしてみよう。式はどう変わるかな？</p></div>
-<section id="s-line"><div class="lab">
-<div class="fig"><svg id="ls" viewBox="0 0 540 540" role="img" aria-label="一次関数のグラフ"><defs><clipPath id="lc"><rect x="18" y="18" width="504" height="504"/></clipPath></defs><g id="lg" clip-path="url(#lc)"></g>
-<circle id="hbv" r="13" fill="var(--bg)" stroke="var(--s2)" stroke-width="5"/><circle id="hav" r="13" fill="var(--b)" stroke="var(--bg)" stroke-width="3"/><circle id="ha" r="30"/><circle id="hb" r="30"/></svg></div>
-<div class="ctl">
-<p id="leq" class="wide" aria-live="polite"></p>
-<div><label for="la">傾き <i class="v">a</i> <output id="lao"></output></label><input type="range" id="la" min="-3" max="3" step="0.5" value="1"></div>
-<div><label for="lb">切片 <i class="v">b</i> <output id="lbo"></output></label><input type="range" id="lb" min="-5" max="5" step="1" value="2"></div>
-<p class="say" id="lsay"></p>
-<table id="ltb" class="wide"></table>
-<div class="say"><p><b>チャレンジ：2点を通る直線</b></p><p id="lms" aria-live="polite"></p></div>
-<div class="row wide"><button class="main" id="lnew">次の2点にする</button><button id="lkeep">今の直線を残して比べる</button></div>
-</div></div></section>
+<div class="head"><h1>一次関数</h1><div class="tabs"><div class="grp"><span>グラフの見方</span><div><a href="#tank">一次関数とは</a><a href="#linear">傾きと切片</a><a href="#rate">変化の割合</a><a href="#domain">変域</a></div></div><div class="grp"><span>直線の式</span><div><a href="#twopt">2点から式へ</a><a href="#cross">交点と連立方程式</a></div></div><div class="grp"><span>利用</span><div><a href="#chase">追いつく問題</a></div></div></div></div>
+
+<section data-tab="tank"><h2 data-reset="tank">「ふえる量」と「最初の量」で決まる</h2><p>水を入れて、深さの変わり方を見よう。</p>
+<div class="duo"><svg id="la1" viewBox="0 0 520 430" role="img" aria-label="水そうに水を入れるようす"></svg><svg id="la2" viewBox="0 0 520 430" role="img" aria-label="時間と水の深さのグラフ"></svg></div>
+<div class="pan"><button id="lago" class="main wide">水を入れる</button><p class="jeqn wide" id="laeq"></p><div><label for="laa">1分にふえる深さ <output id="laao"></output></label><input type="range" id="laa" min="1" max="4" step="1" value="3"></div><div><label for="lac">最初の深さ <output id="laco"></output></label><input type="range" id="lac" min="0" max="8" step="1" value="6"></div><p class="say wide" id="lasay"></p><table id="lat" class="ltb wide"></table><div class="wide"><label for="lam">時間を動かす <output id="lamo"></output></label><input type="range" id="lam" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+<section data-tab="linear" hidden><h2 data-reset="linear">傾きと切片で、直線が決まる</h2><p>オレンジと紫の○を、指で上下に動かしてみよう。</p>
+<div class="lab"><svg id="lb1" viewBox="0 0 620 450" role="img" aria-label="一次関数のグラフと、傾きと切片"></svg>
+<div class="ctl"><p class="jeqn wide" id="lbeq"></p><div><label for="lba">傾き <i class="v">a</i> <output id="lbao"></output></label><input type="range" id="lba" min="-3" max="3" step="0.5" value="1"></div><div><label for="lbc">切片 <i class="v">b</i> <output id="lbco"></output></label><input type="range" id="lbc" min="-5" max="5" step="1" value="1"></div><p class="say wide" id="lbsay"></p><button id="lbk" class="wide">今の直線を残してくらべる</button></div></div></section>
+
+<section data-tab="rate" hidden><h2 data-reset="rate">変化の割合は、いつも同じ</h2><p>赤い2つの○を、指で左右に動かしてみよう。</p>
+<div class="lab"><svg id="lc1" viewBox="0 0 620 450" role="img" aria-label="直線の上の2点と、増加量"></svg>
+<div class="ctl"><p class="jeqn wide" id="lceq"></p><div class="j3 wide" id="lccell" style="grid-template-columns:1fr 1fr 1.7fr"></div><p class="say wide" id="lcsay"></p><div class="wide"><label for="lca">傾き <i class="v">a</i> <output id="lcao"></output></label><input type="range" id="lca" min="-3" max="3" step="0.5" value="2"></div></div></div></section>
+
+<section data-tab="domain" hidden><h2 data-reset="domain">変域は、両はしの点で決まる</h2><p>赤い○を指で左右に動かして、<i class="v">x</i>の変域を変えよう。</p>
+<div class="lab"><svg id="ld1" viewBox="0 0 620 450" role="img" aria-label="xの変域とyの変域を色で表したグラフ"></svg>
+<div class="ctl"><p class="jeqn wide" id="ldeq"></p><p class="jeqn wide lb" id="ldr"></p><p class="say wide" id="ldsay"></p><div class="j2 wide"><div><label for="lda">傾き <output id="ldao"></output></label><input type="range" id="lda" min="-3" max="3" step="0.5" value="1"></div><div><label for="ldc">切片 <output id="ldco"></output></label><input type="range" id="ldc" min="-5" max="5" step="1" value="1"></div></div></div></div></section>
+
+<section data-tab="twopt" hidden><h2 data-reset="twopt">2点が分かれば、式が求められる</h2><p>赤い2つの○は、指で好きな所へ動かせます。</p>
+<div class="lab"><svg id="le1" viewBox="0 0 620 450" role="img" aria-label="2点を通る直線"></svg>
+<div class="ctl"><button id="len" class="main wide">① 傾きを求める</button><div class="lst wide" id="lest"></div><button id="lerd" class="wide">別の2点にする</button><p class="say wide"><b>傾き → 切片</b>の順に求めます。切片は、通る点の座標を式に代入すれば分かります。</p></div></div></section>
+
+<section data-tab="cross" hidden><h2 data-reset="cross">2直線の交点は、連立方程式の解</h2><p>直線を動かして、交点がどう変わるかを見よう。</p>
+<div class="lab"><svg id="lf1" viewBox="0 0 620 450" role="img" aria-label="2本の直線と交点"></svg>
+<div class="ctl"><p class="jeqn wide lb" id="lfeq"></p><p class="jeqn wide" id="lfr"></p><p class="say wide" id="lfsay"></p><div class="j2 wide"><div><label for="lfa">①の傾き <output id="lfao"></output></label><input type="range" id="lfa" min="-3" max="3" step="0.5" value="1"></div><div><label for="lfc">①の切片 <output id="lfco"></output></label><input type="range" id="lfc" min="-5" max="5" step="1" value="1"></div><div><label for="lfd">②の傾き <output id="lfdo"></output></label><input type="range" id="lfd" min="-3" max="3" step="0.5" value="-1"></div><div><label for="lfe">②の切片 <output id="lfeo"></output></label><input type="range" id="lfe" min="-5" max="5" step="1" value="5"></div></div><button id="lfk" class="wide">計算でも確かめる</button><p class="lst wide" id="lfw" hidden style="display:block"></p></div></div></section>
+
+<section data-tab="chase" hidden><h2 data-reset="chase">グラフの交点が、追いつく所</h2><p>弟は分速60mで駅へ歩きます。兄は、あとから走って追いかけます。</p>
+<div class="duo"><svg id="lg1" viewBox="0 0 520 430" role="img" aria-label="家から駅へ進む弟と兄"></svg><svg id="lg2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
+<div class="pan"><button id="lggo" class="main wide">出発する</button><p class="say wide" id="lgsay"></p><p class="jeqn wide lb" id="lgeq"></p><div><label for="lgt">兄の出発 <output id="lgto"></output></label><input type="range" id="lgt" min="3" max="9" step="3" value="6"></div><div><label for="lgv">兄の速さ <output id="lgvo"></output></label><input type="range" id="lgv" min="120" max="240" step="60" value="180"></div><div class="wide"><label for="lgm">時間を動かす <output id="lgmo"></output></label><input type="range" id="lgm" min="0" max="100" step="0.5" value="0"></div></div></section>
+
 </main>
 
 <!-- 理科：電流と磁界 -->
@@ -467,5 +481,5 @@
 
 </main>
 
-<script src="common.js"></script><script src="fields.js"></script><script src="linear.js"></script><script src="force.js"></script><script src="induction.js"></script><script src="motor.js"></script><script src="stars.js"></script><script src="space.js"></script><script src="angle.js"></script><script src="quake.js"></script><script src="chem.js"></script><script src="circuit.js"></script><script src="motion.js"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
+<script src="common.js"></script><script src="fields.js"></script><script src="force.js"></script><script src="induction.js"></script><script src="motor.js"></script><script src="stars.js"></script><script src="space.js"></script><script src="angle.js"></script><script src="quake.js"></script><script src="chem.js"></script><script src="circuit.js"></script><script src="motion.js"></script><script src="linear.js"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
 </body></html>
