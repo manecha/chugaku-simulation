@@ -20,12 +20,14 @@ const picEq=(cx,y,T)=>{const w=t=>t==='e'?32:t[1]===':'?(t[0]==='m'?76:54):34;le
 // 水の中を動く粒
 const ga=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
 // soft：ちがう種類の粒どうしは、少し重なってすれちがえる
-function swim(L,dt,box,force,soft){const s=(calm?10:44)*Math.sqrt(dt);
- for(const p of L){const b=box(p),f=force?.(p)||[0,0];p.vx+=(f[0]-p.vx)*2*dt+ga()*s;p.vy+=(f[1]-p.vy)*2*dt+ga()*s;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!b)continue;
-  if(p.x<b[0]+p.r){p.x+=(b[0]+p.r-p.x)*Math.min(1,dt*14);p.vx=Math.abs(p.vx)}if(p.x>b[2]-p.r){p.x+=(b[2]-p.r-p.x)*Math.min(1,dt*14);p.vx=-Math.abs(p.vx)}
-  if(p.y<b[1]+p.r){p.y+=(b[1]+p.r-p.y)*Math.min(1,dt*14);p.vy=Math.abs(p.vy)}if(p.y>b[3]-p.r){p.y+=(b[3]-p.r-p.y)*Math.min(1,dt*14);p.vy=-Math.abs(p.vy)}}
+// 何もしていない粒は、IDLE（1秒に動く長さの目安）でゆっくり漂う
+const IDLE=calm?1.5:3;
+function swim(L,dt,box,force,soft){const s=IDLE*Math.sqrt(2*dt/1.6)*2;
+ for(const p of L){const b=box(p),f=force?.(p)||[0,0];p.vx+=(f[0]-p.vx)*2*dt;p.vy+=(f[1]-p.vy)*2*dt;p.nx=(p.nx||0)*(1-dt/1.6)+ga()*s;p.ny=(p.ny||0)*(1-dt/1.6)+ga()*s;const w=f[0]||f[1]?3.3:1;p.x+=(p.vx+p.nx*w)*dt;p.y+=(p.vy+p.ny*w)*dt;if(!b)continue;
+  if(p.x<b[0]+p.r){p.x+=(b[0]+p.r-p.x)*Math.min(1,dt*14);p.vx=Math.abs(p.vx);p.nx=Math.abs(p.nx)}if(p.x>b[2]-p.r){p.x+=(b[2]-p.r-p.x)*Math.min(1,dt*14);p.vx=-Math.abs(p.vx);p.nx=-Math.abs(p.nx)}
+  if(p.y<b[1]+p.r){p.y+=(b[1]+p.r-p.y)*Math.min(1,dt*14);p.vy=Math.abs(p.vy);p.ny=Math.abs(p.ny)}if(p.y>b[3]-p.r){p.y+=(b[3]-p.r-p.y)*Math.min(1,dt*14);p.vy=-Math.abs(p.vy);p.ny=-Math.abs(p.ny)}}
  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const p=L[i],q=L[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,m=(p.r+q.r)*(soft&&p.k!==q.k?.55:1)+1-d;if(m>0){const u=m/d*Math.min(.5,dt*7);p.x-=dx*u;p.y-=dy*u;q.x+=dx*u;q.y+=dy*u}}}
-const mk=(k,x,y,o)=>({k,x,y,vx:ga()*12,vy:ga()*12,r:k==='SO'?18:16,...o});
+const mk=(k,x,y,o)=>({k,x,y,vx:0,vy:0,nx:ga()*IDLE,ny:ga()*IDLE,r:k==='SO'?18:16,...o});
 // 重ならないように、四角の中へ散らす
 const scatter=(ks,[a,b,c,d])=>{const L=[];for(const k of ks){let best,bd=-1;for(let n=0;n<14;n++){const x=a+20+Math.random()*(c-a-40),y=b+20+Math.random()*(d-b-40),m=Math.min(999,...L.map(p=>Math.hypot(p.x-x,p.y-y)));if(m>bd){bd=m;best=[x,y]}}L.push(mk(k,...best))}return L};
 const rep=(k,n)=>Array(n).fill(k),cnt=(L,k)=>L.filter(p=>p.k===k).length;
@@ -150,7 +152,7 @@ const PAPER={ph:['pH試験紙','#9fcf7c','#e0402f','#3559ae'],blue:['青色リ�
 const M={liq:'hcl',pap:'ph',on:false,dir:1,v:2,L:[],key:'',k2:''},CX=260,YA=184,YB=308;
 const build=()=>{M.L=[];const a=M.liq==='hcl'?['H','Cl']:['Na','OH'];for(let i=0;i<5;i++)for(const j of[0,1])M.L.push(mk(a[j],CX+(Math.random()-.5)*8,YA+14+i*23.5+j*9));M.ps=0;M.key=''};
 const step=dt=>{const V=[.6,1,1.6][M.v-1],ac=M.liq==='hcl',key=ac?'H':'OH';
- for(const p of M.L){const c=p.k==='H'||p.k==='Na'?-1:1,tv=M.on?c*M.dir*26*V:(calm?0:ga()*14);p.vx+=(tv-p.vx)*Math.min(1,dt*3);p.x=clamp(p.x+p.vx*dt,M.on?104:CX-16,M.on?416:CX+16)}
+ for(const p of M.L){const c=p.k==='H'||p.k==='Na'?-1:1,tv=M.on?c*M.dir*26*V:(calm?0:ga()*4);p.vx+=(tv-p.vx)*Math.min(1,dt*3);p.x=clamp(p.x+p.vx*dt,M.on?104:CX-16,M.on?416:CX+16)}
  if(!M.on&&M.L.some(p=>Math.abs(p.x-CX)>17))for(const p of M.L)p.x=p.x0??p.x;else for(const p of M.L)p.x0=p.x;
  const xs=M.L.filter(p=>p.k===key).map(p=>p.x),xa=Math.min(CX-9,...xs.map(x=>x-14)),xb=Math.max(CX+9,...xs.map(x=>x+14)),[pn,base,acC,alC]=PAPER[M.pap],col=ac?acC:alC,L0=M.dir>0;
  let o=card(`${pn}に、${ac?'塩酸':'水酸化ナトリウム水溶液'}をしみこませた糸`)+`<rect x="34" y="154" width="452" height="190" rx="10" fill="#dcebf2" stroke="#9db3bf" stroke-width="2.5"/>`+dkT(260,338,'ガラス板（ろ紙と試験紙を、硝酸カリウム水溶液でしめらせておく）',13)+`<rect x="64" y="${YA-14}" width="392" height="${YB-YA+26}" fill="#fff" stroke="#cbd6dc"/><rect x="90" y="${YA}" width="340" height="${YB-YA}" fill="${base}"/>`;
