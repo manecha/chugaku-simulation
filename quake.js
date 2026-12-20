@@ -9,7 +9,7 @@ const EQ={p:6,s:3};
 /* ---- 1. ゆれの伝わり方 ---- */
 {
 const X0=120,Y0=318,K=2.35,TM=60,C0=['#c85a00','#12806f','#7433c9'],N='ABC';
-const M={t:0,play:true,v:4,P:[[36,62],[72,20],[120,42]].map(([d,a])=>[d*cosD(a),d*sinD(a)]),drag:-1,key:''};
+const M={t:0,play:false,v:4,P:[[36,62],[72,20],[120,42]].map(([d,a])=>[d*cosD(a),d*sinD(a)]),drag:-1,key:''};
 $('q1').innerHTML=`<defs><clipPath id="qc"><rect width="520" height="430" rx="18"/></clipPath></defs><g clip-path="url(#qc)"><rect width="520" height="430" fill="#cfe8f5"/><path d="M-10 250C60 190 60 120 150 96S260 20 360 -10H530V300C470 330 440 390 380 440H-10Z" fill="#e6f2cb" stroke="#a9c27c" stroke-width="3"/><g id="qw"></g><g id="qs"></g></g>${[0,1,2].map(i=>`<circle r="36" fill="transparent" class="grab" data-i="${i}" id="qh${i}"/>`).join('')}${tx(16,28,'真上から見た地図','','start')}`;
 const dist=p=>Math.hypot(...p);
 // 地震計の記録。小さなゆれ（初期微動）のあとに大きなゆれ（主要動）が来る
@@ -40,8 +40,8 @@ const v=$('q1');v.addEventListener('pointerdown',e=>{const g=e.target.closest('[
 v.addEventListener('pointermove',e=>{if(M.drag<0)return;const p=svgPt(v,e);let a=[(clamp(p.x,26,494)-X0)/K,(Y0-clamp(p.y,46,388))/K];const d=dist(a);if(d<18)a=a.map(c=>c*18/(d||1));M.P[M.drag]=a;M.key=''});
 const up=()=>M.drag=-1;v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
 animate(v,step);
-addEventListener('hashchange',()=>{if(location.hash==='#quake'){M.t=0;M.play=!calm;M.key='';setv('qt',0,1);step(0)}});
-parts.quake={get:()=>({P:M.P.map(p=>[...p]),vp:EQ.p,vs:EQ.s}),start:d=>{if(d){M.P=d.P;EQ.p=d.vp;EQ.s=d.vs}M.t=0;M.play=!calm;M.key='';setv('qt',0,1);setv('qp',EQ.p,1);setv('qsp',EQ.s,1);step(0)}};
+addEventListener('hashchange',()=>{if(location.hash==='#quake'){M.t=0;M.play=false;M.key='';setv('qt',0,1);step(0)}});
+parts.quake={get:()=>({P:M.P.map(p=>[...p]),vp:EQ.p,vs:EQ.s}),start:d=>{if(d){M.P=d.P;EQ.p=d.vp;EQ.s=d.vs}M.t=0;M.play=false;M.key='';setv('qt',0,1);setv('qp',EQ.p,1);setv('qsp',EQ.s,1);step(0)}};
 }
 
 /* ---- 2. 距離と時間のグラフ・緊急地震速報 ---- */
@@ -76,7 +76,7 @@ parts.eqgraph={get:()=>({d:M.d,vp:EQ.p,vs:EQ.s}),start:d=>{if(d){M.d=M.sd=d.d;EQ
 
 /* ---- 3. 波のちがい ---- */
 {
-const M={t:0,play:true,a:13,key:''},CO=23,RO=7,X0=34,G=20,Y0=150,GY=27,HX=470,T=8.4,V={p:150,s:75};
+const M={t:0,play:false,a:13,key:''},CO=23,RO=7,X0=34,G=20,Y0=150,GY=27,HX=470,T=8.4,V={p:150,s:75};
 const u=(x,t,v)=>{const z=x-(v*t-60);return Math.exp(-(((z+10)/62)**2))*Math.sin(z/17)};
 const draw=(id,ty)=>{const v=V[ty],c=ty==='p'?CP:CS,at=(i,j)=>{const x=X0+i*G,d=u(x,M.t,v)*M.a;return ty==='p'?[x+d*.85,Y0+j*GY]:[x,Y0+j*GY+d]};
  let o=`<rect width="520" height="430" rx="18" fill="#f3f8fa"/>${tx(16,28,ty==='p'?'P波（はやい）':'S波（おそい）','style="font-size:20px;font-weight:900;fill:'+c+'"','start')}`;
@@ -87,10 +87,10 @@ const draw=(id,ty)=>{const v=V[ty],c=ty==='p'?CP:CS,at=(i,j)=>{const x=X0+i*G,d=
  const h=at(21,0),ar=v*M.t-60>X0+21*G-30,k=h[0]-(X0+21*G),ky=h[1]-Y0;o+=`<g transform="translate(${HX-16+k} ${Y0-10+ky})"><path d="M-22 0V-30L0 -50L22 -30V0Z" fill="#fff" stroke="${DK}" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="-18" width="14" height="18" fill="${DK}"/></g>`;
  o+=`<path d="M90 366H410m-14 -10l14 10l-14 10" fill="none" stroke="${c}" stroke-width="5"/>`+tx(250,396,'波の進む向き')+(ar?`<rect x="300" y="56" width="104" height="32" rx="16" fill="${c}"/><text x="352" y="78" text-anchor="middle" style="fill:#fff">到着！</text>`:'');
  $(id).innerHTML=o};
-const step=dt=>{if(M.play){M.t+=dt;if(M.t>T)M.t=0}const k=M.t.toFixed(3)+M.a+M.play;if(k===M.key)return;M.key=k;draw('w1','p');draw('w2','s');$('wplay').textContent=M.play?'止める':'動かす';setv('wvt',M.t,M.play);$('wvto').textContent=`${M.t.toFixed(1)}秒`;$('wao').textContent=M.a<10?'小さい':M.a<15?'ふつう':'大きい'};
+const step=dt=>{if(M.play){M.t+=dt;if(M.t>T)M.t=0}const k=M.t.toFixed(3)+M.a+M.play;if(k===M.key)return;M.key=k;draw('w1','p');draw('w2','s');$('wplay').textContent=M.play?'止める':'動かす';$('wre').textContent=M.t>0?'もう一度ゆらす':'ゆらす';setv('wvt',M.t,M.play);$('wvto').textContent=`${M.t.toFixed(1)}秒`;$('wao').textContent=M.a<10?'小さい':M.a<15?'ふつう':'大きい'};
 $('wplay').onclick=()=>{M.play=!M.play;M.key=''};$('wre').onclick=()=>{M.t=0;setv('wvt',0,1);M.play=true;M.key=''};inp('wvt',v=>{M.play=false;M.t=v;M.key=''});inp('wa',v=>{M.a=v});
 animate($('w1'),step);
 // ほかのページから来たときも、0秒から始める
-addEventListener('hashchange',()=>{if(location.hash==='#pswave'){M.t=0;M.key='';setv('wvt',0,1);step(0)}});
-parts.pswave={get:()=>({a:M.a}),start:d=>{if(d)M.a=d.a;M.t=0;M.play=!calm;M.key='';setv('wa',M.a,1);setv('wvt',0,1);step(0)}};
+addEventListener('hashchange',()=>{if(location.hash==='#pswave'){M.t=0;M.play=false;M.key='';setv('wvt',0,1);step(0)}});
+parts.pswave={get:()=>({a:M.a}),start:d=>{if(d)M.a=d.a;M.t=0;M.play=false;M.key='';setv('wa',M.a,1);setv('wvt',0,1);step(0)}};
 }

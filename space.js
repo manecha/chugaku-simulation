@@ -12,6 +12,9 @@ const half=(x,y,r,ang,lit,dark='#0a1120')=>`<g transform="translate(${x} ${y}) r
 // 丸を指で回す
 function spin(id,hit,x,y,fn){const v=$(id);let on=false;const a=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());return fn(p.x-x,y-p.y)};
  v.addEventListener('pointerdown',e=>{if(e.target.id!==hit)return;e.preventDefault();on=true;v.setPointerCapture(e.pointerId)});v.addEventListener('pointermove',e=>{if(on)a(e)});const u=()=>on=false;v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
+// 図の中の部品（hit）をつかんで動かす
+function dragOn(id,hit,fn,down){const v=$(id),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let on=false;
+ v.addEventListener('pointerdown',e=>{if(e.target.id!==hit)return;e.preventDefault();on=true;v.setPointerCapture(e.pointerId);down?.(pt(e))});v.addEventListener('pointermove',e=>{if(on)fn(pt(e))});const u=()=>on=false;v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
 const wrap=(now,v,per)=>now+((v-now)%per+per*1.5)%per-per/2; // 近いほうへ回る値
 const inp=(id,fn)=>{$(id).oninput=()=>fn(+$(id).value)};
 const setv=(id,v,force)=>{if(force||document.activeElement!==$(id))$(id).value=v};
@@ -120,7 +123,7 @@ parts.sunspot={get:()=>({d:M.d}),start:d=>{if(d)M.d=d.d;M.play=false;M.key='';se
 
 /* ---- 6. 月の満ち欠け ---- */
 {
-night('ms2','宇宙から見た図','北極の真上から');night('mg','地上から見た南の空','',70);
+night('ms2','宇宙から見た図','明るい扇形 ＝ この人に見える空');night('mg','地上から見た南の空','',70);
 // e：太陽から反時計回りにはかった月の位置（新月0・上弦90・満月180・下弦270）
 const M={e:90,se:90,t:18,st:18,play:0,key:''},CX=240,CY=215,RO=135,NM=[['新月',0],['三日月',38],['上弦の月',90],['満月',180],['下弦の月',270]];
 const pt=(a,r)=>[CX+r*cosD(a),CY-r*sinD(a)];
@@ -128,6 +131,7 @@ const name=e=>{e=((e%360)+360)%360;return e<12||e>348?'新月':e<55?'三日月':
 const step=dt=>{if(M.play===1)M.e+=dt*26;if(M.play===2)M.t+=dt*1.8;M.se=M.play===1?M.e:ease(M.se,M.e,dt,5);M.st=M.play===2?M.t:ease(M.st,M.t,dt,5);
  const k=M.se.toFixed(2)+','+M.st.toFixed(3);if(k===M.key)return;M.key=k;const e=((M.se%360)+360)%360,L=15*(M.st-12),alt=cosD(L),H=near180(L-e);
  let o='';for(let i=0;i<7;i++)o+=`<path d="M508 ${62+i*51}H${462}m10 -6l-10 6l10 6" fill="none" stroke="#ffd84a" stroke-width="3"/>`;o+=T(470,38,'太陽の光','style="font-size:14px"')+`<circle cx="${CX}" cy="${CY}" r="${RO}" fill="none" stroke="#7f93bd" stroke-width="2" stroke-dasharray="5 6"/>`;
+ {const F=[];for(let d=-90;d<=90;d+=6)F.push(pt(L+d,205).map(v=>v.toFixed(1)));o+=`<path d="M${CX} ${CY}L${F.join('L')}Z" fill="#fff" opacity=".15"/>`}
  for(let a=0;a<360;a+=45){const p=pt(a,RO),q=pt(a,RO+45);if(Math.abs(near180(a-e))>14)o+=`<g opacity=".45">${half(p[0],p[1],13,0,'#fff3c4')}</g>`;o+=`<g transform="translate(${q[0]} ${q[1]})">${phase(13,a)}</g>`}
  const m=pt(e,RO),E=[CX,CY],sees=Math.abs(H)<90;o+=`<path d="M${E}L${m}" stroke="${sees?'#ffe27a':'#7f93bd'}" stroke-width="3" stroke-dasharray="${sees?'none':'4 6'}"/>`+half(m[0],m[1],20,0,'#fff3c4');
  for(const[d,n]of[[90,'東'],[0,'南'],[-90,'西']]){const p=pt(L+d,d?72:80);o+=`<path d="M${E}L${p}" stroke="#ffe27a" stroke-width="2" stroke-dasharray="4 5"/><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#ffe27a"/><text x="${p[0]}" y="${p[1]+5.5}" text-anchor="middle" style="font-size:15px;fill:#14203a">${n}</text>`}
@@ -159,6 +163,9 @@ parts.moon={get:()=>({e:M.e,t:M.t}),start:d=>{if(d)Object.assign(M,d,{se:d.e,st:
 {
 night('es','宇宙から見た図','大きさと距離は実際とちがいます',50);night('ev','地上から見たようす','',50,'<radialGradient id="cor"><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9fc4ff" stop-opacity="0"/></radialGradient>');
 const M={lun:false,s:-.2,ss:-.2,k:1.06,play:false,key:''};
+$('es').insertAdjacentHTML('beforeend','<circle id="emh" r="42" fill="transparent" class="grab"/>');$('ev').insertAdjacentHTML('beforeend','<circle id="evh" r="92" fill="transparent" class="grab"/>');
+const mvE=v=>{M.play=false;M.s=M.ss=clamp(v,-1,1);M.key=''};let g0=0;
+dragOn('es','emh',p=>mvE(M.lun?(215-p.y)/60:(p.y-215)/45));dragOn('ev','evh',p=>mvE((260-(p.x-g0))/(M.lun?430:440)),p=>g0=p.x-(260-M.ss*(M.lun?430:440)));
 const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss,M.s,dt,8);const k=[M.lun,M.ss.toFixed(4),M.k].join();if(k===M.key)return;M.key=k;const s=M.ss,Y=215;let o='',g='',msg,now;
  if(!M.lun){ // 日食：太陽・月・地球
   const ex=440,mx=ex-78-(1.1-M.k)*260,my=Y+s*45,r=13,SR=44,sx=66,tip=mx+(mx-sx)*r/(SR-r),er=34;
@@ -178,7 +185,7 @@ const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss
   g+=`<clipPath id="lm"><circle cx="${260+d}" cy="205" r="${R}"/></clipPath><circle cx="260" cy="205" r="${SH}" fill="none" stroke="#7f93bd" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${260+d}" cy="205" r="${R}" fill="#fff3c4"/><g clip-path="url(#lm)"><circle cx="260" cy="205" r="${SH}" fill="${full?'#a8452c':'#4a2018'}" opacity="${full?1:.93}"/></g>`+T(260,52,'点線：地球の影','style="font-size:14px"');
   now=full?'皆既月食':part?'部分月食':'欠けていない';msg='<b>月食</b>は、<b>太陽 → 地球 → 月</b>の順に並んだ<b>満月</b>のときに起こります。月が地球の影に入り、<b>東側（左側）から</b>欠けていきます。皆既月食の月は、赤黒く見えます。'}
  g+=T(50,404,'東','style="font-size:20px"')+T(470,404,'西','style="font-size:20px"')+T(260,404,now,'style="font-size:22px"');
- $('esD').innerHTML=o;$('evD').innerHTML=g;put('esay',msg);press($('eb0'),!M.lun);press($('eb1'),M.lun);$('ekw').style.opacity=M.lun?.4:1;$('ek').disabled=M.lun;setv('ep',M.ss,M.play);$('epo').textContent=now;$('eko').textContent=M.k>=1?'近い':'遠い';$('eplay').textContent=M.play?'止める':'月を動かす'};
+ $('esD').innerHTML=o;$('evD').innerHTML=g;{const a=$('emh'),c=$('evh');a.setAttribute('cx',M.lun?430:440-78-(1.1-M.k)*260);a.setAttribute('cy',Y-s*(M.lun?60:-45));c.setAttribute('cx',260-s*(M.lun?430:440));c.setAttribute('cy',205)}put('esay',msg);press($('eb0'),!M.lun);press($('eb1'),M.lun);$('ekw').style.opacity=M.lun?.4:1;$('ek').disabled=M.lun;setv('ep',M.ss,M.play);$('epo').textContent=now;$('eko').textContent=M.k>=1?'近い':'遠い';$('eplay').textContent=M.play?'止める':'月を動かす'};
 $('eb0').onclick=()=>{M.lun=false};$('eb1').onclick=()=>{M.lun=true};inp('ep',v=>{M.play=false;M.s=M.ss=v;M.key=''});inp('ek',v=>M.k=v);$('ecen').onclick=()=>{M.play=false;M.s=0;M.key=''};$('eplay').onclick=()=>{M.play=!M.play;M.s=M.ss;M.key=''};
 animate($('es'),step);
 parts.eclipse={get:()=>({lun:M.lun,s:M.s,k:M.k}),start:d=>{if(d)Object.assign(M,d,{ss:d.s});M.play=false;M.key='';setv('ep',M.s,1);setv('ek',M.k,1);step(0)}};

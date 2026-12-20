@@ -42,6 +42,9 @@ const BN=[['東の地平線',0],['南東',45],['真南（南中）',90]],BB=[['�
 const nm=v=>{const m=v/DY*12;return Math.abs(m-Math.round(m))<.02&&m>.5?`${Math.round(v)}日（${Math.round(m)}か月）`:`${Math.round(v)}日`};
 const hh=v=>{const a=Math.abs(v),h=Math.floor(a+1e-6),m=Math.round((a-h)*60);return(h?h+'時間':'')+(m?m+'分':'')||'0時間'};
 const deg=v=>`${Math.abs(v)<.05?0:+Math.abs(v).toFixed(1)}°`;
+$('an').insertAdjacentHTML('beforeend','<circle id="anh" r="52" fill="transparent" class="grab"/>');
+// 星座を指で動かすと、時刻のちがいが変わる（30分きざみ）
+dragOn('an','anh',p=>{const N=M.north,a=Math.atan2((N?212:352)-p.y,N?p.x-260:260-p.x)/RAD,now=M.sb+M.d/DY*360+M.h*15;M.h=clamp(Math.round((M.h+near180(a-now)/15)*2)/2,-12,12);setv('ahr',M.h,1)});
 const step=dt=>{M.sh=ease(M.sh,M.h,dt,7);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb,M.b,dt,7);const k=[M.sh.toFixed(3),M.sd.toFixed(2),M.sb.toFixed(2),M.north,M.h,M.d].join();if(k===M.key)return;M.key=k;
  const A=M.sd/DY*360,H=M.sh*15,N=M.north,cx=260,cy=N?212:352,R=N?128:226,c=CON[N?'北斗七星':'オリオン座'],kS=N?3.1:3.2;
  // p：もとの位置から動いた角度。北の空は反時計回り、南の空は東（左）から西（右）
@@ -56,7 +59,7 @@ const step=dt=>{M.sh=ease(M.sh,M.h,dt,7);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb
  if(N)o+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#ffe27a"/>`+T(cx,cy+26,'北極星','style="font-size:14px"')+'<path d="M0 408C90 396 160 406 260 402S440 396 520 406V430H0Z" fill="#20351f"/>'+T(110,426,'西','style="font-size:17px"')+T(260,426,'北','style="font-size:17px"')+T(410,426,'東','style="font-size:17px"');
  else o+='<path d="M0 354C90 346 160 356 260 352S440 346 520 354V430H0Z" fill="#20351f"/>'+T(30,398,'東','style="font-size:22px"')+T(260,398,'南','style="font-size:22px"')+T(490,398,'西','style="font-size:22px"');
  const tot=A+H,fin=M.sb+tot,und=!N&&(((fin%360)+360)%360>182&&((fin%360)+360)%360<358);
- if(und)o+=T(260,200,'星座は地平線の下です','style="font-size:20px"');$('anD').innerHTML=o;
+ if(und)o+=T(260,200,'星座は地平線の下です','style="font-size:20px"');$('anD').innerHTML=o;{const q=P(A+H);$('anh').setAttribute('cx',q[0]);$('anh').setAttribute('cy',q[1])}
  // 目もりの円
  const dial=(x,y,r,n,v,col,a,b)=>{let g=`<circle cx="${x}" cy="${y}" r="${r}" fill="#0c1529" stroke="#7f93bd" stroke-width="2"/>`;const V=clamp(v,-359.9,359.9),e=[x+r*sinD(V),y-r*cosD(V)];if(Math.abs(V)>.3)g+=`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 ${Math.abs(V)>180?1:0} ${V>0?1:0} ${e}Z" fill="${col}" opacity=".75"/>`;for(let i=0;i<n;i++){const q=i*360/n;g+=`<path d="M${x+r*sinD(q)} ${y-r*cosD(q)}L${x+(r-9)*sinD(q)} ${y-(r-9)*cosD(q)}" stroke="#fff" stroke-width="1.6"/>`}return g+T(x,y+r+26,a,'style="font-size:16px"')+T(x,y+r+48,b,`style="font-size:15px;fill:${col}!important"`)};
  let g=dial(138,140,82,24,H,CO,'1周 24時間','1時間に15°')+dial(382,140,82,12,A,CB,'1周 1年','1か月に約30°・1日に約1°');

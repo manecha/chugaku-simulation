@@ -102,6 +102,92 @@ animate($('xa1'),step);
 parts.atom={get:()=>({P:M.p,N:M.n,E:M.e}),start:d=>{M.h=null;if(d){M.E=[];M.fly=[];set(d.P,d.N,d.E)}else set(M.p,M.n,M.e);M.fly=[];M.E.forEach((q,i)=>[q.r,q.d]=seat(i));step(0)}};
 }
 
+/* ---- 1-2. 電離：水に入れるとどうなるか ---- */
+{
+// n 名前　k 陽イオン　a 陰イオン　m 陰イオンの数　eq 電離の式　t 入れる前の説明
+const S={nacl:{n:'塩化ナトリウム（食塩）',c:'Na',a:'Cl',m:1,q:1,eq:'NaCl → Na^+^ ＋ Cl^−^'},cucl:{n:'塩化銅',c:'Cu',a:'Cl',m:2,q:2,eq:'CuCl_2_ → Cu^2+^ ＋ 2Cl^−^'},naoh:{n:'水酸化ナトリウム',c:'Na',a:'OH',m:1,q:1,eq:'NaOH → Na^+^ ＋ OH^−^'},hcl:{n:'塩化水素（気体）',c:'H',a:'Cl',m:1,q:1,mol:1,eq:'HCl → H^+^ ＋ Cl^−^'},sugar:{n:'砂糖'}};
+const NM={Na:'ナトリウムイオン',Cu:'銅イオン',H:'水素イオン',Cl:'塩化物イオン',OH:'水酸化物イオン'};
+const TOP=196,BOT=396,B=[64,TOP,456,BOT],Y0=112,M={sol:'nacl',n:6,st:0,L:[],x:260,y:Y0,h:0,wt:0,z:0,hand:false,water:true,key:''};
+const sugG=(x,y,k=1)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"><path d="M-17 0L-9 -15H9L17 0L9 15H-9Z" fill="#fff" stroke="#9a7b4f" stroke-width="2.5"/>${dkT(0,5,'砂糖',12)}</g>`;
+const build=()=>{const s=S[M.sol],L=[],D=27,add=(k,i,j,w,h,u,dx=D,dy=D,ex=0)=>L.push({...mk(k,0,0),r:14,u,ox:(i-(w-1)/2)*dx+ex,oy:(j-(h-1)/2)*dy,on:false});
+ if(s.m===2){const h=M.n/2;for(let j=0;j<h;j++)[...(j%2?['Cl','Cl','Cu','Cl','Cl','Cu']:['Cl','Cu','Cl','Cl','Cu','Cl'])].forEach((k,i)=>add(k,i,j,6,h,j*2+(i>2)))}
+ else if(s.mol){const w=M.n/2;for(let i=0;i<M.n;i++){const ex=(i%w+i)%2?-10:10;add('H',i%w,i/w|0,w,2,i,72,44,-11);add('Cl',i%w,i/w|0,w,2,i,72,44,11)}}
+ else if(s.m){const h=M.n/2;for(let j=0;j<h;j++)for(let i=0;i<4;i++)add((i+j)%2?s.a:s.c,i,j,4,h,j*2+(i>1))}
+ else{const w=M.n/2;for(let i=0;i<M.n;i++)add('sugar',i%w,i/w|0,w,2,i,36,32)}
+ M.L=L;M.h=Math.max(...L.map(p=>p.oy))+16;M.x=260;M.y=Y0;M.st=0;M.wt=0;M.u=0;M.z=0;M.hand=false;M.key='';
+ const T=scatter(L.map(p=>p.k),B);L.forEach((p,i)=>p.to=[T[i].x,T[i].y])};
+const into=()=>{if(!M.st){M.st=1;M.wt=.5;M.hand=false;M.z=0}};
+// 水の分子。d は、イオンの中心から見た向き。o=1 なら酸素側をイオンに向ける
+const h2o=(x,y,d,o,op)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${o?d:d+180})" opacity="${op.toFixed(2)}"><circle cx="8" cy="-9" r="7" fill="#fff" stroke="#6aa9c4" stroke-width="2"/><circle cx="8" cy="9" r="7" fill="#fff" stroke="#6aa9c4" stroke-width="2"/><circle r="11" fill="#9fd3ea" stroke="#6aa9c4" stroke-width="2"/></g>`;
+const zoom=()=>{const s=S[M.sol],u=M.z,Y=140;let o=card(s.m?'1つ分を拡大':'砂糖の分子を拡大','#eaf6fb'),w='';const W=(x,y,r,D,o1,a,b)=>{if(M.water)for(const d of D){const k=sg(u,a,b),R=r+16+(1-k)*60;w+=h2o(x+R*cosD(d),y+R*sinD(d),d,o1,k)}};
+ const fly=sg(u,.45,1);
+ if(!s.m){[[-1,0],[1,0],[0,-1]].forEach(([i,j],n)=>{const x=260+i*(26+fly*92),y=Y+14+j*(44+fly*4);W(x,y,26,n===2?[-150,-30]:n?[40,-40]:[140,220],n%2,0,.35);o+=sugG(x,y,1.5)})}
+ else if(s.m===2){const d=56+fly*96;W(260,Y,30,[-90,90],1,0,.35);W(260,Y,30,[180,0],1,.7,1);for(const g of[-1,1]){W(260+g*d,Y,26,g<0?[140,220]:[40,-40],0,0,.35);o+=ionG('Cl',260+g*d,Y,26)}o+=ionG('Cu',260,Y,30)}
+ else{const mol=s.mol&&u<.42,r1=s.mol?22:26,d=(s.mol?lerp(20,26,sg(u,.36,.45)):26)+fly*74,x1=260-d,x2=260+d;W(x1,Y,r1,[130,180,230],1,0,.35);W(x2,Y,26,[50,0,-50],0,0,.35);W(x1,Y,r1,[50,-50],1,.8,1);W(x2,Y,26,[130,-130],0,.8,1);
+  o+=mol?atomG('Cl',x2,Y,27)+atomG('H',x1,Y,21):ionG(s.a,x2,Y,26)+ionG(s.c,x1,Y,r1);if(s.mol&&u<.6)o+=eG(lerp(260-4,x2+4,sg(u,.22,.42)),Y-lerp(22,27,sg(u,.22,.42)),9)}
+ o+=w;if(M.water)o+=h2o(30,232,-90,1,1)+dkT(52,238,'水の分子',14,'start');
+ o+=`<path d="M0 252H520V412A18 18 0 0 1 502 430H18A18 18 0 0 1 0 412Z" fill="#fff6dc"/>`;
+ if(s.m){o+=dkT(260,290,fm(s.eq),28,'middle','font-weight:900')+dkT(260,322,`${NM[s.c]} と ${NM[s.a]}${s.m>1?' 2個':''}`,16);
+  const q=s.q,pl=`＋が${q}個分`,mi=`−が${q}個分`;o+=`<rect x="96" y="344" width="150" height="34" rx="17" fill="${ION[s.c][2]}"/><rect x="274" y="344" width="150" height="34" rx="17" fill="${ION[s.a][2]}"/><text x="171" y="367" text-anchor="middle" style="fill:#fff;font-size:17px;font-weight:900">${pl}</text><text x="349" y="367" text-anchor="middle" style="fill:#fff;font-size:17px;font-weight:900">${mi}</text>`+dkT(260,405,'＋と−が同じ量なので、全体では電気を帯びない',16)}
+ else o+=dkT(260,302,'分子のまま、ばらばらになる',24,'middle','font-weight:900')+dkT(260,340,'イオンはできない（電離しない）',18)+dkT(260,384,'電気を帯びた粒は、1つもない',17);
+ $('xs2').innerHTML=o};
+const step=dt=>{const s=S[M.sol],held=M.L.filter(p=>!p.on);
+ if(!M.st&&M.y>TOP+12)into();
+ if(M.st){const yt=s.mol?292:BOT-4-M.h;M.y+=clamp(yt-M.y,-160*dt,160*dt);M.x=clamp(M.x,64+100,456-100);
+  if(Math.abs(yt-M.y)<2&&M.u<M.n){M.wt-=dt;if(M.wt<=0){M.wt=.5;for(const p of M.L)if(p.u===M.u){p.on=true;p.x=M.x+p.ox;p.y=M.y+p.oy;p.f=0}M.u++}}
+  if(!M.hand&&M.z<1)M.z=Math.min(1,M.z+dt/5)}
+ const fr=M.L.filter(p=>p.on);swim(fr,dt,()=>B,p=>{p.f+=dt;const dx=p.to[0]-p.x,dy=p.to[1]-p.y,d=Math.hypot(dx,dy);if(p.f>6||d<12){p.f=9;return[0,0]}return[dx/d*52,dy/d*52]},1);
+ const blue=s.c==='Cu'?fr.length/M.L.length*.8:0;let o=card(s.n+'を水に入れる')+`<rect x="60" y="${TOP}" width="400" height="${BOT-TOP+4}" fill="${cMix('#eaf6fb','#7fcfe6',blue)}"/><path d="M56 150V384Q56 404 76 404H444Q464 404 464 384V150" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`;
+ if(!M.st)o+=dkT(260,290,'指で、水の中へ入れよう',19)+`<path d="M260 ${TOP+18}v40m-13 -14l13 15l13 -15" fill="none" stroke="#6b7f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const dr=(p,x,y)=>p.k==='sugar'?sugG(x,y):s.mol&&!p.on?atomG(p.k,x,y,p.k==='H'?12:15):ionG(p.k,x,y,14);
+ for(const p of held)o+=dr(p,M.x+p.ox,M.y+p.oy);for(const p of fr){o+=dr(p,p.x,p.y);if(p.f<.5&&s.m)o+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${15+p.f*26}" fill="none" stroke="#ffb400" stroke-width="4" opacity="${1-p.f*2}"/>`}
+ $('xsg').innerHTML=o;const H=$('xsh');H.setAttribute('cx',M.x);H.setAttribute('cy',M.st?-200:M.y);
+ const k=[M.sol,M.n,M.st,M.u,M.z.toFixed(3),M.water].join();if(k===M.key)return;M.key=k;zoom();
+ const c=s.m?cnt(fr,s.c):0,a=s.m?cnt(fr,s.a):0;for(const z in S)press($('xs_'+z),z===M.sol);press($('xsw'),M.water);$('xsw').textContent=M.water?'水の分子をかくす':'水の分子を見る';$('xsgo').textContent=M.st?'水に入れる前に戻す':'水に入れる';$('xsno').textContent={4:'少ない',6:'ふつう',8:'多い'}[M.n];setv('xsn',M.n);setv('xsz',M.z*100,!M.hand&&M.st&&M.z<1);$('xszo').textContent=M.z<.02?'とける前':M.z<.98?'とけている途中':'とけたあと';
+ cells('xscell',s.m?[[fm2(s.c),c+'個'],[fm2(s.a),a+'個'],['＋の電気の合計',c?'＋'+c*s.q:'0'],['−の電気の合計',a?'−'+a:'0']]:[['砂糖の分子',fr.length+'個'],['イオン','0個'],['＋の電気','0'],['−の電気','0']]);
+ const done=M.u>=M.n;put('xssay',!M.st?(s.mol?'塩化水素は、水素原子と塩素原子が結びついた<b>分子</b>です。水にとけると、どうなるかな？':s.m?`${s.n.replace(/（.*/,'')}の結晶は、＋の${NM[s.c]}と−の${NM[s.a]}が、引き合ってきれいに<b>ならんだもの</b>です。水に入れると、どうなるかな？`:'砂糖は、電気を帯びていない<b>分子</b>が集まったものです。水に入れると、どうなるかな？'):!done?(s.m?'＋と−のイオンが、<b>1つずつはなれて</b>水の中へ散らばっていきます。':'砂糖の分子が、水の中へ散らばっていきます。'):s.m?`水にとけて、陽イオンと陰イオンに<b>分かれること</b>を<b>電離</b>といいます。${s.m===2?'塩化物イオンは、銅イオンの<b>2倍の数</b>になります。数はちがっても、＋と−の電気の合計は同じです。':'電離する物質を<b>電解質</b>といいます。'}`:'砂糖は分子のまま散らばるだけで、<b>電離しません</b>。このような物質を<b>非電解質</b>といいます。')};
+const fm2=k=>hm2(ION[k][0]+`^${ION[k][1]}^`);
+$('xs1').innerHTML='<g id="xsg"></g><circle id="xsh" r="72" fill="transparent" class="grab"/>';
+dragOn('xs1','xsh',p=>{if(!M.st){M.x=clamp(p.x,150,370);M.y=clamp(p.y,100,TOP+30)}});
+for(const z in S)$('xs_'+z).onclick=()=>{M.sol=z;build()};$('xsgo').onclick=()=>M.st?build():into();$('xsw').onclick=()=>M.water=!M.water;inp('xsn',v=>{M.n=v;build()});inp('xsz',v=>{M.hand=true;M.z=v/100});
+animate($('xs1'),step);
+parts.dissolve={get:()=>({sol:M.sol,num:M.n,wat:M.water}),start:d=>{if(d){M.sol=d.sol;M.n=d.num;M.water=d.wat}build();setv('xsn',M.n,1);setv('xsz',0,1);step(0)}};
+}
+
+/* ---- 1-3. 電解質の水溶液に電流が流れるわけ ---- */
+{
+const S={solid:'食塩（固体のまま）',salt:'食塩水',sugar:'砂糖水',water:'精製水'},M={sol:'salt',a:3,on:false,i:0,ph:0,L:[],bub:[],bt:0,key:''},W=[58,44,462,284];
+const XC=129,XA=391,TOP=210,BOT=396,W1=[[214,62],[XC,62],[XC,118]],W2=[[XA,118],[XA,62],[306,62]];
+const amt=()=>M.sol==='water'?0:M.a,build=()=>{const a=amt();M.L=M.sol==='salt'?scatter([...rep('Na',a),...rep('Cl',a)],W):M.sol==='sugar'?scatter(rep('sugar',a),W):[];for(const p of M.L)p.r=21;M.bub=[];if(!goal())M.i=0;M.key=''};
+const goal=()=>M.on&&M.sol==='salt'?M.a/5:0;
+const step=dt=>{M.i=ease(M.i,goal(),dt,5);M.ph+=dt*(M.i>.02?16+M.i*50:0);const run=M.i>.02,move=M.on&&M.sol==='salt';
+ swim(M.L,dt,()=>move?[W[0]-60,W[1],W[2]+60,W[3]]:W,p=>move?[p.k==='Na'?-42:42,0]:[0,0],1);
+ // 拡大しているのは水溶液の一部なので、はしから出たイオンの代わりに、反対のはしから別のイオンが入ってくる
+ if(move)for(const p of M.L){if(p.k==='Na'&&p.x<W[0]-24){p.x=W[2]+24}else if(p.k==='Cl'&&p.x>W[2]+24){p.x=W[0]-24}}
+ M.bt-=dt;if(run&&M.bt<0){M.bt=.5/M.i**.7;for(const x of[XC,XA])M.bub.push({x:x+(Math.random()<.5?-1:1)*(17+Math.random()*8),y:250+Math.random()*110,r:3+Math.random()*2.5})}for(const b of M.bub)b.y-=dt*45;M.bub=M.bub.filter(b=>b.y>TOP+5);
+ const sol=M.sol==='solid';let o=card(S[M.sol]+'に電流は流れる？')+(sol?'':`<rect x="60" y="${TOP}" width="400" height="${BOT-TOP+4}" fill="#dff1f9"/>`)+`<path d="M56 150V384Q56 404 76 404H444Q464 404 464 384V150" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`+wireP(W1)+wireP(W2);
+ if(run)o+=flowE(W1,M.ph,48)+flowE(W2,M.ph,48);
+ o+=`<circle cx="391" cy="92" r="${22+M.i*22}" fill="#ffd21f" opacity="${M.i*.6}"/><circle cx="391" cy="92" r="19" fill="${cMix('#ffffff','#ffd21f',clamp(M.i*1.2,0,1))}" stroke="${INK}" stroke-width="3"/><path d="M378 79l26 26m0 -26l-26 26" stroke="${INK}" stroke-width="2.5"/>`+dkT(424,98,'豆電球',14,'start');
+ o+=`<rect x="206" y="38" width="108" height="48" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>`+dkT(222,69,'−',22)+dkT(298,69,'＋',20)+dkT(260,58,'電源',15)+dkT(260,77,M.on?'入':'切',15);
+ for(const x of[XC,XA])o+=`<rect x="${x-11}" y="122" width="22" height="250" rx="4" fill="#55636d"/>`;if(sol){o+=`<path d="M60 296Q160 268 260 272T460 290V384Q460 400 444 400H76Q60 400 60 384Z" fill="#fff" stroke="#b9cbd5" stroke-width="3"/>`;for(const x of[XC,XA])o+=`<path d="M${x-11} 290V372H${x+11}V290" fill="none" stroke="#9fb0ba" stroke-width="2.5" stroke-dasharray="6 5"/>`;o+=dkT(260,296,'食塩のつぶ',14)}
+ for(const b of M.bub)o+=`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#fff" stroke="#8aa0ac" stroke-width="1.3"/>`;
+ o+=`<rect x="196" y="300" width="128" height="72" rx="8" fill="#fff" fill-opacity=".6" stroke="#f0a400" stroke-width="3.5" stroke-dasharray="8 6"/>`+dkT(260,342,'ここを拡大 →',15);
+ if(run)o+=eG(150,186,8)+dkT(164,191,'電子',14,'start');$('xc1').innerHTML=o;
+ const on=M.on;let g=card('粒で見ると',sol?'#fff':'#dff1f9')+`<g clip-path="url(#xcclip)">`;
+ if(sol)for(let j=0;j<5;j++)for(let i=0;i<9;i++){const k=(i+j)%2?'Cl':'Na';g+=ionG(k,68+i*48,68+j*48,23)}
+ for(const p of M.L){g+=p.k==='sugar'?`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(1.35)"><path d="M-17 0L-9 -15H9L17 0L9 15H-9Z" fill="#fff" stroke="#9a7b4f" stroke-width="2.5"/>${dkT(0,5,'砂糖',12)}</g>`:ionG(p.k,p.x,p.y,21);if(move){const d=p.k==='Na'?-1:1,x=p.x+d*25;g+=`<path d="M${x.toFixed(1)} ${p.y.toFixed(1)}h${d*16}m${-d*8} -7l${d*8} 7l${-d*8} 7" fill="none" stroke="${ION[p.k][2]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}}
+ g+='</g>';if(!amt()&&!sol)g+=dkT(260,160,'イオンが、ほとんどない',20);
+ g+=`<path d="M0 44H46V292H0Z" fill="${on?'#1f5fc4':'#a9b4bb'}"/><path d="M474 44H520V292H474Z" fill="${on?'#cf2438':'#a9b4bb'}"/>`+[[23,'−'],[497,'＋']].map(([x,t])=>`<text x="${x}" y="150" text-anchor="middle" style="fill:#fff;font-size:34px;font-weight:900">${t}</text><text x="${x}" y="190" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:900">極側</text>`).join('');
+ const ion=sol||M.sol==='salt'&&M.a>0,mv=ion&&!sol,row=(x,t,ok,a)=>`<rect x="${x}" y="304" width="238" height="46" rx="14" fill="${ok?'#e0f3df':'#fde3e6'}"/>`+dkT(x+16,333,t,16,'start')+dkT(x+222,333,a,17,'end',`fill:${ok?'#1c6b33':'#b3172b'}!important;font-weight:900`);
+ g+=`<path d="M0 292H520V412A18 18 0 0 1 502 430H18A18 18 0 0 1 0 412Z" fill="#fff"/>`+row(16,'イオンが',ion,ion?'ある ○':'ない ×')+row(266,'イオンは',mv,mv?'動ける ○':sol?'動けない ×':'—')+dkT(260,396,mv?(on?'イオンが電気を運ぶので、電流が流れる！':'電源を入れると…？'):on?(sol?'イオンが動けないので、電流は流れない':'電気を運ぶものがなく、電流は流れない'):'電源を入れると…？',21,'middle','font-weight:900');$('xc2g').innerHTML=g;
+ const k=[M.sol,M.a,M.on].join();if(k===M.key)return;M.key=k;for(const z in S)press($('xc_'+z),z===M.sol);press($('xcpw'),on);$('xcpw').textContent=on?'電源を切る':'電源を入れる';setv('xca',M.a);const dis=sol||M.sol==='water';$('xca').disabled=dis;$('xcao').textContent=dis?'—':['0（入れない）','とても少ない','少ない','ふつう','多い','とても多い'][M.a];
+ put('xcsay',sol?'食塩の固体にも＋と−のイオンがありますが、ならんだまま<b>動けない</b>ので、電流は流れません。水にとかすと、どうなるかな？':M.sol==='sugar'?'砂糖は水にとけても<b>分子のまま</b>です。電気を帯びていないので、電極に引かれず、電流は流れません。':!amt()?'精製水にはイオンがほとんどないので、電流はほとんど流れません。':!on?'食塩水には、電離してできた<b>ナトリウムイオン（＋）</b>と<b>塩化物イオン（−）</b>があります。電源を入れて、動く向きを見よう。':'＋のイオンは−極側へ、−のイオンは＋極側へ引かれて<b>動きます</b>。イオンが電気を運ぶので、電流が流れます。とかす量をふやすと、運ぶイオンがふえて<b>電流は大きく</b>なります。')};
+$('xc2').innerHTML='<defs><clipPath id="xcclip"><rect x="46" y="44" width="428" height="248"/></clipPath></defs><g id="xc2g"></g>';
+for(const z in S)$('xc_'+z).onclick=()=>{M.sol=z;build()};$('xcpw').onclick=()=>{M.on=!M.on};inp('xca',v=>{M.a=v;build()});
+animate($('xc1'),step);
+parts.conduct={get:()=>({sol:M.sol,amt:M.a,on:M.on}),start:d=>{if(d){M.sol=d.sol;M.a=d.amt;M.on=d.on}M.i=0;build();setv('xca',M.a,1);step(0)}};
+}
+
 /* ---- 2. 電解質と電気分解 ---- */
 {
 const SOL={cucl:['塩化銅水溶液','Cu',2],hcl:['塩酸','H',1],sugar:['砂糖水'],water:['精製水']};
@@ -148,14 +234,14 @@ parts.elysis={get:()=>({sol:M.sol,on:M.on,v:M.v,num:M.n}),start:d=>{if(d){M.sol=
 
 /* ---- 3. 酸性・アルカリ性のもとになるイオン ---- */
 {
-const PAPER={ph:['pH試験紙','#9fcf7c','#e0402f','#3559ae'],blue:['青色リトマス紙','#8fa9dc','#e58a9b',null],red:['赤色リトマス紙','#eba3af',null,'#7f9bdc']};
+const PAPER={ph:['pH試験紙','#9fcf7c','#e0402f','#3559ae'],blue:['青色リトマス紙','#8fa9dc','#e58a9b',null],red:['赤色リトマス紙','#eba3af',null,'#7f9bdc'],none:['ろ紙','#f7f7f2','#4fb3dc','#4fb3dc']};
 const M={liq:'hcl',pap:'ph',on:false,dir:1,v:2,L:[],key:'',k2:''},CX=260,YA=184,YB=308;
-const build=()=>{M.L=[];const a=M.liq==='hcl'?['H','Cl']:['Na','OH'];for(let i=0;i<5;i++)for(const j of[0,1])M.L.push(mk(a[j],CX+(Math.random()-.5)*8,YA+14+i*23.5+j*9));M.ps=0;M.key=''};
-const step=dt=>{const V=[.6,1,1.6][M.v-1],ac=M.liq==='hcl',key=ac?'H':'OH';
- for(const p of M.L){const c=p.k==='H'||p.k==='Na'?-1:1,tv=M.on?c*M.dir*26*V:(calm?0:ga()*4);p.vx+=(tv-p.vx)*Math.min(1,dt*3);p.x=clamp(p.x+p.vx*dt,M.on?104:CX-16,M.on?416:CX+16)}
+const build=()=>{M.L=[];const a={hcl:['H','Cl'],naoh:['Na','OH'],cucl:['Cu','Cl']}[M.liq];for(let i=0;i<5;i++)for(const j of[0,1])M.L.push(mk(a[j],CX+(Math.random()-.5)*8,YA+14+i*23.5+j*9));if(M.liq==='cucl')for(let i=0;i<5;i++)M.L.push(mk('Cl',CX+6,YA+24+i*19));M.ps=0;M.key=''};
+const step=dt=>{const V=[.6,1,1.6][M.v-1],cu=M.liq==='cucl',ac=M.liq!=='naoh',key=cu?'Cu':ac?'H':'OH',LQ={hcl:'塩酸',naoh:'水酸化ナトリウム水溶液',cucl:'塩化銅水溶液'}[M.liq];
+ for(const p of M.L){const c=ION[p.k][1].includes('+')?-1:1,tv=M.on?c*M.dir*26*V:(calm?0:ga()*4);p.vx+=(tv-p.vx)*Math.min(1,dt*3);p.x=clamp(p.x+p.vx*dt,M.on?104:CX-16,M.on?416:CX+16)}
  if(!M.on&&M.L.some(p=>Math.abs(p.x-CX)>17))for(const p of M.L)p.x=p.x0??p.x;else for(const p of M.L)p.x0=p.x;
- const xs=M.L.filter(p=>p.k===key).map(p=>p.x),xa=Math.min(CX-9,...xs.map(x=>x-14)),xb=Math.max(CX+9,...xs.map(x=>x+14)),[pn,base,acC,alC]=PAPER[M.pap],col=ac?acC:alC,L0=M.dir>0;
- let o=card(`${pn}に、${ac?'塩酸':'水酸化ナトリウム水溶液'}をしみこませた糸`)+`<rect x="34" y="154" width="452" height="190" rx="10" fill="#dcebf2" stroke="#9db3bf" stroke-width="2.5"/>`+dkT(260,338,'ガラス板（ろ紙と試験紙を、硝酸カリウム水溶液でしめらせておく）',13)+`<rect x="64" y="${YA-14}" width="392" height="${YB-YA+26}" fill="#fff" stroke="#cbd6dc"/><rect x="90" y="${YA}" width="340" height="${YB-YA}" fill="${base}"/>`;
+ const xs=M.L.filter(p=>p.k===key).map(p=>p.x),xa=Math.min(CX-9,...xs.map(x=>x-14)),xb=Math.max(CX+9,...xs.map(x=>x+14)),[pn,base,acC,alC]=PAPER[cu?'none':M.pap],col=ac?acC:alC,L0=M.dir>0;
+ let o=card(`${pn}に、${LQ}をしみこませた糸`)+`<rect x="34" y="154" width="452" height="190" rx="10" fill="#dcebf2" stroke="#9db3bf" stroke-width="2.5"/>`+dkT(260,338,'ガラス板（ろ紙と試験紙を、硝酸カリウム水溶液でしめらせておく）',13)+`<rect x="64" y="${YA-14}" width="392" height="${YB-YA+26}" fill="#fff" stroke="#cbd6dc"/><rect x="90" y="${YA}" width="340" height="${YB-YA}" fill="${base}"/>`;
  if(col)o+=`<rect x="${xa}" y="${YA}" width="${xb-xa}" height="${YB-YA}" rx="8" fill="${col}"/>`;
  o+=`<path d="M${CX} ${YA-14}V${YB+8}" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".85"/><path d="M${CX} ${YA-14}V${YB+8}" stroke="#9aa9b2" stroke-width="2" stroke-dasharray="5 4"/>`;
  const wl=[[226,84],[72,84],[72,YA+6]],wr=[[294,84],[448,84],[448,YA+6]];o+=wireP(wl)+wireP(wr)+`<rect x="206" y="60" width="108" height="48" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>`+dkT(222,91,L0?'−':'＋',21)+dkT(298,91,L0?'＋':'−',21)+dkT(260,80,'電源',15)+dkT(260,99,M.on?'入':'切',15);
@@ -163,16 +249,16 @@ const step=dt=>{const V=[.6,1,1.6][M.v-1],ac=M.liq==='hcl',key=ac?'H':'OH';
  if(M.on)M.ps+=dt*30*V;
  for(const p of M.L)o+=ionG(p.k,p.x,p.y,12,p.k===key?1:.8);
  const toC=(L0?1:-1),aw=(x,d,c,s)=>`<path d="M${x} 366h${d*70}m${-d*13} -10l${d*13} 10l${-d*13} 10" fill="none" stroke="${c}" stroke-width="5"/>`+dkT(x+d*35,398,s,16);
- const kc=ION[ac?'H':'Na'][2],ka=ION[ac?'Cl':'OH'][2];o+=aw(CX-28*toC,-toC,kc,fm(`${ac?'H':'Na'}^+^は陰極へ`))+aw(CX+28*toC,toC,ka,fm(`${ac?'Cl':'OH'}^−^は陽極へ`));$('xh1').innerHTML=o;
+ const KC=cu?'Cu':ac?'H':'Na',kc=ION[KC][2],ka=ION[ac?'Cl':'OH'][2];o+=aw(CX-28*toC,-toC,kc,fm(`${KC}^${ION[KC][1]}^は陰極へ`))+aw(CX+28*toC,toC,ka,fm(`${ac?'Cl':'OH'}^−^は陽極へ`));$('xh1').innerHTML=o;
  const far=Math.max(CX-xa,xb-CX)>60,k=[M.liq,M.pap,M.on,M.dir,M.v,far].join();if(k!==M.key){M.key=k;
-  press($('xhh'),ac);press($('xho'),!ac);for(const z in PAPER)press($('xh_'+z),z===M.pap);press($('xhpw'),M.on);$('xhpw').textContent=M.on?'電圧を加えるのをやめる':'電圧を加える';$('xhvo').textContent=['小さい','ふつう','大きい'][M.v-1];setv('xhv',M.v);
+  press($('xhh'),M.liq==='hcl');press($('xho'),!ac);press($('xhc'),cu);for(const z of['ph','blue','red']){press($('xh_'+z),!cu&&z===M.pap);$('xh_'+z).disabled=cu}press($('xhpw'),M.on);$('xhpw').textContent=M.on?'電圧を加えるのをやめる':'電圧を加える';$('xhvo').textContent=['小さい','ふつう','大きい'][M.v-1];setv('xhv',M.v);
   const who=ac?hm2('水素イオン H^+^'):hm2('水酸化物イオン OH^−^');
-  put('xhsay',!col?`${pn}は、${ac?'酸性':'アルカリ性'}では色が変わりません。${ac?'青色リトマス紙':'赤色リトマス紙'}かpH試験紙に変えて、もう一度調べよう。`:!M.on?`糸のところだけ、${ac?'赤色':'青色'}に変わっています。電圧を加えて、色がどちらへ広がるかを見よう。`:far?`色は<b>${ac?'陰極（−）':'陽極（＋）'}</b>のほうへ広がりました。だから、${ac?'酸性':'アルカリ性'}のもとは<b>${ac?'＋':'−'}の電気を帯びた</b>${who} です。`:`${who} が、${ac?'陰極（−）':'陽極（＋）'}のほうへ動いています。`)}
- const kk=ac?'H':'OH',g2=[M.liq,far,M.dir,!!col].join();if(g2===M.k2)return;M.k2=g2;
- let g=card('液の中のイオンと、動く向き')+dkT(260,62,`${ac?'塩化水素':'水酸化ナトリウム'}は、水にとけると電離する`,17)+picEq(260,108,ac?['HCl','　→','i:H','＋','i:Cl']:['NaOH','　→','i:Na','＋','i:OH'])+`<path d="M40 148H480" stroke="#b9cbd5" stroke-width="2"/>`;
- for(const[y,k,q]of[[190,ac?'H':'Na','＋'],[246,ac?'Cl':'OH','−']]){const neg=q==='＋';g+=ionG(k,70,y,23)+dkT(106,y+6,`${q}の電気を帯びる`,16,'start')+dkT(262,y+6,'→',22)+`<rect x="292" y="${y-19}" width="194" height="38" rx="19" fill="${neg?'#1f5fc4':'#cf2438'}"/><text x="389" y="${y+6}" text-anchor="middle" style="fill:#fff;font-size:17px;font-weight:900">${neg?'陰極（−）':'陽極（＋）'}へ引かれる</text>`}
- const show=far&&col;g+=`<rect x="36" y="290" width="448" height="116" rx="14" fill="#fff6dc" stroke="#f0a400" stroke-width="2.5"/>`+(show?dkT(260,322,`色が広がった向き：${ac?'陰極（−）':'陽極（＋）'}`,17)+dkT(166,372,`${ac?'酸性':'アルカリ性'}のもと ＝`,21)+ionG(kk,274,366,24)+dkT(312,372,ac?'水素イオン':'水酸化物イオン',19,'start'):dkT(260,342,`${ac?'酸性':'アルカリ性'}のもとは、どちらのイオン？`,20)+dkT(260,374,'電圧を加えて、色の広がる向きから考えよう',16));$('xh2').innerHTML=g};
-$('xhh').onclick=()=>{M.liq='hcl';M.on=false;build()};$('xho').onclick=()=>{M.liq='naoh';M.on=false;build()};for(const z in PAPER)$('xh_'+z).onclick=()=>{M.pap=z;M.on=false;build()};
+  put('xhsay',cu?(!M.on?'塩化銅水溶液は<b>青色</b>です。この青色は、どのイオンの色でしょう。電圧を加えて、青色のしみが動く向きを見よう。':far?`青色のしみは<b>陰極（−）</b>のほうへ動きました。だから、青色のもとは<b>＋の電気を帯びた</b>${hm2('銅イオン Cu^2+^')} です。塩化物イオンは色がなく、陽極（＋）のほうへ動いています。`:`${hm2('銅イオン Cu^2+^')} が、陰極（−）のほうへ動いています。`):!col?`${pn}は、${ac?'酸性':'アルカリ性'}では色が変わりません。${ac?'青色リトマス紙':'赤色リトマス紙'}かpH試験紙に変えて、もう一度調べよう。`:!M.on?`糸のところだけ、${ac?'赤色':'青色'}に変わっています。電圧を加えて、色がどちらへ広がるかを見よう。`:far?`色は<b>${ac?'陰極（−）':'陽極（＋）'}</b>のほうへ広がりました。だから、${ac?'酸性':'アルカリ性'}のもとは<b>${ac?'＋':'−'}の電気を帯びた</b>${who} です。`:`${who} が、${ac?'陰極（−）':'陽極（＋）'}のほうへ動いています。`)}
+ const kk=cu?'Cu':ac?'H':'OH',g2=[M.liq,far,M.dir,!!col].join();if(g2===M.k2)return;M.k2=g2;
+ let g=card('液の中のイオンと、動く向き')+dkT(260,62,`${cu?'塩化銅':ac?'塩化水素':'水酸化ナトリウム'}は、水にとけると電離する`,17)+(cu?dkT(128,117,'塩化銅',25):'')+picEq(cu?292:260,108,cu?['→','i:Cu','＋','i:Cl','i:Cl']:ac?['HCl','　→','i:H','＋','i:Cl']:['NaOH','　→','i:Na','＋','i:OH'])+`<path d="M40 148H480" stroke="#b9cbd5" stroke-width="2"/>`;
+ for(const[y,k,q]of[[190,KC,'＋'],[246,ac?'Cl':'OH','−']]){const neg=q==='＋';g+=ionG(k,70,y,23)+dkT(106,y+6,`${q}の電気を帯びる`,16,'start')+dkT(262,y+6,'→',22)+`<rect x="292" y="${y-19}" width="194" height="38" rx="19" fill="${neg?'#1f5fc4':'#cf2438'}"/><text x="389" y="${y+6}" text-anchor="middle" style="fill:#fff;font-size:17px;font-weight:900">${neg?'陰極（−）':'陽極（＋）'}へ引かれる</text>`}
+ const show=far&&col;g+=`<rect x="36" y="290" width="448" height="116" rx="14" fill="#fff6dc" stroke="#f0a400" stroke-width="2.5"/>`+(show?dkT(260,322,`色が広がった向き：${ac?'陰極（−）':'陽極（＋）'}`,17)+dkT(166,372,`${cu?'青色':ac?'酸性':'アルカリ性'}のもと ＝`,21)+ionG(kk,274,366,24)+dkT(312,372,cu?'銅イオン':ac?'水素イオン':'水酸化物イオン',19,'start'):dkT(260,342,`${cu?'青色':ac?'酸性':'アルカリ性'}のもとは、どちらのイオン？`,20)+dkT(260,374,'電圧を加えて、色の広がる向きから考えよう',16));$('xh2').innerHTML=g};
+$('xhh').onclick=()=>{M.liq='hcl';M.on=false;build()};$('xho').onclick=()=>{M.liq='naoh';M.on=false;build()};$('xhc').onclick=()=>{M.liq='cucl';M.on=false;build()};for(const z of['ph','blue','red'])$('xh_'+z).onclick=()=>{M.pap=z;M.on=false;build()};
 $('xhpw').onclick=()=>{M.on=!M.on;if(!M.on)build()};$('xhfl').onclick=()=>{M.dir*=-1;M.key=''};inp('xhv',v=>M.v=v);
 animate($('xh1'),step);
 parts.acid={get:()=>({liq:M.liq,pap:M.pap,on:M.on,dir:M.dir,v:M.v}),start:d=>{if(d){M.liq=d.liq;M.pap=d.pap;M.on=d.on;M.dir=d.dir;M.v=d.v;}build();M.k2='';setv('xhv',M.v,1);step(0)}};
@@ -213,22 +299,23 @@ parts.indicator={get:()=>({ph7:M.p}),start:d=>{if(d)M.p=d.ph7;M.sp=M.p;M.L=[];M.
 const MD={na:{ac:'塩酸',al:'水酸化ナトリウム水溶液',c:'Na',a:'Cl',salt:'塩化ナトリウム',f:'HCl ＋ NaOH → NaCl ＋ H_2_O'},ba:{ac:'硫酸',al:'水酸化バリウム水溶液',c:'Ba',a:'SO',salt:'硫酸バリウム',f:'H_2_SO_4_ ＋ Ba(OH)_2_ → BaSO_4_ ＋ 2H_2_O'}};
 const IND={btb:['BTB溶液',['#f6d93b','#63bf66','#4f8be0'],['黄色','緑色','青色']],pp:['フェノールフタレイン溶液',['#e8f2f7','#e8f2f7','#ee4f97'],['無色','無色','赤色']]};
 // dir 0：酸にアルカリを加える　1：アルカリに酸を加える
-const M={md:'na',dir:0,ind:'btb',ac:6,k:1,add:0,tot:false,L:[],wat:[],sed:[],drops:[],todo:0,cd:0,col:'#f6d93b',key:''},MAX=()=>M.k>1?8:12;
+const M={md:'na',dir:0,ind:'btb',ac:6,k:1,add:0,tot:false,L:[],wat:[],sed:[],drops:[],todo:0,cd:0,col:[246,217,59],op:.42,key:''},MAX=()=>M.k>1?8:12;
 // 加えた回数 n のときの、イオンの数
 const num=n=>{const b=M.md==='ba',z=b?2:1,u=n*M.k,A=M.ac,rest=Math.max(0,A-u),over=Math.max(0,u-A),m=Math.min(u,A),d=M.dir;return{H:z*(d?over:rest),OH:z*(d?rest:over),c:b?(d?rest:over):d?A:u,a:b?(d?over:rest):d?u:A,w:z*m,s:b?m:0}};
-const tone=(H,OH)=>H?0:OH?2:1;
+// 混ざりきる前も、多いほうのイオンで液の性質を決める
+const tone=(H,OH)=>H>OH?0:OH>H?2:1,rgb=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
 const top=()=>258-M.vol*9,box=()=>[76,top(),444,396];
 const build=()=>{const d=MD[M.md],q=num(M.add);M.vol=M.add;M.L=scatter([...rep('H',q.H),...rep('OH',q.OH),...rep(d.c,q.c),...rep(d.a,q.a)],box());M.wat=[];M.drops=[];M.todo=0;M.sed=[...Array(q.s)].map((_,i)=>sedAt(i));M.key=''};
 const sedAt=i=>{const r=i<8?0:1;return{x:118+(i%8)*41+(r?20:0),y:384-r*17}};
-const set=n=>{n=clamp(n,0,MAX());if(n<M.add){M.add=n;build()}else{M.todo+=n-M.add;M.add=n}M.key=''};
+const set=n=>{n=clamp(n,0,MAX());if(n<M.add){M.add=n;build();tint()}else{M.todo+=n-M.add;M.add=n}M.key=''};
 const step=dt=>{const d=MD[M.md];M.vol=ease(M.vol,M.add-M.todo,dt,5);M.cd-=dt;if(M.todo>0&&M.cd<=0){M.todo--;M.cd=.28;M.drops.push({y:112,v:60})}
  const ty=top();for(const p of M.drops){p.v+=520*dt;p.y+=p.v*dt;if(p.y>ty){p.done=1;for(let i=0;i<M.k;i++){M.L.push(mk(M.dir?d.a:d.c,250+i*26,ty+26));for(let j=0;j<(M.md==='ba'?2:1);j++)M.L.push(mk(M.dir?'H':'OH',276+i*26-j*50,ty+44))}}}M.drops=M.drops.filter(p=>!p.done);
  // 水素イオンと水酸化物イオンは、引き合って水になる（バリウムイオンと硫酸イオンも同じように結びつく）
  const pair=(a,b,fn)=>{for(const p of M.L.filter(p=>p.k===b)){if(p.gone)continue;const[q,r]=near(M.L.filter(q=>q.k===a&&!q.gone),q=>Math.hypot(q.x-p.x,q.y-p.y));if(!q)break;if(r<38){p.gone=q.gone=1;fn((p.x+q.x)/2,(p.y+q.y)/2)}else{p.f=[(q.x-p.x)/r*120,(q.y-p.y)/r*120];q.f=[(p.x-q.x)/r*60,(p.y-q.y)/r*60]}}};
  for(const p of M.L)p.f=null;pair('H','OH',(x,y)=>M.wat.push({x,y,life:2.4}));if(M.md==='ba')pair('SO','Ba',(x,y)=>M.sed.push({...sedAt(M.sed.length),px:x,py:y}));M.L=M.L.filter(p=>!p.gone);
  swim(M.L,dt,box,p=>p.f);for(const w of M.wat)w.life-=dt;M.wat=M.wat.filter(w=>w.life>0);
- const h=cnt(M.L,'H'),oh=cnt(M.L,'OH'),to=IND[M.ind][1][tone(h,oh)];M.mixk=Math.min(1,dt*4);M.col=cMix(M.col,to,M.mixk);if(Math.random()<.05&&!h===!oh)M.col=to;
- let o=card('')+`<rect x="72" y="${ty}" width="376" height="${400-ty}" fill="${M.col}" opacity="${M.ind==='pp'&&!(oh&&!h)?.75:.42}"/><path d="M68 148V384Q68 404 88 404H432Q452 404 452 384V148" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`;
+ const h=cnt(M.L,'H'),oh=cnt(M.L,'OH'),to=IND[M.ind][1][tone(h,oh)];{const k=1-Math.exp(-dt*5),op=M.ind==='pp'&&tone(h,oh)<2?.75:.42;M.col=M.col.map((v,i)=>v+(rgb(to)[i]-v)*k);M.op+=(op-M.op)*k}
+ let o=card('')+`<rect x="72" y="${ty}" width="376" height="${400-ty}" fill="rgb(${M.col.map(Math.round)})" opacity="${M.op.toFixed(3)}"/><path d="M68 148V384Q68 404 88 404H432Q452 404 452 384V148" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`;
  o+=`<path d="M246 14h28v12h-28Z" fill="#e58a9b"/><path d="M250 26h20V88L264 108H256L250 88Z" fill="#cfe3fb" stroke="#5c6f7a" stroke-width="2.5"/>`+dkT(284,44,M.dir?d.ac:d.al,16,'start')+dkT(284,68,`1回に2cm³ずつ（${M.k>1?'こい':'うすい'}）`,14,'start')+dkT(16,46,'ビーカー',14,'start')+dkT(16,68,M.dir?d.al:d.ac,16,'start')+dkT(16,91,'＋'+IND[M.ind][0],M.ind==='pp'?13:14,'start');
  for(const p of M.drops)o+=`<path d="M260 ${p.y-12}q9 12 0 18q-9 -6 0 -18" fill="#6fa4ea" stroke="#fff"/>`;
  for(const p of M.sed){p.px=ease(p.px??p.x,p.x,dt,3);p.py=ease(p.py??p.y,p.y,dt,2);o+=`<rect x="${p.px-19}" y="${p.py-9}" width="38" height="18" rx="5" fill="#fff" stroke="#8aa0ac" stroke-width="1.8"/><text x="${p.px}" y="${p.py+4}" text-anchor="middle" class="dk" style="font-size:10px">${fm('BaSO_4_')}</text>`}
@@ -249,10 +336,10 @@ const step=dt=>{const d=MD[M.md];M.vol=ease(M.vol,M.add-M.todo,dt,5);M.cd-=dt;if
  const ba=M.md==='ba',D=M.dir,X=hm2(D?'OH^−^':'H^+^'),Y=hm2(D?'H^+^':'OH^−^'),S0=D?'アルカリ性':'酸性',S1=D?'酸性':'アルカリ性',be=D?d.al:d.ac,ad=D?d.ac:d.al,rest=D?q.OH:q.H,over=D?q.H:q.OH;
  const pn=M.ind!=='pp'?'':D?'フェノールフタレイン溶液の赤色は、ちょうど中性になると消えます。':'フェノールフタレイン溶液は中性でも無色なので、色だけでは、ちょうど中性になったことが分かりません。';
  put('xnsay',n===0?`${be}には${D?'水酸化物イオン':'水素イオン'}があるので${S0}です。${ad}を加えていこう。`:rest?`${hm2('H^+^ と OH^−^')} が結びついて<b>水</b>になり（<b>中和</b>）、${X} が減っていきます。まだ ${X} が残っているので<b>${S0}</b>ですが、中和はもう起きています。`:over?`${X} がなくなったので、加えた ${Y} は<b>そのまま残り</b>、${S1}になります。新しい中和は起きません。`:ba?`ちょうど中性です。硫酸バリウムは水にとけない<b>白い沈殿</b>なので、イオンがほとんどなくなり、<b>電流もほとんど流れません</b>。${pn}`:`ちょうど中性です。塩化ナトリウムは水の中で<b>電離したまま</b>なので、イオンは残っています。水を蒸発させると、食塩の結晶が出てきます。${pn}`)};
-const tint=()=>{const q=num(M.add);M.col=IND[M.ind][1][tone(q.H,q.OH)];M.key=''};
+const tint=()=>{const q=num(M.add),t=tone(q.H,q.OH);M.col=rgb(IND[M.ind][1][t]);M.op=M.ind==='pp'&&t<2?.75:.42;M.key=''};
 for(const i of[0,1])$('xnd'+i).onclick=()=>{M.dir=i;M.add=0;build();tint()};for(const z in IND)$('xni_'+z).onclick=()=>{M.ind=z;tint()};
-$('xnna').onclick=()=>{M.md='na';M.add=0;build()};$('xnba').onclick=()=>{M.md='ba';M.add=0;build()};$('xnk1').onclick=()=>{M.k=1;M.add=0;build()};$('xnk2').onclick=()=>{M.k=2;M.add=0;build()};
-$('xnadd').onclick=()=>set(M.add+1);$('xnre').onclick=()=>set(0);$('xntot').onclick=()=>{M.tot=!M.tot};inp('xnv',v=>set(Math.round(v/2)));inp('xna',v=>{M.ac=v;M.add=0;build()});
+$('xnna').onclick=()=>{M.md='na';M.add=0;build();tint()};$('xnba').onclick=()=>{M.md='ba';M.add=0;build();tint()};$('xnk1').onclick=()=>{M.k=1;M.add=0;build();tint()};$('xnk2').onclick=()=>{M.k=2;M.add=0;build();tint()};
+$('xnadd').onclick=()=>set(M.add+1);$('xnre').onclick=()=>set(0);$('xntot').onclick=()=>{M.tot=!M.tot};inp('xnv',v=>set(Math.round(v/2)));inp('xna',v=>{M.ac=v;M.add=0;build();tint()});
 animate($('xn1'),step);
 parts.neutral={get:()=>({md:M.md,acid:M.ac,dir:M.dir,ind:M.ind,k:M.k,add:M.add,tot:M.tot}),start:d=>{if(d){M.md=d.md;M.ac=d.acid;M.dir=d.dir;M.ind=d.ind;M.k=d.k;M.add=d.add;M.tot=d.tot}build();tint();setv('xnv',M.add*2,1);setv('xna',M.ac,1);step(0)}};
 }
@@ -261,21 +348,22 @@ parts.neutral={get:()=>({md:M.md,acid:M.ac,dir:M.dir,ind:M.ind,k:M.k,add:M.add,t
 const MT={Mg:['マグネシウム',3,'#c3c8cc'],Zn:['亜鉛',2,'#97a3ad'],Cu:['銅',1,'#c8693a']},MK=['Mg','Zn','Cu'];
 {
 const SN={Mg:'硫酸マグネシウム水溶液',Zn:'硫酸亜鉛水溶液',Cu:'硫酸銅水溶液'},DC={Cu:'#a9492a',Zn:'#4d5963'};
-const M={m:'Zn',s:'Cu',seen:{},L:[],at:[],dep:[],fx:[],cd:0,go:false,key:''},N=10,PL=212,PR=308,BB=[[18,56,PL-6,322],[PR+6,56,502,322]],gX=i=>118+i*134,gY=j=>84+j*112;
+const M={m:'Zn',s:'Cu',seen:{},L:[],at:[],dep:[],fx:[],cd:0,dn:0,go:false,key:''},N=10,PL=212,PR=308,LY=132,bb=(s,d)=>{const g=d>.25?0:48;return s?[PR+6-g,LY,502,322]:[18,LY,PL-6+g,322]},gX=i=>118+i*134,gY=j=>84+j*112;
 const rx=(m,s)=>MT[m][1]>MT[s][1];
-const build=()=>{M.L=BB.flatMap((b,s)=>scatter([...rep(M.s,N/2),...rep('SO',N/2)],b).map(p=>({...p,s,r:p.r-1})));M.at=[0,1].flatMap(s=>[...Array(8)].map((_,i)=>({s,y:76+i*32.5})));M.sd=0;M.dep=[];M.fx=[];M.cd=.8;M.key=''};
+const build=()=>{M.dn=0;M.L=[bb(0,1),bb(1,1)].flatMap((b,s)=>scatter([...rep(M.s,N/2),...rep('SO',N/2)],b).map(p=>({...p,s,r:p.r-1})));M.at=[0,1].flatMap(s=>[...Array(6)].map((_,i)=>({s,y:151+i*30.5})));M.sd=0;M.dep=[];M.fx=[];M.cd=.5;M.key=''};
 $('xm1').innerHTML='<g id="xmg"></g><rect width="520" height="430" fill="transparent" style="cursor:pointer"/>';
-const step=dt=>{const r=rx(M.m,M.s);if(M.go){M.cd-=dt;if(r&&M.cd<=0&&M.dep.length<N){const sd=M.sd^=1,i=M.at.map((a,i)=>a.out||a.s!==sd?-1:i).filter(i=>i>=0),c=M.L.filter(p=>p.k===M.s&&p.s===sd&&!p.tk);if(i.length&&c.length){const face=sd?PR:PL,[p]=near(c,p=>Math.abs(p.x-face)),j=i.reduce((a,b)=>Math.abs(M.at[b].y-p.y)<Math.abs(M.at[a].y-p.y)?b:a),y=M.at[j].y;M.at[j].out=1;p.tk=1;p.ty=y;p.tx=face+(sd?16:-16);M.cd=.5;M.L.push(mk(M.m,face+(sd?14:-14),y-2,{vx:sd?120:-120,s:sd,r:15}));M.fx.push({y,p,x:face+(sd?-14:14),t:0})}}}
- swim(M.L.filter(p=>!p.tk),dt,p=>BB[p.s],()=>null,1);for(const p of M.L)if(p.tk){const d=Math.hypot(p.tx-p.x,p.ty-p.y);if(d<8){p.end=1;M.dep.push({x:p.s?PR+2:PL-2,y:p.ty})}else{const v=Math.min(d,170*dt);p.x+=(p.tx-p.x)/d*v;p.y+=(p.ty-p.y)/d*v}}M.L=M.L.filter(p=>!p.end);
- const blue=cnt(M.L,'Cu')/N;let o=card(`${MT[M.m][0]}の板を、${SN[M.s]}に入れる`)+`<rect x="14" y="46" width="492" height="286" rx="12" fill="${cMix('#eef6fa','#9bd8ea',clamp(blue,0,1))}" stroke="#8aa0ac" stroke-width="2.5"/><rect x="${PL}" y="52" width="${PR-PL}" height="274" rx="6" fill="${MT[M.m][2]}"/>`;
- for(let j=0;j<8;j++)for(const i of[0,1])o+=atomG(M.m,246+i*28,76+j*32.5,13,.9);
- for(const a of M.at)if(!a.out)o+=atomG(M.m,a.s?PR-12:PL+12,a.y,14);for(const d of M.dep)o+=`<circle cx="${d.x}" cy="${d.y}" r="15" fill="${DC[M.s]}" stroke="#fff" stroke-width="1.5"/><text x="${d.x}" y="${d.y+5}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:900">${M.s}</text>`;
+const step=dt=>{const r=rx(M.m,M.s);if(M.go)M.dn=Math.min(1,M.dn+dt/(calm?.1:1.1));const up=(1-sg(M.dn,0,1))*-214;if(M.go&&M.dn>=1){M.cd-=dt;if(r&&M.cd<=0&&M.dep.length<N){const sd=M.sd^=1,i=M.at.map((a,i)=>a.out||a.s!==sd?-1:i).filter(i=>i>=0),c=M.L.filter(p=>p.k===M.s&&p.s===sd&&!p.tk);if(i.length&&c.length){const face=sd?PR:PL,[p]=near(c,p=>Math.abs(p.x-face)),j=i.reduce((a,b)=>Math.abs(M.at[b].y-p.y)<Math.abs(M.at[a].y-p.y)?b:a),y=M.at[j].y;M.at[j].out=1;p.tk=1;p.ty=y;p.tx=face+(sd?16:-16);M.cd=.5;M.L.push(mk(M.m,face+(sd?14:-14),y-2,{vx:sd?120:-120,s:sd,r:15}));M.fx.push({y,p,x:face+(sd?-14:14),t:0})}}}
+ swim(M.L.filter(p=>!p.tk),dt,p=>bb(p.s,M.dn),()=>null,1);for(const p of M.L)if(p.tk){const d=Math.hypot(p.tx-p.x,p.ty-p.y);if(d<8){p.end=1;M.dep.push({x:p.s?PR+2:PL-2,y:p.ty})}else{const v=Math.min(d,170*dt);p.x+=(p.tx-p.x)/d*v;p.y+=(p.ty-p.y)/d*v}}M.L=M.L.filter(p=>!p.end);
+ const blue=cnt(M.L,'Cu')/N;let o=card(`${MT[M.m][0]}の板を、${SN[M.s]}に入れる`)+`<path d="M14 ${LY}H506V320Q506 332 494 332H26Q14 332 14 320Z" fill="${cMix('#eef6fa','#9bd8ea',clamp(blue,0,1))}"/><clipPath id="xmc"><rect y="36" width="520" height="300"/></clipPath><g clip-path="url(#xmc)"><g transform="translate(0 ${up.toFixed(1)})"><path d="M260 -60V112" stroke="#5c6f7a" stroke-width="7"/><rect x="${PL}" y="106" width="${PR-PL}" height="218" rx="6" fill="${MT[M.m][2]}"/>`;
+ for(let j=0;j<6;j++)for(const i of[0,1])o+=atomG(M.m,246+i*28,151+j*30.5,13,.9);for(const a of M.at)if(!a.out)o+=atomG(M.m,a.s?PR-12:PL+12,a.y,14);
+ o+=`</g></g><path d="M14 ${LY}H506" stroke="#6fb6cf" stroke-width="2.5"/><path d="M12 84V318Q12 334 28 334H492Q508 334 508 318V84" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`;
+for(const d of M.dep)o+=`<circle cx="${d.x}" cy="${d.y}" r="15" fill="${DC[M.s]}" stroke="#fff" stroke-width="1.5"/><text x="${d.x}" y="${d.y+5}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:900">${M.s}</text>`;
  for(const p of M.L)o+=ionG(p.k,p.x,p.y,p.r);M.fx=M.fx.filter(f=>!f.p.end);for(const f of M.fx){f.t=Math.min(1,f.t+dt*1.6);for(const s of[-9,9])o+=eG(f.x+(f.p.x-f.x)*f.t*.8,f.y+(f.p.y-f.y)*f.t*.8+s,7)}
- o+=r?dkT(260,362,fm(`板：${M.m} → ${M.m}^2+^ ＋ 2e^−^　　水溶液：${M.s}^2+^ ＋ 2e^−^ → ${M.s}`),17)+dkT(260,396,`${MT[M.m][0]}がイオンになり、${MT[M.s][0]}が原子になって付く`,19):dkT(260,372,M.m===M.s?'同じ金属どうしなので、見た目の変化はない':`${MT[M.m][0]}は、${MT[M.s][0]}よりイオンになりにくい`,19)+(M.m===M.s?'':dkT(260,402,'電子の受け渡しは起こらない',17));$('xm2').innerHTML=o;
+ o+=M.dn<1?dkT(260,382,M.go?'水溶液に入れると…':'板を水溶液に入れると、どうなるかな？',20):r?dkT(260,362,fm(`板：${M.m} → ${M.m}^2+^ ＋ 2e^−^　　水溶液：${M.s}^2+^ ＋ 2e^−^ → ${M.s}`),17)+dkT(260,396,`${MT[M.m][0]}がイオンになり、${MT[M.s][0]}が原子になって付く`,19):dkT(260,372,M.m===M.s?'同じ金属どうしなので、見た目の変化はない':`${MT[M.m][0]}は、${MT[M.s][0]}よりイオンになりにくい`,19)+(M.m===M.s?'':dkT(260,402,'電子の受け渡しは起こらない',17));$('xm2').innerHTML=o;
  if(M.go&&(!r&&M.cd<-1||M.dep.length>1))M.seen[M.m+M.s]=1;
- const k=[M.m,M.s,M.go,Object.keys(M.seen),M.dep.length].join();if(k===M.key)return;M.key=k;
+ const k=[M.m,M.s,M.go,M.dn>=1,Object.keys(M.seen),M.dep.length].join();if(k===M.key)return;M.key=k;
  let g=card('');MK.forEach((s,i)=>g+=dkT(gX(i)+62,38,fm(`${s}^2+^の水溶液`),16)+dkT(gX(i)+62,60,`（${SN[s].replace('水溶液','')}）`,12));
- MK.forEach((m,j)=>{g+=dkT(60,gY(j)+46,m,26)+dkT(60,gY(j)+70,MT[m][0],14);MK.forEach((s,i)=>{const x=gX(i),y=gY(j),se=M.seen[m+s],r=rx(m,s),on=m===M.m&&s===M.s;g+=`<rect x="${x}" y="${y}" width="124" height="104" rx="14" fill="#fff" stroke="${on?INK:'#b9cbd5'}" stroke-width="${on?5:2}"/><circle cx="${x+62}" cy="${y+40}" r="31" fill="${s==='Cu'?(se&&r?'#d3eef6':'#9bd8ea'):'#eaf4f8'}" stroke="#8aa0ac" stroke-width="2"/><rect x="${x+52}" y="${y+16}" width="20" height="48" rx="3" fill="${MT[m][2]}"/>`+(se&&r?`<path d="M${x+50} ${y+36}h24v26q-12 7 -24 0Z" fill="${DC[s]}"/>`:'')+dkT(x+62,y+93,se?r?`${MT[s][0]}が付いた`:'変化なし':'？',14,'middle',se&&r?'font-weight:900;fill:#a3361a!important':'')})});$('xmg').innerHTML=g;
+ MK.forEach((m,j)=>{g+=dkT(60,gY(j)+46,m,26)+dkT(60,gY(j)+70,MT[m][0],14);MK.forEach((s,i)=>{const x=gX(i),y=gY(j),se=M.seen[m+s],r=rx(m,s),on=m===M.m&&s===M.s,pin=se||on&&M.dn>=1;g+=`<rect x="${x}" y="${y}" width="124" height="104" rx="14" fill="#fff" stroke="${on?INK:'#b9cbd5'}" stroke-width="${on?5:2}"/><circle cx="${x+62}" cy="${y+40}" r="31" fill="${s==='Cu'?(se&&r?'#d3eef6':'#9bd8ea'):'#eaf4f8'}" stroke="#8aa0ac" stroke-width="2"/>${pin?`<rect x="${x+52}" y="${y+16}" width="20" height="48" rx="3" fill="${MT[m][2]}"/>`:''}`+(se&&r?`<path d="M${x+50} ${y+36}h24v26q-12 7 -24 0Z" fill="${DC[s]}"/>`:'')+dkT(x+62,y+93,se?r?`${MT[s][0]}が付いた`:'変化なし':'？',14,'middle',se&&r?'font-weight:900;fill:#a3361a!important':'')})});$('xmg').innerHTML=g;
  for(const z of MK){press($('xmm'+z),z===M.m);press($('xms'+z),z===M.s)}$('xmgo').textContent=M.go?'もう一度入れる':'金属の板を入れる';const all9=Object.keys(M.seen).length===9;press($('xmall'),all9);$('xmall').textContent=all9?'結果をかくす':'全部の結果を見る';
  put('xmsay',!M.go?`「金属の板を入れる」をおして、変化を見よう。図のマスをおしても、組み合わせを選べます。`:r?`${MT[M.m][0]}が<b>電子を失って</b>イオンになり、その電子を${MT[M.s][0]}イオンが<b>受け取って</b>${MT[M.s][0]}になります。だから、${MT[M.m][0]}は${MT[M.s][0]}より<b>イオンになりやすい</b>といえます。${M.s==='Cu'?'銅イオンが減るので、水溶液の青色がうすくなります。':''}`:M.m===M.s?'同じ金属の組み合わせでは、なりやすさをくらべられません。':`変化しません。${MT[M.m][0]}は${MT[M.s][0]}よりイオンになりにくく、電子をわたせないからです。`);
  const kn=[['Mg','Cu'],['Mg','Zn'],['Zn','Cu']].filter(([a,b])=>M.seen[a+b]||M.seen[b+a]).length;put('xmrank',kn===3?'イオンになりやすい順：<b>Mg ＞ Zn ＞ Cu</b>':`イオンになりやすい順：<b>？ ＞ ？ ＞ ？</b>　（ちがう金属の組み合わせを調べると分かります）`)};

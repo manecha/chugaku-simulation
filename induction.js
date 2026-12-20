@@ -65,9 +65,9 @@ const record=(buf,t,v,sec)=>{buf.push([t,v]);while(buf.length>2&&buf[1][0]<t-sec
 
 /* ---- 8. 発電機 ---- */
 {
-const M={th:.6,w:0,t:0,ph:0,buf:[],drag:null,i:0},SEC=6,ZH=2.75;
+const M={th:.6,w:0,t:0,ph:0,buf:[],drag:null,i:0,dir:1,out:0,nd:0},SEC=6,ZH=2.75;
 const{P,box,line,text,flow}=scene(.5,.3,78,235,160);
-const V=()=>+$('gv').value,B=()=>+$('gm').value;
+const V=()=>+$('gv').value*M.dir,B=()=>+$('gm').value;
 const c0=P(0,0,ZH);
 const step=dt=>{M.t+=dt;
  if(M.drag!==null&&dt){const d=Math.atan2(Math.sin(M.drag-M.th),Math.cos(M.drag-M.th)),w=clamp(d*14,-7.2,7.2);M.w=ease(M.w,w,dt,30)}
@@ -85,16 +85,21 @@ const step=dt=>{M.t+=dt;
  const dep=s=>-s*ca*.48+s*sa*.3,hs=[[1,i,'var(--a)','A',z1],[-1,-i,'var(--b)','B',z2]].sort((p,q)=>dep(p[0])-dep(q[0]));
  o+=side(...hs[0])+side(...hs[1])+box(-2.2,-1.45,-.95,.95,-1,1,'var(--n)','N',.6);
  // 2つの輪とブラシ、豆電球
- const l=[430,262],b1=P(.3,0,z1),b2=P(.3,0,z2),br=clamp(i*i*3,0,1);
+ const l=[490,262],b1=P(.3,0,z1),b2=P(.3,0,z2),br=clamp(i*i*3,0,1);
  o+=ring(z1,'var(--a)')+ring(z2,'var(--b)');
  o+=`<path d="M${b1}H${l[0]+26}V${l[1]+34}H${l[0]+9}M${b2}H${l[0]-26}V${l[1]+34}H${l[0]-9}" fill="none" stroke="var(--sub)" stroke-width="4" stroke-linejoin="round"/>`;
+ // 外の回路：電流の向きの矢印と、検流計
+ M.out+=clamp(i,-1.5,1.5)*dt*95;M.nd=ease(M.nd,clamp(i,-1,1),dt,16);{const f=Math.abs(i)>.06,c=i>0?'#e07000':'#2b6fd6',go=p=>arrI(i>0?p:[...p].reverse(),i>0?M.out:-M.out,62,c,.85);
+ o+=`<circle cx="${l[0]+26}" cy="190" r="27" fill="#fff" stroke="var(--ink)" stroke-width="3"/><path d="M${l[0]+10} 178A22 22 0 0 1 ${l[0]+42} 178" fill="none" stroke="#8aa0ac" stroke-width="2"/><path d="M${l[0]+26} 206L${l[0]+26+30*Math.sin(M.nd*.95)} ${206-30*Math.cos(M.nd*.95)}" stroke="#cf2438" stroke-width="3.5" stroke-linecap="round"/><circle cx="${l[0]+26}" cy="206" r="4" fill="#233b47"/><text x="${l[0]+26}" y="154" text-anchor="middle" style="font-size:15px">検流計</text>`;
+ if(f)o+=go([b1,[l[0]+26,b1[1]],[l[0]+26,160]])+go([[l[0]+26,220],[l[0]+26,l[1]+34]])+go([[l[0]-26,l[1]+34],[l[0]-26,b2[1]],b2]);
+ o+=`<rect x="196" y="278" width="236" height="32" rx="16" fill="${f?c:'#8a9aa3'}"/><text x="314" y="300" text-anchor="middle" style="fill:#fff;font-size:16px;font-weight:900">${f?(i>0?'電流の向き：A → 電球 → B':'電流の向き：B → 電球 → A'):'電流は、ほぼ0'}</text>`}
  for(const q of[b1,b2])o+=`<rect x="${q[0]-5}" y="${q[1]-9}" width="15" height="18" rx="2" fill="var(--ink)"/>`;
  o+=`<circle cx="${l[0]}" cy="${l[1]}" r="52" fill="url(#gw)" opacity="${br.toFixed(2)}"/><circle cx="${l[0]}" cy="${l[1]}" r="20" fill="color-mix(in srgb,#ffd21f ${Math.round(br*100)}%,var(--bg))" stroke="var(--ink)" stroke-width="3"/><path d="M${l[0]-8} ${l[1]+18}V${l[1]}l4 -7l4 7l4 -7l4 7V${l[1]+18}" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="${l[0]-10}" y="${l[1]+18}" width="20" height="20" rx="3" fill="#7c8894"/>`;
  // ハンドル
  const h=[.62*ca,.62*sa,ZH],hp=P(...h);
  o+=line([[0,0,1.25],[0,0,ZH]],'#7c8894',7)+line([[0,0,ZH],h],'var(--ink)',9)+`<circle cx="${hp[0]}" cy="${hp[1]}" r="17" fill="var(--c)" stroke="var(--ink)" stroke-width="4"/>`;
- $('gsg').innerHTML=o;$('gsw').innerHTML=wave(M.buf,M.t,52,386,480,52,SEC,'var(--a)')+'<text x="52" y="324" style="font-size:15px">辺Aの電流</text><text x="532" y="456" text-anchor="end" style="font-size:15px">時間（1目もり1秒）→</text>';
- const s=Math.abs(M.w)<.25?'コイルが止まっているので、電流は流れません。':`回っている間、電流の<b>向き</b>と<b>大きさ</b>が変わり続けます。これが<b>交流</b>です。`;
+ $('gsg').innerHTML=o;$('gsw').innerHTML=wave(M.buf,M.t,52,386,480,52,SEC,'var(--a)')+'<text x="52" y="324" style="font-size:15px">辺Aの電流</text><text x="532" y="456" text-anchor="end" style="font-size:15px">時間（1目もり1秒）→</text><text x="532" y="328" text-anchor="end" style="font-size:14px">上：A→B　下：B→A</text>';
+ const s=Math.abs(M.w)<.25?'コイルが止まっているので、電流は流れません。':`回っている間、電流の<b>向き</b>と<b>大きさ</b>が変わり続けます。これが<b>交流</b>です。半回転するごとに、向きが入れかわります。コイルが<b>同じ位置</b>のときでくらべると、逆回しにすると電流の向きも<b>逆</b>です。`;
  if(s!==M.msg)$('gsay').innerHTML=M.msg=s};
 $('gens').innerHTML='<defs><radialGradient id="gw"><stop offset=".3" stop-color="#ffd21f" stop-opacity=".85"/><stop offset="1" stop-color="#ffd21f" stop-opacity="0"/></radialGradient></defs><g id="gsg"></g><circle id="ghit" r="78" fill="transparent" class="grab"/><g id="gsw"></g>';
 $('ghit').setAttribute('cx',c0[0]);$('ghit').setAttribute('cy',c0[1]);
@@ -102,9 +107,10 @@ const sv=$('gens'),an=v=>{const p=new DOMPoint(v.clientX,v.clientY).matrixTransf
 sv.addEventListener('pointerdown',v=>{if(v.target.id!=='ghit')return;v.preventDefault();sv.setPointerCapture(v.pointerId);M.drag=an(v)});
 sv.addEventListener('pointermove',v=>{if(M.drag!==null)M.drag=an(v)});
 const up=()=>M.drag=null;sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
-const lab=()=>{$('gvo').textContent=V()?V():'止める';$('gmo').textContent=B()};$('gv').oninput=$('gm').oninput=lab;
+const lab=()=>{$('gvo').textContent=V()?Math.abs(V()):'止める';$('grev').textContent=M.dir>0?'逆回しにする':'はじめの回し方に戻す';press($('grev'),M.dir<0);$('gmo').textContent=B()};$('gv').oninput=$('gm').oninput=lab;
 animate(sv,step);
-parts.generator={get:()=>({v:$('gv').value,b:$('gm').value}),start:d=>{Object.assign(M,{th:.6,w:0,buf:[],drag:null});if(d){$('gv').value=d.v;$('gm').value=d.b}lab();step(0)}};
+$('grev').onclick=()=>{M.dir*=-1;M.drag=null;lab()};
+parts.generator={get:()=>({v:$('gv').value,b:$('gm').value,dir:M.dir}),start:d=>{Object.assign(M,{th:.6,w:0,buf:[],drag:null});if(d){$('gv').value=d.v;$('gm').value=d.b;M.dir=d.dir}lab();step(0)}};
 }
 
 /* ---- 9. 直流と交流 ---- */
