@@ -18,6 +18,9 @@ const dotG=(x,y,c,r=11)=>`<circle cx="${gx(x).toFixed(1)}" cy="${gy(y).toFixed(1
 const bar5=(x1,y1,x2,y2,c,w=6)=>`<path d="M${gx(x1).toFixed(1)} ${gy(y1).toFixed(1)}L${gx(x2).toFixed(1)} ${gy(y2).toFixed(1)}" stroke="${c}" stroke-width="${w}"/>`;
 const hits=(id,a)=>$(id).innerHTML='<g></g>'+a.map(h=>hitC(h,30)).join(''),paint=(id,s)=>$(id).firstChild.innerHTML=s;
 
+// 歩く人
+const man=(x,y,c,s,on,m)=>{const k=on?Math.sin(m*9)*9:0;return`<g stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M${x} ${y-24}L${x-k} ${y}M${x} ${y-24}L${x+k} ${y}"/></g><rect x="${x-11}" y="${y-54}" width="22" height="32" rx="9" fill="${c}"/><circle cx="${x}" cy="${y-66}" r="12" fill="#ffe0c2" stroke="${INK}" stroke-width="2.5"/>`+oT(x,y-86,s,c,17)};
+
 /* ---- 1. 一次関数とは（水そう） ---- */
 {
 const M={a:3,c:6,m:0,play:false,key:''},g0=glide(),TX=6,H=h=>372-h*9.6,X=t=>64+t*70,Y=h=>372-h*9.6;
@@ -136,7 +139,6 @@ parts.cross={get:()=>({s1:M.a,c1:M.c,s2:M.d,c2:M.e,cal:M.cal}),start:d=>{if(d){M
 /* ---- 7. 追いつく問題 ---- */
 {
 const VB=60,D=1200,TM=20,M={v:180,t0:6,m:0,play:false,key:''},yb=t=>Math.min(D,VB*t),ya=t=>clamp(M.v*(t-M.t0),0,D),X=t=>70+t*21,Y=d=>372-d/D*300,RX=d=>62+d/D*396;
-const man=(x,y,c,s,on,m)=>{const k=on?Math.sin(m*9)*9:0;return`<g stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M${x} ${y-24}L${x-k} ${y}M${x} ${y-24}L${x+k} ${y}"/></g><rect x="${x-11}" y="${y-54}" width="22" height="32" rx="9" fill="${c}"/><circle cx="${x}" cy="${y-66}" r="12" fill="#ffe0c2" stroke="${INK}" stroke-width="2.5"/>`+oT(x,y-86,s,c,17)};
 const step=dt=>{if(M.play){M.m+=dt*1.6;if(M.m>=TM){M.m=TM;M.play=false}}const k=[M.v,M.t0,M.m.toFixed(3),M.play].join();if(k===M.key)return;M.key=k;const t=M.m,tc=M.v*M.t0/(M.v-VB),dc=VB*tc,b=yb(t),a=ya(t),met=t>=tc-1e-6;
  let o=card('弟を、兄が追いかける');for(const[y,c]of[[210,L1C],[330,L2C]])o+=`<path d="M40 ${y}H480" stroke="#c9d5db" stroke-width="12" stroke-linecap="round"/><path d="M62 ${y-8}v16M458 ${y-8}v16" stroke="${INK}" stroke-width="3"/>`;
  if(met)o+=`<path d="M${RX(dc)} 96V350" stroke="${PTC}" stroke-width="3" stroke-dasharray="7 6"/>`+oT(RX(dc),88,'追いついた所',PTC,16);o+=man(RX(b),206,L1C,'弟',M.play&&b<D,t)+man(RX(a),326,L2C,'兄',M.play&&a>0&&a<D,t)+dkT(62,366,'家',17)+dkT(458,366,'駅',17)+dkT(260,366,'1200m',15)+dkT(504,36,`${n1(t)}分後`,24,'end','font-weight:900');
@@ -152,4 +154,6 @@ $('lggo').onclick=()=>{if(M.m>=TM)M.m=0;M.play=!M.play;M.key=''};const z=()=>{M.
 animate($('lg1'),step);
 parts.chase={get:()=>({v:M.v,from:M.t0,m:M.play?0:M.m}),start:d=>{if(d){M.v=d.v;M.t0=d.from;M.m=d.m}M.play=false;M.key='';setv('lgv',M.v,1);setv('lgt',M.t0,1);setv('lgm',M.m/TM*100,1);step(0)}};
 }
+// 「一次関数の利用」でも使う部品
+window.LNF={L1C,L2C,SLC,ITC,PTC,Q,qs,qm,qd,qv,qh,nh,eqL,XV,YV,gx,gy,plane,lnG,bar5,dotG,hits,paint,man};
 }
