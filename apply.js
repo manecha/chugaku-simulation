@@ -120,4 +120,5 @@ $('uego').onclick=()=>{if(M.m>=end(M.h,M.f))M.m=0;M.play=!M.play;M.key=''};inp('
 animate($('ue1'),step);
 parts.steptank={get:()=>({hei:M.h,f:M.f,m:M.play?0:M.m}),start:d=>{if(d){M.h=d.hei;M.f=d.f;M.m=d.m}M.play=false;g.clear();M.key='';setv('uet',M.m/end(M.h,M.f)*100,1);step(0)}};
 }
+Object.assign(LNF,{frame,now,txt,segs,spot});
 }

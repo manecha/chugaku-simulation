@@ -155,5 +155,5 @@ animate($('lg1'),step);
 parts.chase={get:()=>({v:M.v,from:M.t0,m:M.play?0:M.m}),start:d=>{if(d){M.v=d.v;M.t0=d.from;M.m=d.m}M.play=false;M.key='';setv('lgv',M.v,1);setv('lgt',M.t0,1);setv('lgm',M.m/TM*100,1);step(0)}};
 }
 // 「一次関数の利用」でも使う部品
-window.LNF={L1C,L2C,SLC,ITC,PTC,Q,qs,qm,qd,qv,qh,nh,eqL,XV,YV,gx,gy,plane,lnG,bar5,dotG,hits,paint,man};
+window.LNF={L1C,L2C,SLC,ITC,PTC,Q,qa,qs,qm,qd,qv,qh,nh,eqL,XV,YV,gx,gy,plane,lnG,bar5,dotG,hits,paint,man};
 }

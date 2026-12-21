@@ -26,7 +26,7 @@
 <div class="home">
 <div class="math"><h1>数学</h1>
 <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M30 190H380M100 220V15" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M50 205L330 30" stroke="var(--s2)" stroke-width="9" stroke-linecap="round"/><path d="M162 135H258V75" fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="135" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><circle cx="258" cy="75" r="13" fill="var(--f)" stroke="var(--ink)" stroke-width="5"/></svg>
-<ul><li><a href="#tank">一次関数<small>中2</small></a></li><li><a href="#trip">一次関数の利用<small>中2</small></a></li><li><span>関数 y = ax²<small>中3・準備中</small></span></li><li><span>空間図形の切断<small>中1〜3・準備中</small></span></li></ul></div>
+<ul><li><a href="#tank">一次関数<small>中2</small></a></li><li><a href="#trip">一次関数の利用<small>中2</small></a></li><li><a href="#roll">関数 y = ax²<small>中3</small></a></li><li><a href="#sqline">関数 y = ax² の利用<small>中3</small></a></li><li><span>空間図形の切断<small>中1〜3・準備中</small></span></li></ul></div>
 <div class="sci"><h1>理科</h1>
 <svg viewBox="0 0 400 230" aria-hidden="true"><g stroke="var(--field)" stroke-width="4" fill="none" stroke-dasharray="2 11" stroke-linecap="round"><path d="M95 80H305M95 115H305M95 150H305"/></g><rect x="20" y="45" width="72" height="140" rx="10" fill="var(--n)"/><rect x="308" y="45" width="72" height="140" rx="10" fill="var(--s)"/><text x="56" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">N</text><text x="344" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">S</text><path d="M135 145L265 85" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/><g fill="var(--bg)" stroke="var(--a)" stroke-width="6"><circle cx="135" cy="145" r="19"/><circle cx="265" cy="85" r="19"/></g><circle cx="135" cy="145" r="6" fill="var(--a)"/><path d="M256 76l18 18m0-18l-18 18" stroke="var(--a)" stroke-width="5"/><g fill="var(--f)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"><path d="M129 120V88H117L135 62L153 88H141V120Z"/><path d="M259 110V142H247L265 168L283 142H271V110Z"/></g></svg>
 <ul><li><a href="#quake">地震<small>中1</small></a></li><li><a href="#bulbs">電流と回路<small>中2</small></a></li><li><a href="#magnet">電流と磁界<small>中2</small></a></li><li><a href="#atom">化学変化とイオン<small>中3</small></a></li><li><a href="#place">地球と宇宙<small>中3</small></a></li><li><a href="#fline">力と運動<small>中3</small></a></li></ul></div>
@@ -98,6 +98,56 @@
 <section data-tab="steptank" hidden><h2 data-reset="steptank">底面積が変わると、グラフが折れ曲がる</h2><p>水を入れて、水面の上がる速さをくらべよう。</p>
 <div class="duo"><svg id="ue1" viewBox="0 0 520 430" role="img" aria-label="段のある水そう"></svg><svg id="ue2" viewBox="0 0 520 430" role="img" aria-label="時間と水の深さのグラフ"></svg></div>
 <div class="pan"><button id="uego" class="main wide">水を入れる</button><p class="say wide" id="uesay"></p><div class="sgs wide" id="ueeq"></div><div class="wide"><label for="uet">時間を動かす <output id="ueto"></output></label><input type="range" id="uet" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+</main>
+
+<!-- 数学：関数 y = ax² -->
+<main data-view="square" class="math unit lin" hidden>
+<style>.j5{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}.j5 button{padding:6px 2px;min-height:50px}</style>
+<div class="head"><h1>関数 y = ax²</h1><div class="tabs"><div class="grp"><span>グラフの見方</span><div><a href="#roll">2乗に比例とは</a><a href="#para">グラフの形</a><a href="#sqrate">変化の割合</a><a href="#sqdomain">変域</a></div></div></div></div>
+
+<section data-tab="roll"><h2 data-reset="roll">時間が2倍になると、距離は4倍になる</h2><p>斜面で球をはなして、1秒ごとの位置を見よう。</p>
+<div class="duo"><svg id="ka1" viewBox="0 0 520 430" role="img" aria-label="斜面を転がる球"></svg><svg id="ka2" viewBox="0 0 520 430" role="img" aria-label="時間と距離のグラフ"></svg></div>
+<div class="pan"><button id="kago" class="main wide">球をはなす</button><p class="jeqn wide" id="kaeq"></p><p class="say wide" id="kasay"></p><table id="kat" class="ltb wide"></table><div><label for="kam">時間を動かす <output id="kamo"></output></label><input type="range" id="kam" min="0" max="100" step="0.5" value="0"></div><div><p><b>斜面のかたむき</b></p><div class="j3"><button id="kas0">ゆるい</button><button id="kas1">ふつう</button><button id="kas2">急</button></div></div></div></section>
+
+<section data-tab="para" hidden><h2 data-reset="para">aの値で、放物線の形が決まる</h2><p>オレンジの○を指で動かすと、開き方が変わります。</p>
+<div class="lab"><svg id="kb1" viewBox="0 0 620 450" role="img" aria-label="y=ax²のグラフ"></svg>
+<div class="ctl"><p class="jeqn wide" id="kbeq"></p><div class="wide"><label for="kba"><i class="v">a</i> の値 <output id="kbao"></output></label><input type="range" id="kba" min="-3" max="3" step="0.25" value="1"></div><p class="say wide" id="kbsay"></p><button id="kbk" class="wide">今のグラフを残してくらべる</button><button id="kbf" class="wide">符号を反対にする</button></div></div></section>
+
+<section data-tab="sqrate" hidden><h2 data-reset="sqrate">変化の割合は、場所によって変わる</h2><p>赤い2つの○を、指で放物線にそって動かしてみよう。（たての1目盛りは2）</p>
+<div class="lab"><svg id="kc1" viewBox="0 0 620 450" role="img" aria-label="放物線の上の2点と増加量"></svg>
+<div class="ctl"><p class="jeqn wide" id="kceq"></p><div class="j3 wide" id="kccell" style="grid-template-columns:1fr 1fr 1.7fr"></div><p class="say wide" id="kcsay"></p><div class="wide"><p><b><i class="v">a</i> の値</b></p><div class="j5"><button id="kcb0"><span class="fr"><i>1</i><i>2</i></span></button><button id="kcb1">1</button><button id="kcb2">2</button><button id="kcb3">−<span class="fr"><i>1</i><i>2</i></span></button><button id="kcb4">−1</button></div></div></div></div></section>
+
+<section data-tab="sqdomain" hidden><h2 data-reset="sqdomain">xの変域に0があるかどうかに注意</h2><p>オレンジの○を指で動かして、<i class="v">x</i>の変域を変えよう。（たての1目盛りは2）</p>
+<div class="lab"><svg id="kd1" viewBox="0 0 620 450" role="img" aria-label="放物線とx、yの変域"></svg>
+<div class="ctl"><p class="jeqn wide" id="kdeq"></p><div class="rng wide" style="--r:#c85a00"><span><i class="v">x</i>の変域</span><b id="kdx"></b></div><div class="rng wide" style="--r:#7433c9"><span><i class="v">y</i>の変域</span><b id="kdy"></b></div><p class="say wide" id="kdsay"></p><div class="wide"><p><b><i class="v">a</i> の値</b></p><div class="j5"><button id="kdb0"><span class="fr"><i>1</i><i>2</i></span></button><button id="kdb1">1</button><button id="kdb2">2</button><button id="kdb3">−<span class="fr"><i>1</i><i>2</i></span></button><button id="kdb4">−1</button></div></div></div></div></section>
+
+
+
+</main>
+
+<!-- 数学：関数 y = ax² の利用 -->
+<main data-view="squse" class="math unit lin" hidden>
+<style>.j3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.j4{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.j5w{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.j4 button,.j5w button{padding:8px 4px}</style>
+<div class="head"><h1>関数 y = ax² の利用</h1><div class="tabs"><div class="grp"><span>図形</span><div><a href="#sqline">放物線と直線</a><a href="#overlap">重なる図形</a><a href="#twomove">動く2点</a><a href="#insquare">放物線と正方形</a></div></div><div class="grp"><span>速さ</span><div><a href="#buschase">バスと自転車</a></div></div></div></div>
+
+<section data-tab="sqline"><h2 data-reset="sqline">2点A・Bから、直線と面積を求める</h2><p>赤い○（A・B）を、指で放物線にそって動かしてみよう。（たての1目盛りは2）</p>
+<div class="lab"><svg id="ke1" viewBox="0 0 620 450" role="img" aria-label="放物線と直線と三角形"></svg>
+<div class="ctl"><p class="jeqn wide lb" id="keeq"></p><p class="say wide" id="kesay"></p><button id="ket" class="wide">三角形OABの面積を見る</button><div class="wide"><p><b><i class="v">a</i> の値</b></p><div class="j5"><button id="keb0"><span class="fr"><i>1</i><i>2</i></span></button><button id="keb1">1</button><button id="keb2">2</button><button id="keb3">−<span class="fr"><i>1</i><i>2</i></span></button><button id="keb4">−1</button></div></div></div></div></section><section data-tab="overlap" hidden><h2 data-reset="overlap">重なりの形が変わると、式も変わる</h2><p>青い図形は、指で左右に動かせます。○を動かすと、形や大きさが変わります。</p>
+<div class="duo"><svg id="zqa1" viewBox="0 0 520 430" role="img" aria-label="長方形に向かって動く図形と、重なった部分"></svg><svg id="zqa2" viewBox="0 0 520 430" role="img" aria-label="時間と重なった面積のグラフ"></svg></div>
+<div class="pan"><button id="zqago" class="main wide">図形を動かす</button><p class="say wide" id="zqasay"></p><div class="sgs wide" id="zqaeq"></div><div class="wide"><label for="zqam">時間を動かす <output id="zqamo"></output></label><input type="range" id="zqam" min="0" max="100" step="0.5" value="0"></div><div class="wide"><p><b>動く図形</b></p><div class="j3"><button id="zqak0">直角三角形</button><button id="zqak3">長方形</button><button id="zqak4">台形</button></div></div><div class="wide"><p><b>どこまで動かす？</b></p><div class="j2"><button id="zqat0">右はしがつくまで</button><button id="zqat1">通りぬけるまで<br><small>（長方形のとき）</small></button></div></div></div></section>
+
+<section data-tab="twomove" hidden><h2 data-reset="twomove">2つの点が動くと、x²の式になる</h2><p>三角形APQの面積を見ます。点PとQは、指で辺の上を動かせます。右下の矢印の○で、長方形の大きさが変わります。</p>
+<div class="duo"><svg id="zqb1" viewBox="0 0 520 430" role="img" aria-label="長方形の辺の上を動く2点PとQ"></svg><svg id="zqb2" viewBox="0 0 520 430" role="img" aria-label="時間と面積のグラフ"></svg></div>
+<div class="pan"><button id="zqbgo" class="main wide">2点を動かす</button><p class="say wide" id="zqbsay"></p><div class="sgs wide" id="zqbeq"></div><div class="wide"><label for="zqbt">時間を動かす <output id="zqbto"></output></label><input type="range" id="zqbt" min="0" max="100" step="0.5" value="0"></div><div class="wide"><p><b>点の進み方</b></p><div class="j2"><button id="zqbm0">PはA→B→C<br>QはA→D→C</button><button id="zqbm1">PはA→B<br>QはB→C→D</button></div></div><div><p><b>Pの速さ</b></p><div class="j2"><button id="zqbp1">秒速1cm</button><button id="zqbp2">秒速2cm</button></div></div><div><p><b>Qの速さ</b></p><div class="j2"><button id="zqbq1">秒速1cm</button><button id="zqbq2">秒速2cm</button></div></div></div></section>
+
+<section data-tab="insquare" hidden><h2 data-reset="insquare">横とたてが等しくなる点を探す</h2><p>点Aを指で放物線にそって動かして、四角形ABCDを正方形にしよう。</p>
+<div class="lab"><svg id="zqc1" viewBox="0 0 620 450" role="img" aria-label="放物線の上の点とx軸で作る長方形"></svg>
+<div class="ctl"><p class="jeqn wide" id="zqceq"></p><div class="j3 wide" id="zqccell"></div><p class="say wide" id="zqcsay"></p><button id="zqck" class="wide">計算で求める</button><p class="lst wide" id="zqcw" hidden style="display:block"></p><div class="wide"><p><b><i class="v">a</i> の値</b></p><div class="j3"><button id="zqca0"><span class="fr"><i>1</i><i>2</i></span></button><button id="zqca1">1</button><button id="zqca2">2</button></div></div></div></div></section>
+
+<section data-tab="buschase" hidden><h2 data-reset="buschase">追いつくのは、2つのグラフの交点</h2><p>バスは止まった所から、だんだん速くなります。</p>
+<div class="duo"><svg id="zqd1" viewBox="0 0 520 430" role="img" aria-label="バスと自転車"></svg><svg id="zqd2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
+<div class="pan"><button id="zqdgo" class="main wide">出発する</button><p class="say wide" id="zqdsay"></p><p class="jeqn lb wide" id="zqdeq"></p><div class="wide"><label for="zqdt">時間を動かす <output id="zqdto"></output></label><input type="range" id="zqdt" min="0" max="100" step="0.5" value="0"></div><div><label for="zqdv">自転車の速さ <output id="zqdvo"></output></label><input type="range" id="zqdv" min="3" max="6" step="1" value="5"></div><div><p><b>バスの式の <i class="v">a</i></b></p><div class="j2"><button id="zqda0"><span class="fr"><i>1</i><i>4</i></span></button><button id="zqda1"><span class="fr"><i>1</i><i>2</i></span></button></div></div></div></section>
 
 </main>
 
@@ -507,5 +557,5 @@
 
 </main>
 
-<script src="common.js?v=3479d33c"></script><script src="fields.js?v=92a784da"></script><script src="force.js?v=46d1385f"></script><script src="induction.js?v=b16aebbc"></script><script src="motor.js?v=765bfe16"></script><script src="stars.js?v=3bc082a0"></script><script src="space.js?v=35accce9"></script><script src="angle.js?v=5123afc9"></script><script src="quake.js?v=86c4fc67"></script><script src="chem.js?v=7a7913a1"></script><script src="circuit.js?v=02883e73"></script><script src="motion.js?v=c645b606"></script><script src="linear.js?v=144d21b3"></script><script src="apply.js?v=2ed6e20b"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
+<script src="common.js?v=3479d33c"></script><script src="fields.js?v=92a784da"></script><script src="force.js?v=46d1385f"></script><script src="induction.js?v=b16aebbc"></script><script src="motor.js?v=765bfe16"></script><script src="stars.js?v=3bc082a0"></script><script src="space.js?v=35accce9"></script><script src="angle.js?v=5123afc9"></script><script src="quake.js?v=86c4fc67"></script><script src="chem.js?v=7a7913a1"></script><script src="circuit.js?v=02883e73"></script><script src="motion.js?v=c645b606"></script><script src="linear.js?v=eecd70c7"></script><script src="apply.js?v=f7617cd4"></script><script src="square.js?v=76dea949"></script><script src="square2.js?v=6aef5269"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>
 </body></html>
