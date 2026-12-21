@@ -2,7 +2,7 @@
 
 公立中学校の数学と理科を、図を動かしながら学べる教材サイトです。
 
-**サイトを開く → https://manecha.github.io/chuugaku-simulation/**
+**サイトを開く → https://manecha.github.io/chugaku-simulation/**
 
 - 矢印や点を指で動かしたり、バーで数値を変えたりして、変化をその場で確かめられます
 - iPadでの利用を中心に、スマートフォンとパソコンにも対応しています
@@ -14,21 +14,21 @@
 
 | 単元 | 学年 | 内容 |
 |---|---|---|
-| [一次関数](https://manecha.github.io/chuugaku-simulation/#tank) | 中2 | 一次関数とは、傾きと切片、変化の割合、変域、2点から式へ、交点と連立方程式 |
-| [一次関数の利用](https://manecha.github.io/chuugaku-simulation/#trip) | 中2 | 往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そう |
-| [関数 y = ax²](https://manecha.github.io/chuugaku-simulation/#roll) | 中3 | 2乗に比例とは、グラフの形、変化の割合、変域 |
-| [関数 y = ax² の利用](https://manecha.github.io/chuugaku-simulation/#sqline) | 中3 | 放物線と直線、重なる図形、動く2点、放物線と正方形、バスと自転車 |
+| [一次関数](https://manecha.github.io/chugaku-simulation/#tank) | 中2 | 一次関数とは、傾きと切片、変化の割合、変域、2点から式へ、交点と連立方程式 |
+| [一次関数の利用](https://manecha.github.io/chugaku-simulation/#trip) | 中2 | 往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そう |
+| [関数 y = ax²](https://manecha.github.io/chugaku-simulation/#roll) | 中3 | 2乗に比例とは、グラフの形、変化の割合、変域 |
+| [関数 y = ax² の利用](https://manecha.github.io/chugaku-simulation/#sqline) | 中3 | 放物線と直線、重なる図形、動く2点、放物線と正方形、バスと自転車 |
 
 ### 理科
 
 | 単元 | 学年 | 内容 |
 |---|---|---|
-| [地震](https://manecha.github.io/chuugaku-simulation/#quake) | 中1 | ゆれの伝わり方、距離と時間のグラフ、P波とS波のちがい |
-| [電流と回路](https://manecha.github.io/chuugaku-simulation/#bulbs) | 中2 | 豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱 |
-| [電流と磁界](https://manecha.github.io/chuugaku-simulation/#magnet) | 中2 | 磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流 |
-| [化学変化とイオン](https://manecha.github.io/chuugaku-simulation/#atom) | 中3 | 原子とイオン、電離、電解質と電流、電気分解、pHと指示薬、イオンの移動、中和、金属とイオン、ダニエル電池 |
-| [地球と宇宙](https://manecha.github.io/chuugaku-simulation/#place) | 中3 | 時刻と方位、動く角度、星座と公転、星の動き、太陽の動き、季節と地軸、黒点、月の満ち欠け、日食と月食、金星、惑星 |
-| [力と運動](https://manecha.github.io/chuugaku-simulation/#fline) | 中3 | 力の矢印、力の合成、力の分解、斜面の力、斜面を下る運動、下りたあと |
+| [地震](https://manecha.github.io/chugaku-simulation/#quake) | 中1 | ゆれの伝わり方、距離と時間のグラフ、P波とS波のちがい |
+| [電流と回路](https://manecha.github.io/chugaku-simulation/#bulbs) | 中2 | 豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱 |
+| [電流と磁界](https://manecha.github.io/chugaku-simulation/#magnet) | 中2 | 磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流 |
+| [化学変化とイオン](https://manecha.github.io/chugaku-simulation/#atom) | 中3 | 原子とイオン、電離、電解質と電流、電気分解、pHと指示薬、イオンの移動、中和、金属とイオン、ダニエル電池 |
+| [地球と宇宙](https://manecha.github.io/chugaku-simulation/#place) | 中3 | 時刻と方位、動く角度、星座と公転、星の動き、太陽の動き、季節と地軸、黒点、月の満ち欠け、日食と月食、金星、惑星 |
+| [力と運動](https://manecha.github.io/chugaku-simulation/#fline) | 中3 | 力の矢印、力の合成、力の分解、斜面の力、斜面を下る運動、下りたあと |
 
 準備中：空間図形の切断（中1〜3）
 
