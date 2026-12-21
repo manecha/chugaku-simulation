@@ -2,7 +2,7 @@
 
 公立中学校の数学と理科を、図を動かしながら学べる教材サイトです。
 
-**サイトを開く → https://manecha.github.io/chugaku-simulation/**
+**サイトを開く → https://chugaku-sim.com/**
 
 - 矢印や点を指で動かしたり、バーで数値を変えたりして、変化をその場で確かめられます
 - iPadでの利用を中心に、スマートフォンとパソコンにも対応しています
@@ -14,24 +14,24 @@
 
 | 単元 | 学年 | 内容 |
 |---|---|---|
-| [一次関数](https://manecha.github.io/chugaku-simulation/#tank) | 中2 | 一次関数とは、傾きと切片、変化の割合、変域、2点から式へ、交点と連立方程式 |
-| [一次関数の利用](https://manecha.github.io/chugaku-simulation/#trip) | 中2 | 往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そう |
-| [関数 y = ax²](https://manecha.github.io/chugaku-simulation/#roll) | 中3 | 2乗に比例とは、グラフの形、変化の割合、変域 |
-| [関数 y = ax² の利用](https://manecha.github.io/chugaku-simulation/#sqline) | 中3 | 放物線と直線、重なる図形、動く2点、放物線と正方形、バスと自転車 |
+| [一次関数](https://chugaku-sim.com/#tank) | 中2 | 一次関数とは、傾きと切片、変化の割合、変域、2点から式へ、交点と連立方程式 |
+| [一次関数の利用](https://chugaku-sim.com/#trip) | 中2 | 往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そう |
+| [関数 y = ax²](https://chugaku-sim.com/#roll) | 中3 | 2乗に比例とは、グラフの形、変化の割合、変域 |
+| [関数 y = ax² の利用](https://chugaku-sim.com/#sqline) | 中3 | 放物線と直線、重なる図形、動く2点、放物線と正方形、バスと自転車 |
 
 ### 理科
 
 | 単元 | 学年 | 内容 |
 |---|---|---|
-| [光と音](https://manecha.github.io/chugaku-simulation/#straight) | 中1 | 直進と影、光の反射、光の屈折、浮いて見える、プリズム、凸レンズの像、凸レンズの作図、虚像とは、音の伝わり方、音の速さ、音の大小と高低 |
-| [力のはたらき](https://manecha.github.io/chugaku-simulation/#farrow) | 中1 | 力の表し方、重さと質量、ばねののび、2力のつり合い、摩擦力、磁石の力、電気の力 |
-| [電流と回路](https://manecha.github.io/chugaku-simulation/#bulbs) | 中2 | 豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱 |
-| [電流と磁界](https://manecha.github.io/chugaku-simulation/#magnet) | 中2 | 磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流 |
-| [力と運動](https://manecha.github.io/chugaku-simulation/#fline) | 中3 | 力の矢印、力の合成、力の分解、斜面の力、斜面を下る運動、下りたあと |
-| [化学変化とイオン](https://manecha.github.io/chugaku-simulation/#atom) | 中3 | 原子とイオン、電離、電解質と電流、電気分解、pHと指示薬、イオンの移動、中和、金属とイオン、ダニエル電池 |
-| [地震](https://manecha.github.io/chugaku-simulation/#quake) | 中1 | ゆれの伝わり方、距離と時間のグラフ、P波とS波のちがい、震度とマグニチュード、プレートと地震 |
-| [大地の変化](https://manecha.github.io/chugaku-simulation/#volcano) | 中1 | 火山の形、火成岩、流れる水のはたらき、地層のでき方、堆積岩、柱状図をつなぐ、断層としゅう曲、隆起と沈降、化石の分類 |
-| [地球と宇宙](https://manecha.github.io/chugaku-simulation/#place) | 中3 | 時刻と方位、動く角度、星座と公転、星の動き、太陽の動き、季節と地軸、黒点、月の満ち欠け、日食と月食、金星、惑星 |
+| [光と音](https://chugaku-sim.com/#straight) | 中1 | 直進と影、光の反射、光の屈折、浮いて見える、プリズム、凸レンズの像、凸レンズの作図、虚像とは、音の伝わり方、音の速さ、音の大小と高低 |
+| [力のはたらき](https://chugaku-sim.com/#farrow) | 中1 | 力の表し方、重さと質量、ばねののび、2力のつり合い、摩擦力、磁石の力、電気の力 |
+| [電流と回路](https://chugaku-sim.com/#bulbs) | 中2 | 豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱 |
+| [電流と磁界](https://chugaku-sim.com/#magnet) | 中2 | 磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流 |
+| [力と運動](https://chugaku-sim.com/#fline) | 中3 | 力の矢印、力の合成、力の分解、斜面の力、斜面を下る運動、下りたあと |
+| [化学変化とイオン](https://chugaku-sim.com/#atom) | 中3 | 原子とイオン、電離、電解質と電流、電気分解、pHと指示薬、イオンの移動、中和、金属とイオン、ダニエル電池 |
+| [地震](https://chugaku-sim.com/#quake) | 中1 | ゆれの伝わり方、距離と時間のグラフ、P波とS波のちがい、震度とマグニチュード、プレートと地震 |
+| [大地の変化](https://chugaku-sim.com/#volcano) | 中1 | 火山の形、火成岩、流れる水のはたらき、地層のでき方、堆積岩、柱状図をつなぐ、断層としゅう曲、隆起と沈降、化石の分類 |
+| [地球と宇宙](https://chugaku-sim.com/#place) | 中3 | 時刻と方位、動く角度、星座と公転、星の動き、太陽の動き、季節と地軸、黒点、月の満ち欠け、日食と月食、金星、惑星 |
 
 準備中：空間図形の切断（中1〜3）
 
