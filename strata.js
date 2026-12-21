@@ -291,7 +291,7 @@ const step=dt=>{if(M.an>0)M.an=Math.max(0,M.an-dt*.5);const i=M.seq[M.q],R=RK[i]
  if(R.g==='mid')for(let n=0;n<120;n++)o+=`<circle cx="${f1(100+r()*160)}" cy="${f1(150+r()*130)}" r="1.4" fill="#9a8468"/>`;
  // 塩酸のあわ・くぎの傷
  if(M.done[1]){o+=`<path d="M230 150q10 -40 30 -60" fill="none" stroke="#8ac" stroke-width="3"/>`+tx(280,80,'うすい塩酸','#3b6f8f',13);if(R.acid){for(let n=0;n<14;n++){const a=n*2.3,y=170+((n*17+(1-M.an)*60)%60);o+=`<circle cx="${f1(210+Math.sin(a)*28)}" cy="${f1(y)}" r="${3+n%3}" fill="#fff" stroke="#6aa0c0" stroke-width="1.5"/>`}o+=tx(200,320,'あわ（二酸化炭素）が出た！',BL,15)}else o+=tx(200,320,'あわは出ない',GY,15)}
- if(M.done[2]){o+=ln(110,250,190,222,R.hard?'#f6f0b0':'#5a4a3a',R.hard?2:4)+`<path d="M190 222l40 -18l4 6l-40 18Z" fill="#9aa4ac" stroke="${INK}" stroke-width="2"/>`;o+=tx(150,350,R.hard?'かたくて、くぎで傷がつかない（火花のような線）':'くぎで傷がついた',R.hard?RC:'#55697a',14)}
+ if(M.done[2]){o+=ln(110,250,190,222,R.hard?'#f6f0b0':'#5a4a3a',R.hard?2:4)+`<path d="M190 222l40 -18l4 6l-40 18Z" fill="#9aa4ac" stroke="${INK}" stroke-width="2"/>`;o+=tx(200,350,R.hard?'くぎで傷がつかない（とてもかたい）':'くぎで傷がついた',R.hard?RC:'#55697a',14)}
  // ルーペ
  o+=`<circle cx="470" cy="150" r="108" fill="#fff" stroke="${INK}" stroke-width="6"/>`+ln(548,228,590,282,INK,12)+tx(470,282,'ルーペで見たようす','#55697a',13);
  if(M.done[0])o+=`<g clip-path="url(#yqhL)"><rect x="360" y="40" width="220" height="220" fill="${R.c}"/>${grains(R,470,150,104,i*7+3)}</g>`;else o+=tx(470,156,'？',GY,40);
@@ -370,5 +370,28 @@ const step=dt=>{if(M.on){M.t+=dt;if(M.q<0)M.s=Math.min(1,M.s+dt/7);acc+=dt;if(ac
 $('yqjgo').onclick=()=>M.on=!M.on;$('yqjs').onclick=()=>{hyp=[];M.eq=0};
 animate($('yqj1'),step);
 parts.plate={get:()=>({}),start:()=>{hyp=[];M.eq=0;M.s=0;M.q=-1;M.t=0;M.on=false;M.key='';step(0)}};
+}
+
+/* ---- 震度とマグニチュード（地震の単元） ---- */
+{
+// 震度は、マグニチュード M と震源からの距離 R（km）でおおよそ決まる（見やすくした近似）
+const CX=300,CY=225,KM=1.15,M={m:6,d:0,P:[[360,190],[430,280],[560,120]],key:''},g=glide(),SC=[[.5,'0'],[1.5,'1'],[2.5,'2'],[3.5,'3'],[4.5,'4'],[5,'5弱'],[5.5,'5強'],[6,'6弱'],[6.5,'6強'],[99,'7']],COL=['#f4f8fb','#e3f1fa','#c6e6f4','#a7dcc4','#f6e58a','#f7c25a','#f39a3d','#e8623a','#cf3a3a','#8f1f4f'];
+const I=(m,r,dp)=>1.6*m-3.5*Math.log10(Math.hypot(r,dp))-.5,cls=v=>SC.findIndex(([t])=>v<t),R=(m,v,dp)=>{const h=10**((1.6*m-.5-v)/3.5);return h>dp?Math.sqrt(h*h-dp*dp):0};
+$('yqk1').innerHTML='<g></g>'+[0,1,2].map(i=>hit('yqkh'+i,24)).join('');
+const step=dt=>{const dp=M.d?60:10,gk=g.step({m:M.m,dp},dt),k=[gk,M.P.flat().join()].join();if(k===M.key)return;M.key=k;const m=g.V.m,DP=g.V.dp;
+ let o=`<rect width="620" height="450" rx="18" fill="${COL[0]}"/><clipPath id="yqkc"><rect width="620" height="450" rx="18"/></clipPath><g clip-path="url(#yqkc)">`;
+ for(let c=1;c<SC.length;c++){const r=R(m,SC[c-1][0],DP)/KM;if(r>2)o+=`<circle cx="${CX}" cy="${CY}" r="${f1(r)}" fill="${COL[c]}"/>`}
+ o+=`</g>`;for(let km=50;km<=300;km+=50)o+=`<circle cx="${CX}" cy="${CY}" r="${f1(km/KM)}" fill="none" stroke="#55697a" stroke-width="1" stroke-dasharray="4 5" opacity=".5"/>`+`<text x="${f1(CX+km/KM+3)}" y="${CY-3}" style="fill:#55697a;font-size:11px;font-weight:700">${km}km</text>`;
+ o+=`<path d="M${CX} ${CY-14}l4 9l10 1l-8 6l3 10l-9 -5l-9 5l3 -10l-8 -6l10 -1Z" fill="${RC}" stroke="#fff" stroke-width="1.5"/>`+tx(CX,CY+30,'震央',RC,14);
+ M.P.forEach(([x,y],i)=>{const r=Math.hypot(x-CX,y-CY)*KM,c=cls(I(m,r,DP));o+=`<rect x="${x-14}" y="${y-12}" width="28" height="22" rx="4" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${x-17} ${y-11}L${x} ${y-24}L${x+17} ${y-11}Z" fill="#c9a06b" stroke="${INK}" stroke-width="2"/>`+tx(x,y+5,'ABC'[i],INK,14)+tx(x,y+32,`震度${SC[c][1]}`,c>=5?RC:INK,14)});
+ // 震度の目もり
+ for(let c=0;c<SC.length;c++){const x=18+c*30;o+=`<rect x="${x}" y="410" width="28" height="22" rx="4" fill="${COL[c]}" stroke="#8a9aa3" stroke-width="1"/><text x="${x+14}" y="426" text-anchor="middle" style="fill:${c>=8?'#fff':INK};font-size:11px;font-weight:800">${SC[c][1]}</text>`}o+=`<text x="18" y="404" style="fill:#55697a;font-size:11px;font-weight:700">震度</text>`;
+ $('yqk1').firstChild.innerHTML=o;M.P.forEach((p,i)=>at('yqkh'+i,p[0],p[1]-4));[0,1].forEach(i=>press($('yqkd'+i),M.d===i));$('yqkmo').textContent='M'+M.m.toFixed(1);
+ const mx=cls(I(M.m,0,M.d?60:10));cellsV('yqkcell',[['マグニチュード（1つだけ）','M'+M.m.toFixed(1)],['いちばん大きな震度',SC[mx][1]]]);
+ put('yqksay',`<b>マグニチュード</b>（M）は、地震そのものの<b>規模</b>（エネルギーの大きさ）で、1つの地震に1つだけです。Mが1大きいとエネルギーは約<b>32倍</b>、2大きいと約<b>1000倍</b>になります。<b>震度</b>は、それぞれの場所の<b>ゆれの大きさ</b>で、0〜7の10段階です。ふつう、震央から<b>遠いほど小さく</b>なります。${M.d?'震源が深いと、真上でもゆれは少し小さくなり、広い範囲がゆれます。':''}`)};
+inp('yqkm',v=>M.m=v,g.live('m'));[0,1].forEach(i=>$('yqkd'+i).onclick=()=>M.d=i);
+[0,1,2].forEach(i=>dragOn('yqk1','yqkh'+i,p=>{M.P[i]=[clamp(p.x,30,590),clamp(p.y,30,390)]}));
+animate($('yqk1'),step);
+parts.magnitude={get:()=>({mg:M.m,d:M.d,P:M.P.map(p=>[...p])}),start:d=>{if(d){M.m=d.mg;M.d=d.d;M.P=d.P.map(p=>[...p])}g.clear();M.key='';setv('yqkm',M.m,1);step(0)}};
 }
 }
