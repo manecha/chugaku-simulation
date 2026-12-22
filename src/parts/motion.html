@@ -1,0 +1,34 @@
+<!-- 理科：力と運動 -->
+<main data-view="motion" class="sci unit" hidden>
+<style>.j2,.j3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.j3{grid-template-columns:repeat(3,minmax(0,1fr))}.j3>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.5}.j3 b{display:block;font-size:20px}.j2 button{padding:9px 6px}.jeqn{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:24px;font-weight:700}</style>
+<div class="head"><h1>力と運動</h1><div class="tabs"><div class="grp"><span>力の合成と分解</span><div><a href="#fline">力の矢印</a><a href="#fsum">力の合成</a><a href="#fsplit">力の分解</a></div></div><div class="grp"><span>斜面の運動</span><div><a href="#slopef">斜面の力</a><a href="#slopem">斜面を下る運動</a><a href="#inertia">下りたあと</a></div></div></div></div>
+
+<section data-tab="fline"><h2 data-reset="fline">2つの力を、1つの力にまとめる</h2><p>矢印の先を、指で引っ張ってみよう。</p>
+<div class="lab"><svg id="ja1" viewBox="0 0 620 450" role="img" aria-label="箱を引く2つの力と、その合力"></svg>
+<div class="ctl"><div class="j2 wide"><button id="jas0">同じ向き</button><button id="jas1">反対向き</button></div><div><label for="jaa">力A <output id="jaao"></output></label><input type="range" id="jaa" min="0" max="6" step="1" value="4"></div><div><label for="jab">力B <output id="jabo"></output></label><input type="range" id="jab" min="0" max="6" step="1" value="3"></div><p class="jeqn wide" id="jaeqn"></p><p class="say wide" id="jasay"></p></div></div></section>
+
+<section data-tab="fsum" hidden><h2 data-reset="fsum">ななめの力は、平行四辺形でまとめる</h2><p>青と緑の矢印の先を、指で動かしてみよう。1マスは1Nです。</p>
+<div class="lab"><svg id="jb1" viewBox="0 0 620 450" role="img" aria-label="2つの力と平行四辺形と合力"></svg>
+<div class="ctl"><p class="say wide" id="jbsay"></p><button id="jbn" class="main wide">作図</button><div class="j3 wide" id="jbcell"></div></div></div></section>
+
+<section data-tab="fsplit" hidden><h2 data-reset="fsplit">1つの力を、2つの力に分ける</h2><p>赤い矢印の先と、2本の線の○を、指で動かせます。1マスは1Nです。</p>
+<div class="lab"><svg id="jc1" viewBox="0 0 620 450" role="img" aria-label="力を2つの向きに分ける図"></svg>
+<div class="ctl"><p class="say wide" id="jcsay"></p><button id="jcn" class="main wide">作図</button><div class="j3 wide" id="jccell"></div><div class="j2 wide"><button id="jcr0">たてと横に分ける</button><button id="jcr1">ななめに分ける</button></div></div></div></section>
+
+<section data-tab="slopef" hidden><h2 data-reset="slopef">斜面の上では、重力を2つに分けて考える</h2><p>斜面の上の○や、箱を指で動かしてみよう。</p>
+<div class="lab"><svg id="jd1" viewBox="0 0 620 450" role="img" aria-label="斜面の上の物体にはたらく力"></svg>
+<div class="ctl"><p class="say wide" id="jdsay"></p><div><label for="jdq">斜面の角度 <output id="jdqo"></output></label><input type="range" id="jdq" min="0" max="60" step="5" value="30"></div><div><label for="jdw">物体の重さ <output id="jdwo"></output></label><input type="range" id="jdw" min="2" max="10" step="1" value="10"></div><button id="jdn" class="wide">垂直抗力を見る</button></div></div></section>
+
+<section data-tab="slopem" hidden><h2 data-reset="slopem">斜面を下る台車は、だんだん速くなる</h2><p>台車をはなして、テープの長さの変わり方を見よう。</p>
+<div class="duo"><svg id="je1" viewBox="0 0 520 430" role="img" aria-label="斜面を下る台車と記録タイマー"></svg><svg id="je2" viewBox="0 0 520 430" role="img" aria-label="0.1秒ごとに切ってならべたテープ"></svg></div>
+<div class="pan"><button id="jego" class="main wide">台車をはなす</button><p class="say wide" id="jesay"></p>
+<div><label for="jeq0">斜面の角度 <output id="jeq0o"></output></label><input type="range" id="jeq0" min="5" max="30" step="5" value="10"></div><div><label for="jet">時間を動かす <output id="jeto"></output></label><input type="range" id="jet" min="0" max="100" step="0.5" value="0"></div>
+<div class="j2 wide"><button id="jeh0">50Hz（0.1秒で5打点）</button><button id="jeh1">60Hz（0.1秒で6打点）</button></div><p class="wide" style="font-size:15px">まさつはないものとし、実際より約5倍ゆっくり動かしています。</p></div></section>
+
+<section data-tab="inertia" hidden><h2 data-reset="inertia">力がなくなっても、止まらずに進む</h2><p>斜面を下りた台車は、水平な面でどう動くかな？</p>
+<div class="duo"><svg id="jf1" viewBox="0 0 520 430" role="img" aria-label="斜面から水平な面へ進む台車"></svg><svg id="jf2" viewBox="0 0 520 430" role="img" aria-label="時間と速さ、時間と距離のグラフ"></svg></div>
+<div class="pan"><button id="jfgo" class="main wide">台車をはなす</button><p class="say wide" id="jfsay"></p><div class="j2 wide"><button id="jff0">水平な面：まさつなし</button><button id="jff1">水平な面：まさつあり</button></div>
+<div><label for="jfq">斜面の角度 <output id="jfqo"></output></label><input type="range" id="jfq" min="5" max="30" step="5" value="15"></div><div><label for="jft">時間を動かす <output id="jfto"></output></label><input type="range" id="jft" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+</main>
+

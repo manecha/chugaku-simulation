@@ -1,0 +1,34 @@
+<!-- 理科：身のまわりの物質（中1） -->
+<main data-view="matter" class="sci unit" hidden>
+<style>.pq2,.pq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.pq3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq2 button,.pq3 button{padding:9px 6px}
+.pqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.pqc b{display:block;font-size:20px}</style>
+<div class="head"><h1>身のまわりの物質</h1><div class="tabs"><div class="grp"><span>物質の性質</span><div><a href="#density">密度</a></div></div><div class="grp"><span>水溶液</span><div><a href="#solution">水溶液と濃度</a><a href="#solubility">溶解度と再結晶</a></div></div><div class="grp"><span>状態変化</span><div><a href="#statechg">状態変化と粒子</a><a href="#heatcurve">融点と沸点</a><a href="#distill">蒸留</a></div></div><div class="grp"><span>気体</span><div><a href="#gasmake">気体の集め方</a></div></div></div></div>
+
+<section data-tab="density"><h2 data-reset="density">浮くか沈むかは、密度で決まる</h2><p>物体を指で持ち上げて、液体の中に落としてみよう。物体の大きさを変えても、結果は変わるかな？</p>
+<div class="lab"><svg id="pqd1" viewBox="0 0 620 450" role="img" aria-label="液体に物体を入れたときのようす"></svg>
+<div class="ctl"><div class="wide"><p><b>物体</b></p><div class="pq3" id="pqdo"></div></div><div class="wide"><p><b>液体</b></p><div class="pq2" id="pqdl"></div></div><div class="wide"><label for="pqdv">物体の体積 <output id="pqdvo"></output></label><input type="range" id="pqdv" min="10" max="40" step="10" value="20"></div><div class="pqc wide" id="pqdcell"></div><p class="say wide" id="pqdsay"></p></div></div></section>
+
+<section data-tab="solution" hidden><h2 data-reset="solution">とけた粒は、液全体に均一に広がる</h2><p>砂糖を水に入れて、時間を進めよう。水と砂糖の量を変えると、濃さはどう変わるかな？</p>
+<div class="lab"><svg id="pqs1" viewBox="0 0 620 450" role="img" aria-label="砂糖が水にとけていくようす"></svg>
+<div class="ctl"><div class="pq2 wide"><button id="pqsgo" class="main">砂糖を入れる</button><button id="pqsre">入れなおす</button></div><div class="wide"><label for="pqsw">水（溶媒） <output id="pqswo"></output></label><input type="range" id="pqsw" min="50" max="200" step="10" value="100"></div><div class="wide"><label for="pqsm">砂糖（溶質） <output id="pqsmo"></output></label><input type="range" id="pqsm" min="5" max="50" step="5" value="25"></div><div class="pqc wide" id="pqscell"></div><p class="say wide" id="pqssay"></p></div></div></section>
+
+<section data-tab="solubility" hidden><h2 data-reset="solubility">冷やすと、とけきれない分が結晶になって出てくる</h2><p>水100gに物質をとかしてから、温度を下げてみよう。グラフの点が曲線より上に出ると、結晶が出てきます。</p>
+<div class="lab"><svg id="pqk1" viewBox="0 0 620 450" role="img" aria-label="溶解度曲線とビーカー"></svg>
+<div class="ctl"><div class="wide"><p><b>物質</b></p><div class="pq3" id="pqkb"></div></div><div class="wide"><label for="pqkt">水の温度 <output id="pqkto"></output></label><input type="range" id="pqkt" min="0" max="80" step="1" value="60"></div><div class="wide"><label for="pqkm">入れた量（水100gあたり） <output id="pqkmo"></output></label><input type="range" id="pqkm" min="0" max="150" step="5" value="60"></div><div class="pqc wide" id="pqkcell"></div><p class="say wide" id="pqksay"></p></div></div></section>
+
+<section data-tab="statechg" hidden><h2 data-reset="statechg">状態が変わっても、粒の数は変わらない</h2><p>温度を変えて、固体・液体・気体の粒の動きと、体積のちがいを見よう。</p>
+<div class="lab"><svg id="pqp1" viewBox="0 0 620 450" role="img" aria-label="固体・液体・気体の粒のようす"></svg>
+<div class="ctl"><div class="wide"><p><b>物質</b></p><div class="pq2" id="pqpb"></div></div><div class="wide"><label for="pqpt">温度 <output id="pqpto"></output></label><input type="range" id="pqpt" min="-20" max="120" step="1" value="-10"></div><div class="pqc wide" id="pqpcell"></div><p class="say wide" id="pqpsay"></p></div></div></section>
+
+<section data-tab="heatcurve" hidden><h2 data-reset="heatcurve">とけている間、ふっとうしている間は、温度が変わらない</h2><p>氷を加熱して、温度の変わり方をグラフで見よう。量を2倍にすると、グラフはどう変わるかな？</p>
+<div class="lab"><svg id="pqh1" viewBox="0 0 620 450" role="img" aria-label="加熱した時間と温度のグラフ"></svg>
+<div class="ctl"><div class="pq2 wide"><button id="pqhgo" class="main">加熱する</button><button id="pqhre">はじめから</button></div><div class="wide"><p><b>物質</b></p><div class="pq2" id="pqhs"></div></div><div class="wide"><p><b>量</b></p><div class="pq2"><button id="pqhq1">ふつう</button><button id="pqhq2">2倍</button></div></div><div class="pqc wide" id="pqhcell"></div><p class="say wide" id="pqhsay"></p></div></div></section>
+
+<section data-tab="distill" hidden><h2 data-reset="distill">沸点のちがいで、混合物を分ける</h2><p>水とエタノールの混合物を加熱して、出てきた液体を3本の試験管に順に集めよう。</p>
+<div class="lab"><svg id="pqr1" viewBox="0 0 620 450" role="img" aria-label="蒸留の装置と温度のグラフ"></svg>
+<div class="ctl"><div class="pq2 wide"><button id="pqrgo" class="main">加熱する</button><button id="pqrre">はじめから</button></div><div class="wide"><p><b>集めた液体を調べる</b></p><div class="pq3"><button id="pqrt0">試験管A</button><button id="pqrt1">試験管B</button><button id="pqrt2">試験管C</button></div></div><div class="pqc wide" id="pqrcell"></div><p class="say wide" id="pqrsay"></p></div></div></section>
+
+<section data-tab="gasmake" hidden><h2 data-reset="gasmake">気体の性質で、集め方を選ぶ</h2><p>気体を選んで、集め方を決めよう。水へのとけやすさと、空気より重いか軽いかがポイントです。</p>
+<div class="lab"><svg id="pqg1" viewBox="0 0 620 450" role="img" aria-label="気体を発生させて集める装置"></svg>
+<div class="ctl"><div class="wide"><p><b>発生させる気体</b></p><div class="pq2" id="pqgb"></div></div><div class="wide"><p><b>集め方</b></p><div class="pq3"><button id="pqgm0">水上置換</button><button id="pqgm1">下方置換</button><button id="pqgm2">上方置換</button></div></div><div class="pqc wide" id="pqgcell"></div><p class="say wide" id="pqgsay"></p></div></div></section>
+</main>

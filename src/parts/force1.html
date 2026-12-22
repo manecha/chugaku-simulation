@@ -1,0 +1,35 @@
+<!-- 理科：力のはたらき -->
+<main data-view="force1" class="sci unit" hidden>
+<style>.wq2,.wq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.wq3{grid-template-columns:repeat(3,minmax(0,1fr))}.wq2 button,.wq3 button{padding:9px 6px}
+.wqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.wqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.wqc b{display:block;font-size:20px}
+.wqt{display:grid;gap:6px}.wqt>div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.wqt b{font-size:18px}.wqt span{font-weight:700}</style>
+<div class="head"><h1>力のはたらき</h1><div class="tabs"><div class="grp"><span>力</span><div><a href="#farrow">力の表し方</a><a href="#fweight">重さと質量</a><a href="#hooke">ばねののび</a><a href="#balance2">2力のつり合い</a></div></div><div class="grp"><span>いろいろな力</span><div><a href="#friction">摩擦力</a><a href="#magforce">磁石の力</a><a href="#elecforce">電気の力</a></div></div></div></div>
+
+<section data-tab="farrow"><h2 data-reset="farrow">力は、作用点・向き・大きさの3つで表す</h2><p>箱のすきな所をタップして、ひもを付けよう。持ち手（○）を動かすと、箱を持ち上げたり、ふり回したりできます。</p>
+<div class="lab"><svg id="wqa1" viewBox="0 0 620 450" role="img" aria-label="箱にはたらく力の矢印"></svg>
+<div class="ctl"><div class="wq2 wide"><button id="wqar">箱をもとの場所にもどす</button><button id="wqag">重力の矢印</button></div><div class="wqt wide" id="wqatab"></div><p class="say wide" id="wqasay"></p></div></div></section>
+
+<section data-tab="fweight" hidden><h2 data-reset="fweight">重さは場所で変わるが、質量は変わらない</h2><p>地球と月で、ばねばかりと上皿てんびんの結果をくらべよう。</p>
+<div class="lab"><svg id="wqb1" viewBox="0 0 620 450" role="img" aria-label="ばねばかりと上皿てんびん"></svg>
+<div class="ctl"><div class="wq2 wide"><button id="wqbv0">はかる</button><button id="wqbv1">ボールを投げる</button></div><div class="wide"><p><b>場所</b></p><div class="wq2"><button id="wqbp0">地球</button><button id="wqbp1">月</button></div></div><div class="wide" id="wqbmw"><label for="wqbm">物体の質量 <output id="wqbmo"></output></label><input type="range" id="wqbm" min="100" max="600" step="100" value="300"></div><div class="wqc wide" id="wqbcell"></div><p class="say wide" id="wqbsay"></p></div></div></section>
+
+<section data-tab="hooke" hidden><h2 data-reset="hooke">ばねののびは、加えた力に比例する</h2><p>おもりの数を変えて、ばねののびを調べよう。</p>
+<div class="lab"><svg id="wqc1" viewBox="0 0 620 450" role="img" aria-label="ばねとおもりと、力とのびのグラフ"></svg>
+<div class="ctl"><div class="wq2 wide"><button id="wqch0">おもりをつるす</button><button id="wqch1">手で引く</button></div><div class="wide" id="wqcnw"><label for="wqcn">おもりの数 <output id="wqcno"></output></label><input type="range" id="wqcn" min="0" max="5" step="1" value="0"></div><div class="wide"><p><b>ばね</b></p><div class="wq2"><button id="wqcs0">ばねA</button><button id="wqcs1">ばねB</button></div></div><div class="wide"><p><b>グラフのたての軸</b></p><div class="wq2"><button id="wqcg0">ばねののび</button><button id="wqcg1">ばね全体の長さ</button></div></div><div class="wqc wide" id="wqccell"></div><p class="say wide" id="wqcsay"></p></div></div></section>
+
+<section data-tab="balance2" hidden><h2 data-reset="balance2">2つの力がつり合う3つの条件</h2><p id="wqdp">ばねばかりの持ち手（○）を動かすと、厚紙が動いて、つり合う所で止まります。</p>
+<div class="lab"><svg id="wqd1" viewBox="0 0 620 450" role="img" aria-label="2つの力で引かれる厚紙"></svg>
+<div class="ctl"><div class="wq2 wide"><button id="wqdm0">厚紙を2本の糸で引く</button><button id="wqdm1">机の上の物体</button></div><button id="wqdk" class="wide">厚紙を指で押さえる</button><div class="wqt wide" id="wqdtab"></div><div class="wide" id="wqdmw"><label for="wqdw">物体の質量 <output id="wqdwo"></output></label><input type="range" id="wqdw" min="100" max="500" step="100" value="300"></div><p class="say wide" id="wqdsay"></p></div></div></section>
+
+<section data-tab="friction" hidden><h2 data-reset="friction">摩擦力は、動きをじゃまする向きにはたらく</h2><p>手（○）を箱の横に当てて、押してみよう。左からでも右からでも押せます。</p>
+<div class="lab"><svg id="wqe1" viewBox="0 0 620 450" role="img" aria-label="床の上の箱を押す手と、摩擦力"></svg>
+<div class="ctl"><div class="wide"><p><b>床</b></p><div class="wq3"><button id="wqef0">氷</button><button id="wqef1">木</button><button id="wqef2">じゅうたん</button></div></div><button id="wqer" class="wide">箱をもとの場所にもどす</button><div class="wqc wide" id="wqecell"></div><p class="say wide" id="wqesay"></p></div></div></section>
+
+<section data-tab="magforce" hidden><h2 data-reset="magforce">磁石の力は、はなれていてもはたらく</h2><p>手に持った磁石を、指で動かしてみよう。右の磁石は台車にのっています。</p>
+<div class="lab"><svg id="wqf1" viewBox="0 0 620 450" role="img" aria-label="2つの磁石と台車"></svg>
+<div class="ctl"><div class="wq2 wide"><button id="wqff0">手の磁石の向きを変える</button><button id="wqff1">台車の磁石の向きを変える</button></div><button id="wqfr" class="wide">台車をもとの場所にもどす</button><div class="wqc wide" id="wqfcell"></div><p class="say wide" id="wqfsay"></p></div></div></section>
+
+<section data-tab="elecforce" hidden><h2 data-reset="elecforce">こすると電気がたまり、はなれていても力がはたらく</h2><p>布をストローの上で何度も動かして、こすってみよう。そのあと、つるしたストローに近づけよう。</p>
+<div class="lab"><svg id="wqg1" viewBox="0 0 620 450" role="img" aria-label="ストローと布と、つるしたストロー"></svg>
+<div class="ctl"><button id="wqgr" class="wide">電気をなくす（はじめから）</button><div class="wqc wide" id="wqgcell"></div><p class="say wide" id="wqgsay"></p></div></div></section>
+</main>

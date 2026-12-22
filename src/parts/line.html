@@ -1,0 +1,39 @@
+<!-- 数学：一次関数 -->
+<main data-view="line" class="math unit lin" hidden>
+<style>
+.v{font-family:"Times New Roman",serif!important;font-style:italic;font-size:1.1em;font-weight:inherit}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.75em;line-height:1.15}.fr i{font-style:normal;padding:0 3px}.fr i+i{border-top:2px solid}
+.lin .jeqn{font-size:26px;line-height:1.5;min-height:59px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}.lin .jeqn.lb{display:block}
+.lin .j3 b{font-size:18px}.lst{background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 16px;display:grid;gap:8px;font-size:18px;min-height:56px;align-content:center}
+.ltb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}.ltb td,.ltb th{border:2px solid var(--line);padding:2px;height:40px;line-height:1.2}.ltb th{background:var(--c);width:24%}
+.rng{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#233b47;border:3px solid var(--r);border-radius:14px;padding:8px 16px;min-height:60px}.rng span{font-weight:900;color:var(--r)}.rng b{font-size:24px;color:var(--r)}.sg{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;background:#fff6dc;color:#233b47;border-left:8px solid var(--r);border-radius:12px;padding:8px 14px;font-size:16px;opacity:.62}.sg.on{opacity:1;outline:3px solid var(--r)}.sg b{font-size:20px;color:var(--r)}.sgs{display:grid;gap:8px}.sgs:not(:has(.on)) .sg{opacity:1}.rng small{font-size:15px;color:#233b47;white-space:nowrap}.rng em{font-style:normal;font-size:14px;background:var(--r);color:#fff;border-radius:10px;padding:3px 9px;margin-left:8px;vertical-align:3px}.rngs{display:grid;gap:8px}.lin label{min-height:30px}
+@media(min-width:960px){.lin .ctl{gap:10px}}
+</style>
+<div class="head"><h1>一次関数</h1><div class="tabs"><div class="grp"><span>グラフの見方</span><div><a href="#tank">一次関数とは</a><a href="#linear">傾きと切片</a><a href="#rate">変化の割合</a><a href="#domain">変域</a></div></div><div class="grp"><span>直線の式</span><div><a href="#twopt">2点から式へ</a><a href="#cross">交点と連立方程式</a></div></div></div></div>
+
+<section data-tab="tank"><h2 data-reset="tank">「ふえる量」と「最初の量」で決まる</h2><p>水を入れて、深さの変わり方を見よう。</p>
+<div class="duo"><svg id="la1" viewBox="0 0 520 430" role="img" aria-label="水そうに水を入れるようす"></svg><svg id="la2" viewBox="0 0 520 430" role="img" aria-label="時間と水の深さのグラフ"></svg></div>
+<div class="pan"><button id="lago" class="main wide">水を入れる</button><p class="jeqn wide" id="laeq"></p><div><label for="laa">1分にふえる深さ <output id="laao"></output></label><input type="range" id="laa" min="1" max="4" step="1" value="3"></div><div><label for="lac">最初の深さ <output id="laco"></output></label><input type="range" id="lac" min="0" max="8" step="1" value="6"></div><p class="say wide" id="lasay"></p><table id="lat" class="ltb wide"></table><div class="wide"><label for="lam">時間を動かす <output id="lamo"></output></label><input type="range" id="lam" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+<section data-tab="linear" hidden><h2 data-reset="linear">傾きと切片で、直線が決まる</h2><p>オレンジと紫の○を、指で上下に動かしてみよう。</p>
+<div class="lab"><svg id="lb1" viewBox="0 0 620 450" role="img" aria-label="一次関数のグラフと、傾きと切片"></svg>
+<div class="ctl"><p class="jeqn wide" id="lbeq"></p><div><label for="lba">傾き <i class="v">a</i> <output id="lbao"></output></label><input type="range" id="lba" min="-3" max="3" step="0.5" value="1"></div><div><label for="lbc">切片 <i class="v">b</i> <output id="lbco"></output></label><input type="range" id="lbc" min="-5" max="5" step="1" value="1"></div><p class="say wide" id="lbsay"></p><button id="lbk" class="wide">今の直線を残してくらべる</button></div></div></section>
+
+<section data-tab="rate" hidden><h2 data-reset="rate">変化の割合は、いつも同じ</h2><p>赤い2つの○を、指で左右に動かしてみよう。</p>
+<div class="lab"><svg id="lc1" viewBox="0 0 620 450" role="img" aria-label="直線の上の2点と、増加量"></svg>
+<div class="ctl"><p class="jeqn wide" id="lceq"></p><div class="j3 wide" id="lccell" style="grid-template-columns:1fr 1fr 1.7fr"></div><p class="say wide" id="lcsay"></p><div class="wide"><label for="lca">傾き <i class="v">a</i> <output id="lcao"></output></label><input type="range" id="lca" min="-3" max="3" step="0.5" value="2"></div></div></div></section>
+
+<section data-tab="domain" hidden><h2 data-reset="domain">xの変域が決まると、yの変域も決まる</h2><p>オレンジの○で<i class="v">x</i>の変域、紫の○で<i class="v">y</i>の変域を、軸にそって動かせます。</p>
+<div class="lab"><svg id="ld1" viewBox="0 0 620 450" role="img" aria-label="x軸の上にxの変域、y軸の上にyの変域を表したグラフ"></svg>
+<div class="ctl"><p class="jeqn wide" id="ldeq"></p><div class="rng wide" style="--r:#c85a00"><span><i class="v">x</i>の変域</span><b id="ldx"></b></div><div class="rng wide" style="--r:#7433c9"><span><i class="v">y</i>の変域</span><b id="ldy"></b></div><p class="say wide" id="ldsay"></p><div class="j2 wide"><div><label for="lda">傾き <output id="ldao"></output></label><input type="range" id="lda" min="-3" max="3" step="0.5" value="1"></div><div><label for="ldc">切片 <output id="ldco"></output></label><input type="range" id="ldc" min="-5" max="5" step="1" value="1"></div></div></div></div></section>
+
+<section data-tab="twopt" hidden><h2 data-reset="twopt">2点が分かれば、式が求められる</h2><p>赤い2つの○は、指で好きな所へ動かせます。</p>
+<div class="lab"><svg id="le1" viewBox="0 0 620 450" role="img" aria-label="2点を通る直線"></svg>
+<div class="ctl"><button id="len" class="main wide">① 傾きを求める</button><div class="lst wide" id="lest"></div><button id="lerd" class="wide">別の2点にする</button><p class="say wide"><b>傾き → 切片</b>の順に求めます。切片は、通る点の座標を式に代入すれば分かります。</p></div></div></section>
+
+<section data-tab="cross" hidden><h2 data-reset="cross">2直線の交点は、連立方程式の解</h2><p>直線についた○を指で動かすと、直線が<b>上下に動いたり、かたむいたり</b>します。</p>
+<div class="lab"><svg id="lf1" viewBox="0 0 620 450" role="img" aria-label="2本の直線と交点"></svg>
+<div class="ctl"><p class="jeqn lb wide" id="lfeq"></p><p class="jeqn wide" id="lfr"></p><p class="say wide" id="lfsay"></p><button id="lfk" class="wide">計算でも確かめる</button><p class="lst wide" id="lfw" hidden style="display:block"></p></div></div></section>
+
+</main>
+

@@ -1,0 +1,30 @@
+<!-- 数学：一次関数の利用 -->
+<main data-view="uses" class="math unit lin" hidden>
+<div class="head"><h1>一次関数の利用</h1><div class="tabs"><div class="grp"><span>速さ</span><div><a href="#trip">往復と休けい</a><a href="#chase">追いつく問題</a></div></div><div class="grp"><span>図形</span><div><a href="#mover">動く点と面積</a><a href="#tri">直線と三角形</a></div></div><div class="grp"><span>くらし</span><div><a href="#fee">料金くらべ</a><a href="#steptank">段のある水そう</a></div></div></div></div>
+
+<section data-tab="trip"><h2 data-reset="trip">グラフの形で、進み方が分かる</h2><p>右のグラフの○を、指で動かしてみよう。歩き方が変わります。</p>
+<div class="duo"><svg id="ua1" viewBox="0 0 520 430" role="img" aria-label="家と公園を往復する人"></svg><svg id="ua2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
+<div class="pan"><button id="uago" class="main wide">出発する</button><p class="say wide" id="uasay"></p><div class="sgs wide" id="uaeq"></div><div class="wide"><label for="uam">時間を動かす <output id="uamo"></output></label><input type="range" id="uam" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+<section data-tab="chase" hidden><h2 data-reset="chase">グラフの交点が、追いつく所</h2><p>弟は分速60mで駅へ歩きます。兄は、あとから走って追いかけます。</p>
+<div class="duo"><svg id="lg1" viewBox="0 0 520 430" role="img" aria-label="家から駅へ進む弟と兄"></svg><svg id="lg2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
+<div class="pan"><button id="lggo" class="main wide">出発する</button><p class="say wide" id="lgsay"></p><p class="jeqn wide lb" id="lgeq"></p><div><label for="lgt">兄の出発 <output id="lgto"></output></label><input type="range" id="lgt" min="3" max="9" step="3" value="6"></div><div><label for="lgv">兄の速さ <output id="lgvo"></output></label><input type="range" id="lgv" min="120" max="240" step="60" value="180"></div><div class="wide"><label for="lgm">時間を動かす <output id="lgmo"></output></label><input type="range" id="lgm" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+<section data-tab="mover" hidden><h2 data-reset="mover">点が角を曲がると、式が変わる</h2><p>点Pを指で動かして、三角形ABPの面積の変わり方を見よう。</p>
+<div class="duo"><svg id="ub1" viewBox="0 0 520 430" role="img" aria-label="長方形の辺の上を動く点Pと三角形ABP"></svg><svg id="ub2" viewBox="0 0 520 430" role="img" aria-label="時間と面積のグラフ"></svg></div>
+<div class="pan"><button id="ubgo" class="main wide">点Pを動かす</button><p class="say wide" id="ubsay"></p><div class="sgs wide" id="ubeq"></div><div class="wide"><label for="ubt">時間を動かす <output id="ubto"></output></label><input type="range" id="ubt" min="0" max="100" step="0.5" value="0"></div><div><label for="ubh">辺AB <output id="ubho"></output></label><input type="range" id="ubh" min="2" max="6" step="2" value="4"></div><div><label for="ubw">辺BC <output id="ubwo"></output></label><input type="range" id="ubw" min="4" max="8" step="2" value="6"></div><div class="j2 wide"><button id="ubv1">秒速1cm</button><button id="ubv2">秒速2cm</button></div></div></section>
+
+<section data-tab="tri" hidden><h2 data-reset="tri">座標が分かれば、面積が求められる</h2><p>3つの○（A・B・P）を、指で動かしてみよう。</p>
+<div class="lab"><svg id="uc1" viewBox="0 0 620 450" role="img" aria-label="2本の直線とx軸で囲まれた三角形"></svg>
+<div class="ctl"><p class="jeqn lb wide" id="uceq"></p><div class="j3 wide" id="uccell" style="grid-template-columns:1.7fr 1fr 1fr"></div><p class="say wide" id="ucsay"></p><button id="uck" class="wide">面積を2等分する直線を見る</button></div></div></section>
+
+<section data-tab="fee" hidden><h2 data-reset="fee">どちらのプランが安いかは、交点で入れかわる</h2><p>グラフの下の黒い○で、使う時間を動かそう。</p>
+<div class="lab"><svg id="ud1" viewBox="0 0 620 450" role="img" aria-label="料金プランのグラフ"></svg>
+<div class="ctl"><p class="jeqn wide" id="udx"></p><div class="rngs wide" id="udl"></div><p class="say wide" id="udsay"></p><div><label for="udb">プランBの基本料金 <output id="udbo"></output></label><input type="range" id="udb" min="1500" max="3000" step="500" value="2000"></div><button id="udc" class="wide">使い放題プランともくらべる</button></div></div></section>
+
+<section data-tab="steptank" hidden><h2 data-reset="steptank">底面積が変わると、グラフが折れ曲がる</h2><p>水を入れて、水面の上がる速さをくらべよう。</p>
+<div class="duo"><svg id="ue1" viewBox="0 0 520 430" role="img" aria-label="段のある水そう"></svg><svg id="ue2" viewBox="0 0 520 430" role="img" aria-label="時間と水の深さのグラフ"></svg></div>
+<div class="pan"><button id="uego" class="main wide">水を入れる</button><p class="say wide" id="uesay"></p><div class="sgs wide" id="ueeq"></div><div class="wide"><label for="uet">時間を動かす <output id="ueto"></output></label><input type="range" id="uet" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+</main>
+

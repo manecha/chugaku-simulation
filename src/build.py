@@ -1,0 +1,125 @@
+# サイトを組み立てる。src/ の中身から、リポジトリの一番上（公開されるフォルダー）に
+# index.html・js・css・sw.js・manifest.json・icon.png・README.md を作る。
+# 使い方：python3 src/build.py          （リポジトリのどこから実行してもよい）
+#         python3 src/build.py --check  （作らずに、単元のファイルの決まりだけ調べる）
+import re, json, glob, os, sys, shutil, hashlib, html as H
+S = os.path.dirname(os.path.abspath(__file__))          # src/
+ROOT = os.path.dirname(S)                                # 公開されるフォルダー
+rd = lambda p: open(p, encoding='utf-8').read()
+T = lambda x: re.sub(r'<[^>]+>', '', x).strip()
+err = []
+
+# ---- 1. 単元チャットで作った単元（src/units/<id>/）を集める ----
+NEW = []
+for d in sorted(glob.glob(os.path.join(S, 'units', '*', 'unit.json'))):
+    u = json.load(open(d, encoding='utf-8')); base = os.path.dirname(d); uid = os.path.basename(base)
+    for k in ('id', 'subject', 'name', 'grade', 'field', 'start', 'status', 'prefix', 'page', 'script'):
+        if k not in u: err.append(f'{uid}/unit.json に "{k}" がありません')
+    if u.get('id') != uid: err.append(f'{uid}/unit.json の id はフォルダー名と同じにしてください')
+    u['_html'] = rd(os.path.join(base, u.get('page', ''))) if os.path.exists(os.path.join(base, u.get('page', '-'))) else ''
+    u['_js'] = os.path.join(base, u.get('script', ''))
+    if not os.path.exists(u['_js']): err.append(f'{uid}: {u.get("script")} がありません')
+    if f'data-view="{uid}"' not in u['_html']: err.append(f'{uid}: {u.get("page")} に <main data-view="{uid}"> がありません')
+    NEW.append(u)
+
+# ---- 2. index.html を組み立てる ----
+s = rd(os.path.join(S, 'index.src'))
+PARTS = {'MOTOR': 'motor', 'STRATA': 'strata', 'FORCE1': 'force1', 'LIGHT': 'light', 'LINE': 'line', 'SU': 'squse',
+         'SQ': 'square', 'USES': 'uses', 'MOTION': 'motion', 'CIRCUIT': 'circuit', 'CHEM': 'chem'}
+for k, f in PARTS.items(): s = s.replace(f'@@{k}@@', rd(os.path.join(S, 'parts', f + '.html')))
+s = s.replace('@@UNITS@@', ''.join(u['_html'].strip() + '\n' for u in NEW))
+s = s.replace('@@UNITJS@@', ''.join(f'<script src="{os.path.basename(u["_js"])}"></script>' for u in NEW))
+
+# 最初の画面の一覧。ページの一覧は各単元のタブから自動で作り、ページの中に JSON として入れておく
+U = json.load(open(os.path.join(S, 'units.json'), encoding='utf-8'))['units'] + [{k: v for k, v in u.items() if not k.startswith('_') and k not in ('prefix', 'page', 'script')} for u in NEW]
+for u in U:
+    u['pages'] = []
+    if u['status'] != '公開': continue
+    v = re.search(r'<main data-view="' + u['id'] + r'"[^>]*>(.*?)</main>', s, re.S)
+    if not v: err.append(f'{u["id"]}: 単元のページが見つかりません'); continue
+    tabs = v[1][v[1].index('class="tabs"'):]; tabs = tabs[:tabs.index('<section')]
+    for g, body in re.findall(r'<div class="grp"><span>(.*?)</span><div>(.*?)</div></div>', tabs, re.S):
+        for t, n in re.findall(r'<a href="#([^"]+)">(.*?)</a>', body): u['pages'].append({'tab': t, 'name': T(n), 'group': T(g), 'grade': u['grade'], 'field': u['field'], 'exam': None})
+    if not u['pages']:
+        for t, n in re.findall(r'<a href="#([^"]+)">(.*?)</a>', tabs): u['pages'].append({'tab': t, 'name': T(n), 'group': '', 'grade': u['grade'], 'field': u['field'], 'exam': None})
+    if not u['pages'] or u['pages'][0]['tab'] != u['start']: err.append(f'{u["id"]}: start は最初のタブ（{u["pages"][:1]}）と同じにしてください')
+def li(u):
+    if u['status'] == '公開': return f'<li><a href="#{u["start"]}">{H.escape(u["name"])}<small>{u["grade"]}</small></a></li>'
+    return f'<li><span>{H.escape(u["name"])}<small>{u["grade"]}・準備中</small></span></li>'
+FO = {'数学': ['数と式', '関数', '図形', 'データの活用'], '理科': ['物理', '化学', '生物', '地学']}
+for sub in ('数学', '理科'):
+    L = [u for u in U if u['subject'] == sub]; ho = ''
+    for f in FO[sub]:
+        G = sorted([u for u in L if u['field'] == f], key=lambda u: (u['status'] != '公開', u['grade']))
+        if G: ho += f'<li class="fld">{f}</li>' + ''.join(map(li, G))
+    s = s.replace('@@HOME:' + sub + '@@', '<ul>' + ho + '</ul>')
+s = s.replace('</main>', '<script type="application/json" id="units">' + json.dumps(U, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></main>', 1)
+
+# 重なりの点検：タブ名・要素の id・単元の頭文字
+ids = re.findall(r'\sid="([^"]+)"', s); dup = sorted({i for i in ids if ids.count(i) > 1})
+if dup: err.append('同じ id が2つ以上あります：' + ', '.join(dup[:20]))
+tabs = re.findall(r'data-tab="([^"]+)"', s); dt = sorted({i for i in tabs if tabs.count(i) > 1})
+if dt: err.append('同じタブ名が2つ以上あります：' + ', '.join(dt))
+for u in NEW:
+    p = u.get('prefix', '')
+    if not re.fullmatch(r'[a-z]{2}', p or ''): err.append(f'{u["id"]}: prefix は英小文字2文字にしてください'); continue
+    others = [i for i in re.findall(r'\sid="([^"]+)"', s.replace(u['_html'], '')) if i.startswith(p)]
+    if others: err.append(f'{u["id"]}: prefix "{p}" はほかでも使われています（{others[0]} など）')
+    bad = [i for i in re.findall(r'\sid="([^"]+)"', u['_html']) if not i.startswith(p)]
+    if bad: err.append(f'{u["id"]}: id は "{p}" で始めてください（{", ".join(bad[:5])}）')
+if err:
+    print('\n'.join('× ' + e for e in err)); sys.exit(1)
+if '--check' in sys.argv: print('OK'); sys.exit(0)
+
+# ---- 3. 公開するファイルを書き出す ----
+for f in glob.glob(os.path.join(S, 'js', '*.js')) + [u['_js'] for u in NEW] + [os.path.join(S, 'style.css'), os.path.join(S, 'icon.png')]:
+    shutil.copy(f, os.path.join(ROOT, os.path.basename(f)))
+s = re.sub(r'<meta name="claude:search"[^>]*>\n', '<meta name="description" content="中学の数学と理科を、図を動かして学ぶシミュレーター集">\n', s)
+s = s.replace('<link rel="stylesheet" href="style.css">', '''<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">''', 1)
+s = s.replace('<script>boot()</script>', '<script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>')
+# ファイルの中身が変わると番号も変わるので、古い保存分と混ざらない
+s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256(open(os.path.join(ROOT, m[2]), "rb").read()).hexdigest()[:8]}"', s)
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
+vs = re.findall(r'(?:src|href)="([\w-]+\.(?:js|css)\?v=\w+)"', s)
+open(os.path.join(ROOT, 'manifest.json'), 'w').write('{"name":"中学シミュレーション教室","short_name":"中学シミュ","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}')
+open(os.path.join(ROOT, 'sw.js'), 'w').write('''// ネットがあるときは最新を読み、ないときは前回保存した分を使う
+const N="chusim";
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(["./",%s])))});
+self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request,new URL(e.request.url).origin===location.origin?{cache:"no-cache"}:{}).then(r=>{const k=r.clone();e.waitUntil(caches.open(N).then(c=>c.delete(e.request,{ignoreSearch:e.request.url.startsWith(registration.scope)}).then(()=>c.put(e.request,k))).catch(()=>{}));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match(e.request,{ignoreSearch:true})).then(r=>r||Response.error())))});
+''' % ','.join(f'"{f}"' for f in vs + ['index.html', 'manifest.json', 'icon.png']))
+
+# ---- 4. README.md（単元の表は最初の画面から作る。後ろに作り方の説明 src/GUIDE.md をつなげる） ----
+home = s[s.index('data-view="home"'):]; home = home[:home.index('</main>')]
+o = '''# 中学シミュレーション教室
+
+公立中学校の数学と理科を、図を動かしながら学べる教材サイトです。
+
+**サイトを開く → https://chugaku-sim.com/**
+
+- 矢印や点を指で動かしたり、バーで数値を変えたりして、変化をその場で確かめられます
+- iPadでの利用を中心に、スマートフォンとパソコンにも対応しています
+- 一度開いたページは、オフラインでも使えます（ホーム画面への追加もできます）
+
+## 単元
+
+'''
+wip = []
+for ul in re.findall(r'<ul>.*?</ul>', home, re.S):
+    L = re.findall(r'<li><a href="#([^"]+)">(.*?)<small>(.*?)</small></a></li>', ul, re.S)
+    wip += [T(a) + '（' + T(b).replace('・準備中', '') + '）' for a, b in re.findall(r'<li><span>(.*?)<small>(.*?)</small></span></li>', ul, re.S)]
+    if not L: continue
+    m0 = re.search(r'<main data-view="[^"]+" class="(math|sci)[^"]*"[^>]*>(?:(?!</main>).)*?data-tab="' + L[0][0] + '"', s, re.S)
+    o += '### ' + ('数学' if m0[1] == 'math' else '理科') + '\n\n| 単元 | 学年 | 内容 |\n|---|---|---|\n'
+    for h, n, g in L:
+        i = s.index(f'data-tab="{h}"'); a = s.rindex('<main', 0, i); tab = s[a:i]
+        tl = [T(x) for x in re.findall(r'<a href="#[^"]+">(.*?)</a>', tab[tab.index('class="tabs"'):], re.S)]
+        o += f'| [{T(n)}](https://chugaku-sim.com/#{h}) | {T(g)} | {"、".join(tl)} |\n'
+    o += '\n'
+if wip: o += '準備中：' + '、'.join(wip) + '\n\n'
+o += '## 更新の記録\n\n' + ''.join(f'- {l}' for l in open(os.path.join(S, 'history.txt'), encoding='utf-8')) + '\n'
+o += rd(os.path.join(S, 'GUIDE.md'))
+open(os.path.join(ROOT, 'README.md'), 'w', encoding='utf-8').write(o)
+print('作成しました：index.html ほか', len(vs), 'ファイル、単元', len(U), '（うち src/units から', len(NEW), '）')

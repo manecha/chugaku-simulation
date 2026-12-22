@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学シミュレーション教室</title>
+<meta name="claude:search" content="中学生が数学と理科を、図を動かして学ぶ教材サイト。数学は準備中で、理科の単元が使える。理科の「電流と回路」は、豆電球や電池を増やしたときの明るさ、電圧の意味、かんたんなオームの法則から始めて、直列回路と並列回路、電流計と電圧計、オームの法則、合成抵抗、電力と発熱を調べる。「電流と磁界」は、磁石・導線・コイルの磁力線を方位磁石で調べ、電気ブランコ・モーター・電磁誘導・発電機・直流と交流を確かめる。「地球と宇宙」は、地球上の時刻と方位、星座と公転、日周運動と年周運動の角度、星や太陽の1日の動き、季節、黒点、月の満ち欠け、日食と月食、金星、惑星を、宇宙と地上の2つの視点で見る。「一次関数」は、傾きと切片、変化の割合、変域、直線の式、交点と連立方程式を調べる。「関数 y = ax² の利用」は、重なる図形の面積、動く2点と面積、放物線と正方形、バスと自転車を調べる。「関数 y = ax²」は、2乗に比例、放物線の形、変化の割合、変域、放物線と直線を調べる。「一次関数の利用」は、往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そうを調べる。「力と運動」は、力の合成と分解、斜面の上の力、記録タイマー、等速直線運動を調べる。「化学変化とイオン」は、原子とイオン、電離、電解質と電流、電気分解、酸・アルカリとpH、中和、金属のイオンへのなりやすさ、ダニエル電池を粒の動きで見る。「地震」は、P波とS波の伝わり方、地震計の記録、緊急地震速報を調べる。水色と黄緑のパステルカラーで、タブレット向け。高校受験の学習用シミュレーター集。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav><a href="#home" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="#home" id="back" hidden>単元をえらぶ</a></nav>
+
+<!-- トップページ -->
+<main data-view="home">
+<style>
+.home{display:grid}@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 62px)}}
+.home>div{background:var(--c);padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+/* 縦向きタブレット：数学と理科を上下に並べる */
+@media(min-width:640px) and (max-width:959px){.home{min-height:calc(100vh - 62px)}.home>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px 32px}.home ul{grid-column:2;grid-row:1/3;align-self:center}}
+.home h1{font-size:clamp(34px,6vw,56px)}.home svg{max-width:420px;margin:auto}
+.home ul{list-style:none;padding:0;display:grid;gap:10px}
+.home li>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-radius:16px;line-height:1.35}
+.home a{background:var(--bg);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;border:2px solid var(--ink)}
+.home li.fld{font-weight:900;font-size:15px;color:var(--ink);opacity:.8;padding:6px 4px 0;margin-bottom:-4px}
+.home li span{color:var(--ink);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}.home small{font-size:15px;font-weight:700;flex:none}
+</style>
+<div class="home">
+<div class="math"><h1>数学</h1>
+<svg viewBox="0 0 400 230" aria-hidden="true"><path d="M30 190H380M100 220V15" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M50 205L330 30" stroke="var(--s2)" stroke-width="9" stroke-linecap="round"/><path d="M162 135H258V75" fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="135" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><circle cx="258" cy="75" r="13" fill="var(--f)" stroke="var(--ink)" stroke-width="5"/></svg>
+@@HOME:数学@@</div>
+<div class="sci"><h1>理科</h1>
+<svg viewBox="0 0 400 230" aria-hidden="true"><g stroke="var(--field)" stroke-width="4" fill="none" stroke-dasharray="2 11" stroke-linecap="round"><path d="M95 80H305M95 115H305M95 150H305"/></g><rect x="20" y="45" width="72" height="140" rx="10" fill="var(--n)"/><rect x="308" y="45" width="72" height="140" rx="10" fill="var(--s)"/><text x="56" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">N</text><text x="344" y="130" text-anchor="middle" style="fill:#fff;font-size:42px;font-weight:900">S</text><path d="M135 145L265 85" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/><g fill="var(--bg)" stroke="var(--a)" stroke-width="6"><circle cx="135" cy="145" r="19"/><circle cx="265" cy="85" r="19"/></g><circle cx="135" cy="145" r="6" fill="var(--a)"/><path d="M256 76l18 18m0-18l-18 18" stroke="var(--a)" stroke-width="5"/><g fill="var(--f)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"><path d="M129 120V88H117L135 62L153 88H141V120Z"/><path d="M259 110V142H247L265 168L283 142H271V110Z"/></g></svg>
+@@HOME:理科@@</div>
+</div></main>
+
+@@LIGHT@@@@FORCE1@@@@STRATA@@@@LINE@@@@USES@@@@SQ@@@@SU@@<!-- 理科：電流と磁界 -->
+<main data-view="em" class="sci unit" hidden>
+<style>
+.tabs{display:flex;gap:22px;overflow-x:auto;margin-top:12px;padding:3px 3px 6px}
+.grp{flex:none}.grp>span{display:block;font-weight:900;font-size:15px;line-height:1.3;margin:0 0 4px 6px}.grp>div{display:flex;gap:6px}
+.tabs a{flex:none;min-height:46px;display:flex;align-items:center;padding:6px 14px;border-radius:24px;border:2px solid var(--ink);color:var(--ink);background:var(--bg);font-weight:700;text-decoration:none;line-height:1.3}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);font-weight:900}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.tri div{background:var(--soft);border-radius:14px;padding:8px 4px;font-size:15px;line-height:1.4}.tri b{display:block;font-size:24px}
+.cmp{cursor:grab;touch-action:none}.pole{fill:#fff!important;font-size:38px!important;font-weight:900!important}
+.seg{margin-top:12px}.seg button{flex:0 1 auto}
+.grab{cursor:grab;touch-action:none}#ilm,#il{transition:opacity .3s}
+#if,#ib,#ia,#ig,#gsg,#cf,#ca,#cp,#wo,#gt,#pw,#pt{pointer-events:none}
+.unit .head{padding-block:12px}.unit .head h1{font-size:26px}.tabs{margin-top:4px}
+@media(min-width:700px) and (max-width:959px){.tabs{gap:10px}.grp>div{gap:4px}.tabs a{padding:6px 8px;font-size:15px}}
+@media(min-width:960px){.unit section{padding-top:16px}}
+#gl,#wl,#cl{transition:opacity .3s}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{padding-inline:8px}
+</style>
+<div class="head"><h1>電流と磁界</h1>
+<div class="tabs"><div class="grp"><span>磁界</span><div><a href="#magnet">磁石</a><a href="#wire">導線</a><a href="#coil">コイル</a></div></div><div class="grp"><span>力</span><div><a href="#rule">力の向き</a><a href="#swing">電気ブランコ</a><a href="#motor">モーター</a></div></div><div class="grp"><span>電磁誘導</span><div><a href="#induction">電磁誘導</a><a href="#generator">発電機</a><a href="#acdc">直流と交流</a></div></div></div></div>
+
+<section data-tab="magnet"><h2 data-reset="magnet">磁石のまわりの磁力線</h2><p>方位磁石を指で動かしてみよう。赤いほうがN極です。</p>
+<div class="lab"><svg id="gs" viewBox="0 0 640 430" role="img" aria-label="棒磁石と磁力線と方位磁石"></svg>
+<div class="ctl"><button id="gflip" class="main wide">N極とS極を入れかえる</button><div class="two wide" id="gb"></div>
+<p class="say">磁力線は<b>N極から出てS極に入ります</b>。方位磁石のN極が指す向きが、その場所の<b>磁界の向き</b>です。磁力線の間がせまいところほど、磁界は強くなります。</p></div></div></section>
+
+<section data-tab="wire" hidden><h2 data-reset="wire">導線のまわりの磁力線</h2><p>導線のまわりに、円の形の磁界ができます。方位磁石は指で動かせます。</p>
+<div class="row seg" role="group" aria-label="実験をえらぶ"><button id="wm1">立てた導線</button><button id="wm2">方位磁石と平行な導線</button></div>
+<div class="lab" id="wlab1"><svg id="ws" viewBox="0 0 640 430" role="img" aria-label="まっすぐな導線と磁力線と方位磁石"></svg>
+<div class="ctl"><div><label for="wi">電流 <output id="wio"></output></label><input type="range" id="wi" min="-3" max="3" step="0.5" value="2"><div class="ends"><span>下向き</span><span>0</span><span>上向き</span></div></div>
+<div class="two"><button id="wflip" class="main">電流を逆にする</button><button id="wv">真上から見る</button></div><div class="two wide" id="wt"></div>
+<p class="say" id="wsay"></p><p class="wide">覚え方：<b>右ねじ</b>の進む向きに電流を流すと、ねじを回す向きに磁界ができます。</p></div></div>
+<div class="lab" id="wlab2" hidden><svg id="ps" viewBox="0 0 640 430" role="img" aria-label="南北に置いた導線と、その上と下に置いた方位磁石"></svg>
+<div class="ctl"><div><label for="pin">電流 <output id="pio"></output></label><input type="range" id="pin" min="-3" max="3" step="0.5" value="0"><div class="ends"><span>北→南</span><span>0</span><span>南→北</span></div></div>
+<button id="pflip" class="main">電流を逆にする</button><p class="say" id="psay" aria-live="polite"></p>
+<p class="wide">方位磁石を導線から<b>左右にはなす</b>と、ふれは小さくなります。</p></div></div></section>
+
+<section data-tab="coil" hidden><h2 data-reset="coil">コイルのまわりの磁力線</h2><p>電流を流すと、コイルは棒磁石と同じような磁界をつくります。コイルの中にも方位磁石を入れてみよう。</p>
+<div class="lab"><svg id="cs" viewBox="0 0 640 430" role="img" aria-label="コイルと磁力線と方位磁石"></svg>
+<div class="ctl"><div><label for="ci">電流 <output id="cio"></output></label><input type="range" id="ci" min="-3" max="3" step="0.5" value="1.5"><div class="ends"><span>逆向き</span><span>0</span><span>正の向き</span></div></div>
+<div><label for="cn">巻数 <output id="cno"></output></label><input type="range" id="cn" min="3" max="14" step="1" value="8"></div>
+<button id="cflip" class="main wide">電流を逆にする</button><div class="two wide" id="ct"></div><p class="say" id="csay"></p>
+<p class="wide">磁界を強くするには、<b>電流を大きくする</b>か、<b>巻数を増やします</b>。</p></div></div></section>
+
+<section data-tab="swing" hidden><h2 data-reset="swing">磁界の中で電流が受ける力</h2><p>U字形磁石の間につるした金属の棒に、電流を流す実験です。スイッチを入れたり切ったりしてみよう。</p>
+<div class="lab"><svg id="ss" viewBox="0 0 560 450" role="img" aria-label="U字形磁石の間でゆれる金属の棒"></svg>
+<div class="ctl"><button id="son" class="main wide"></button><div class="two wide"><button id="sdir">電流を逆にする</button><button id="spole">N極とS極を入れかえる</button></div>
+<div><label for="si">電流の大きさ <output id="sio"></output></label><input type="range" id="si" min="0.5" max="3" step="0.5" value="2"></div>
+<div><label for="sb">磁石の強さ <output id="sbo"></output></label><input type="range" id="sb" min="1" max="3" step="0.5" value="2"></div>
+<p class="say" id="ssay" aria-live="polite"></p><p class="wide">電流を<b>大きく</b>したり、磁石を<b>強く</b>したりすると、受ける力は大きくなります。</p></div></div></section>
+
+<section data-tab="rule" hidden><h2 data-reset="rule">力の向きは、電流と磁界の向きで決まる</h2><p>電流・磁界・力は、たがいに直角です。<b>左手</b>の中指・人差し指・親指を直角に開いて、図に合わせてみよう。</p>
+<div class="lab"><svg id="rs" viewBox="0 0 560 430" role="img" aria-label="電流と磁界と力の向き"></svg>
+<div class="ctl"><button id="rdir" class="main">電流を逆にする</button><button id="rpole" class="main">N極とS極を入れかえる</button>
+<div class="wide"><label for="ri">電流の大きさ <output id="rio"></output></label><input type="range" id="ri" min="0" max="3" step="0.5" value="2"></div>
+<div class="tri wide" id="rlh"></div><p class="say" id="rsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="induction" hidden><h2 data-reset="induction">磁石を動かすと、コイルに電流が流れる</h2><p>磁石を指で左右に動かして、コイルに出し入れしてみよう。流れる電流を<b>誘導電流</b>といいます。</p>
+<div class="lab"><svg id="is" viewBox="0 0 640 430" role="img" aria-label="棒磁石とコイルと検流計"></svg>
+<div class="ctl"><div class="two wide"><button id="islow" class="main">ゆっくり出し入れ</button><button id="ifast" class="main">速く出し入れ</button><button id="iflip">N極とS極を入れかえる</button><button id="iline"></button></div>
+<div><label for="in">巻数 <output id="ino"></output></label><input type="range" id="in" min="4" max="14" step="1" value="8"></div>
+<div><label for="ist">磁石の強さ <output id="isto"></output></label><input type="range" id="ist" min="1" max="3" step="0.5" value="2"></div>
+<p class="say" id="isay" style="min-height:88px"></p><p class="wide">磁石を<b>速く</b>動かす、<b>強い磁石</b>にする、<b>巻数を増やす</b>と、誘導電流は大きくなります。黄色い印は、いちばん大きくふれたところです。</p></div></div></section>
+
+<section data-tab="generator" hidden><h2 data-reset="generator">コイルを回すと、電流が生まれる</h2><p>丸いハンドルを指でぐるぐる回してみよう。発電機は、電磁誘導を使って電流を取り出します。</p>
+<div class="lab"><svg id="gens" viewBox="0 44 560 420" role="img" aria-label="発電機と豆電球と電流のグラフ"></svg>
+<div class="ctl"><div><label for="gv">自動で回す速さ <output id="gvo"></output></label><input type="range" id="gv" min="0" max="3" step="0.5" value="1.5"></div>
+<button id="grev">逆回しにする</button>
+<div><label for="gm">磁石の強さ <output id="gmo"></output></label><input type="range" id="gm" min="1" max="3" step="0.5" value="2"></div>
+<p class="say" id="gsay"></p><p class="wide"><b>速く</b>回すと、グラフの山は高くなり、山の間隔はせまくなります。</p><p class="wide">モーターは「電流→動き」、発電機は「動き→電流」。つくりはよく似ています。</p></div></div></section>
+
+<section data-tab="acdc" hidden><h2 data-reset="acdc">直流と交流のちがい</h2><p>発光ダイオードは、決まった向きに電流が流れたときだけ光ります。2つを逆向きにつないで比べよう。</p>
+<div class="lab"><svg id="as" viewBox="0 0 640 460" role="img" aria-label="発光ダイオードの回路と電流のグラフ"></svg>
+<div class="ctl"><div class="two wide"><button id="adc">直流</button><button id="aac">交流</button></div><button id="arev">電池を逆につなぐ</button>
+<div><label for="af">交流の周波数 <output id="afo"></output></label><input type="range" id="af" min="0.5" max="3" step="0.5" value="1"></div>
+<p class="say" id="asay"></p><p class="wide"><b>周波数</b>は、1秒間にくり返す回数で、単位はヘルツ（Hz）です。家庭のコンセントは東日本で50Hz、西日本で60Hzの交流です。ここでは見えるように、ずっとゆっくりにしています。</p></div></div></section>
+
+@@MOTOR@@
+</main>
+
+<!-- 理科：星と星座 -->
+<main data-view="sky" class="sci unit" hidden>
+<style>
+[data-view=sky] .tabs{gap:10px}[data-view=sky] .grp>div{gap:4px}[data-view=sky] .tabs a{padding-inline:8.5px}
+.w{fill:#fff!important;paint-order:stroke;stroke:#14203a;stroke-width:4px;stroke-linejoin:round}
+.duo{display:grid;gap:14px;margin-top:12px}@media(min-width:640px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.duo{max-width:calc(108vh);margin-inline:auto}}
+.duo canvas{display:block;width:100%;aspect-ratio:520/430;border-radius:4%/5%;touch-action:pan-y;cursor:grab}
+.pan{display:grid;gap:12px 28px;margin-top:14px;align-items:center}@media(min-width:640px){.pan{grid-template-columns:repeat(2,minmax(0,1fr))}.pan>.wide{grid-column:1/-1}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.four div{background:var(--soft);border-radius:14px;padding:6px 2px;font-size:14px;line-height:1.4}.four b{display:block;font-size:clamp(14px,2.1vw,20px)}
+.one button,.two button:only-child{width:100%;grid-column:1/-1}.four.tri2{grid-template-columns:repeat(2,minmax(0,1fr))}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.eight{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.five button,.eight button{padding-inline:3px}@media(max-width:639px){.eight{grid-template-columns:repeat(4,minmax(0,1fr))}.five button{font-size:14px}}
+.four button,.three button{padding-inline:4px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+</style>
+<div class="head"><h1>地球と宇宙</h1><div class="tabs"><div class="grp"><span>地球</span><div><a href="#place">時刻と方位</a></div></div><div class="grp"><span>星</span><div><a href="#angle">動く角度</a><a href="#season">星座と公転</a><a href="#daily">星の動き</a></div></div><div class="grp"><span>太陽</span><div><a href="#sun">太陽の動き</a><a href="#tilt">季節と地軸</a><a href="#sunspot">黒点</a></div></div><div class="grp"><span>月と惑星</span><div><a href="#moon">月の満ち欠け</a><a href="#eclipse">日食と月食</a><a href="#venus">金星</a><a href="#planets">惑星</a></div></div></div></div>
+
+<section data-tab="place"><h2 data-reset="place">立っている場所で、時刻と方位が決まる</h2><p>地球の上の人を指で動かしてみよう。頭の先が南の空、足もとの先が北極です。</p>
+<div class="duo"><svg id="pl" viewBox="0 0 520 430" role="img" aria-label="北極の真上から見た地球と、地球上の人"></svg><svg id="pk" viewBox="0 0 520 430" role="img" aria-label="その場所から見た南の空"></svg></div>
+<div class="pan"><div class="four"><button id="pld">明け方</button><button id="pla">正午</button><button id="plb">夕方</button><button id="plc">真夜中</button></div><div class="two"><button id="plp" class=main>自転させる</button><button id="pls">光の向きを変える</button></div>
+<div><label for="plt">時刻 <output id="plto"></output></label><input type="range" id="plt" min="0" max="24" step="0.05" value="18"></div>
+<div class="two"><button id="plhd">方位をかくす</button><button id="plht">時刻をかくす</button></div><p class="say wide" id="plsy"></p><p class="wide">方位の決め方：<b>北</b>は北極のある向き、<b>南</b>はその反対。地球は<b>西から東へ</b>自転するので、自転していく向きが<b>東</b>です。問題によって太陽の光の来る向きがちがうので、「光の向きを変える」でも確かめよう。</p><p class="wide" style="font-size:15px">春分・秋分のころのように、6時に日がのぼり、18時にしずむものとして表しています。</p></div></section>
+
+<section data-tab="season" hidden><h2 data-reset="season">季節によって、見える星座が変わる</h2><p>地球を指で動かして、公転させてみよう。地球の上の人の、頭の先が<b>南の空</b>の方向です。</p>
+<div class="duo"><svg id="os" viewBox="0 0 520 430" role="img" aria-label="太陽のまわりを公転する地球と星座"></svg><svg id="ok" viewBox="0 0 520 430" role="img" aria-label="地上から見た南の空の星座"></svg></div>
+<div class="pan"><div><label for="om">季節（地球の公転） <output id="omo"></output></label><input type="range" id="om" min="0" max="11.99" step="0.01" value="11.65"></div>
+<div><label for="ot">時刻（地球の自転） <output id="oto"></output></label><input type="range" id="ot" min="12" max="36" step="0.05" value="24"></div>
+<div class="four"><button id="ose0">春</button><button id="ose1">夏</button><button id="ose2">秋</button><button id="ose3">冬</button></div>
+<div class="three"><button id="o18">夕方18時</button><button id="o0">真夜中0時</button><button id="o6">明け方6時</button></div>
+<div class="two"><button id="omp" class="main">1か月後の同じ時刻</button><button id="oyear"></button></div>
+<div class="three"><button id="otm">2時間前</button><button id="otp">2時間後</button><button id="oday"></button></div>
+<div class="four wide" id="otri"></div>
+<p class="say wide">同じ時刻に見える星座は、<b>1か月に約30°</b>、東から西へ動きます（年周運動）。同じ日なら、<b>1時間に約15°</b>動きます（日周運動）。だから、<b>1か月後に同じ位置に見えるのは、約2時間前</b>です。</p>
+<p class="wide" style="font-size:15px">星座は実際にはとても遠くにあります。図では、星座の距離・位置・高さを簡単にして表しています。季節のボタンは、春分・夏至・秋分・冬至のころです。</p></div></section>
+
+<section data-tab="daily" hidden><h2 data-reset="daily">東西南北で、星の動き方がちがう</h2><p>見る方角を変えて、星の動く向きを比べよう。空の図は、指で左右に動かせます。</p>
+<div class="duo"><canvas id="sk" role="img" aria-label="地上から見た星空と星の軌跡"></canvas><svg id="ss2" viewBox="0 0 520 430" role="img" aria-label="外から見た天球と星の通り道"></svg></div>
+<div class="pan"><div class="four"><button id="sE">東</button><button id="sS">南</button><button id="sW">西</button><button id="sN">北</button></div>
+<button id="spl" class="main"></button>
+<p class="say wide" id="stx"></p>
+<div><label for="st">時刻 <output id="sto"></output></label><input type="range" id="st" min="18" max="30" step="0.05" value="20"></div>
+<div><label for="sl">星の動いたあと <output id="slo"></output></label><input type="range" id="sl" min="0" max="12" step="1" value="3"></div>
+<div><label for="sf">観測する場所 <output id="sfo"></output></label><input type="range" id="sf" min="0" max="80" step="1" value="35"></div>
+<div class="four"><button id="sea0">春</button><button id="sea1">夏</button><button id="sea2">秋</button><button id="sea3">冬</button></div>
+<p class="wide">北極星の高さ（高度）は、観測する場所の<b>北緯と同じ</b>です。北極星がほとんど動かないのは、地球の自転の軸をのばした先にあるからです。</p></div></section>
+<section data-tab="angle" hidden><h2 data-reset="angle">1時間に15°、1か月に約30°動く</h2><p>明るい星座は、指でつかんで動かせます。うすい星座が、はじめの位置です。</p>
+<div class="duo"><svg id="an" viewBox="0 0 520 430" role="img" aria-label="星座のはじめの位置と動いたあとの位置"></svg><svg id="ad" viewBox="0 0 520 430" role="img" aria-label="日周運動と年周運動で動いた角度"></svg></div>
+<div class="pan"><div><label for="ahr">時刻のちがい <output id="aho"></output></label><input type="range" id="ahr" min="-12" max="12" step="0.5" value="3"></div>
+<div><label for="adr">日数のちがい <output id="ado"></output></label><input type="range" id="adr" min="0" max="365" step="1" value="0"></div>
+<div class="three"><button id="ah0">1時間後</button><button id="ah1">2時間後</button><button id="ah2">6時間後</button></div><div class="three"><button id="am0">1日後</button><button id="am1">1か月後</button><button id="am2">3か月後</button></div>
+<div class="two"><button id="aback" class=main>もとの位置に見える時刻</button><button id="azero">0°に戻す</button></div><div class="two"><button id="as0">南の空</button><button id="as1">北の空</button></div>
+<div class="three wide"><button id="ab0">東の地平線</button><button id="ab1">南東</button><button id="ab2">真南（南中）</button></div><p class="say wide" id="asx"></p><p class="wide"><b>日周運動</b>は地球の<b>自転</b>が原因で、360° ÷ 24時間 ＝ <b>1時間に15°</b>。<b>年周運動</b>は地球の<b>公転</b>が原因で、360° ÷ 12か月 ＝ <b>1か月に約30°</b>、1日では約1°です。</p></div></section>
+
+<section data-tab="sun" hidden><h2 data-reset="sun">季節で、太陽の通り道が変わる</h2><p>透明半球に、1時間ごとの太陽の位置を記録します。季節と場所を変えて比べよう。</p>
+<div class="duo"><svg id="hs" viewBox="0 0 520 430" role="img" aria-label="透明半球と太陽の通り道"></svg><svg id="hn" viewBox="0 0 520 430" role="img" aria-label="南中高度と昼の長さ"></svg></div>
+<div class="pan"><div class="three"><button id="h1">夏至</button><button id="h0">春分・秋分</button><button id="h2">冬至</button></div>
+<div class="one"><button id="hplay" class=main>1日を動かす</button></div>
+<div><label for="ht">時刻 <output id="hto"></output></label><input type="range" id="ht" min="4" max="20" step="0.05" value="9"></div>
+<div><label for="hf">観測する場所 <output id="hfo"></output></label><input type="range" id="hf" min="24" max="65" step="1" value="35"></div>
+<div class="four wide" id="hcell"></div><p class="say wide" id="hsay"></p><p class="wide" style="font-size:15px">時刻は、太陽が12時に南中するものとして表しています。透明半球に記録した点の間かくは、1時間ごとに等しくなります。</p></div></section>
+
+<section data-tab="tilt" hidden><h2 data-reset="tilt">地軸が傾いているから、季節がある</h2><p>地球を指で公転させよう。地軸の傾きは、どこでも同じ向きです。</p>
+<div class="duo"><svg id="ts" viewBox="0 0 520 430" role="img" aria-label="地軸を傾けたまま公転する地球"></svg><svg id="te" viewBox="0 0 520 430" role="img" aria-label="太陽の光のあたり方と昼の長さのグラフ"></svg></div>
+<div class="pan"><div class="four"><button id="tb0">春分</button><button id="tb1">夏至</button><button id="tb2">秋分</button><button id="tb3">冬至</button></div>
+<div class="two"><button id="tplay" class=main>1年を動かす</button><button id="treal">傾きを23.4°に戻す</button></div>
+<div><label for="tt">地軸の傾き <output id="teo"></output></label><input type="range" id="tt" min="0" max="40" step="0.1" value="23.4"></div>
+<div class="four tri2" id="tcell"></div><p class="say wide" id="tsay"></p><p class="wide" style="font-size:15px">南中高度と昼の長さは、北緯35°での値です。右の図は、いつも左から光が来る向きで見ています。</p></div></section>
+
+<section data-tab="sunspot" hidden><h2 data-reset="sunspot">黒点の動きから、太陽の自転が分かる</h2><p>日を進めて、黒点の位置と形の変わり方を見よう。</p>
+<div class="duo"><svg id="ks" viewBox="0 0 520 430" role="img" aria-label="黒点のある太陽"></svg><svg id="kr" viewBox="0 0 520 430" role="img" aria-label="黒点の位置の記録"></svg></div>
+<div class="pan"><div><label for="kd">観察した日 <output id="kdo"></output></label><input type="range" id="kd" min="0" max="27" step="0.1" value="3"></div>
+<div class="two"><button id="kplay" class=main>日を進める</button></div>
+<p class="say wide">黒点が東から西へ動くのは、太陽が<b>自転</b>しているからです。中央で円に見えた黒点が、端では<b>細長く</b>見えることから、太陽が<b>球形</b>だと分かります。</p><p class="wide">黒点が黒く見えるのは、まわり（約6000℃）より温度が低い（約4000℃）からです。<b>太陽を直接見たり、望遠鏡で直接のぞいたりしてはいけません。</b></p></div></section>
+
+<section data-tab="moon" hidden><h2 data-reset="moon">月の形は、太陽・地球・月の位置で決まる</h2><p>月を指で動かして、公転させてみよう。外側の小さな月は、地球から見た形です。<b>明るい扇形</b>が、地上の人に見える空です。</p>
+<div class="duo"><svg id="ms2" viewBox="0 0 520 430" role="img" aria-label="地球のまわりを公転する月"></svg><svg id="mg" viewBox="0 0 520 430" role="img" aria-label="地上から見た月"></svg></div>
+<div class="pan"><div class="five"><button id="mn0">新月</button><button id="mn1">三日月</button><button id="mn2">上弦</button><button id="mn3">満月</button><button id="mn4">下弦</button></div>
+<div class="three"><button id="mc0">夕方18時</button><button id="mc1">真夜中0時</button><button id="mc2">明け方6時</button></div>
+<div><label for="me">新月からの日数 <output id="meo"></output></label><input type="range" id="me" min="0" max="29.5" step="0.1" value="7.4"></div>
+<div><label for="mt">時刻 <output id="mto"></output></label><input type="range" id="mt" min="12" max="36" step="0.05" value="18"></div>
+<div class="two"><button id="m1d" class=main>1日後の同じ時刻</button><button id="mp1">1か月を動かす</button></div>
+<div class="two"><button id="mp2">1日を動かす</button></div>
+<div class="four wide" id="mcell"></div><p class="say wide" id="msay"></p><p class="wide">同じ時刻に見ると、月は1日に約12°ずつ<b>西から東へ</b>動きます。だから、月の出は毎日約50分おそくなります。</p></div></section>
+
+<section data-tab="eclipse" hidden><h2 data-reset="eclipse">日食と月食は、一直線に並んだときに起こる</h2><p>月を指でつかんで動かし、3つの天体が並ぶ瞬間を見よう。左右どちらの図の月もつかめます。</p>
+<div class="duo"><svg id="es" viewBox="0 0 520 430" role="img" aria-label="太陽・月・地球の並び方と影"></svg><svg id="ev" viewBox="0 0 520 430" role="img" aria-label="地上から見た日食と月食"></svg></div>
+<div class="pan"><div class="two"><button id="eb0">日食</button><button id="eb1">月食</button></div>
+<div class="two"><button id="ecen" class=main>一直線に並べる</button><button id="eplay">月を動かす</button></div>
+<div><label for="ep">月の位置 <output id="epo"></output></label><input type="range" id="ep" min="-1" max="1" step="0.005" value="-0.2"></div>
+<div id="ekw"><label for="ek">月までの距離（日食） <output id="eko"></output></label><input type="range" id="ek" min="0.92" max="1.08" step="0.01" value="1.06"></div>
+<p class="say wide" id="esay"></p><p class="wide">新月や満月のたびに起こらないのは、月の公転する面が、地球の公転する面に対して少し（約5°）傾いているからです。</p></div></section>
+
+<section data-tab="venus" hidden><h2 data-reset="venus">金星は、夕方か明け方にしか見えない</h2><p>金星を指で動かして、形と大きさの変わり方を見よう。</p>
+<div class="duo"><svg id="vs" viewBox="0 0 520 430" role="img" aria-label="太陽のまわりを公転する金星と地球"></svg><svg id="vg" viewBox="0 0 520 430" role="img" aria-label="地上から見た金星"></svg></div>
+<div class="pan"><div class="four"><button id="vb0">よいの明星</button><button id="vb1">細く大きい</button><button id="vb2">明けの明星</button><button id="vb3">太陽の向こう</button></div>
+<div class="two"><button id="vplay" class=main>金星を動かす</button></div>
+<div class="four wide" id="vcell"></div><p class="say wide" id="vsay"></p><p class="wide">金星は地球より内側を公転しているので、太陽から大きく離れて見えることがなく、<b>真夜中には見えません</b>。天体望遠鏡では、上下左右が逆に見えることがあります。</p></div></section>
+
+<section data-tab="planets" hidden><h2 data-reset="planets">太陽系の惑星を比べる</h2><p>惑星を選んで、大きさ・距離・公転の速さを比べよう。</p>
+<div class="duo"><svg id="ps2" viewBox="0 0 520 430" role="img" aria-label="太陽のまわりを公転する惑星"></svg><svg id="pv" viewBox="0 0 520 430" role="img" aria-label="惑星と地球の大きさ"></svg></div>
+<div class="pan"><div class="eight wide" id="pbtn"></div><div class="two"><button id="pin2">内側の4つ</button><button id="pout">地球から外側</button></div>
+<div class="two"><button id="pplay">止める</button></div>
+<div class="four wide" id="pcell"></div><p class="say wide" id="plsay"></p><div><label for="psp">動かす速さ</label><input type="range" id="psp" min="0.2" max="3" step="0.1" value="1"></div><p>太陽から<b>遠い</b>惑星ほど、公転周期が<b>長く</b>なります。</p><p class="wide" style="font-size:15px">小さくて密度の大きい4つが地球型惑星、大きくて密度の小さい4つが木星型惑星です。公転の図の惑星の大きさは、実際の比とちがいます。「地球から外側」では、距離の差を縮めて表しています。</p></div></section>
+
+</main>
+
+<!-- 理科：地震 -->
+<main data-view="eq" class="sci unit" hidden>
+<style>
+.dk{fill:#233b47!important}.grab{cursor:grab;touch-action:none}#g1{touch-action:pan-y;cursor:ew-resize}
+#qtb{width:100%;border-collapse:collapse;text-align:center;line-height:1.35}#qtb th,#qtb td{border:2px solid var(--line);padding:7px 4px}#qtb tr:first-child th{background:var(--c);font-size:15px}
+@media(max-width:600px){#qtb{font-size:14px}#qtb tr:first-child th{font-size:12px}}
+</style>
+<div class="head"><h1>地震</h1><div class="tabs"><a href="#quake">ゆれの伝わり方</a><a href="#eqgraph">距離と時間のグラフ</a><a href="#pswave">P波とS波のちがい</a><a href="#magnitude">震度とマグニチュード</a><a href="#plate">プレートと地震</a></div></div>
+
+<section data-tab="quake"><h2 data-reset="quake">小さなゆれのあとに、大きなゆれが来る</h2><p>地震が起こると、はやいP波とおそいS波が同時に出発します。家A・B・Cは指で動かせます。</p>
+<div class="duo"><svg id="q1" viewBox="0 0 520 430" role="img" aria-label="震源から広がるP波とS波"></svg><svg id="q2" viewBox="0 0 520 430" role="img" aria-label="3つの地点の地震計の記録"></svg></div>
+<div class="pan"><div class="two"><button id="qre" class="main">地震を起こす</button><button id="qplay">止める</button></div>
+<div><label for="qt">地震が発生してから <output id="qto"></output></label><input type="range" id="qt" min="0" max="60" step="0.1" value="0"></div>
+<div><label for="qp">P波の速さ <output id="qpo"></output></label><input type="range" id="qp" min="5" max="8" step="0.5" value="6"></div>
+<div><label for="qsp">S波の速さ <output id="qso"></output></label><input type="range" id="qsp" min="3" max="4.5" step="0.5" value="3"></div>
+<div class="wide"><table id="qtb"></table></div><p class="say wide">P波による小さなゆれが<b>初期微動</b>、S波による大きなゆれが<b>主要動</b>です。震源から<b>遠い</b>ほど、初期微動が続く時間（<b>初期微動継続時間</b>）は<b>長く</b>なります。</p><p class="wide" style="font-size:15px">震源の深さは考えず、波の速さは一定として表しています。時間は実際の約4倍の速さで進みます。</p></div></section>
+
+<section data-tab="eqgraph" hidden><h2 data-reset="eqgraph">初期微動継続時間は、距離に比例する</h2><p>グラフを指でなぞって、震源からの距離を変えてみよう。</p>
+<div class="duo"><svg id="g1" viewBox="0 0 520 430" role="img" aria-label="震源からの距離と地震波が着く時間のグラフ"></svg><svg id="g2" viewBox="0 0 520 430" role="img" aria-label="緊急地震速報と大きなゆれの時間の差"></svg></div>
+<div class="pan"><div class="three"><button id="gb1">60km</button><button id="gb2">120km</button><button id="gb3">180km</button></div>
+<div><label for="gd">震源からの距離 <output id="gdo"></output></label><input type="range" id="gd" min="10" max="200" step="1" value="120"></div>
+<div><label for="gp">P波の速さ <output id="gpo"></output></label><input type="range" id="gp" min="5" max="8" step="0.5" value="6"></div>
+<div><label for="gs1">S波の速さ <output id="gso"></output></label><input type="range" id="gs1" min="3" max="4.5" step="0.5" value="3"></div>
+<div class="three wide four" id="gcell" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><p class="say wide" id="eqsay"></p><p class="wide"><b>緊急地震速報</b>は、震源に近い地震計がP波をとらえ、S波が来る前に知らせるしくみです。震源に近い場所では、間に合わないことがあります。</p><p class="wide" style="font-size:15px">速報の図は、地震計がP波をとらえてから4秒後に速報が出るものとした例です。</p></div></section>
+
+<section data-tab="pswave" hidden><h2 data-reset="pswave">P波とS波は、ゆれる向きがちがう</h2><p>同時に出発した2つの波を比べよう。黄色い点の動く向きに注目します。</p>
+<div class="duo"><svg id="w1" viewBox="0 0 520 430" role="img" aria-label="P波の伝わり方"></svg><svg id="w2" viewBox="0 0 520 430" role="img" aria-label="S波の伝わり方"></svg></div>
+<div class="pan"><div class="two"><button id="wre" class="main">もう一度ゆらす</button><button id="wplay">止める</button></div>
+<div><label for="wvt">波が出発してから <output id="wvto">0.0秒</output></label><input type="range" id="wvt" min="0" max="8.4" step="0.02" value="0"></div>
+<div><label for="wa">ゆれの大きさ <output id="wao"></output></label><input type="range" id="wa" min="7" max="18" step="1" value="13"></div>
+<p class="say wide"><b>P波</b>は波の進む向きと<b>同じ向き</b>に、<b>S波</b>は波の進む向きと<b>直角</b>にゆれます。どちらも、土や岩石そのものが遠くへ運ばれるわけではなく、<b>ゆれだけが伝わります</b>。</p><p class="wide" style="font-size:15px">ゆれる向きのちがいは、教科書では発展としてあつかわれることがあります。</p></div></section>
+
+<section data-tab="magnitude" hidden><h2 data-reset="magnitude">マグニチュードは1つ、震度は場所ごとにちがう</h2><p>マグニチュードを変えたり、町（A・B・C）を指で動かしたりしてみよう。</p>
+<div class="lab"><svg id="yqk1" viewBox="0 0 620 450" role="img" aria-label="震央のまわりの震度の分布"></svg>
+<div class="ctl"><div class="wide"><label for="yqkm">マグニチュード <output id="yqkmo"></output></label><input type="range" id="yqkm" min="4" max="8" step="0.5" value="6"></div><div class="wide"><p><b>震源の深さ</b></p><div class="yq2"><button id="yqkd0">浅い（10km）</button><button id="yqkd1">深い（60km）</button></div></div><div class="yqc wide" id="yqkcell"></div><p class="say wide" id="yqksay"></p></div></div></section>
+<section data-tab="plate" hidden><h2 data-reset="plate">プレートのしずみこみで、地震や火山ができる</h2><p>時間を進めて、日本列島の下のようすを見よう。</p>
+<div class="lab"><svg id="yqj1" viewBox="0 0 620 450" role="img" aria-label="日本付近のプレートの断面"></svg>
+<div class="ctl"><button id="yqjgo" class="main wide">時間を進める</button><button id="yqjs" class="wide">震源の記録を消す</button><div class="yqc wide" id="yqjcell" style="display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))"></div><p class="say wide" id="yqjsay"></p></div></div></section>
+</main>
+
+@@MOTION@@@@CIRCUIT@@@@CHEM@@@@UNITS@@<script src="common.js"></script><script src="fields.js"></script><script src="force.js"></script><script src="induction.js"></script><script src="motor.js"></script><script src="stars.js"></script><script src="space.js"></script><script src="angle.js"></script><script src="quake.js"></script><script src="chem.js"></script><script src="circuit.js"></script><script src="motion.js"></script><script src="linear.js"></script><script src="apply.js"></script><script src="square.js"></script><script src="square2.js"></script><script src="light.js"></script><script src="force1.js"></script><script src="strata.js"></script>@@UNITJS@@<script>boot()</script>
+</body></html>

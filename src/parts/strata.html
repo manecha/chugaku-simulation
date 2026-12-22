@@ -1,0 +1,49 @@
+<!-- 理科：大地の変化 -->
+<main data-view="strata" class="sci unit" hidden>
+<style>.yq2,.yq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.yq3{grid-template-columns:repeat(3,minmax(0,1fr))}.yq2 button,.yq3 button{padding:9px 6px}
+.yqt{display:grid;gap:6px}.yqt>div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.yqt b{font-size:17px}.yqt span{font-weight:700}
+.yqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.yqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.yqc b{display:block;font-size:20px}</style>
+<div class="head"><h1>大地の変化</h1><div class="tabs"><div class="grp"><span>火山</span><div><a href="#volcano">火山の形</a><a href="#igneous">火成岩</a></div></div><div class="grp"><span>流れる水と地層</span><div><a href="#river">流れる水のはたらき</a><a href="#deposit">地層のでき方</a><a href="#sedrock">堆積岩</a></div></div><div class="grp"><span>大地の変動</span><div><a href="#column">柱状図をつなぐ</a><a href="#fault">断層としゅう曲</a><a href="#uplift">隆起と沈降</a></div></div><div class="grp"><span>化石</span><div><a href="#fossil">化石の分類</a></div></div></div></div>
+
+<section data-tab="volcano"><h2 data-reset="volcano">マグマのねばりけで、火山の形と噴火が変わる</h2><p>ねばりけを変えて、噴火させてみよう。</p>
+<div class="lab"><svg id="yqd1" viewBox="0 0 620 450" role="img" aria-label="火山の断面と噴火"></svg>
+<div class="ctl"><button id="yqdgo" class="main wide">噴火させる</button><div class="wide"><p><b>マグマのねばりけ</b></p><div class="yq3"><button id="yqdv0">弱い</button><button id="yqdv1">中くらい</button><button id="yqdv2">強い</button></div></div><div class="yqt wide" id="yqdtab"></div><p class="say wide" id="yqdsay"></p></div></div></section>
+
+<section data-tab="igneous" hidden><h2 data-reset="igneous">冷え方で、結晶の大きさが変わる</h2><p>マグマが冷える場所を選んで、冷やしてみよう。</p>
+<div class="lab"><svg id="yqe1" viewBox="0 0 620 450" role="img" aria-label="マグマが冷えて、結晶ができるようす"></svg>
+<div class="ctl"><button id="yqego" class="main wide">冷やす</button><div class="wide"><p><b>冷える場所</b></p><div class="yq2"><button id="yqep0">地下深く（ゆっくり）</button><button id="yqep1">地表付近（急に）</button></div></div><div class="wide"><p><b>マグマの性質</b></p><div class="yq3"><button id="yqec0">白っぽい</button><button id="yqec1">中間</button><button id="yqec2">黒っぽい</button></div></div><div class="yqt wide" id="yqetab"></div><p class="say wide" id="yqesay"></p></div></div></section>
+
+<section data-tab="river" hidden><h2 data-reset="river">流れる水は、けずって、運んで、積もらせる</h2><p id="yqgp">時間を進めて、川のまわりの地形がどう変わるか見よう。</p>
+<div class="lab"><svg id="yqg1" viewBox="0 0 620 450" role="img" aria-label="山から海へ流れる川と、運ばれる土砂"></svg>
+<div class="ctl"><div class="yq2 wide"><button id="yqgv0">上から見る（地形）</button><button id="yqgv1">横から見る（はたらき）</button></div><button id="yqggo" class="main wide">水を流す</button><div class="wide" id="yqgtw"><label for="yqgt">時間 <output id="yqgto"></output></label><input type="range" id="yqgt" min="0" max="100" step="1" value="0"></div><div class="wide" id="yqgrw"><p><b>雨の量（水の量）</b></p><div class="yq3"><button id="yqgr0">少ない</button><button id="yqgr1">ふつう</button><button id="yqgr2">多い</button></div></div><button id="yqgc" class="wide">はじめから</button><div class="yqc wide" id="yqgcell"></div><p class="say wide" id="yqgsay"></p></div></div></section>
+
+<section data-tab="deposit" hidden><h2 data-reset="deposit">粒の大きさで、積もる場所がちがう</h2><p>川が運んだ土砂を、海に積もらせてみよう。調べる場所（▼）は、指で左右に動かせます。</p>
+<div class="lab"><svg id="yqa1" viewBox="0 0 620 450" role="img" aria-label="河口から海へ積もる土砂と、地層"></svg>
+<div class="ctl"><button id="yqago" class="main wide">土砂を積もらせる</button><div class="wide"><p><b>海水面の高さ</b></p><div class="yq3"><button id="yqal0">低い</button><button id="yqal1">ふつう</button><button id="yqal2">高い</button></div></div><button id="yqar" class="wide">はじめから</button><div class="yqc wide" id="yqacell"></div><p class="say wide" id="yqasay"></p></div></div></section>
+
+<section data-tab="sedrock" hidden><h2 data-reset="sedrock">堆積岩は、粒やつくりで見分ける</h2><p>なぞの岩石を調べて、名前を当てよう。</p>
+<div class="lab"><svg id="yqh1" viewBox="0 0 620 450" role="img" aria-label="なぞの岩石と、調べた結果"></svg>
+<div class="ctl"><div class="wide"><p><b>調べる</b></p><div class="yq3"><button id="yqht0">ルーペで見る</button><button id="yqht1">うすい塩酸</button><button id="yqht2">くぎでこする</button></div></div><div class="wide"><p><b>この岩石は？</b></p><div class="yq3"><button id="yqha0">れき岩</button><button id="yqha1">砂岩</button><button id="yqha2">泥岩</button><button id="yqha3">石灰岩</button><button id="yqha4">チャート</button><button id="yqha5">凝灰岩</button></div></div><button id="yqhn" class="wide">次の岩石</button><div class="yqc wide" id="yqhcell"></div><p class="say wide" id="yqhsay"></p></div></div></section>
+
+<section data-tab="column" hidden><h2 data-reset="column">柱状図をならべると、地層のかたむきが分かる</h2><p>A・B・C の地点（▼）を、指で動かしてみよう。</p>
+<div class="lab"><svg id="yqb1" viewBox="0 0 620 450" role="img" aria-label="地下の断面と、3地点の柱状図"></svg>
+<div class="ctl"><div class="yq2 wide"><button id="yqbs">断面をかくす</button><button id="yqbk">火山灰の層をつなぐ</button></div><div class="wide"><label for="yqbt">地層のかたむき <output id="yqbto"></output></label><input type="range" id="yqbt" min="-2" max="2" step="1" value="1"></div><div class="yqc wide" id="yqbcell"></div><p class="say wide" id="yqbsay"></p></div></div></section>
+
+<section data-tab="fault" hidden><h2 data-reset="fault">大きな力で、地層がずれたり曲がったりする</h2><p>右の手（○）を左右に動かして、地層に力を加えてみよう。</p>
+<div class="lab"><svg id="yqc1" viewBox="0 0 620 450" role="img" aria-label="力を受けて変形する地層"></svg>
+<div class="ctl"><div class="wide"><p><b>押したときの変わり方</b></p><div class="yq2"><button id="yqcm0">ずれる（断層）</button><button id="yqcm1">曲がる（しゅう曲）</button></div></div><div class="yqc wide" id="yqccell"></div><p class="say wide" id="yqcsay"></p></div></div></section>
+
+<section data-tab="uplift" hidden><h2 data-reset="uplift">土地が持ち上がると、海岸に階段ができる</h2><p>時間を進めて波に海岸をけずらせ、土地を動かしてみよう。</p>
+<div class="lab"><svg id="yqi1" viewBox="0 0 620 450" role="img" aria-label="海岸の断面と、海岸段丘"></svg>
+<div class="ctl"><button id="yqigo" class="main wide">時間を進める</button><div class="yq2 wide"><button id="yqiu">土地が持ち上がる（隆起）</button><button id="yqid">土地がしずむ（沈降）</button></div><button id="yqic" class="wide">はじめから</button><div class="yqc wide" id="yqicell"></div><p class="say wide" id="yqisay"></p></div></div></section>
+
+<section data-tab="fossil" hidden><h2 data-reset="fossil">化石から、当時の環境や時代が分かる</h2><p>化石のカードを、指で正しい箱に入れよう。</p>
+<div class="lab"><svg id="yqf1" viewBox="0 0 620 450" role="img" aria-label="化石のカードと、分ける箱"></svg>
+<div class="ctl"><div class="wide"><p><b>分け方</b></p><div class="yq3"><button id="yqfm0">示相か示準か</button><button id="yqfm1">時代で分ける</button><button id="yqfm2">環境で分ける</button></div></div><button id="yqfr" class="wide">はじめから</button><div class="yqc wide" id="yqfcell"></div><p class="say wide" id="yqfsay"></p></div></div></section>
+<svg width="0" height="0" style="position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs>
+<pattern id="yqpR" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#d6b07a"/><circle cx="6" cy="6" r="4.5" fill="#b88a52" stroke="#7a5a2a" stroke-width="1"/><circle cx="16" cy="13" r="3.5" fill="#c49660" stroke="#7a5a2a" stroke-width="1"/></pattern>
+<pattern id="yqpS" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f2db94"/><circle cx="3" cy="3" r="1.2" fill="#b8963a"/><circle cx="8" cy="7" r="1.2" fill="#b8963a"/></pattern>
+<pattern id="yqpD" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#b7aca0"/><path d="M1 4H11" stroke="#8a7f74" stroke-width="1.4"/></pattern>
+<pattern id="yqpA" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" fill="#f7f3ea"/><path d="M3 4l2 4l2-4M9 8l2 3l2-3" fill="none" stroke="#9a8f80" stroke-width="1.3"/></pattern>
+</defs></svg>
+</main>

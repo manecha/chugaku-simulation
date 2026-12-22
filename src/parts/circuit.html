@@ -1,0 +1,59 @@
+<!-- 理科：電流と回路 -->
+<main data-view="circuit" class="sci unit" hidden>
+<div class="head"><h1>電流と回路</h1><div class="tabs"><div class="grp"><span>まずはここから</span><div><a href="#bulbs">豆電球</a><a href="#cells">電池</a><a href="#volt">電圧とは</a><a href="#easyohm">オームの法則</a></div></div><div class="grp"><span>くわしく</span><div><a href="#series">直列と並列</a><a href="#meters">電流計・電圧計</a><a href="#ohm">比例のグラフ</a><a href="#combine">合成抵抗</a><a href="#power">電力と発熱</a></div></div></div></div>
+
+<section data-tab="bulbs"><h2 data-reset="bulbs">豆電球を増やすと、明るさはどうなる？</h2><p>電池は1個のままです。豆電球を指でおすと、はずしたり戻したりできます。</p>
+<div class="duo"><svg id="zb1" viewBox="0 0 520 430" role="img" aria-label="電池1個と豆電球の回路"></svg><svg id="zb2" viewBox="0 0 520 430" role="img" aria-label="豆電球1個のときとの比較"></svg></div>
+<div class="pan"><div><p><b>豆電球の数</b></p><div class="three"><button id="zbn1">1個</button><button id="zbn2">2個</button><button id="zbn3">3個</button></div></div><div><p><b>つなぎ方</b></p><div class="two"><button id="zbs">直列つなぎ</button><button id="zbp">並列つなぎ</button></div></div>
+<p class="say wide" id="zbsay"></p></div></section>
+
+<section data-tab="cells" hidden><h2 data-reset="cells">電池を増やすと、明るさはどうなる？</h2><p>こんどは、豆電球は1個のままです。電池を増やして、つなぎ方をくらべよう。</p>
+<div class="duo"><svg id="zk1" viewBox="0 0 520 430" role="img" aria-label="豆電球1個と電池の回路"></svg><svg id="zk2" viewBox="0 0 520 430" role="img" aria-label="電池1個のときとの比較"></svg></div>
+<div class="pan"><div><p><b>電池の数</b></p><div class="three"><button id="zkn1">1個</button><button id="zkn2">2個</button><button id="zkn3">3個</button></div></div><div><p><b>つなぎ方</b></p><div class="two"><button id="zks">直列つなぎ</button><button id="zkp">並列つなぎ</button></div></div>
+<p class="say wide" id="zksay"></p><p class="wide" style="font-size:15px">電流や電池のもちは、豆電球の流れにくさが変わらないとしたときの目安です。実際に電池を増やしすぎると、豆電球が切れることがあります。</p></div></section>
+
+<section data-tab="volt" hidden><h2 data-reset="volt">電圧は、電流を流そうとするはたらき</h2><p>電池の数を変えて、水の高さと、豆電球の明るさを見くらべよう。</p>
+<div class="duo"><svg id="zv1" viewBox="0 0 520 430" role="img" aria-label="ポンプと水車で表した電圧"></svg><svg id="zv2" viewBox="0 0 520 430" role="img" aria-label="電池と豆電球の回路"></svg></div>
+<div class="pan"><div><label for="zvn">直列につないだ電池 <output id="zvno"></output></label><input type="range" id="zvn" min="1" max="4" step="1" value="2"></div><button id="zvs" class="main">スイッチを切る</button>
+<p class="say wide" id="zvsay"></p><div class="four wide"><div>ポンプ<b>電池</b></div><div>水の高さの差<b>電圧</b></div><div>水の流れ<b>電流</b></div><div>水車<b>豆電球</b></div></div></div></section>
+
+<section data-tab="easyohm" hidden><h2 data-reset="easyohm">オームの法則を、マスの数で考える</h2><p>求めたいものを選んで、右のマスを数えてみよう。</p>
+<div class="duo"><svg id="ze1" viewBox="0 0 520 430" role="img" aria-label="電池と抵抗と電流の図"></svg><svg id="ze2" viewBox="0 0 520 430" role="img" aria-label="電圧・抵抗・電流をマスで表した図"></svg></div>
+<div class="pan"><div class="three wide"><button id="zeqI">電流を求める</button><button id="zeqV">電圧を求める</button><button id="zeqR">抵抗を求める</button></div>
+<p class="eqn wide" id="zeeq" style="background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:clamp(16px,2.4vw,21px)"></p><div class="two wide"><button id="zesee" class="main">答えを見る</button><button id="zenew">べつの問題</button></div>
+<p class="say wide" id="zesay"></p><div><p><b>電圧</b></p><div class="three"><button id="zev0">6V</button><button id="zev1">12V</button><button id="zev2">18V</button></div></div><div><p><b>抵抗</b></p><div class="three"><button id="zer0">2Ω</button><button id="zer1">3Ω</button><button id="zer2">6Ω</button></div></div></div></section>
+
+<section data-tab="series" hidden><h2 data-reset="series">電流は減らない。分かれるのは、どっち？</h2><p>直列と並列を切りかえて、電流（オレンジ）と電圧（青）の数値をくらべよう。</p>
+<div class="duo"><svg id="za1" viewBox="0 0 520 430" role="img" aria-label="電球2つの回路図と、各点の電流と電圧"></svg><svg id="za2" viewBox="0 0 520 430" role="img" aria-label="電圧を高さで表した図"></svg></div>
+<div class="pan"><div class="two wide"><button id="zas">直列回路</button><button id="zap">並列回路</button></div><div class="two wide"><button id="zaout">電球2をはずす</button><button id="zahide">数値をかくす（問題にする）</button></div>
+<p class="say wide" id="zasay"></p><div class="wide"><label for="zav">電源の電圧 <output id="zavo"></output></label><input type="range" id="zav" min="1" max="12" step="1" value="6"></div>
+<div><label for="zr1">電球1の抵抗 <output id="zr1o"></output></label><input type="range" id="zr1" min="10" max="30" step="5" value="10"></div><div><label for="zr2">電球2の抵抗 <output id="zr2o"></output></label><input type="range" id="zr2" min="10" max="30" step="5" value="20"></div>
+<p class="wide" id="zabr"></p><p class="wide">オレンジの矢印は、<b>電流の向き（＋極から−極）</b>に動きます。電子が動く向きは、その逆です。</p><p class="wide" style="font-size:15px">電球の抵抗は、明るさが変わっても一定としています。割り切れない数は、およその値です。</p></div></section>
+
+<section data-tab="meters" hidden><h2 data-reset="meters">電流計と電圧計の使い方</h2><p>−端子をつなぎかえると、針のふれ方と目盛りの読み方が変わります。</p>
+<div class="duo"><svg id="zm1" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計の目盛りと端子"></svg><svg id="zm2" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計のつなぎ方"></svg></div>
+<div class="pan"><div class="two wide"><button id="zma">電流計</button><button id="zmv">電圧計</button></div><div><p><b>−端子</b></p><div class="three"><button id="zmr0"></button><button id="zmr1"></button><button id="zmr2"></button></div></div><div><p><b>つなぎ方</b></p><div class="two"><button id="zmok">正しい</button><button id="zmng">まちがい</button></div></div>
+<div class="wide"><label for="zms">はかるものの大きさ <output id="zmso"></output></label><input type="range" id="zms" min="0" max="100" step="0.1" value="40"></div><button id="zmask" class="main wide">読み取り問題を出す</button>
+<p class="say wide" id="zmsay"></p></div></section>
+
+<section data-tab="ohm" hidden><h2 data-reset="ohm">電流は、電圧に比例する</h2><p>グラフを指で左右になぞって、電圧を変えてみよう。</p>
+<div class="duo"><svg id="zo1" viewBox="0 0 520 430" role="img" aria-label="電熱線に電圧をかける回路"></svg><svg id="zo2" viewBox="0 0 520 430" role="img" aria-label="電圧と電流のグラフ"></svg></div>
+<div class="pan"><div class="four wide" id="zocell"></div><div><label for="zov">電圧 <output id="zovo"></output></label><input type="range" id="zov" min="0" max="10" step="0.5" value="6"></div><div><label for="zor">抵抗 <output id="zoro"></output></label><input type="range" id="zor" min="10" max="50" step="5" value="20"></div>
+<div class="three"><button id="zob0">10Ω</button><button id="zob1">20Ω</button><button id="zob2">40Ω</button></div><div class="two"><button id="zokeep">この線を残す</button><button id="zoclr">残した線を消す</button></div>
+<p class="say wide" id="zosay"></p><p class="wide">3つの形で使えます：<b>電圧 ＝ 抵抗 × 電流</b>、<b>電流 ＝ 電圧 ÷ 抵抗</b>、<b>抵抗 ＝ 電圧 ÷ 電流</b>。計算するときは、<b>mAをAに直して</b>から（1000mA ＝ 1A）。</p></div></section>
+
+<section data-tab="combine" hidden><h2 data-reset="combine">合成抵抗と、計算の順番</h2><p>「計算を始める」をおすと、1つずつ計算が進み、分かった値が回路図に書きこまれます。</p>
+<div class="duo"><svg id="zc1" viewBox="0 0 520 430" role="img" aria-label="抵抗をつないだ回路図"></svg><svg id="zc2" viewBox="0 0 520 430" role="img" aria-label="計算の手順"></svg></div>
+<div class="pan"><div class="three wide"><button id="zct_ser">直列</button><button id="zct_par">並列</button><button id="zct_mix">組み合わせ</button></div><div class="two wide"><button id="zcnext" class="main">計算を始める</button><button id="zcall">全部見る</button></div>
+<p class="say wide" id="zcsay"></p><div><label for="zcv">電源の電圧 <output id="zcvo"></output></label><input type="range" id="zcv" min="1" max="12" step="1" value="6"></div><div><label for="zcr1">R1 <output id="zcr1o"></output></label><input type="range" id="zcr1" min="5" max="60" step="5" value="10"></div>
+<div><label for="zcr2">R2 <output id="zcr2o"></output></label><input type="range" id="zcr2" min="5" max="60" step="5" value="20"></div><div><label for="zcr3">R3 <output id="zcr3o"></output></label><input type="range" id="zcr3" min="5" max="60" step="5" value="20"></div></div></section>
+
+<section data-tab="power" hidden><h2 data-reset="power">電力が大きいほど、早くあたたまる</h2><p>電熱線と電圧を選んで、水の温度の上がり方をくらべよう。</p>
+<div class="duo"><svg id="zp1" viewBox="0 0 520 430" role="img" aria-label="電熱線で水をあたためる実験"></svg><svg id="zp2" viewBox="0 0 520 430" role="img" aria-label="時間と上昇温度のグラフ"></svg></div>
+<div class="pan"><button id="zpgo" class="main wide">電流を流す</button><div class="four wide" id="zpcell"></div><div><p><b>電熱線</b></p><div class="three"><button id="zpw0">6V−3W</button><button id="zpw1">6V−6W</button><button id="zpw2">6V−9W</button></div></div><div><p><b>水の量</b></p><div class="two"><button id="zpg0">100g</button><button id="zpg1">200g</button></div></div>
+<div><label for="zpv">電源の電圧 <output id="zpvo"></output></label><input type="range" id="zpv" min="3" max="12" step="3" value="6"></div><div><label for="zpt">電流を流した時間 <output id="zpto"></output></label><input type="range" id="zpt" min="0" max="300" step="1" value="0"></div>
+<div class="two wide"><button id="zpkeep">この線を残してくらべる</button><button id="zpclr">残した線を消す</button></div><p class="say wide" id="zpsay"></p>
+<p class="wide">上昇温度は、<b>電力にも時間にも比例</b>します。水の量が2倍になると、上昇温度は半分です。電気の使用量は<b>電力量</b>といい、同じ式（電力 × 時間）で求めます。1Wで1時間使うと1Wh ＝ 3600Jです。</p><p class="wide" style="font-size:15px">水1gを1℃上げる熱量を4.2Jとし、熱がにげないものとして計算しています。実際の実験では、上昇温度は少し小さくなります。時間は約25倍の速さで進みます。</p></div></section>
+
+</main>
+
