@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if w == 1180 and ok:
                 st = lambda: g.evaluate("k=>JSON.stringify(parts[k].get(),(n,v)=>['t','w','th','ph','y','i','b','a'].includes(n)&&!['wire','coil','linear'].includes(k)?0:v)", t)  # 時間や角度など、動いている値は比べない
                 a0 = st(); sec = g.locator(f'[data-tab="{t}"]')
-                bt = sec.locator('.ctl button:visible'); rg = sec.locator('.ctl input[type=range]')
+                bt = sec.locator('.ctl button:visible:enabled'); rg = sec.locator('.ctl input[type=range]')
                 try:
                     if rg.count(): rg.first.evaluate('e=>{e.value=e.min;e.dispatchEvent(new Event("input"));e.dispatchEvent(new Event("change"))}')
                     if bt.count() > 1: bt.nth(bt.count() - 1).click(timeout=1500)
