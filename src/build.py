@@ -74,7 +74,7 @@ if '--check' in sys.argv: print('OK'); sys.exit(0)
 # ---- 3. 公開するファイルを書き出す ----
 for f in glob.glob(os.path.join(S, 'js', '*.js')) + [u['_js'] for u in NEW] + [os.path.join(S, 'style.css'), os.path.join(S, 'icon.png')]:
     shutil.copy(f, os.path.join(ROOT, os.path.basename(f)))
-s = re.sub(r'<meta name="claude:search"[^>]*>\n', '<meta name="description" content="中学の数学と理科を、図を動かして学ぶシミュレーター集">\n', s)
+s = re.sub(r'<meta name="claude:search"[^>]*>\n', '', s)  # 説明文は index.src の description を使う
 s = s.replace('<link rel="stylesheet" href="style.css">', '''<link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">''', 1)
@@ -83,6 +83,10 @@ s = s.replace('<script>boot()</script>', '<script>boot();if("serviceWorker" in n
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256(open(os.path.join(ROOT, m[2]), "rb").read()).hexdigest()[:8]}"', s)
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
 vs = re.findall(r'(?:src|href)="([\w-]+\.(?:js|css)\?v=\w+)"', s)
+# 検索エンジン向け：robots.txt とサイトマップ（ページはハッシュで切りかえるので、URLはトップの1つ）
+import datetime
+open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: https://chugaku-sim.com/sitemap.xml\n')
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://chugaku-sim.com/</loc><lastmod>%s</lastmod></url>\n</urlset>\n' % datetime.date.today().isoformat())
 open(os.path.join(ROOT, 'manifest.json'), 'w').write('{"name":"中学シミュレーション教室","short_name":"中学シミュ","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}')
 open(os.path.join(ROOT, 'sw.js'), 'w').write('''// ネットがあるときは最新を読み、ないときは前回保存した分を使う
 const N="chusim";

@@ -42,7 +42,7 @@ src/
      - `subject`：数学／理科　`field`：数学は 数と式・関数・図形・データの活用、理科は 物理・化学・生物・地学
      - `start`：最初のタブの名前（ページの最初の `<a href="#...">` と同じ）
      - `prefix`：英小文字2文字。ページの中の **id はすべてこの2文字で始める**（ほかの単元と重ならないように）
-     - `sheet`：スプレッドシートの「細かい内容」のうち、この単元でできるもの
+     - `sheet`：スプレッドシートの「小単元」のうち、この単元でできるもの。単元チャット1つが受け持つのは、スプレッドシートの「大単元」1つ
    - `<id>.html`：`src/units/matter/matter.html` と同じ形
    - `<id>.js`：`src/units/matter/matter.js` と同じ形（全体を `{ }` で囲む）
 3. `python3 src/build.py --check` で決まりを点検し、`python3 src/build.py` で組み立てて `index.html#<最初のタブ>` を開いて確かめる。`python3 src/check.py <id>` で動作も点検できる

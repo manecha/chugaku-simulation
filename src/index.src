@@ -2,6 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中学シミュレーション教室</title>
+<meta name="description" content="公立高校入試をめざす中学生のための、無料の数学・理科シミュレーター教材。一次関数や関数y=ax²、光と音、電流と磁界、化学変化とイオン、地球と宇宙などを、図を指で動かしながら確かめられます。iPad・スマホ・パソコン対応。">
+<link rel="canonical" href="https://chugaku-sim.com/">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="中学シミュレーション教室"><meta property="og:description" content="公立高校入試をめざす中学生のための、無料の数学・理科シミュレーター教材。一次関数や関数y=ax²、光と音、電流と磁界、化学変化とイオン、地球と宇宙などを、図を指で動かしながら確かめられます。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"中学シミュレーション教室","alternateName":"中学シミュ","url":"https://chugaku-sim.com/"}</script>
 <meta name="claude:search" content="中学生が数学と理科を、図を動かして学ぶ教材サイト。数学は準備中で、理科の単元が使える。理科の「電流と回路」は、豆電球や電池を増やしたときの明るさ、電圧の意味、かんたんなオームの法則から始めて、直列回路と並列回路、電流計と電圧計、オームの法則、合成抵抗、電力と発熱を調べる。「電流と磁界」は、磁石・導線・コイルの磁力線を方位磁石で調べ、電気ブランコ・モーター・電磁誘導・発電機・直流と交流を確かめる。「地球と宇宙」は、地球上の時刻と方位、星座と公転、日周運動と年周運動の角度、星や太陽の1日の動き、季節、黒点、月の満ち欠け、日食と月食、金星、惑星を、宇宙と地上の2つの視点で見る。「一次関数」は、傾きと切片、変化の割合、変域、直線の式、交点と連立方程式を調べる。「関数 y = ax² の利用」は、重なる図形の面積、動く2点と面積、放物線と正方形、バスと自転車を調べる。「関数 y = ax²」は、2乗に比例、放物線の形、変化の割合、変域、放物線と直線を調べる。「一次関数の利用」は、往復と休けい、追いつく問題、動く点と面積、直線と三角形、料金くらべ、段のある水そうを調べる。「力と運動」は、力の合成と分解、斜面の上の力、記録タイマー、等速直線運動を調べる。「化学変化とイオン」は、原子とイオン、電離、電解質と電流、電気分解、酸・アルカリとpH、中和、金属のイオンへのなりやすさ、ダニエル電池を粒の動きで見る。「地震」は、P波とS波の伝わり方、地震計の記録、緊急地震速報を調べる。水色と黄緑のパステルカラーで、タブレット向け。高校受験の学習用シミュレーター集。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
