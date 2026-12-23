@@ -1,0 +1,18 @@
+{
+ "id": "expressions",
+ "subject": "数学",
+ "name": "文字と式",
+ "grade": "中1",
+ "field": "数と式",
+ "start": "letters",
+ "status": "公開",
+ "sheet": [
+  "文字を使った式の表し方",
+  "代入と式の値",
+  "一次式の計算",
+  "数量の関係を等式・不等式で表す"
+ ],
+ "prefix": "mj",
+ "page": "expressions.html",
+ "script": "expressions.js"
+}

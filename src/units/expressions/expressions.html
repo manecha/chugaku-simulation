@@ -1,0 +1,67 @@
+<!-- 数学：文字と式（中1） -->
+<main data-view="expressions" class="math unit" hidden>
+<style>
+.mj2,.mj3,.mj4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.mj3{grid-template-columns:repeat(3,minmax(0,1fr))}.mj4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mj2 button,.mj3 button,.mj4 button{padding-inline:4px}
+.mjx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.mjeq{overflow-wrap:anywhere;font-size:clamp(20px,2.3vw,25px);font-weight:900;line-height:1.6;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.mjeq>span{white-space:nowrap}.mjeq .mjx{color:#c85a00}
+.mjeq small{font-size:15px;font-weight:700}.mjp{color:#cf2438}.mjn{color:#1f6fd0}.mjg{color:#1f7a44}.mjv{color:#7433c9}.mjo{color:#c85a00}
+.mjf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.mjf>span{display:block;padding:0 .25em}.mjf>span+span{border-top:2.5px solid currentColor}
+.mjst{display:grid}.mjst>span{grid-area:1/1}.mjh{visibility:hidden}
+.mjq{font-weight:900}
+[data-view=expressions] .tabs{gap:14px}
+</style>
+<div class="head"><h1>文字と式</h1><div class="tabs"><div class="grp"><span>文字を使った式</span><div><a href="#letters">文字で表す</a><a href="#amounts">数量を表す</a></div></div><div class="grp"><span>代入と式の値</span><div><a href="#subsign">代入</a></div></div><div class="grp"><span>一次式の計算</span><div><a href="#liketerm">項をまとめる</a><a href="#expand">かっこをはずす</a></div></div><div class="grp"><span>関係を表す式</span><div><a href="#equal">等式</a><a href="#inequal">不等式</a></div></div></div></div>
+
+<section data-tab="letters"><h2 data-reset="letters">変わる数を、文字で表す</h2><p>マッチ棒で正方形を作ります。右はしの○を、指で左右に動かしてみよう。</p>
+<div class="lab"><svg id="mja1" viewBox="0 0 620 450" role="img" aria-label="マッチ棒で作った正方形の列と、本数を求める式"></svg>
+<div class="ctl"><p class="mjeq wide" id="mjaeq"></p>
+<div class="wide"><p class="mjq" style="margin-bottom:6px">数え方をえらぶ</p><div class="mj3" id="mjab"></div></div>
+<div class="wide"><label for="mjan">正方形の数 <output id="mjano"></output></label><input type="range" id="mjan" min="1" max="8" step="1" value="3"></div>
+<p class="say wide" id="mjasay"></p></div></div></section>
+
+<section data-tab="amounts" hidden><h2 data-reset="amounts">数で考えてから、文字に置きかえる</h2><p>バーで数を変えて式の形をたしかめたら、数を文字にしてみよう。</p>
+<div class="lab"><svg id="mjc1" viewBox="0 0 620 450" role="img" aria-label="かかる時間と割引を、帯で表した図"></svg>
+<div class="ctl"><div class="mj2 wide" id="mjcb"></div>
+<p class="mjeq wide" id="mjceq"></p>
+<button id="mjcgo" class="main wide"></button>
+<div class="wide" id="mjcr"></div>
+<p class="say wide" id="mjcsay"></p></div></div></section>
+
+<section data-tab="subsign" hidden><h2 data-reset="subsign">負の数を代入するときは、符号に注意</h2><p>文字を数に置きかえることを<b>代入</b>といいます。数直線の○を正から負へ動かして、式の値をくらべよう。</p>
+<div class="lab"><svg id="mje1" viewBox="0 0 620 450" role="img" aria-label="4つの式の値を帯で表した図"></svg>
+<div class="ctl"><p class="mjeq wide" id="mjeeq"></p>
+<div class="wide"><label for="mjev"><i class="mjx">x</i> の値 <output id="mjevo"></output></label><input type="range" id="mjev" min="-4" max="4" step="1" value="-3"></div>
+<div class="wide"><p class="mjq" style="margin-bottom:6px">くわしく見る式</p><div class="mj4" id="mjeb"></div></div>
+<p class="say wide" id="mjesay"></p></div></div></section>
+
+<section data-tab="liketerm" hidden><h2 data-reset="liketerm">文字の項どうし、数の項どうしをまとめる</h2><p>棒が <i class="mjx">x</i>、小さい四角が 1 です。ボタンを押して進めよう。</p>
+<div class="lab"><svg id="mjf1" viewBox="0 0 620 450" role="img" aria-label="文字の項を棒、数の項を小さい四角で表した図"></svg>
+<div class="ctl"><p class="mjeq wide" id="mjfeq"></p>
+<button id="mjfgo" class="main wide"></button><button id="mjfrd" class="wide">別の式にする</button>
+<div class="wide"><label for="mjfl">棒（<i class="mjx">x</i>）の長さ</label><input type="range" id="mjfl" min="1.5" max="3.5" step="0.05" value="2.6"></div>
+<p class="say wide" id="mjfsay"></p></div></div></section>
+
+<section data-tab="expand" hidden><h2 data-reset="expand">かっこの外の数は、中の全部の項にかける</h2><p id="mjgp"></p>
+<div class="lab"><svg id="mjg1" viewBox="0 0 620 450" role="img" aria-label="かっこをはずすようすを、長方形の面積と反転する棒で表した図"></svg>
+<div class="ctl"><div class="mj2 wide"><button id="mjgA">数 × ( )</button><button id="mjgB">−( )</button></div>
+<p class="mjeq wide" id="mjgeq"></p>
+<button id="mjggo" class="main wide"></button>
+<div class="mj2 wide" id="mjgra" style="column-gap:20px"><div><label for="mjga">外の数 <output id="mjgao"></output></label><input type="range" id="mjga" min="2" max="5" step="1" value="2"></div><div><label for="mjgb">中の数 <output id="mjgbo"></output></label><input type="range" id="mjgb" min="1" max="5" step="1" value="3"></div></div>
+<div class="mj2 wide" id="mjgrb" style="column-gap:20px"><div><label for="mjgc"><i class="mjx">x</i> の係数 <output id="mjgco"></output></label><input type="range" id="mjgc" min="1" max="4" step="1" value="2"></div><div><label for="mjgd">数の項 <output id="mjgdo"></output></label><input type="range" id="mjgd" min="-5" max="5" step="1" value="-3"></div></div>
+<p class="say wide" id="mjgsay"></p></div></div></section>
+
+<section data-tab="equal" hidden><h2 data-reset="equal">等しい2つの量を、＝でつなぐ</h2><p>あめを1人に3個ずつ配ると、2個あまりました。帯の右はしの○を動かして、上と下の長さをそろえよう。</p>
+<div class="lab"><svg id="mjh1" viewBox="0 0 620 450" role="img" aria-label="配ったあめと、左辺と右辺の長さをくらべる帯の図"></svg>
+<div class="ctl"><p class="mjeq wide" id="mjheq"></p>
+<div class="wide"><p class="mjq" style="margin-bottom:6px">式の作り方をえらぶ</p><div class="mj3" id="mjhb"></div></div>
+<div class="mj2 wide" style="column-gap:20px"><div><label for="mjha">あめ <i class="mjx">a</i> <output id="mjhao"></output></label><input type="range" id="mjha" min="1" max="20" step="1" value="11"></div><div><label for="mjhp">人数 <i class="mjx">b</i> <output id="mjhpo"></output></label><input type="range" id="mjhp" min="1" max="6" step="1" value="4"></div></div>
+<p class="say wide" id="mjhsay"></p></div></div></section>
+
+<section data-tab="inequal" hidden><h2 data-reset="inequal">大小の関係を、不等号で表す</h2><p>線の上の○で範囲を、下の <i class="mjx">x</i> で数を動かして、範囲にふくまれるかたしかめよう。</p>
+<div class="lab"><svg id="mji1" viewBox="0 0 620 450" role="img" aria-label="数直線の上に、不等式の範囲を表した図"></svg>
+<div class="ctl"><div class="mj2 wide" id="mjib"></div>
+<p class="mjeq wide" id="mjieq"></p>
+<div class="mj2 wide" style="column-gap:20px"><div><label for="mjic">さかいめの数 <output id="mjico"></output></label><input type="range" id="mjic" min="-5" max="5" step="1" value="2"></div><div><label for="mjiv"><i class="mjx">x</i> <output id="mjivo"></output></label><input type="range" id="mjiv" min="-6" max="6" step="0.5" value="4"></div></div>
+<p class="say wide" id="mjisay"></p></div></div></section>
+</main>
