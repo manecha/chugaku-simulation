@@ -1,0 +1,18 @@
+{
+ "id": "figures",
+ "subject": "数学",
+ "name": "平面図形",
+ "grade": "中1",
+ "field": "図形",
+ "start": "shift",
+ "status": "公開",
+ "sheet": [
+  "平行移動・回転移動・対称移動",
+  "基本の作図",
+  "円と接線",
+  "おうぎ形の弧の長さと面積"
+ ],
+ "prefix": "hz",
+ "page": "figures.html",
+ "script": "figures.js"
+}
