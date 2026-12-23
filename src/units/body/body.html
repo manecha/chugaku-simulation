@@ -1,0 +1,91 @@
+<!-- 理科：生物の体のつくりとはたらき（中2） -->
+<main data-view="body" class="sci unit" hidden>
+<style>.bd2,.bd3,.bd4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.bd3{grid-template-columns:repeat(3,minmax(0,1fr))}.bd4{grid-template-columns:repeat(4,minmax(0,1fr))}.bd2 button,.bd3 button,.bd4 button{padding:9px 6px}
+.bdx1{grid-template-columns:1fr}.bdc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.bdc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.bdc b{display:block;font-size:20px}</style>
+<div class="head"><h1>生物の体のつくりとはたらき</h1><div class="tabs">
+<div class="grp"><span>細胞</span><div><a href="#cell">細胞のつくり</a></div></div>
+<div class="grp"><span>植物</span><div><a href="#leafexp">光合成の実験</a><a href="#photoresp">光合成と呼吸</a><a href="#transpire">蒸散</a><a href="#vessels">水と養分の通り道</a></div></div>
+<div class="grp"><span>消化と吸収</span><div><a href="#digest">消化の道すじ</a><a href="#saliva">だ液のはたらき</a><a href="#villi">柔毛と吸収</a></div></div>
+<div class="grp"><span>呼吸</span><div><a href="#lungs">肺のしくみ</a><a href="#alveoli">気体の交換</a></div></div>
+<div class="grp"><span>血液の循環</span><div><a href="#heart">心臓のつくり</a><a href="#circulate">血液の循環</a></div></div>
+<div class="grp"><span>排出</span><div><a href="#excrete">肝臓とじん臓</a></div></div>
+<div class="grp"><span>刺激と反応</span><div><a href="#senses">目と耳のつくり</a><a href="#reaction">反応時間</a><a href="#reflex">反射と意識した反応</a><a href="#muscle">骨と筋肉</a></div></div>
+</div></div>
+
+<section data-tab="cell"><h2 data-reset="cell">細胞には、共通のつくりと植物だけのつくりがある</h2><p>図の中か、ボタンで部分を選んで、植物と動物の細胞を比べよう。</p>
+<div class="lab"><svg id="bde1" viewBox="0 0 620 450" role="img" aria-label="植物の細胞と動物の細胞"></svg>
+<div class="ctl"><div class="wide"><p><b>見る部分</b></p><div class="bd3" id="bdep"></div></div><div class="bd2 bdx1 wide"><button id="bdego" class="main">染色液をたらす</button></div><div class="bdc wide" id="bdecell"></div><p class="say wide" id="bdesay"></p></div></div></section>
+
+<section data-tab="leafexp" hidden><h2 data-reset="leafexp">光合成には、葉緑体と光が必要</h2><p>調べること：<b>葉のどこで、デンプン（光合成でできる養分）がつくられるか？</b> まず予想してから、実験しよう。</p>
+<div class="lab"><svg id="bda1" viewBox="0 0 620 450" role="img" aria-label="葉のどこでデンプンができるか調べる実験"></svg>
+<div class="ctl"><div class="wide"><p><b>① デンプンができるのはどこ？（いくつ選んでもよい）</b></p><div class="bd3" id="bdag"></div></div><div class="wide"><p><b>② 実験する</b></p><div class="bd2"><button id="bdago" class="main"></button><button id="bdare">はじめから</button></div></div><div class="wide"><p><b>③ 結果からわかること</b></p><div class="bd2" id="bdac"></div></div><p class="say wide" id="bdasay"></p></div></div></section>
+
+<section data-tab="photoresp" hidden><h2 data-reset="photoresp">呼吸は一日中、光合成は光があるときだけ</h2><p>光の強さを変えて、葉に出入りする気体の量を見よう。矢印が太いほど、量が多いことを表します。</p>
+<div class="lab"><svg id="bdb1" viewBox="0 0 620 450" role="img" aria-label="光の強さと、植物に出入りする気体"></svg>
+<div class="ctl"><div class="wide"><label for="bdbl">光の強さ <output id="bdblo"></output></label><input type="range" id="bdbl" min="0" max="100" step="1" value="80"></div>
+<div class="wide"><p><b>気体の出入り</b></p><div class="bd2" id="bdbm"></div></div>
+<div class="bdc wide" id="bdbcell"></div>
+<p class="say wide" id="bdbsay"></p></div></div></section>
+
+<section data-tab="transpire" hidden><h2 data-reset="transpire">蒸散は、葉の裏側でさかん</h2><p>ワセリンをぬった所からは、水蒸気が出ません。水のへり方を比べて、どこから何cm³出たか計算しよう。</p>
+<div class="lab"><svg id="bdt1" viewBox="0 0 620 450" role="img" aria-label="ワセリンをぬる場所を変えた4本の枝と、水のへり方"></svg>
+<div class="ctl"><div class="bd2 wide"><button id="bdtgo" class="main">5時間おく</button><button id="bdtnew">数値を変える</button></div>
+<div class="wide"><p><b>この枝の水のへり方から</b></p><div class="bd4" id="bdtx"></div></div>
+<div class="wide"><p><b>この枝の分を引く</b></p><div class="bd4" id="bdty"></div></div>
+<p class="say wide" id="bdtsay"></p></div></div></section>
+
+<section data-tab="vessels" hidden><h2 data-reset="vessels">水は道管、葉でできた養分は師管を通る</h2><p>赤く着色した水を吸わせてから、葉・茎・根を切って、どこが赤くなるか見よう。</p>
+<div class="lab"><svg id="bdv1" viewBox="0 0 620 450" role="img" aria-label="植物の体と、切り口の拡大図"></svg>
+<div class="ctl"><div class="wide"><p><b>植物</b></p><div class="bd2" id="bdvp"></div></div>
+<div class="wide"><p><b>流れを見る</b></p><div class="bd2"><button id="bdvgo" class="main">赤い水を吸わせる</button><button id="bdvnu">葉の養分を運ぶ</button></div></div>
+<div class="wide"><p><b>拡大して見る所</b></p><div class="bd3" id="bdvc"></div></div>
+<p class="say wide" id="bdvsay"></p></div></div></section>
+
+<section data-tab="digest" hidden><h2 data-reset="digest">養分は、小さく分解されてから吸収される</h2><p>養分を選んで、バーで食べ物を先へ進めよう。どこで、どう切れるかな？</p>
+<div class="lab"><svg id="bdd1" viewBox="0 0 620 450" role="img" aria-label="消化管と、分解されていく養分"></svg>
+<div class="ctl"><div class="wide"><p><b>養分</b></p><div class="bd3" id="bddn"></div></div><div class="wide"><label for="bddp">食べ物のある所 <output id="bddpo"></output></label><input type="range" id="bddp" min="0" max="4" step="1" value="0"></div><div class="bdc wide" id="bddcell"></div><p class="say wide" id="bddsay"></p></div></div></section>
+
+<section data-tab="saliva" hidden><h2 data-reset="saliva">だ液は、デンプンを糖に変える</h2><p>調べること：<b>だ液には、どんなはたらきがあるか？</b> だ液を入れた試験管と、水を入れた試験管で比べよう。</p>
+<div class="lab"><svg id="bds1" viewBox="0 0 620 450" role="img" aria-label="だ液のはたらきを調べる4本の試験管"></svg>
+<div class="ctl"><div class="wide"><p><b>① 温度を決める</b></p><div class="bd3" id="bdst"></div></div><div class="wide"><p><b>② 実験する</b></p><div class="bd2"><button id="bdsgo" class="main"></button><button id="bdsre">はじめから</button></div></div><div class="wide"><p><b>③ 結果を比べる</b></p><div class="bd2" id="bdsc"></div></div><p class="say wide" id="bdssay"></p></div></div></section>
+
+<section data-tab="villi" hidden><h2 data-reset="villi">柔毛があると、養分を効率よく吸収できる</h2><p>柔毛の数を増やして、小腸の壁の広さを比べよう。吸収された養分は、どこへ入るかな？</p>
+<div class="lab"><svg id="bdj1" viewBox="0 0 620 450" role="img" aria-label="小腸の壁の柔毛と、柔毛のつくり"></svg>
+<div class="ctl"><div class="wide"><label for="bdjn">柔毛の数 <output id="bdjno"></output></label><input type="range" id="bdjn" min="0" max="10" step="1" value="3"></div><div class="bd2 bdx1 wide"><button id="bdjgo" class="main">養分を吸収させる</button></div><div class="bdc wide" id="bdjcell"></div><p class="say wide" id="bdjsay"></p></div></div></section>
+
+<section data-tab="lungs" hidden><h2 data-reset="lungs">横隔膜が下がると、肺に空気が入る</h2><p>模型のゴム膜を、指で下に引いてみよう。体の中では、何が起こっているかな？</p>
+<div class="lab"><svg id="bdl1" viewBox="0 0 620 450" role="img" aria-label="肺の模型と、人の胸のようす"></svg>
+<div class="ctl"><div class="wide"><label for="bdlp">ゴム膜を引く <output id="bdlpo"></output></label><input type="range" id="bdlp" min="0" max="100" step="1" value="0"></div><div class="bd2 bdx1 wide"><button id="bdlgo" class="main">呼吸をくり返す</button></div><div class="bdc wide" id="bdlcell"></div><p class="say wide" id="bdlsay"></p></div></div></section>
+
+<section data-tab="alveoli" hidden><h2 data-reset="alveoli">酸素と二酸化炭素は、肺胞と細胞で入れかわる</h2><p>場所を選んで血液を流し、赤血球の色と、粒の動く向きを見よう。</p>
+<div class="lab"><svg id="bdo1" viewBox="0 0 620 450" role="img" aria-label="毛細血管での気体の交換"></svg>
+<div class="ctl"><div class="wide"><p><b>場所</b></p><div class="bd2" id="bdow"></div></div><div class="bd2 bdx1 wide"><button id="bdogo" class="main">血液を流す</button></div><div class="bdc wide" id="bdocell"></div><p class="say wide" id="bdosay"></p></div></div></section>
+
+<section data-tab="heart" hidden><h2 data-reset="heart">心臓は、4つの部屋で血液を送り出す</h2><p>バーを動かして、1回の拍動をゆっくり見よう。どの部屋が縮むと、どの弁が開くかな？</p>
+<div class="lab"><svg id="bdh1" viewBox="0 0 620 450" role="img" aria-label="心臓のつくりと血液の流れ"></svg>
+<div class="ctl"><div class="wide"><label for="bdhs">拍動を進める <output id="bdhso"></output></label><input type="range" id="bdhs" min="0" max="100" step="1" value="0"></div><div class="bd2 wide"><button id="bdhgo" class="main">拍動させる</button><button id="bdhnm">名前をかくす</button></div><div class="bdc wide" id="bdhcell"></div><p class="say wide" id="bdhsay"></p></div></div></section>
+
+<section data-tab="circulate" hidden><h2 data-reset="circulate">血液は、肺と全身を順にめぐる</h2><p>赤血球を1周させてから、問題に挑戦しよう。答えは、図の血管かボタンで選べます。</p>
+<div class="lab"><svg id="bdk1" viewBox="0 0 620 450" role="img" aria-label="血液の循環"></svg>
+<div class="ctl"><div class="bd2 wide"><button id="bdkgo" class="main">赤血球を1周させる</button><button id="bdkq">問題を出す</button></div><div class="wide"><p><b>血管</b></p><div class="bd2" id="bdkv"></div></div><p class="say wide" id="bdksay"></p></div></div></section>
+
+<section data-tab="excrete" hidden><h2 data-reset="excrete">肝臓で尿素に変え、じん臓でこし出す</h2><p>バーを動かして、体に有害なアンモニアがどうなるか追いかけよう。</p>
+<div class="lab"><svg id="bdu1" viewBox="0 0 620 450" role="img" aria-label="肝臓とじん臓のはたらき"></svg>
+<div class="ctl"><div class="wide"><label for="bdup">追いかける所 <output id="bdupo"></output></label><input type="range" id="bdup" min="0" max="3" step="1" value="0"></div><div class="bdc wide" id="bducell"></div><p class="say wide" id="bdusay"></p></div></div></section>
+
+<section data-tab="senses" hidden><h2 data-reset="senses">目は光、耳は音の刺激を受けとる</h2><p>目と耳を切りかえて、刺激がどこを通って伝わるか見よう。</p>
+<div class="lab"><svg id="bdy1" viewBox="0 0 620 450" role="img" aria-label="目と耳のつくり"></svg>
+<div class="ctl"><div class="wide"><p><b>感覚器官</b></p><div class="bd2" id="bdym"></div></div><div class="wide" id="bdyA"><label for="bdyl">まわりの明るさ <output id="bdylo"></output></label><input type="range" id="bdyl" min="0" max="100" step="1" value="50"></div><div class="bd2 bdx1 wide" id="bdyB"><button id="bdygo" class="main">音を鳴らす</button></div><div class="bdc wide" id="bdycell"></div><p class="say wide" id="bdysay"></p></div></div></section>
+
+<section data-tab="reaction" hidden><h2 data-reset="reaction">刺激に気づいてから動くまでに、時間がかかる</h2><p>「はじめる」を押し、ものさしが落ちたらすぐに<b>「つかむ！」</b>を押そう。5回はかって平均を出します。</p>
+<div class="lab"><svg id="bdr1" viewBox="0 0 620 450" role="img" aria-label="落ちるものさしで反応時間をはかる"></svg>
+<div class="ctl"><div class="bd2 wide"><button id="bdrgo" class="main">はじめる</button><button id="bdrre">記録を消す</button></div><div class="bdc wide" id="bdrcell"></div><p class="say wide" id="bdrsay"></p></div></div></section>
+
+<section data-tab="reflex" hidden><h2 data-reset="reflex">反射では、せきずいが直接命令を出す</h2><p>2つの反応を同時に始めて、信号の通り道と、動き出す早さを比べよう。</p>
+<div class="lab"><svg id="bdxf" viewBox="0 0 620 450" role="img" aria-label="意識して起こす反応と反射の信号の道すじ"></svg>
+<div class="ctl"><div class="bd2 wide"><button id="bdxgo" class="main">刺激を与える</button><button id="bdxre">はじめから</button></div><div class="wide"><p><b>左の反応</b></p><div class="bd2" id="bdxm"></div></div><p class="say wide" id="bdxsay"></p></div></div></section>
+
+<section data-tab="muscle" hidden><h2 data-reset="muscle">縮む筋肉とゆるむ筋肉が、組になってはたらく</h2><p>手を指でつかんで、うでを曲げたりのばしたりしよう。上と下の筋肉はどうなるかな？</p>
+<div class="lab"><svg id="bdm1" viewBox="0 0 620 450" role="img" aria-label="うでの骨と筋肉"></svg>
+<div class="ctl"><div class="wide"><label for="bdma">うでの曲げ方 <output id="bdmao"></output></label><input type="range" id="bdma" min="0" max="130" step="1" value="20"></div><div class="bdc wide" id="bdmcell"></div><p class="say wide" id="bdmsay"></p></div></div></section>
+</main>
