@@ -310,7 +310,7 @@ const step=dt=>{const k0=K[M.s];if(M.to){let d=0;M.p=M.p.map((x,i)=>{const b=k0.
 [['kzgp',0],['kzgq',1]].forEach(([id,i])=>inp(id,v=>{M.to=null;M.p[i]=v/100;if(Math.abs(M.p[i]-(K[M.s].best[i]??9))<.006)M.p[i]=K[M.s].best[i]}));$('kzggo').onclick=()=>M.to=1;
 ['kzgh1','kzgh2'].forEach((h,i)=>dragOn('kzg1',h,p=>{M.to=null;const t=(p.y-NP.y)/NP.s;let v=clamp(M.s<2?1-t:t,M.s<2?0:.12,1);const b=K[M.s].best[i];if(Math.abs(v-b)<.02)v=b;M.p[i]=v}));
 animate($('kzg1'),step);V.set(...K[0].v);
-parts.shortest={get:()=>({body:M.s,pq:[...M.p],view:[V.y,V.e]}),start:d=>{if(d){M.s=d.body;M.p=[...d.pq];V.set(...d.view)}M.to=null;M.key='';setv('kzgp',M.p[0]*100,1);setv('kzgq',M.p[1]*100,1);step(0)}};
+parts.string={get:()=>({body:M.s,pq:[...M.p],view:[V.y,V.e]}),start:d=>{if(d){M.s=d.body;M.p=[...d.pq];V.set(...d.view)}M.to=null;M.key='';setv('kzgp',M.p[0]*100,1);setv('kzgq',M.p[1]*100,1);step(0)}};
 }
 
 /* ---- 8. 投影図 ---- */
