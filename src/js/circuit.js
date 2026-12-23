@@ -78,57 +78,83 @@ animate($('zv1'),step);
 parts.volt={get:()=>({num:M.n,on:M.on}),start:d=>{if(d){M.n=d.num;M.on=d.on}M.sn=M.n;M.f=M.on?1:0;M.key='';setv('zvn',M.n,1);step(0)}};
 }
 
-/* ---- 4. オームの法則（かんたんな数で） ---- */
+/* ---- 4. オームの法則（V・R・I を自由に変える） ---- */
 {
-const VS=[6,12,18],RS=[2,3,6],M={V:12,R:3,ask:'I',see:false,pt:0,key:''};
-const step=dt=>{const{V,R}=M,I=V/R,hid=q=>M.ask===q&&!M.see,tv=hid('V')?'？':V,tr=hid('R')?'？':R,ti=hid('I')?'？':I;M.pt+=(18+I*16)*dt;
- const P=[[216,330],[60,330],[60,150],[460,150],[460,330],[304,330]],gp=R===2?30:R===3?20:9;let o=card('電圧・抵抗・電流の関係')+wr(...P)+arrI(P,M.pt,84,'#ff8a1f',.75+I*.09);
- o+=`<rect x="190" y="104" width="140" height="92" rx="10" fill="#ffe9d2" stroke="${INK}" stroke-width="3"/><path d="M190 150H330" stroke="#fff" stroke-width="${gp+8}"/><path d="M190 ${150-gp/2-4}H330M190 ${150+gp/2+4}H330" stroke="#b98a55" stroke-width="4"/>`+arrI([[196,150],[326,150]],M.pt,66,'#ff8a1f',Math.min(.9,gp/22));
- o+=dkT(260,90,R===2?'通りやすい':R===3?'ふつう':'通りにくい',15)+cellP(260,330,88)+pill(260,226,`抵抗 ${tr}Ω`,'#8a5f2e',130)+pill(260,378,`電圧 ${tv}V`,CV,130)+pill(112,240,`電流 ${ti}A`,CI,130)+dkT(260,414,'電圧が電流を押し、抵抗がじゃまをする',15);$('ze1').innerHTML=o;
- const k=[V,R,M.ask,M.see].join();if(k===M.key)return;M.key=k;const cw=46,ch=30,x0=260-R*cw/2+20,yb=338;let g=card('マスの数で考えよう');for(let j=0;j<I;j++)for(let i=0;i<R;i++)g+=`<rect x="${x0+i*cw+1.5}" y="${yb-(j+1)*ch+1.5}" width="${cw-3}" height="${ch-3}" rx="5" fill="${j%2?'#cfe3fb':'#b6d3f6'}" stroke="#7fa9dd" stroke-width="1.5"/>`;
- const xm=x0+R*cw/2,ym=yb-I*ch/2;g+=`<path d="M${x0} ${yb+8}v8H${x0+R*cw}v-8" fill="none" stroke="#8a5f2e" stroke-width="3"/><path d="M${x0-8} ${yb}h-8V${yb-I*ch}h8" fill="none" stroke="${CI}" stroke-width="3"/>`+pill(xm,yb+36,`抵抗 ${tr}Ω`,'#8a5f2e',124)+pill(x0-84,ym,`電流 ${ti}A`,CI,124)+pill(xm,ym,`電圧 ${tv}V`,CV,118)+dkT(260,420,'横 × たて ＝ 全部のマス　（抵抗 × 電流 ＝ 電圧）',16)+dkT(504,28,'1マス ＝ 1V',15,'end');$('ze2').innerHTML=g;
- VS.forEach((v,i)=>press($('zev'+i),v===V&&!hid('V')));RS.forEach((v,i)=>press($('zer'+i),v===R&&!hid('R')));for(const q of'IVR')press($('zeq'+q),M.ask===q);$('zesee').textContent=M.see?'答えをかくす':'答えを見る';
- const a=M.see;put('zeeq',M.ask==='I'?`電流 ＝ 電圧 ÷ 抵抗 ＝ ${V} ÷ ${R} ＝ <b>${a?I+'A':'？'}</b>`:M.ask==='V'?`電圧 ＝ 抵抗 × 電流 ＝ ${R} × ${I} ＝ <b>${a?V+'V':'？'}</b>`:`抵抗 ＝ 電圧 ÷ 電流 ＝ ${V} ÷ ${I} ＝ <b>${a?R+'Ω':'？'}</b>`);
- put('zesay',!a?{I:`${V}個のマスを、1段に${R}個ずつならべると、何段できるかな？　段の数が<b>電流</b>です。`,V:`1段に${R}個のマスが、${I}段あります。全部で何個かな？　マスの数が<b>電圧</b>です。`,R:`${V}個のマスが、${I}段にならんでいます。1段に何個かな？　1段の数が<b>抵抗</b>です。`}[M.ask]:'<b>抵抗</b>は、電流の流れにくさです（単位はΩ：オーム）。電圧を大きくすると電流は<b>大きく</b>なり、抵抗を大きくすると電流は<b>小さく</b>なります。これが<b>オームの法則</b>です。')};
-VS.forEach((v,i)=>$('zev'+i).onclick=()=>M.V=v);RS.forEach((v,i)=>$('zer'+i).onclick=()=>M.R=v);for(const q of'IVR')$('zeq'+q).onclick=()=>{M.ask=q;M.see=false};$('zesee').onclick=()=>M.see=!M.see;
-$('zenew').onclick=()=>{const o=M.V+'/'+M.R;do{M.V=VS[Math.floor(Math.random()*3)];M.R=RS[Math.floor(Math.random()*3)]}while(M.V+'/'+M.R===o);M.see=false};
+const Q={V:['電圧','V',CV,24,1],R:['抵抗','Ω','#8a5f2e',12,1],I:['電流','A',CI,8,.5]},NM='VRI',M={V:12,R:4,I:3,ask:'I',hide:false,old:null,msg:'',pt:0,key:'',d:{V:12,R:4,I:3}};
+const BX=112,BW=390,by={V:292,R:342,I:392},inn=()=>[...NM].filter(k=>k!==M.ask);
+// 目もりのいちばん右の値。求める値は、残り2つをどう変えてもはみ出さない大きさにする
+const MX={V:96,R:48,I:24},top=k=>k===M.ask?MX[k]:Q[k][3],lim=k=>[Q[k][4],Q[k][3]];
+const solve=()=>{if(M.ask==='I')M.I=M.V/M.R;if(M.ask==='V')M.V=M.R*M.I;if(M.ask==='R')M.R=M.V/M.I};
+const setQ=(k,v,keep)=>{if(k===M.ask)return;const[a,b]=lim(k),s=Q[k][4];M[k]=clamp(Math.round(v/s)*s,a,b);solve();if(!keep){M.old=null;M.msg=''}};
+const sync=()=>{for(const k of NM)setv('ze'+k,M[k],1)};
+$('ze1').innerHTML='<g></g>'+[...NM].map(k=>`<rect id="zeh${k}" x="${BX-20}" y="${by[k]-22}" width="${BW+60}" height="44" fill="transparent" class="grab"/>`).join('');
+for(const k of NM){inp('ze'+k,v=>{setQ(k,v)});
+ const f=p=>{setQ(k,(p.x-BX)/BW*Q[k][3]);sync()};dragOn('ze1','zeh'+k,f,f);
+ $('zeq'+k).onclick=()=>{M.ask=k;M.old=null;M.msg='';for(const j of inn()){const s=Q[j][4];M[j]=Math.max(s,Math.round(M[j]/s)*s)}for(const j of inn())setQ(j,M[j]);sync()}}
+const dbl=(n,m)=>()=>{const k=inn()[n],a=M.ask,o={V:M.V,R:M.R,I:M.I};setQ(k,M[k]*m,1);M.old=o;const t=M[a]/o[a],w=v=>Math.abs(v-2)<.01?'2倍':Math.abs(v-.5)<.01?'半分':r2(v)+'倍';M.msg=`<b>${Q[k][0]}を${w(m)}</b>にすると、${Q[a][0]}は<b>${w(t)}</b>になりました（${ab(o[a])}${Q[a][1]} → ${ab(M[a])}${Q[a][1]}）。`;sync()};
+for(const n of[0,1]){$('zeu'+n).onclick=dbl(n,2);$('zed'+n).onclick=dbl(n,.5)}
+$('zesee').onclick=()=>{M.hide=!M.hide;M.old=null;M.msg=''};
+$('zenew').onclick=()=>{const o=[M.V,M.R].join();let R,I;do{R=1+Math.floor(Math.random()*12);I=1+Math.floor(Math.random()*8)}while(R*I>24||[R*I,R].join()===o);M.R=R;M.I=I;M.V=R*I;M.hide=true;M.old=null;M.msg='';sync()};
+const step=dt=>{for(const k of NM)M.d[k]=ease(M.d[k],M[k],dt,9);const V=Math.min(24,M.d.V),R=Math.min(12,M.d.R),I=Math.min(10,M.d.I);M.pt+=(12+I*26)*dt;const hid=k=>M.hide&&k===M.ask,val=k=>hid(k)?'？':r2(M[k])+'';
+ const P=[[264,212],[70,212],[70,96],[550,96],[550,212],[356,212]],gp=62-(R-1)/11*52;
+ let o=`<rect width="620" height="450" rx="18" fill="#f3f8fa"/>`+wr(...P)+arrI(P,M.pt,80,'#ff8a1f',.75+I*.06);
+ o+=`<rect x="215" y="52" width="190" height="88" rx="10" fill="#ffe9d2" stroke="${INK}" stroke-width="3"/><rect x="213.5" y="${96-gp/2}" width="193" height="${gp}" fill="#fff"/><path d="M215 ${96-gp/2}H405M215 ${96+gp/2}H405" stroke="#b98a55" stroke-width="4"/>`+arrI([[222,96],[402,96]],M.pt,60,'#ff8a1f',clamp(gp/26,.45,1.3));
+ o+=dkT(310,38,M.R<=2.5?'通り道が広い（流れやすい）':M.R>=8?'通り道がせまい（流れにくい）':'抵抗：電流の通り道',15)+cellP(310,212,92);
+ // 電池が電流を押し出す強さ
+ const L=14+V/24*70;o+=`<path d="M246 238H${246-L}" stroke="${CV}" stroke-width="${5+V/24*9}"/><path d="M${246-L-18} 238l20 ${-(9+V/3)}v${18+V/1.5}Z" fill="${CV}"/>`+dkT(330,254,'電圧：電流を押し出すはたらき',15,'start')+pill(118,150,`電流 ${val('I')}A`,CI,120)+pill(480,138,`抵抗 ${val('R')}Ω`,'#8a5f2e',116)+pill(430,212,`電圧 ${val('V')}V`,CV,116);
+ for(const k of NM){const[n,u,c]=Q[k],mx=top(k),y=by[k],w=M.d[k]/mx*BW,h=hid(k),on=k!==M.ask;o+=dkT(BX-14,y+6,n,17,'end','font-weight:900')+`<rect x="${BX}" y="${y-15}" width="${BW}" height="30" rx="8" fill="#e3ebef"/>`+(h?dkT(BX+BW/2,y+7,'？',20):`<rect x="${BX}" y="${y-15}" width="${Math.max(6,w).toFixed(1)}" height="30" rx="8" fill="${c}" opacity="${on?1:.75}"/>`);
+  if(M.old)o+=`<path d="M${BX+M.old[k]/mx*BW} ${y-21}v42" stroke="${INK}" stroke-width="3" stroke-dasharray="5 4"/>`;
+  o+=`<text x="606" y="${y+7}" text-anchor="end" style="fill:${c};font-size:21px;font-weight:900">${val(k)}${u}</text>`}
+ o+=(M.old?dkT(310,436,'点線は、変える前の値',14):'');$('ze1').firstChild.innerHTML=o;
+ const k=[M.V,M.R,M.I,M.ask,M.hide,M.msg].join();if(k===M.key)return;M.key=k;const a=M.ask,[p,q]=inn();
+ for(const j of NM){press($('zeq'+j),j===a);$('ze'+j).disabled=j===a;$('ze'+j+'w').hidden=j===a;$(`ze${j}o`).textContent=r2(M[j])+' '+Q[j][1];$('zeh'+j).style.display=j===a?'none':''}
+ [p,q].forEach((j,n)=>{const[lo,hi]=lim(j),s=Q[j][4],ok=v=>v<=hi+1e-9&&v>=lo-1e-9&&Math.abs(v/s-Math.round(v/s))<1e-6;$('zeu'+n).textContent=Q[j][0]+'を2倍';$('zed'+n).textContent=Q[j][0]+'を半分';$('zeu'+n).disabled=!ok(M[j]*2);$('zed'+n).disabled=!ok(M[j]/2)});
+ $('zesee').textContent=M.hide?'答えを見る':Q[a][0]+'をかくす';
+ const ans=M.hide?'？':ab(M[a])+Q[a][1],T=j=>`<span style="color:${Q[j][2]}">`,b=(j,v)=>`${T(j)}<b>${v}</b></span>`;
+ put('zeeq',{I:`${b('I','電流')} ＝ ${b('V','電圧')} ÷ ${b('R','抵抗')}<br>${b('I',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('R',r2(M.R)+'Ω')}`,V:`${b('V','電圧')} ＝ ${b('R','抵抗')} × ${b('I','電流')}<br>${b('V',ans)} ＝ ${b('R',r2(M.R)+'Ω')} × ${b('I',r2(M.I)+'A')}`,R:`${b('R','抵抗')} ＝ ${b('V','電圧')} ÷ ${b('I','電流')}<br>${b('R',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('I',r2(M.I)+'A')}`}[a]);
+ put('zesay',M.msg||(M.hide?`${Q[a][0]}は何${Q[a][1]}かな？　計算してから「答えを見る」をおそう。`:{I:'電圧を大きくすると、押し出すはたらきが強くなって、電流は<b>大きく</b>なります。抵抗を大きくすると、通りにくくなって、電流は<b>小さく</b>なります。',V:'同じ電流を流すとき、抵抗が大きいほど、大きな電圧が必要です。',R:'同じ電圧をかけたとき、電流が小さいほど、抵抗は大きいといえます。'}[a]+'これが<b>オームの法則</b>です。'))};
 animate($('ze1'),step);
-parts.easyohm={get:()=>({V:M.V,R:M.R,ask:M.ask,see:M.see}),start:d=>{if(d){M.V=d.V;M.R=d.R;M.ask=d.ask;M.see=d.see}M.key='';step(0)}};
+parts.easyohm={get:()=>({V:M.V,R:M.R,I:M.I,ask:M.ask,hide:M.hide}),start:d=>{if(d)Object.assign(M,{V:d.V,R:d.R,I:d.I??d.V/d.R,ask:d.ask,hide:!!d.hide});M.old=null;M.msg='';M.d={V:M.V,R:M.R,I:M.I};M.key='';sync();step(0)}};
 }
 
-/* ---- 5. 直列と並列 ---- */
+/* ---- 5. 直列と並列（2つを並べてくらべる） ---- */
 {
-const M={par:false,V:6,r1:10,r2:20,out:false,hide:false,see:{},ph:[0,0,0],k1:0,k2:0,key:'',hit:[]};
-const calc=()=>{const{V,r1,r2,out}=M;if(M.par){const a=V/r1,c=out?0:V/r2;return{i1:a,i2:c,it:a+c,v1:V,v2:out?0:V}}const a=out?0:V/(r1+r2);return{i1:a,i2:a,it:a,v1:a*r1,v2:a*r2}};
-$('za1').innerHTML='<g id="zag"></g><rect width="520" height="430" fill="transparent" style="cursor:pointer"/>';
-const step=dt=>{const c=calc(),{V,r1,r2,out,par}=M;[c.it,c.i1,c.i2].forEach((v,i)=>M.ph[i]+=v*150*dt);M.k1=ease(M.k1,c.i1*c.v1/7,dt,8);M.k2=ease(M.k2,c.i2*c.v2/7,dt,8);M.hit=[];
- const show=(id,x,y,s,col,w)=>{M.hit.push([id,x,y]);return pill(x,y,M.hide&&!M.see[id]?'？':s,col,w)},A=v=>r2n(v)+'A',U=v=>r2n(v)+'V';
- let o=card(par?'並列回路（道が分かれる）':'直列回路（1本の道）'),w='',f='';
- if(!par){const P=[[242,340],[60,340],[60,120],[460,120],[460,340],[278,340]];w=wr(P[0],P[1],P[2],[156,120])+wr([204,120],[316,120])+(out?'':wr([364,120],[460,120]))+wr([out?385:460,120],P[3],P[4],P[5]);if(!out)f=flowI(P,M.ph[0]);
-  o+=w+f+bulbG(180,120,M.k1,'1')+(out?'':bulbG(340,120,M.k2,'2'))+batt(260,340)+metG(60,230,'A')+metG(260,120,'A')+metG(460,230,'A')+show('a',112,230,A(c.it),CI)+show('b',260,158,A(c.it),CI)+show('c',408,230,A(c.it),CI)+brace(146,214,86)+brace(306,374,86)+show('d',180,62,U(c.v1),CV)+show('e',340,62,out?'—':U(c.v2),CV)+dkT(180,168,r1+'Ω',16)+dkT(340,168,out?'はずした':r2+'Ω',16)}
- else{const L=[[242,340],[60,340],[60,215]],R=[[460,215],[460,340],[278,340]],P1=[[60,215],[60,100],[460,100],[460,215]],P2=[[60,215],[460,215]];w=wr(...L)+wr(...R)+wr(...P1)+(out?wr([60,215],[236,215])+wr([290,215],[460,215]):wr(...P2));f=flowI(L,M.ph[0])+flowI(R,M.ph[0])+flowI(P1,M.ph[1])+(out?'':flowI(P2,M.ph[2]));
-  o+=w+f+`<circle cx="60" cy="215" r="7" fill="${INK}"/><circle cx="460" cy="215" r="7" fill="${INK}"/>`+bulbG(260,100,M.k1,'1')+(out?dkT(263,221,'はずした',14):bulbG(260,215,M.k2,'2'))+batt(260,340)+metG(60,288,'A')+metG(140,100,'A')+metG(140,215,'A')+metG(460,288,'A')+show('a',112,288,A(c.it),CI)+show('b',140,134,A(c.i1),CI)+show('f',140,249,A(c.i2),CI)+show('c',408,288,A(c.it),CI)+brace(226,294,68)+show('d',260,46,U(c.v1),CV)+brace(226,294,248,-1)+show('e',260,272,out?'—':U(c.v2),CV)+dkT(330,90,r1+'Ω',16)+(out?'':dkT(330,205,r2+'Ω',16))}
- o+=brace(226,294,370,-1)+pill(260,394,U(V),CV)+arrI([[26,407],[60,407]],0,84)+dkT(44,418,'電流の向き',14,'start');$('zag').innerHTML=o;
- // 電圧を「高さ」で表した図
- const y0=350,H=v=>y0-v/12*240,yv=H(V);let g=card('電圧を「高さ」で見ると');for(const v of[0,3,6,9,12])g+=`<path d="M58 ${H(v)}H500" stroke="#d3e0e6" stroke-width="1.5"/>`+dkT(50,H(v)+5,v+'V',14,'end');
- const lift=`<rect x="64" y="${yv}" width="34" height="${y0-yv}" fill="#dfe9ee" stroke="${WR}" stroke-width="2"/><path d="M81 ${y0-8}V${yv+10}m-8 10l8 -10l8 10" fill="none" stroke="#cf2438" stroke-width="4"/>`+dkT(81,y0+22,'電源',14),ball=(P,ph)=>ballI(P.map(p=>[p[0],p[1]-11]),ph);
- const road=P=>`<path d="M${P.map(p=>p.join(' ')).join('L')}V${y0}H${P[0][0]}Z" fill="#e6f2cb"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#7c9a45" stroke-width="5" stroke-linejoin="round"/>`;
- const drop=(x,a,b,s)=>Math.abs(a-b)<1?'':`<path d="M${x} ${H(a)}V${H(b)}m-6 -8l6 8l6 -8" fill="none" stroke="${CV}" stroke-width="3"/>`+(Math.abs(H(a)-H(b))>14?dkT(x+8,(H(a)+H(b))/2+6,M.hide&&!M.see[s[0]]?'？':s[1],16,'start',`fill:${CV}!important;paint-order:stroke;stroke:#fff;stroke-width:5px`):'');
- if(!par){const m=out?V:c.v2,P=out?[[98,yv],[150,yv],[220,yv],[290,yv],[300,yv]]:[[98,yv],[140,yv],[230,H(m)],[300,H(m)],[390,y0],[500,y0]];g+=road(P)+lift+(out?`<path d="M300 ${yv-30}V${y0}" stroke="#cf2438" stroke-width="6" stroke-dasharray="10 7"/>`+dkT(400,y0-60,'道が切れているので',16)+dkT(400,y0-36,'電流は流れない',16):ball(P,M.ph[0])+drop(240,V,m,['d',r2n(c.v1)+'V'])+drop(400,m,0,['e',r2n(c.v2)+'V'])+dkT(186,y0+22,'電球1',15)+dkT(346,y0+22,'電球2',15));
-  g+=dkT(260,410,out?'':'2回に分けて下りる → 電圧は分かれる',17)}
- else{const P=x=>[[x,yv],[x+36,yv],[x+116,y0],[x+176,y0]],a=P(104),e=P(312);g+=road(a)+(out?`<path d="M${e[0].join(' ')}H388V${y0}H${e[0][0]}Z" fill="#eef2f4"/>`+dkT(404,y0-40,'はずした',15,'start'):road(e))+lift+ball(a,M.ph[1])+(out?'':ball(e,M.ph[2]))+drop(226,V,0,['d',r2n(V)+'V'])+(out?'':drop(434,V,0,['e',r2n(V)+'V']))+dkT(184,y0+22,'電球1の道',15)+dkT(392,y0+22,'電球2の道',15)+dkT(260,410,'どちらの道も、同じ高さから下りる → 電圧は同じ',17)}
- $('za2').innerHTML=g;
- const k=[par,V,r1,r2,out,M.hide,Object.keys(M.see)].join();if(k===M.key)return;M.key=k;
- press($('zas'),!par);press($('zap'),par);press($('zaout'),out);$('zaout').textContent=out?'電球2をつける':'電球2をはずす';press($('zahide'),M.hide);$('zahide').textContent=M.hide?'数値を全部見る':'数値をかくす（問題にする）';$('zavo').textContent=V+' V';$('zr1o').textContent=r1+' Ω';$('zr2o').textContent=r2+' Ω';
- const hid=M.hide?'図の「？」をおすと、1つずつ答えが見えます。':'';
- put('zasay',hid||(out?(par?'並列回路では、電球2をはずしても、電球1の道は<b>つながったまま</b>です。電球1は同じ明るさで光り続けます。':'直列回路は1本道なので、電球2をはずすと<b>全部に電流が流れなくなり</b>、電球1も消えます。'):par?`分かれた電流をたすと、もとの電流になります：<b>${ab(c.i1)}A ＋ ${ab(c.i2)}A ＝ ${ab(c.it)}A</b>。電圧は、どこも電源と同じ<b>${V}V</b>です。`:`電流は、どこではかっても同じ<b>${ab(c.it)}A</b>です。電球を通っても<b>減りません</b>。電圧は分かれて、<b>${ab(c.v1)}V ＋ ${ab(c.v2)}V ＝ ${V}V</b> です。`));
- const bt=out?'':c.i1*c.v1===c.i2*c.v2?'2つは同じ明るさです。':`いま明るいのは<b>電球${c.i1*c.v1>c.i2*c.v2?1:2}</b>（抵抗が${(c.i1*c.v1>c.i2*c.v2)===(r1>r2)?'大きい':'小さい'}ほう）です。${par?'並列では、抵抗が小さいほうに大きな電流が流れます。':'直列では電流が同じなので、電圧が大きくかかるほうが明るくなります。'}`;put('zabr',M.hide?'':bt)};
-const r2n=v=>String(r2(v));
-const mode=p=>()=>{M.par=p;M.see={}};$('zas').onclick=mode(false);$('zap').onclick=mode(true);$('zaout').onclick=()=>{M.out=!M.out};$('zahide').onclick=()=>{M.hide=!M.hide;M.see={}};
+const num=v=>String(r2(v)),M={vw:'I',V:6,r1:10,r2:20,out:false,hide:false,see:{},ph:[0,0,0,0],k:[0,0,0,0],key:'',hit:[[],[]]};
+const calc=par=>{const{V,r1,r2,out}=M;if(par){const a=V/r1,c=out?0:V/r2;return{i1:a,i2:c,it:a+c,v1:V,v2:out?0:V}}const a=out?0:V/(r1+r2);return{i1:a,i2:a,it:a,v1:a*r1,v2:a*r2}};
+for(const s of['za1','za2'])$(s).innerHTML='<g></g><rect width="520" height="430" fill="transparent" class="zatap"/>';
+const band=(P,w,c)=>`<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${w.toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const step=dt=>{const S=calc(false),Pl=calc(true),{V,r1,r2,out}=M,cur=M.vw==='I',tot=V/r1+V/r2,C=[S,Pl];
+ [S.it,Pl.it,Pl.i1,Pl.i2].forEach((v,i)=>M.ph[i]+=v*110*dt);[S.i1*S.v1,S.i2*S.v2,Pl.i1*Pl.v1,Pl.i2*Pl.v2].forEach((v,i)=>M.k[i]=ease(M.k[i],v/5,dt,8));
+ const W=i=>Math.max(3,i/tot*28),vc=v=>cMix('#c3d2de',CV,v/V),wi=(P,i,v)=>cur?band(P,W(i),i>1e-9?'#ffb469':'#c3d2de'):band(P,8,vc(v)),fl=(P,n,i)=>i>1e-9?arrI(P,M.ph[n],86,cur?'#d1480a':'#ff8a1f',cur?.9:.7):'';
+ const show=(f,id,x,y,s,c,w=78)=>{M.hit[f].push([id,x,y]);return pill(x,y,M.hide&&!M.see[id]?'？':s,c,w)},A=v=>num(v)+'A',U=v=>num(v)+'V';M.hit=[[],[]];
+ // 下の棒：長さで大きさをくらべる
+ const rows=(f,L)=>{let g=`<path d="M18 292H502" stroke="#d3e0e6" stroke-width="2"/>`;const c=cur?'#ff8a1f':'#5b8fdc',mx=cur?tot:V;L.forEach(([n,ps],j)=>{const y=314+j*38;g+=dkT(96,y+6,n,15,'end');let x=108;ps.forEach(([v,id,t],m)=>{const w=v/mx*318,h=M.hide&&!M.see[id];if(!h)g+=`<rect x="${x.toFixed(1)}" y="${y-14}" width="${Math.max(3,w-(ps.length>1?2:0)).toFixed(1)}" height="28" rx="6" fill="${m%2?cur?'#ffc48a':'#a9c6f0':c}"/>`;const s=h?'？':(ps.length>1?t+' ':'')+(cur?A(v):U(v));const fit=ps.length>1;g+=fit?dkT(x+w/2,y+6,w>74||h?s:cur?A(v):U(v),14):dkT(x+(h?0:w)+8,y+6,s,16,'start','font-weight:900');M.hit[f].push([id,x+w/2,y]);x+=w})});return g};
+ const lab=(x,y,n,r,o)=>dkT(x,y,o?'はずした':`電球${n} ${r}Ω`,14);
+ // 直列
+ {const c=S,P=[[238,252],[56,252],[56,118],[464,118],[464,252],[282,252]];let o=card('直列回路')+`<text x="112" y="29" style="fill:${cur?CI:CV};font-size:17px;font-weight:900">${cur?'電流は、どこも同じ':'電圧は、分かれる'}</text>`;
+  if(cur)o+=out?band(P.slice(0,3).concat([[312,118]]),3,'#c3d2de')+band([[378,118],...P.slice(3)],3,'#c3d2de'):band(P,W(c.it),'#ffb469')+fl(P,0,c.it);
+  else o+=wi([...P.slice(0,3),[170,118]],0,V)+wi([[170,118],[out?312:345,118]],0,V-c.v1)+wi([[out?378:345,118],...P.slice(3)],0,0)+(out?'':fl(P,0,c.it));
+  o+=bulbG(170,118,M.k[0],'1')+(out?'':bulbG(345,118,M.k[1],'2'))+batt(260,252)+lab(170,166,1,r1)+lab(345,out?124:166,2,r2,out);
+  o+=cur?show(0,'sa',56,190,A(c.it),CI)+show(0,'sb',258,118,A(c.it),CI,70)+show(0,'sc',464,190,A(c.it),CI):brace(134,206,84)+show(0,'sv1',170,62,U(c.v1),CV)+(out?'':brace(309,381,84)+show(0,'sv2',345,62,U(c.v2),CV));o+=pill(356,252,'電源 '+V+'V',cur?'#7d8b94':CV,112);
+  o+=rows(0,cur?[['電球1の前',[[c.it,'sa']]],['電球の間',[[c.it,'sb']]],['電球2の後',[[c.it,'sc']]]]:[['電源',[[V,'src']]],['電球',out?[[0,'sv1','']]:[[c.v1,'sv1','電球1'],[c.v2,'sv2','電球2']]]]);if(!cur)M.hit[0]=M.hit[0].filter(h=>h[0]!=='src');
+  $('za1').firstChild.innerHTML=o}
+ // 並列
+ {const c=Pl,L=[[238,248],[56,248],[56,124],[100,124]],R=[[420,124],[464,124],[464,248],[282,248]],B1=[[100,124],[100,76],[420,76],[420,124]],B2=[[100,124],[100,172],[420,172],[420,124]];let o=card('並列回路')+`<text x="112" y="29" style="fill:${cur?CI:CV};font-size:17px;font-weight:900">${cur?'電流は、分かれる':'電圧は、どこも同じ'}</text>`;
+  if(cur){o+=band(L,W(c.it),'#ffb469')+band(R,W(c.it),'#ffb469')+(out?band([[100,124],[100,172],[228,172]],3,'#c3d2de')+band([[294,172],[420,172],[420,124]],3,'#c3d2de'):band(B2,W(c.i2),'#ffb469'))+band(B1,W(c.i1),'#ffb469')}
+  else o+=wi(L,0,V)+wi([[100,124],[100,76],[260,76]],0,V)+wi([[100,124],[100,172],[out?228:260,172]],0,V)+wi(R,0,0)+wi([[260,76],[420,76],[420,124]],0,0)+wi([[out?294:260,172],[420,172],[420,124]],0,0);
+  o+=fl(L,1,c.it)+fl(R,1,c.it)+fl(B1,2,c.i1)+(out?'':fl(B2,3,c.i2))+bulbG(260,76,M.k[2],'1')+(out?'':bulbG(260,172,M.k[3],'2'))+batt(260,248);
+  o+=cur?lab(345,52,1,r1)+lab(out?260:345,out?178:150,2,r2,out)+show(1,'pa',56,190,A(c.it),CI)+show(1,'pb',166,76,A(c.i1),CI)+(out?'':show(1,'pc',166,172,A(c.i2),CI))+show(1,'pd',464,190,A(c.it),CI):lab(345,58,1,r1)+lab(out?260:345,out?178:154,2,r2,out)+show(1,'pv1',345,100,U(V),CV)+(out?'':show(1,'pv2',345,198,U(V),CV));o+=pill(356,248,'電源 '+V+'V',cur?'#7d8b94':CV,104);
+  o+=rows(1,cur?[['分かれる前',[[c.it,'pa']]],['分かれた後',out?[[c.i1,'pb','電球1']]:[[c.i1,'pb','電球1'],[c.i2,'pc','電球2']]],['合流した後',[[c.it,'pd']]]]:[['電源',[[V,'src']]],['電球1',[[V,'pv1']]],['電球2',[[out?0:V,'pv2']]]]);if(!cur)M.hit[1]=M.hit[1].filter(h=>h[0]!=='src');
+  $('za2').firstChild.innerHTML=o}
+ const k=[M.vw,V,r1,r2,out,M.hide,Object.keys(M.see)].join();if(k===M.key)return;M.key=k;
+ press($('zavI'),cur);press($('zavV'),!cur);press($('zaout'),out);$('zaout').textContent=out?'電球2をつける':'電球2をはずす';press($('zahide'),M.hide);$('zahide').textContent=M.hide?'数値を全部見る':'数値をかくす（問題にする）';$('zavo').textContent=V+' V';$('zr1o').textContent=r1+' Ω';$('zr2o').textContent=r2+' Ω';
+ all('.zatap').forEach(e=>e.style.cursor=M.hide?'pointer':'');
+ put('zasay',M.hide?'図の「？」をおすと、1つずつ答えが見えます。':out?'<b>直列</b>：1本道が切れるので、電球1も<b>消えます</b>。　<b>並列</b>：電球1の道はつながったままなので、<b>同じ明るさ</b>で光り続けます。':cur?`<b>直列</b>：1本道なので、どこも同じ<b>${ab(S.it)}A</b>。電球を通っても減りません。<br><b>並列</b>：分かれた電流をたすと、もとにもどります。<b>${ab(Pl.i1)}A ＋ ${ab(Pl.i2)}A ＝ ${ab(Pl.it)}A</b>`:`<b>直列</b>：2つの電球で電源の電圧を分け合います。<b>${ab(S.v1)}V ＋ ${ab(S.v2)}V ＝ ${V}V</b><br><b>並列</b>：どちらの電球にも、電源と同じ<b>${V}V</b>がかかります。`)};
+const vw=k=>()=>{M.vw=k;M.see={}};$('zavI').onclick=vw('I');$('zavV').onclick=vw('V');$('zaout').onclick=()=>{M.out=!M.out};$('zahide').onclick=()=>{M.hide=!M.hide;M.see={}};
 inp('zav',v=>M.V=v);inp('zr1',v=>M.r1=v);inp('zr2',v=>M.r2=v);
-$('za1').addEventListener('click',e=>{if(!M.hide)return;const p=svgPt($('za1'),e),[q,d]=near(M.hit,h=>Math.hypot(h[1]-p.x,h[2]-p.y));if(q&&d<44)M.see[q[0]]=1});
+['za1','za2'].forEach((s,f)=>$(s).addEventListener('click',e=>{if(!M.hide)return;const p=svgPt($(s),e),[q,d]=near(M.hit[f],h=>Math.hypot(h[1]-p.x,h[2]-p.y));if(q&&d<60)M.see[q[0]]=1}));
 animate($('za1'),step);
-parts.series={get:()=>({par:M.par,V:M.V,ra:M.r1,rb:M.r2,out:M.out,hide:M.hide}),start:d=>{if(d){M.par=d.par;M.V=d.V;M.r1=d.ra;M.r2=d.rb;M.out=d.out;M.hide=d.hide}M.see={};M.key='';setv('zav',M.V,1);setv('zr1',M.r1,1);setv('zr2',M.r2,1);step(0)}};
+parts.series={get:()=>({vw:M.vw,V:M.V,ra:M.r1,rb:M.r2,out:M.out,hide:M.hide}),start:d=>{if(d){M.vw=d.vw||'I';M.V=d.V;M.r1=d.ra;M.r2=d.rb;M.out=d.out;M.hide=d.hide}M.see={};M.key='';setv('zav',M.V,1);setv('zr1',M.r1,1);setv('zr2',M.r2,1);step(0)}};
 }
 
 /* ---- 6. 電流計と電圧計 ---- */
@@ -232,4 +258,222 @@ const reset0=()=>{M.t=0;M.play=false;M.key='';setv('zpt',0,1)};[3,6,9].forEach((
 $('zpgo').onclick=()=>{if(M.t>=TM)M.t=0;M.play=!M.play;M.key=''};inp('zpt',v=>{M.play=false;M.t=v});inp('zpv',v=>{M.V=v;reset0()});$('zpkeep').onclick=()=>M.keep.push({p:pw(),g:M.g});$('zpclr').onclick=()=>M.keep=[];
 animate($('zp1'),step);
 parts.power={get:()=>({P:M.P,V:M.V,g:M.g,sec:M.play?0:M.t,keep:M.keep.map(c=>({...c}))}),start:d=>{if(d){M.P=d.P;M.V=d.V;M.g=d.g;M.t=d.sec;M.keep=d.keep}M.play=false;M.key='';setv('zpv',M.V,1);setv('zpt',M.t,1);step(0)}};
+}
+
+/* ==== 静電気と電流（10〜15） ==== */
+{
+const RC='#cf2438',BL='#1f6fd0',GR='#1f8a4c',GY='#6b7a83',f1=v=>v.toFixed(1);
+const tx=(x,y,s,c=INK,z=17,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${s}</text>`;
+const pt=(x,y,s,c=INK,z=15,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900">${s}</text>`;
+const ln=(x1,y1,x2,y2,c,w=3,e='')=>`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const bg=(f='#f3f8fa')=>`<rect width="620" height="450" rx="18" fill="${f}"/>`;
+const plus=(x,y,r=9)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${RC}"/><path d="M${f1(x-r*.55)} ${f1(y)}h${f1(r*1.1)}M${f1(x)} ${f1(y-r*.55)}v${f1(r*1.1)}" stroke="#fff" stroke-width="2.4"/>`;
+const minus=(x,y,r=9)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${BL}"/><path d="M${f1(x-r*.55)} ${f1(y)}h${f1(r*1.1)}" stroke="#fff" stroke-width="2.4"/>`;
+const arrow=(x1,y1,x2,y2,c,w=6)=>{const L=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/L,v=(y2-y1)/L,h=w*2.2,bx=x2-u*h,by=y2-v*h;return ln(x1,y1,bx,by,c,w)+`<path d="M${f1(x2)} ${f1(y2)}L${f1(bx-v*h*.7)} ${f1(by+u*h*.7)}L${f1(bx+v*h*.7)} ${f1(by-u*h*.7)}Z" fill="${c}"/>`};
+const pick=(id,L,get,set)=>{$(id).innerHTML=L.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.k)};return()=>$(id).querySelectorAll('button').forEach(b=>press(b,b.dataset.k===String(get())))};
+
+/* ---- 10. こすると電子が移る ---- */
+{
+// [棒, 布, 棒が受け取るか, 棒の色, 布の色]
+const K={straw:['ストロー','ティッシュ',1,'#cfeaf6','#fff8e6'],glass:['ガラス棒','絹の布',0,'#e3f3f4','#f3e3f4']};
+const N=8,M={k:'straw',x:310,q:0,way:0,e:Array(N).fill(0),key:''},CX0=130,CX1=490;
+$('esr1').innerHTML='<g></g><rect id="esrh" y="120" width="180" height="190" rx="14" fill="transparent" class="grab"/>';
+const clear=()=>{M.q=0;M.way=0;M.key=''};
+const kb=pick('esrk',Object.entries(K).map(([k,v])=>[k,v[0]+'と'+v[1]]),()=>M.k,k=>{M.k=k;clear();M.e.fill(0)});
+let off=0;dragOn('esr1','esrh',p=>{const x=clamp(p.x-off,CX0,CX1);M.way+=Math.abs(x-M.x);M.x=x;M.q=Math.min(N,Math.floor(M.way/170))},p=>off=p.x-M.x);
+$('esrc').onclick=clear;
+const step=dt=>{const[a,b,take,ca,cb]=K[M.k];let mv=false;for(let i=0;i<N;i++){const to=i<M.q?1:0;if(M.e[i]!==to){M.e[i]=ease(M.e[i],to,dt,6);mv=true}}
+ const k=[M.k,M.x.toFixed(1),M.q].join();if(k===M.key&&!mv)return;M.key=k;
+ const x0=M.x-90,col=i=>i%4,row=i=>Math.floor(i/4),cl=i=>[x0+33+col(i)*38,235+row(i)*50],rod=i=>[92+i*62,172];
+ let o=bg()+`<rect x="60" y="125" width="500" height="64" rx="32" fill="${ca}" stroke="${INK}" stroke-width="3"/>`;
+ o+=`<rect x="${f1(x0)}" y="112" width="180" height="198" rx="14" fill="${cb}" fill-opacity=".72" stroke="${INK}" stroke-width="3"/>`;
+ for(let i=0;i<N;i++){const[rx,ry]=rod(i),[cx,cy]=cl(i);o+=plus(rx,145)+plus(cx,cy-13);
+  const s=M.e[i];if(take){const d=[rx+26,ry];o+=minus(rx,ry)+minus(cx+(d[0]-cx)*s,cy+12+(d[1]-cy-12)*s)}else{const d=[cx+19,cy+12];o+=minus(cx,cy+12)+minus(rx+(d[0]-rx)*s,ry+(d[1]-ry)*s)}}
+ o+=tx(84,108,a,INK,18)+tx(M.x,334,b,INK,18);
+ const s1=M.q?(take?'−の電気を帯びた':'＋の電気を帯びた'):'電気を帯びていない',s2=M.q?(take?'＋の電気を帯びた':'−の電気を帯びた'):'電気を帯びていない';
+ const c1=M.q?(take?BL:RC):GY,c2=M.q?(take?RC:BL):GY;
+ o+=`<rect x="40" y="366" width="260" height="62" rx="12" fill="#fff" stroke="${c1}" stroke-width="3"/>`+pt(170,391,a,INK,15)+pt(170,415,s1,c1,16)+`<rect x="320" y="366" width="260" height="62" rx="12" fill="#fff" stroke="${c2}" stroke-width="3"/>`+pt(450,391,b,INK,15)+pt(450,415,s2,c2,16);
+ if(!M.way)o+=tx(310,60,'布を左右に動かして、こすってみよう',GY,18);else if(M.q)o+=tx(310,60,`電子が ${M.q}個 移った`,BL,20);
+ o+=plus(462,88)+pt(476,93,'＋の電気',INK,13,'start')+minus(544,88)+pt(556,93,'電子',INK,13,'start');
+ $('esr1').firstChild.innerHTML=o;$('esrh').setAttribute('x',f1(x0));kb();
+ put('esrsay',M.q?`<b>−の電気をもつ電子</b>が、${take?b+'から'+a:a+'から'+b}へ移りました。電子を受け取ったほうが<b>−</b>、失ったほうが<b>＋</b>の電気を帯びます。このように、こすり合わせてたまった電気を<b>静電気</b>といいます。＋の電気は動きません。`:'こする前は、＋と−の電気が同じ数だけあるので、打ち消し合って電気を帯びていません。')};
+animate($('esr1'),step);
+parts.rub={get:()=>({k:M.k}),start:d=>{if(d)M.k=d.k;clear();M.x=310;M.e.fill(0);step(0)}};
+}
+
+/* ---- 11. 引き合う・しりぞけ合う ---- */
+{
+const M={a:-1,b:-1,x:170,y:290,t:0,w:0,key:''},PX=390,PY=60,L=230,R=26,pos=t=>[PX+Math.sin(t)*L,PY+Math.cos(t)*L];
+$('esc1').innerHTML='<g></g><circle id="esch" r="48" fill="transparent" class="grab"/>';
+let ox=0,oy=0;dragOn('esc1','esch',p=>{M.x=clamp(p.x-ox,50,570);M.y=clamp(p.y-oy,110,400)},p=>{ox=p.x-M.x;oy=p.y-M.y});
+const sg=[['1','＋'],['-1','−']],ab_=pick('esca',sg,()=>M.a,k=>{M.a=+k}),bb=pick('escb',sg,()=>M.b,k=>{M.b=+k});
+const force=()=>{const[x,y]=pos(M.t),dx=x-M.x,dy=y-M.y,r=Math.hypot(dx,dy)||1,F=M.a*M.b*7e6/Math.max(r,2*R)**2;return{x,y,dx:dx/r,dy:dy/r,r,F}};
+const step=dt=>{const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;
+ for(let i=0;i<n;i++){const f=force();M.w+=(-900*Math.sin(M.t)+f.F*(f.dx*Math.cos(M.t)-f.dy*Math.sin(M.t)))/L*h*4;M.w*=Math.exp(-2.2*h);M.t=clamp(M.t+M.w*h,-1.35,1.35);
+  let q=force();if(q.r<2*R){const s=q.x>=M.x?1:-1;for(let j=0;j<300&&force().r<2*R;j++)M.t+=s*.01;M.w=0}}
+ const k=[M.a,M.b,M.x.toFixed(1),M.y.toFixed(1),M.t.toFixed(4)].join();if(k===M.key)return;M.key=k;
+ const f=force(),{x,y}=f,rep=M.a===M.b,len=clamp(Math.abs(f.F)/7,0,110),c=rep?'#e0782a':GR;
+ const ball=(X,Y,s)=>`<circle cx="${f1(X)}" cy="${f1(Y)}" r="${R}" fill="${s>0?'#fbd9de':'#d6e6fa'}" stroke="${INK}" stroke-width="3"/>`+(s>0?plus(X,Y,15):minus(X,Y,15));
+ let o=bg()+`<rect x="250" y="36" width="280" height="16" rx="6" fill="#c9b79a"/>`+ln(PX,52,PX,300,'#b9cbd5',2,'stroke-dasharray="6 6"')+ln(PX,52,x,y,INK,2.5)+ln(M.x,M.y,M.x,444,'#c9b79a',9);
+ if(len>26){const d=rep?1:-1;const e=(X,Y,s)=>{const a=R+4;return arrow(X+f.dx*s*d*a,Y+f.dy*s*d*a,X+f.dx*s*d*(a+len),Y+f.dy*s*d*(a+len),c,7)};if(rep||f.r>2*(R+4+len))o+=e(x,y,1)+e(M.x,M.y,-1)}
+ o+=ball(x,y,M.b)+ball(M.x,M.y,M.a)+tx(M.x,M.y-R-12,'A',INK,17)+tx(x,y+R+24,'B',INK,17);
+ o+=tx(125,70,len<26?'はなれていて、力は弱い':rep?'しりぞけ合う':'引き合う',len<26?GY:c,len<26?14:22);
+ $('esc1').firstChild.innerHTML=o;$('esch').setAttribute('cx',f1(M.x));$('esch').setAttribute('cy',f1(M.y));ab_();bb();
+ put('escsay',(rep?`<b>同じ種類</b>の電気（${M.a>0?'＋と＋':'−と−'}）は、<b>しりぞけ合い</b>ます。`:'<b>ちがう種類</b>の電気（＋と−）は、<b>引き合い</b>ます。')+'AをBに近づけるほど、力は強くなります。この力を<b>電気の力（電気力）</b>といい、はなれていてもはたらきます。')};
+animate($('esc1'),step);
+parts.charge={get:()=>({q1:M.a,q2:M.b}),start:d=>{if(d){M.a=d.q1;M.b=d.q2}M.x=170;M.y=290;M.t=0;M.w=0;M.key='';step(0)}};
+}
+
+/* ---- 12. 放電 ---- */
+{
+const M={x:440,q:0,on:false,fl:0,n:0,last:0,seed:0,key:''},R=52,LX=140,Y=200,gap=()=>M.x-LX-2*R,need=()=>10+gap()*.36;
+$('esp1').innerHTML='<g></g><circle id="esph" r="60" cy="200" fill="transparent" class="grab"/>';
+let off=0;dragOn('esp1','esph',p=>{M.x=clamp(p.x-off,264,500)},p=>off=p.x-M.x);
+$('espgo').onclick=()=>{M.on=!M.on};
+const zig=(s)=>{let d=`M${LX+R} ${Y}`;const n=9,g=gap();for(let i=1;i<n;i++)d+=`L${f1(LX+R+g*i/n)} ${f1(Y+(i%2?1:-1)*(.35+.65*Math.abs(Math.sin(i*37.7+s*5.3)))*Math.min(26,g*.16))}`;return d+`L${f1(M.x-R)} ${Y}`};
+const step=dt=>{if(M.on&&M.fl<=0)M.q=Math.min(100,M.q+dt*26);if(M.fl>0)M.fl=Math.max(0,M.fl-dt);
+ if(M.q>=need()){M.last=M.q;M.q=0;M.fl=.55;M.n++;M.seed=M.n;M.on=false}
+ const k=[M.x.toFixed(1),M.q.toFixed(1),M.on,M.fl.toFixed(2),M.n].join();if(k===M.key)return;M.key=k;
+ const sp=M.fl>0;let o=bg(sp?'#e6ebf5':'#f3f8fa')+`<rect x="30" y="404" width="560" height="14" rx="5" fill="#c9b79a"/>`+ln(LX,Y+R,LX,404,'#7d8b94',14)+ln(M.x,Y+R,M.x,404,'#7d8b94',14);
+ for(const X of[LX,M.x])o+=`<circle cx="${f1(X)}" cy="${Y}" r="${R}" fill="#d5dde2" stroke="${INK}" stroke-width="3"/>`;
+ const c=Math.floor(M.q/7);for(let i=0;i<c;i++){const a=i*2.4,r=9+Math.sqrt(i)*9.2;o+=minus(LX+Math.cos(a)*r,Y+Math.sin(a)*r,8)+plus(M.x+Math.cos(a)*r,Y+Math.sin(a)*r,8)}
+ if(sp){const w=calm?1:.6+.4*Math.abs(Math.sin(M.fl*18));o+=`<path d="${zig(M.seed)}" fill="none" stroke="#b98aff" stroke-width="16" opacity="${f1(.4*w)}" stroke-linejoin="round"/><path d="${zig(M.seed)}" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linejoin="round"/><path d="${zig(M.seed)}" fill="none" stroke="#fff" stroke-width="2.5"/>`+tx((LX+M.x)/2,110,'バチッ！',RC,28)}
+ o+=tx((LX+M.x)/2,Y+R+40,'すきま '+(gap()/20).toFixed(1)+' cm',GY,15)+pt(LX,436,'−の電気',BL,15)+pt(M.x,436,'＋の電気',RC,15);
+ o+=`<rect x="150" y="28" width="320" height="20" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="152" y="30" width="${f1(316*M.q/100)}" height="16" rx="8" fill="${BL}"/>`+ln(152+316*need()/100,22,152+316*need()/100,54,RC,3)+pt(138,44,'たまった電気',INK,14,'end')+pt(152+316*need()/100,70,'ここで放電',RC,13);
+ $('esp1').firstChild.innerHTML=o;$('esph').setAttribute('cx',f1(M.x));$('espgo').textContent=M.on?'止める':'電気をためる';
+ put('espsay',(M.n&&!M.on&&M.q<1?'たまっていた−の電気（電子）が、空気の中を<b>一気に流れました</b>。':'電気をためながら、右の球を近づけたり、遠ざけたりしてみよう。')+'このように、たまった電気が空間を移動する現象を<b>放電</b>といいます。すきまが広いほど、たくさんの電気が必要です。<b>雷</b>は、雲にたまった静電気が一気に放電したものです。')};
+animate($('esp1'),step);
+parts.spark={get:()=>({x:M.x}),start:d=>{M.x=d?d.x:440;M.q=0;M.on=false;M.fl=0;M.n=0;M.key='';step(0)}};
+}
+
+/* ---- 13. 電流の正体は電子の流れ ---- */
+{
+const M={on:false,v:2,s:0,T:0,key:'',e:Array.from({length:18},(_,i)=>({x:(i*61.8)%460,y:18+(i*37)%104,p:i*1.7}))};
+$('esegs').onclick=()=>{M.on=!M.on};inp('esev',v=>M.v=v);
+const step=dt=>{M.T+=dt;M.s=ease(M.s,M.on?M.v:0,dt,6);for(const e of M.e){e.x+=M.s*34*dt;if(e.x>460)e.x-=460}
+ const k=[M.on,M.v,Math.floor(M.T*(calm?0:60)),M.s.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const I=M.s/3;const n=M.v,W=84,bx=305-n*W/2;let o=bg()+`<path d="M80 150H40V370H${bx}M${bx+n*W} 370H580V150H540" fill="none" stroke="${INK}" stroke-width="5"/>`;
+ // 電池（＋が右）。数だけ直列に並べる
+ for(let i=0;i<n;i++){const x=bx+i*W;o+=`<rect x="${x}" y="344" width="50" height="52" rx="6" fill="#3d4a52"/><rect x="${x+46}" y="344" width="29" height="52" rx="4" fill="#e0a93a"/><rect x="${x+75}" y="358" width="9" height="24" fill="#9aa7b0"/>`+pt(x+20,378,'−','#fff',22)+pt(x+60,377,'＋',INK,20)}
+ o+=pt(305,420,'電池 '+n+'個'+(n>1?'（直列）':''),INK,14);
+ // 豆電球
+ if(I>.02)o+=`<circle cx="40" cy="270" r="${f1(25+I*14)}" fill="#ffe27a" opacity="${f1(.25+I*.5)}"/>`;o+=`<circle cx="40" cy="270" r="21" fill="${I>.05?'#ffe27a':'#fff'}" stroke="${INK}" stroke-width="3"/><path d="M27 257L53 283M53 257L27 283" stroke="${INK}" stroke-width="2.5"/>`;
+ // スイッチ
+ o+=`<rect x="556" y="244" width="48" height="56" fill="#f3f8fa"/>`+(M.s>.01||M.on?ln(580,244,580,300,INK,5):ln(580,300,556,252,INK,5))+`<circle cx="580" cy="244" r="6" fill="${INK}"/><circle cx="580" cy="300" r="6" fill="${INK}"/>`;
+ // 導線の拡大
+ o+=`<rect x="80" y="80" width="460" height="140" rx="26" fill="#f6dcc4" stroke="${INK}" stroke-width="3"/>`;
+ for(let i=0;i<8;i++)for(let j=0;j<2;j++)o+=`<circle cx="${112+i*57}" cy="${118+j*62}" r="19" fill="#f0b98c" opacity=".7"/>`+pt(112+i*57,125+j*62,'＋',RC,17);
+ for(const e of M.e){const jx=calm?0:Math.sin(M.T*7+e.p)*5+Math.sin(M.T*4.3+e.p*3)*4,jy=calm?0:Math.cos(M.T*6+e.p*2)*6;o+=minus(clamp(80+e.x+jx,92,528),80+e.y+jy,9)}
+ o+=pt(310,66,'導線の中を拡大',GY,14);
+ if(M.on)o+=arrow(170,252,310,252,BL,7)+tx(240,284,'電子の動く向き',BL,16)+arrow(490,252,350,252,RC,7)+tx(420,284,'電流の向き',RC,16);else o+=tx(310,264,'電子は、ばらばらの向きに動いている',GY,16);
+ $('ese1').innerHTML=o;$('esegs').textContent=M.on?'スイッチを切る':'スイッチを入れる';$('esevo').textContent=M.v+' 個';
+ put('esesay',M.on?'電圧をかけると、電子がいっせいに<b>−極から＋極へ</b>動きます。この<b>電子の流れ</b>が電流の正体です。ただし<b>電流の向きは「＋極から−極」</b>と決められているので、<b>電子の動く向きとは逆</b>になります。電子が発見される前に、電流の向きが決められていたためです。':'金属の中には、自由に動ける電子がたくさんあります。スイッチを入れて、電子の動きがどう変わるか見よう。')};
+animate($('ese1'),step);
+parts.electron={get:()=>({on:M.on,v:M.v}),start:d=>{if(d){M.on=d.on;M.v=d.v}M.s=0;M.key='';setv('esev',M.v,1);step(0)}};
+}
+
+/* ---- 14. 陰極線 ---- */
+{
+const M={tb:'plate',on:false,pl:0,rev:0,g:0,d:0,T:0,key:''};
+const tb=pick('esttb',[['plate','蛍光板入り'],['cross','十字板入り']],()=>M.tb,k=>{M.tb=k;M.key=''});
+const pb=pick('estpl',[['0','なし'],['1','上が＋極'],['-1','下が＋極']],()=>M.pl,k=>{M.pl=+k});
+const rb=pick('estrv',[['0','左が−極'],['1','右が−極']],()=>M.rev,k=>{M.rev=+k});
+$('estgo').onclick=()=>{M.on=!M.on};
+const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,7);const to=M.pl;M.d=ease(M.d,to,dt,6); // 電子は−なので、＋の電極板へ
+ const k=[M.tb,M.on,M.pl,M.rev,M.g.toFixed(3),M.d.toFixed(3),M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;
+ const cr=M.tb==='cross',rev=cr&&M.rev,g=M.g;let o=bg()+(cr?`<path d="M90 200Q90 160 130 160H250Q330 95 480 95Q545 95 545 215Q545 335 480 335Q330 335 250 270H130Q90 270 90 230Z" fill="#26343d" stroke="#7d93a0" stroke-width="6"/>`:`<rect x="70" y="120" width="480" height="190" rx="80" fill="#26343d" stroke="#7d93a0" stroke-width="6"/>`);
+ const elL=[70,110],pole=(x,neg)=>`<circle cx="${x}" cy="215" r="17" fill="${neg?BL:RC}" stroke="${INK}" stroke-width="2.5"/>`+pt(x,222,neg?'−':'＋','#fff',22);
+ if(cr){
+  // 十字板（少し横から見た形）と、右のガラス面の光
+  if(g>.01&&!rev){o+=`<path d="M120 200L500 119V311L120 230Z" fill="#b6f07a" opacity="${f1(.16*g)}"/><ellipse cx="500" cy="215" rx="30" ry="98" fill="#b6f07a" opacity="${(.85*g).toFixed(2)}"/><path d="M494 158h12v40h14v34h-14v40h-12v-40h-14v-34h14Z" fill="#26343d" opacity="${(.95*g).toFixed(2)}"/>`;for(let i=0;i<9;i++){const u=(M.T*.9+i/9)%1,a=((i*5)%9-4)/4;o+=`<circle cx="${f1(120+u*(Math.abs(a)<.3?222:360))}" cy="${f1(215+a*(12+u*72))}" r="4" fill="#9fd0ff" opacity="${g.toFixed(2)}"/>`}}
+  if(g>.01&&rev)o+=`<ellipse cx="112" cy="215" rx="10" ry="34" fill="#b6f07a" opacity="${(.6*g).toFixed(2)}"/>`;
+  o+=`<path d="M350 178h14v24h16v26h-16v24h-14v-24h-16v-26h16Z" fill="#c6d0d6" stroke="#fff" stroke-width="2"/><path d="M357 252V306" stroke="#c6d0d6" stroke-width="5"/>`;
+  o+=`<rect x="112" y="192" width="8" height="46" fill="#c6d0d6"/>`+ln(74,215,112,215,'#c6d0d6',5)+pole(58,!rev)+ln(357,306,357,366,INK,5)+`<circle cx="357" cy="376" r="17" fill="${rev?BL:RC}" stroke="${INK}" stroke-width="2.5"/>`+pt(357,383,rev?'−':'＋','#fff',22);
+  o+=tx(400,410,'十字形の金属板',GY,14)+tx(500,76,g>.5&&!rev?'十字の影ができた':g>.5?'影はできない':'',g>.5&&!rev?RC:GY,18);
+ }else{
+  o+=`<rect x="190" y="150" width="330" height="130" rx="6" fill="#3a4c3c" stroke="#7d93a0" stroke-width="1.5"/>`;
+  const yy=x=>{const u=clamp((x-240)/280,0,1);return 215-M.d*u*u*58};
+  if(g>.01){let d=`M112 215H200`;for(let x=210;x<=520;x+=10)d+=`L${x} ${f1(yy(x))}`;o+=`<path d="${d}" fill="none" stroke="#b6f07a" stroke-width="12" opacity="${(.3*g).toFixed(2)}"/><path d="${d}" fill="none" stroke="#e9ffc9" stroke-width="4" opacity="${g.toFixed(2)}"/>`;for(let i=0;i<8;i++){const x=112+((M.T*160+i*51)%408);o+=`<g opacity="${g.toFixed(2)}">`+minus(x,yy(x),7)+'</g>'}}
+  o+=`<path d="M182 132V206M182 224V298" stroke="#c6d0d6" stroke-width="7"/>`+pt(182,340,'すきま',GY,13)+`<rect x="104" y="190" width="8" height="50" fill="#c6d0d6"/>`+ln(66,215,104,215,'#c6d0d6',5)+ln(536,215,560,215,'#c6d0d6',5)+pole(48,true)+pole(576,false);
+  for(const s of[1,-1]){const y=s>0?144:286,c=M.pl?(M.pl===s?RC:BL):'#9aa7b0';o+=`<rect x="250" y="${y-5}" width="180" height="10" rx="3" fill="${c}"/>`+ln(340,y,340,s>0?96:334,c,4);if(M.pl)o+=`<circle cx="340" cy="${s>0?84:346}" r="16" fill="${c}" stroke="${INK}" stroke-width="2"/>`+pt(340,s>0?91:353,M.pl===s?'＋':'−','#fff',20)}
+  o+=pt(366,106,'電極板',GY,13,'start');
+  if(g>.5)o+=tx(310,48,M.d>.4?'上に曲がった':M.d<-.4?'下に曲がった':'まっすぐ進む',M.d*M.d>.16?RC:GR,20);
+ }
+ $('est1').innerHTML=o;tb();pb();rb();$('estA').hidden=cr;$('estB').hidden=!cr;$('estgo').textContent=M.on?'電圧を切る':'大きな電圧をかける';
+ put('estsay',cr?(!M.on?'<b>クルックス管</b>（中の空気をほとんどぬいた管）に大きな電圧をかけると、どこに影ができるかな？':M.rev?'右側を−極にすると、十字板の<b>うしろに影ができません</b>。':'−極から出たものが十字板に当たり、<b>＋極側に影</b>ができました。何かが<b>−極からまっすぐ飛び出している</b>ことが分かります。これを<b>陰極線（電子線）</b>といいます。'):!M.on?'管の中の空気をほとんどぬいて、大きな電圧をかけます。蛍光板に何が見えるかな？':M.pl?'陰極線は、電極板の<b>＋極のほうに曲がり</b>ました。−の電気は＋に引かれるので、陰極線は<b>−の電気をもつもの（電子）の流れ</b>だと分かります。':'蛍光板に、−極から＋極へまっすぐのびる明るい線（<b>陰極線</b>）が見えます。電極板で曲げてみよう。')};
+animate($('est1'),step);
+parts.cathode={get:()=>({tb:M.tb,on:M.on,pl:M.pl,rev:M.rev}),start:d=>{if(d)Object.assign(M,{tb:d.tb,on:d.on,pl:d.pl,rev:d.rev});M.g=0;M.d=0;M.key='';step(0)}};
+}
+
+/* ---- 14b. 陰極線と磁石（立体の図） ---- */
+{
+// x：管の長さの向き（右が＋極）、y：上、z：手前。yaw・pit は見る向き（度）
+const M={on:true,n:1,dist:80,yaw:-35,pit:22,ty:-35,tp:22,ds:80,bend:0,pol:1,g:0,T:0,key:''},D=Math.PI/180;
+let ca,sa,cp,sp,S=1.22;const cam=()=>{ca=Math.cos(M.yaw*D);sa=Math.sin(M.yaw*D);cp=Math.cos(M.pit*D);sp=Math.sin(M.pit*D);S=1.22-.3*Math.max(0,sp)};
+const P=(x,y,z)=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return[300+X*S,212-40*Math.max(0,sp)-(y*cp-Z*sp)*S,y*sp+Z*cp]};
+const poly=(L,fill,e='')=>`<path d="${L.map((q,i)=>{const p=P(...q);return(i?'L':'M')+f1(p[0])+' '+f1(p[1])}).join('')}Z" fill="${fill}" ${e}/>`;
+const line=(L,c,w,e='')=>`<path d="${L.map((q,i)=>{const p=P(...q);return(i?'L':'M')+f1(p[0])+' '+f1(p[1])}).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const ring=(x,r)=>Array.from({length:37},(_,i)=>[x,Math.cos(i*Math.PI/18)*r,Math.sin(i*Math.PI/18)*r]);
+const hull=L=>{const p=L.map(q=>P(...q)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),h=(A)=>{const o=[];for(const q of A){while(o.length>1&&(o.at(-1)[0]-o.at(-2)[0])*(q[1]-o.at(-2)[1])-(o.at(-1)[1]-o.at(-2)[1])*(q[0]-o.at(-2)[0])<=0)o.pop();o.push(q)}o.pop();return o};return[...h(p),...h([...p].reverse())].map((q,i)=>(i?'L':'M')+f1(q[0])+' '+f1(q[1])).join('')+'Z'};
+const ar3=(a,b,c,w)=>{const p=P(...a),q=P(...b);return Math.hypot(q[0]-p[0],q[1]-p[1])<24?`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="7" fill="${c}"/>`:arrow(p[0],p[1],q[0],q[1],c,w)};
+const box=(x0,x1,y0,y1,z0,z1,c,lab,skip)=>{const F=[[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1]],[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0],[0,0,-1]],[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[0,1,0]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0]],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0]],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],[1,0,0]]];
+ let o='',best=0,bc=null;for(const f of F){const[a,b,c2]=f[4],d=b*sp+(-a*sa+c2*ca)*cp;if(d>.02){o+=poly(f.slice(0,4),c,`stroke="${INK}" stroke-width="2" stroke-linejoin="round"`)+poly(f.slice(0,4),b>0?'#fff':'#000',`opacity="${b>0?.18:a?.12:0}"`);if(d>best&&d>.28&&c2!==skip){best=d;bc=f}}}
+ if(!bc)return o;const m=[0,1,2].map(i=>(bc[0][i]+bc[2][i])/2),p=P(...m);return o+pt(p[0],p[1]+8,lab,'#fff',20)};
+$('esm1').innerHTML='<g></g><rect id="esmr" width="620" height="450" fill="transparent" class="grab"/><path id="esmh" fill="transparent" class="grab"/>';
+let q0,y0,p0,d0;
+dragOn('esm1','esmr',p=>{M.yaw=M.ty=clamp(y0+(p.x-q0.x)*.4,-80,100);M.pit=M.tp=clamp(p0+(p.y-q0.y)*.3,-10,80)},p=>{q0=p;y0=M.yaw;p0=M.pit});
+dragOn('esm1','esmh',p=>{const a=P(0,0,0),b=P(0,0,1),u=b[0]-a[0],v=b[1]-a[1],l=u*u+v*v;M.dist=l>.08?clamp(d0+((p.x-q0.x)*u+(p.y-q0.y)*v)/l,80,200):clamp(d0+(p.y-q0.y),80,200);setv('esmd',M.dist,1)},p=>{q0=p;d0=M.dist});
+const nb=pick('esmn',[['1','N極を向ける'],['-1','S極を向ける']],()=>M.n,k=>{M.n=+k});
+$('esmgo').onclick=()=>{M.on=!M.on};inp('esmd',v=>{M.dist=v});
+const VW=[['ななめ',-35,22],['正面',0,4],['−極のうしろ',82,10],['真上',0,80]];
+$('esmv').innerHTML=VW.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');$('esmv').onclick=e=>{const b=e.target.closest('button');if(b)[,M.ty,M.tp]=VW[+b.dataset.i]};
+const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,7);M.yaw=ease(M.yaw,M.ty,dt,6);M.pit=ease(M.pit,M.tp,dt,6);M.ds=ease(M.ds,M.dist,dt,9);M.pol=ease(M.pol,M.n,dt,6);
+ const st=(80/M.ds)**2.2;M.bend=-M.pol*st*46; // 手前がN極：磁界は奥向き → 陰極線は下へ
+ const k=[M.on,M.n,M.g.toFixed(3),M.yaw.toFixed(2),M.pit.toFixed(2),M.ds.toFixed(1),M.pol.toFixed(3),M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;cam();
+ const by=x=>{const u=clamp((x+90)/260,0,1);return M.bend*u*u},g=M.g,f=M.ds,near=P(20,0,120)[2]>=P(20,0,0)[2];
+ const mag=box(-6,46,-26,26,f,f+48,M.n>0?RC:BL,M.n>0?'N':'S',1),far=box(-6,46,-26,26,f+48,f+96,M.n>0?BL:RC,M.n>0?'S':'N',-1);
+ let tube=`<path d="${hull([...ring(-190,62),...ring(190,62)])}" fill="#26343d" opacity=".88" stroke="#7d93a0" stroke-width="4"/>`+line(ring(-190,62),'#a9bdc8',2.5)+line(ring(190,62),'#a9bdc8',2.5);
+ tube+=poly([[-80,-50,0],[172,-50,0],[172,50,0],[-80,50,0]],'#45604a','opacity=".85" stroke="#9fb8a5" stroke-width="1.5"');
+ tube+=poly([[-160,-18,-18],[-160,18,-18],[-160,18,18],[-160,-18,18]],'#c6d0d6','stroke="#fff" stroke-width="1"')+line([[-215,0,0],[-160,0,0]],'#c6d0d6',5)+line([[185,0,0],[215,0,0]],'#c6d0d6',5);
+ if(g>.01){const L=[];for(let x=-158;x<=172;x+=10)L.push([x,by(x),0]);tube+=line(L,'#b6f07a',13,`opacity="${(.3*g).toFixed(2)}"`)+line(L,'#e9ffc9',4.5,`opacity="${g.toFixed(2)}"`);for(let i=0;i<7;i++){const x=-158+((M.T*130+i*47)%330),p=P(x,by(x),0);tube+=`<g opacity="${g.toFixed(2)}">${minus(p[0],p[1],7)}</g>`}}
+ const a=P(-226,0,0),b=P(226,0,0);tube+=`<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="15" fill="${BL}" stroke="${INK}" stroke-width="2"/>`+pt(a[0],a[1]+7,'−','#fff',21)+`<circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="15" fill="${RC}" stroke="${INK}" stroke-width="2"/>`+pt(b[0],b[1]+7,'＋','#fff',19);
+ // 3つの向き
+ const s=Math.min(1,st),fa=M.n>0?[[20,0,f-4],[20,0,-120]]:[[20,0,-120],[20,0,f-4]];
+ let v=`<g opacity="${(.45+.55*s).toFixed(2)}">`+ar3(...fa,GR,6)+'</g>';
+ if(g>.5){v+=ar3([120,84,0],[-100,84,0],RC,6);const y=by(20),d=-Math.sign(M.pol)*(28+62*s);v+=ar3([20,y,0],[20,y+d,0],'#f08a1c',9)}
+ $('esm1').firstChild.innerHTML=bg()+(near?tube+v+(P(0,0,f)[2]<P(0,0,f+48)[2]?mag+far:far+mag):far+mag+tube+v)
+  +`<rect x="20" y="394" width="580" height="40" rx="12" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`+[['電流の向き',RC,44],['磁界の向き',GR,236],['陰極線が受ける力',"#e0782a",420]].map(q=>arrow(q[2],414,q[2]+34,414,q[1],5)+pt(q[2]+42,419,q[0],INK,15,'start')).join('')
+  +tx(310,36,!M.on?'':M.bend<-6?'下に曲がった':M.bend>6?'上に曲がった':'ほとんど曲がらない',Math.abs(M.bend)>6?RC:GY,20);
+ $('esmh').setAttribute('d',hull([-6,46].flatMap(x=>[-26,26].flatMap(y=>[f,f+96].map(z=>[x,y,z])))));nb();$('esmgo').textContent=M.on?'電圧を切る':'大きな電圧をかける';$('esmdo').textContent=M.dist<110?'近い':M.dist<160?'中くらい':'遠い';
+ $('esmv').querySelectorAll('button').forEach((e,i)=>press(e,M.ty===VW[i][1]&&M.tp===VW[i][2]));
+ put('esmsay',`磁石の${M.n>0?'N':'S'}極を手前から近づけると、陰極線は<b>${M.n>0?'下':'上'}</b>に曲がります。磁石を近づけるほど、大きく曲がります。<br>これは、<b>電流が磁界から力を受ける</b>のと同じしくみです。電子は−極から＋極へ動くので、<b>電流の向きは陰極線と逆</b>（＋極から−極）として考えます。`)};
+animate($('esm1'),step);
+parts.cathmag={get:()=>({on:M.on,n:M.n,dist:M.dist,yaw:M.ty,pit:M.tp}),start:d=>{if(d)Object.assign(M,{on:d.on,n:d.n,dist:d.dist,ty:d.yaw,tp:d.pit});M.yaw=M.ty;M.pit=M.tp;M.ds=M.dist;M.pol=M.n;M.key='';setv('esmd',M.dist,1);step(0)}};
+}
+
+/* ---- 15. 放射線 ---- */
+{
+const RY={a:['α線','#cf2438',7],b:['β線','#1f6fd0',4.5],g:['γ線・X線','#7a48c9',0]},PL=[['紙',220,8,'#fff'],['アルミニウム板',330,12,'#cdd5da'],['鉛の板',440,34,'#6c7a84']];
+// 止まる割合：[紙, アルミ, 鉛]
+const ST={a:[1,1,1],b:[0,1,1],g:[0,.05,.85]};
+const M={r:'a',on:false,p:[1,1,1],ps:[],em:0,key:''};
+// 粒が次にどの板で止まるかを決める（板を変えたときは、先にある板だけを見直す）
+const aim=e=>{e.end=640;for(let i=0;i<3;i++)if(M.p[i]&&e.x<PL[i][1]+1&&e.u[i]<ST[e.r][i]){e.end=PL[i][1]+e.w*Math.min(PL[i][2],18)*.6;break}};
+const kb=pick('esxr',Object.entries(RY).map(([k,v])=>[k,v[0]]),()=>M.r,k=>{M.r=k;M.key=''});
+$('esxp').innerHTML=PL.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');$('esxp').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;M.p[i]^=1;for(const e of M.ps)if(e.x<e.end)aim(e);M.key=''}};
+$('esxgo').onclick=()=>{M.on=!M.on;M.key=''};
+const step=dt=>{if(M.on){M.em+=dt*9;while(M.em>1){M.em--;const e={r:M.r,x:112,y:215,vy:(Math.random()-.5)*62,t:0,w:Math.random(),u:[Math.random(),Math.random(),Math.random()]};aim(e);M.ps.push(e)}}
+ for(const e of M.ps){if(e.x<e.end){e.x=Math.min(e.end,e.x+dt*230);e.y=215+e.vy*(e.x-112)/230}else e.t+=dt}M.ps=M.ps.filter(e=>e.x<612&&e.t<.35);
+ const k=[M.r,M.on,M.p.join('')].join();if(k===M.key&&!M.ps.length)return;M.key=M.ps.length?'':k;
+ const nm=RY[M.r][0];let o=bg()+`<rect x="24" y="172" width="88" height="86" rx="10" fill="#4d5a62" stroke="${INK}" stroke-width="3"/><rect x="100" y="203" width="16" height="24" fill="#26343d"/>`+pt(66,211,'放射性','#fff',15)+pt(66,232,'物質','#fff',15);
+ PL.forEach((q,i)=>{if(M.p[i])o+=`<rect x="${q[1]}" y="90" width="${q[2]}" height="250" rx="2" fill="${q[3]}" stroke="${INK}" stroke-width="2.5"/>`;o+=tx(q[1]+q[2]/2,i===1?72:372,q[0],M.p[i]?INK:'#b3bfc6',15)});
+ for(const e of M.ps){const[,c,rr]=RY[e.r];if(rr)o+=`<circle cx="${f1(e.x)}" cy="${f1(e.y)}" r="${rr}" fill="${c}" opacity="${f1(1-e.t*2.8)}"/>`;else{const w=[0,1,2,3,4,5,6].map(i=>`${i?'L':'M'}${f1(e.x-24+i*4)} ${f1(e.y+(i%2?5:-5))}`).join('');o+=`<path d="${w}" fill="none" stroke="${c}" stroke-width="2.5" opacity="${f1(1-e.t*2.8)}"/>`}}
+ // どこまで届くか
+ let left=1,at=null;for(let i=0;i<3;i++)if(M.p[i]){left*=1-ST[M.r][i];if(left<.001&&at==null)at=PL[i][0]}
+ o+=`<rect x="110" y="394" width="400" height="38" rx="12" fill="#fff" stroke="${at?GR:left<.5?'#e0782a':RC}" stroke-width="2.5"/>`+pt(310,419,at?`${nm}は、${at}で止まる`:left<.5?`${nm}は、鉛の板で大きく弱まる`:`${nm}は、通りぬける`,INK,17);
+ $('esx1').innerHTML=o;kb();$('esxp').querySelectorAll('button').forEach((b,i)=>press(b,!!M.p[i]));$('esxgo').textContent=M.on?'止める':'放射線を出す';
+ put('esxsay',{a:'<b>α線</b>は<b>紙1枚</b>で止まります。ヘリウムの原子核の流れです。',b:'<b>β線</b>は紙を通りぬけますが、<b>アルミニウムなどのうすい金属板</b>で止まります。電子の流れです。',g:'<b>γ線</b>や<b>X線</b>は物を通りぬける力が強く、<b>鉛などの厚い板</b>で弱めることができます。光のなかまです。'}[M.r]+'<br>放射線を出す物質を<b>放射性物質</b>、放射線を出す能力を<b>放射能</b>といいます。放射線は自然の中にもあり、レントゲン検査やがんの治療、物の内部の検査などに使われています。一度に多く受けると体に害があります。')};
+animate($('esx1'),step);
+parts.radiation={get:()=>({r:M.r,p:[...M.p]}),start:d=>{if(d){M.r=d.r;M.p=[...d.p]}M.on=false;M.ps=[];M.em=0;M.key='';step(0)}};
+}
 }

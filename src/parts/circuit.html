@@ -1,6 +1,6 @@
 <!-- 理科：電流と回路 -->
 <main data-view="circuit" class="sci unit" hidden>
-<div class="head"><h1>電流と回路</h1><div class="tabs"><div class="grp"><span>まずはここから</span><div><a href="#bulbs">豆電球</a><a href="#cells">電池</a><a href="#volt">電圧とは</a><a href="#easyohm">オームの法則</a></div></div><div class="grp"><span>くわしく</span><div><a href="#series">直列と並列</a><a href="#meters">電流計・電圧計</a><a href="#ohm">比例のグラフ</a><a href="#combine">合成抵抗</a><a href="#power">電力と発熱</a></div></div></div></div>
+<div class="head"><h1>電流と回路</h1><div class="tabs"><div class="grp"><span>まずはここから</span><div><a href="#bulbs">豆電球</a><a href="#cells">電池</a><a href="#volt">電圧とは</a><a href="#easyohm">オームの法則</a></div></div><div class="grp"><span>くわしく</span><div><a href="#series">直列と並列</a><a href="#meters">電流計・電圧計</a><a href="#ohm">比例のグラフ</a><a href="#combine">合成抵抗</a><a href="#power">電力と発熱</a></div></div><div class="grp"><span>静電気</span><div><a href="#rub">こすってためる</a><a href="#charge">引き合う・しりぞけ合う</a><a href="#spark">放電</a></div></div><div class="grp"><span>電流の正体</span><div><a href="#electron">電子の流れ</a><a href="#cathode">陰極線</a><a href="#cathmag">陰極線と磁石</a><a href="#radiation">放射線</a></div></div></div></div>
 
 <section data-tab="bulbs"><h2 data-reset="bulbs">豆電球を増やすと、明るさはどうなる？</h2><p>電池は1個のままです。豆電球を指でおすと、はずしたり戻したりできます。</p>
 <div class="duo"><svg id="zb1" viewBox="0 0 520 430" role="img" aria-label="電池1個と豆電球の回路"></svg><svg id="zb2" viewBox="0 0 520 430" role="img" aria-label="豆電球1個のときとの比較"></svg></div>
@@ -17,18 +17,19 @@
 <div class="pan"><div><label for="zvn">直列につないだ電池 <output id="zvno"></output></label><input type="range" id="zvn" min="1" max="4" step="1" value="2"></div><button id="zvs" class="main">スイッチを切る</button>
 <p class="say wide" id="zvsay"></p><div class="four wide"><div>ポンプ<b>電池</b></div><div>水の高さの差<b>電圧</b></div><div>水の流れ<b>電流</b></div><div>水車<b>豆電球</b></div></div></div></section>
 
-<section data-tab="easyohm" hidden><h2 data-reset="easyohm">オームの法則を、マスの数で考える</h2><p>求めたいものを選んで、右のマスを数えてみよう。</p>
-<div class="duo"><svg id="ze1" viewBox="0 0 520 430" role="img" aria-label="電池と抵抗と電流の図"></svg><svg id="ze2" viewBox="0 0 520 430" role="img" aria-label="電圧・抵抗・電流をマスで表した図"></svg></div>
-<div class="pan"><div class="three wide"><button id="zeqI">電流を求める</button><button id="zeqV">電圧を求める</button><button id="zeqR">抵抗を求める</button></div>
-<p class="eqn wide" id="zeeq" style="background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:clamp(16px,2.4vw,21px)"></p><div class="two wide"><button id="zesee" class="main">答えを見る</button><button id="zenew">べつの問題</button></div>
-<p class="say wide" id="zesay"></p><div><p><b>電圧</b></p><div class="three"><button id="zev0">6V</button><button id="zev1">12V</button><button id="zev2">18V</button></div></div><div><p><b>抵抗</b></p><div class="three"><button id="zer0">2Ω</button><button id="zer1">3Ω</button><button id="zer2">6Ω</button></div></div></div></section>
+<section data-tab="easyohm" hidden><h2 data-reset="easyohm">電圧・抵抗・電流の関係を見つけよう</h2><p>求めたいものを選んで、残りの2つを自由に変えてみよう。図のバーも指で動かせます。</p>
+<div class="lab"><svg id="ze1" viewBox="0 0 620 450" role="img" aria-label="電圧・抵抗・電流の関係を表した回路とバー"></svg>
+<div class="ctl"><div class="wide"><p><b>求めるもの</b></p><div class="three"><button id="zeqI">電流</button><button id="zeqV">電圧</button><button id="zeqR">抵抗</button></div></div>
+<p class="wide" id="zeeq" style="background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:clamp(17px,2.4vw,21px)"></p><div class="wide" id="zeVw"><label for="zeV">電圧 <output id="zeVo"></output></label><input type="range" id="zeV" min="1" max="24" step="1" value="1"></div><div class="wide" id="zeRw"><label for="zeR">抵抗 <output id="zeRo"></output></label><input type="range" id="zeR" min="1" max="12" step="1" value="1"></div><div class="wide" id="zeIw"><label for="zeI">電流 <output id="zeIo"></output></label><input type="range" id="zeI" min="0.5" max="8" step="0.5" value="0.5"></div>
+<div class="two wide"><button id="zeu0"></button><button id="zeu1"></button><button id="zed0"></button><button id="zed1"></button></div><p class="say wide" id="zesay"></p><div class="two wide"><button id="zesee"></button><button id="zenew">問題を出す</button></div></div></div></section>
 
-<section data-tab="series" hidden><h2 data-reset="series">電流は減らない。分かれるのは、どっち？</h2><p>直列と並列を切りかえて、電流（オレンジ）と電圧（青）の数値をくらべよう。</p>
-<div class="duo"><svg id="za1" viewBox="0 0 520 430" role="img" aria-label="電球2つの回路図と、各点の電流と電圧"></svg><svg id="za2" viewBox="0 0 520 430" role="img" aria-label="電圧を高さで表した図"></svg></div>
-<div class="pan"><div class="two wide"><button id="zas">直列回路</button><button id="zap">並列回路</button></div><div class="two wide"><button id="zaout">電球2をはずす</button><button id="zahide">数値をかくす（問題にする）</button></div>
-<p class="say wide" id="zasay"></p><div class="wide"><label for="zav">電源の電圧 <output id="zavo"></output></label><input type="range" id="zav" min="1" max="12" step="1" value="6"></div>
+<section data-tab="series" hidden><h2 data-reset="series">直列と並列、電流と電圧はどうちがう？</h2><p>同じ電池と同じ電球を、2通りにつなぎました。「電流」と「電圧」を切りかえて、左右をくらべよう。</p>
+<div class="duo"><svg id="za1" viewBox="0 0 520 430" role="img" aria-label="直列回路の電流と電圧"></svg><svg id="za2" viewBox="0 0 520 430" role="img" aria-label="並列回路の電流と電圧"></svg></div>
+<div class="pan"><div class="two wide"><button id="zavI">電流を見る</button><button id="zavV">電圧を見る</button></div><p class="say wide" id="zasay"></p>
+<div class="wide"><label for="zav">電源の電圧 <output id="zavo"></output></label><input type="range" id="zav" min="1" max="12" step="1" value="6"></div>
 <div><label for="zr1">電球1の抵抗 <output id="zr1o"></output></label><input type="range" id="zr1" min="10" max="30" step="5" value="10"></div><div><label for="zr2">電球2の抵抗 <output id="zr2o"></output></label><input type="range" id="zr2" min="10" max="30" step="5" value="20"></div>
-<p class="wide" id="zabr"></p><p class="wide">オレンジの矢印は、<b>電流の向き（＋極から−極）</b>に動きます。電子が動く向きは、その逆です。</p><p class="wide" style="font-size:15px">電球の抵抗は、明るさが変わっても一定としています。割り切れない数は、およその値です。</p></div></section>
+<div class="two wide"><button id="zaout">電球2をはずす</button><button id="zahide">数値をかくす（問題にする）</button></div>
+<p class="wide" style="font-size:15px">「電流を見る」では、線の太さが電流の大きさを表します。電球の抵抗は、明るさが変わっても一定としています。割り切れない数は、およその値です。</p></div></section>
 
 <section data-tab="meters" hidden><h2 data-reset="meters">電流計と電圧計の使い方</h2><p>−端子をつなぎかえると、針のふれ方と目盛りの読み方が変わります。</p>
 <div class="duo"><svg id="zm1" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計の目盛りと端子"></svg><svg id="zm2" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計のつなぎ方"></svg></div>
@@ -54,6 +55,34 @@
 <div><label for="zpv">電源の電圧 <output id="zpvo"></output></label><input type="range" id="zpv" min="3" max="12" step="3" value="6"></div><div><label for="zpt">電流を流した時間 <output id="zpto"></output></label><input type="range" id="zpt" min="0" max="300" step="1" value="0"></div>
 <div class="two wide"><button id="zpkeep">この線を残してくらべる</button><button id="zpclr">残した線を消す</button></div><p class="say wide" id="zpsay"></p>
 <p class="wide">上昇温度は、<b>電力にも時間にも比例</b>します。水の量が2倍になると、上昇温度は半分です。電気の使用量は<b>電力量</b>といい、同じ式（電力 × 時間）で求めます。1Wで1時間使うと1Wh ＝ 3600Jです。</p><p class="wide" style="font-size:15px">水1gを1℃上げる熱量を4.2Jとし、熱がにげないものとして計算しています。実際の実験では、上昇温度は少し小さくなります。時間は約25倍の速さで進みます。</p></div></section>
+
+<section data-tab="rub" hidden><h2 data-reset="rub">こすると、電子が移って静電気がたまる</h2><p>布を指で左右に動かして、棒をこすろう。−の電気はどちらへ動くかな？</p>
+<div class="lab"><svg id="esr1" viewBox="0 0 620 450" role="img" aria-label="棒を布でこするようす"></svg>
+<div class="ctl"><div class="wide"><p><b>こする物</b></p><div class="two" id="esrk"></div></div><button id="esrc" class="wide">電気をなくす</button><p class="say wide" id="esrsay"></p></div></div></section>
+
+<section data-tab="charge" hidden><h2 data-reset="charge">同じ電気はしりぞけ合い、ちがう電気は引き合う</h2><p>Aの球を指で動かして、糸でつるしたBの球に近づけよう。</p>
+<div class="lab"><svg id="esc1" viewBox="0 0 620 450" role="img" aria-label="電気を帯びた2つの球"></svg>
+<div class="ctl"><div class="wide"><p><b>Aの電気</b></p><div class="two" id="esca"></div></div><div class="wide"><p><b>Bの電気</b></p><div class="two" id="escb"></div></div><p class="say wide" id="escsay"></p></div></div></section>
+
+<section data-tab="spark" hidden><h2 data-reset="spark">たまった電気が、一気に流れるのが放電</h2><p>電気をためて、何が起こるか見よう。右の球は指で動かせます。</p>
+<div class="lab"><svg id="esp1" viewBox="0 0 620 450" role="img" aria-label="2つの金属球の間の放電"></svg>
+<div class="ctl"><button id="espgo" class="main wide">電気をためる</button><p class="say wide" id="espsay"></p></div></div></section>
+
+<section data-tab="electron" hidden><h2 data-reset="electron">電流の正体は、電子の流れ</h2><p>スイッチを入れて、導線の中の電子がどちらへ動くか見よう。</p>
+<div class="lab"><svg id="ese1" viewBox="0 0 620 450" role="img" aria-label="導線の中の電子の動き"></svg>
+<div class="ctl"><button id="esegs" class="main wide">スイッチを入れる</button><div class="wide"><label for="esev">電池の数 <output id="esevo"></output></label><input type="range" id="esev" min="1" max="3" step="1" value="2"></div><p class="say wide" id="esesay"></p></div></div></section>
+
+<section data-tab="cathode" hidden><h2 data-reset="cathode">陰極線は、−極から出る電子の流れ</h2><p>大きな電圧をかけて、陰極線の性質を調べよう。</p>
+<div class="lab"><svg id="est1" viewBox="0 0 620 450" role="img" aria-label="クルックス管と陰極線"></svg>
+<div class="ctl"><button id="estgo" class="main wide">大きな電圧をかける</button><div class="wide"><p><b>クルックス管</b></p><div class="two" id="esttb"></div></div><div class="wide" id="estA"><p><b>電極板につなぐ電源</b></p><div class="three" id="estpl"></div></div><div class="wide" id="estB"><p><b>電極</b></p><div class="two" id="estrv"></div></div><p class="say wide" id="estsay"></p></div></div></section>
+
+<section data-tab="cathmag" hidden><h2 data-reset="cathmag">陰極線は、磁石でも曲がる</h2><p>磁石を指で動かして、管に近づけよう。図のほかの場所を動かすと、見る向きが変わります。</p>
+<div class="lab"><svg id="esm1" viewBox="0 0 620 450" role="img" aria-label="陰極線と磁石の立体図"></svg>
+<div class="ctl"><button id="esmgo" class="main wide">電圧を切る</button><div class="wide"><p><b>管に向ける極</b></p><div class="two" id="esmn"></div></div><div class="wide"><label for="esmd">磁石と管のきょり <output id="esmdo"></output></label><input type="range" id="esmd" min="80" max="200" step="1" value="80"></div><div class="wide"><p><b>見る向き</b></p><div class="two" id="esmv"></div></div><p class="say wide" id="esmsay"></p></div></div></section>
+
+<section data-tab="radiation" hidden><h2 data-reset="radiation">放射線は、種類によって通りぬける力がちがう</h2><p>放射線の種類を選んで出してみよう。どの板で止まるかな？板は、はずすこともできます。</p>
+<div class="lab"><svg id="esx1" viewBox="0 0 620 450" role="img" aria-label="放射線が板を通りぬけるようす"></svg>
+<div class="ctl"><button id="esxgo" class="main wide">放射線を出す</button><div class="wide"><p><b>放射線の種類</b></p><div class="three" id="esxr"></div></div><div class="wide"><p><b>置く板</b></p><div class="three" id="esxp"></div></div><p class="say wide" id="esxsay"></p></div></div></section>
 
 </main>
 
