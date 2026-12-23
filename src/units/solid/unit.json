@@ -1,0 +1,21 @@
+{
+ "id": "solid",
+ "subject": "数学",
+ "name": "空間図形",
+ "grade": "中1",
+ "field": "図形",
+ "start": "pillar",
+ "status": "公開",
+ "sheet": [
+  "直線や平面の位置関係",
+  "回転体",
+  "展開図",
+  "投影図",
+  "表面積",
+  "体積（柱・錐・球）",
+  "立体の切断（発展）"
+ ],
+ "prefix": "kz",
+ "page": "solid.html",
+ "script": "solid.js"
+}
