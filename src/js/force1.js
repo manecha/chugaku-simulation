@@ -52,7 +52,7 @@ parts.farrow={get:()=>({gv:M.gv}),start:d=>{if(d)M.gv=d.gv;reset();step(0)}};
 
 /* ---- 2. 重さと質量（地球と月）。ボールを投げて遊ぶこともできる ---- */
 {
-const M={pl:0,ms:300,v:0,key:''},g=glide(),PN=22,GD=392,BR=22;
+const M={pl:0,ms:300,v:0,key:''},g=glide(),PN=15,GD=392,BR=22;
 const ball={x:200,y:GD-BR,vx:0,vy:0,hold:false,tr:[],tt:0,peak:GD-BR},vt=[];
 $('wqb1').innerHTML='<g></g>'+hit('wqbh1',34);
 const sky=moon=>{let o=card(moon?'#26324a':'#e6f2fb');if(moon)for(let k=0;k<26;k++){const x=(k*137)%600+10,y=(k*71)%180+14;o+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".7"/>`}
@@ -73,15 +73,15 @@ const step=dt=>{const moon=M.pl===1,G=9.8*(moon?1/6:1)*100;[0,1].forEach(i=>{pre
  // ばねばかり：目もりの板は動かず、ばねと指針とフックがいっしょにのびる
  const X=150,T=50,PB=T+ln0+6*PN+14,ptr=T+ln0-10+ext;o+=`<rect x="${X-60}" y="${T-16}" width="120" height="14" rx="4" fill="#8a96a1"/>`+`<rect x="${X-30}" y="${T}" width="60" height="${PB-T}" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
  for(let n=0;n<=6;n++){const y=T+ln0-10+n*PN;o+=ln(X+4,y,X+14,y,'#55697a',2)+`<text x="${X+17}" y="${y+5}" style="fill:#55697a;font-size:12px;font-weight:700">${n}</text>`}
- let z='';for(let i=0;i<=12;i++){const y=T+8+(ln0-26+ext)*i/12;z+=(i?'L':'M')+(X+(i%2?-10:10)-6)+' '+f1(y)}o+=`<path d="${z}" fill="none" stroke="#55697a" stroke-width="2.5"/>`+ln(X-18,ptr,X+14,ptr,RC,3)+ln(X-6,ptr,X-6,PB+14+ext,INK,2.5);
+ let z='';for(let i=0;i<=12;i++){const y=T+8+(ln0-26+ext)*i/12;z+=(i?'L':'M')+(X+(i%2?-10:10)-6)+' '+f1(y)}o+=`<path d="${z}" fill="none" stroke="#55697a" stroke-width="2.5"/>`+ln(X-18,ptr,X+14,ptr,RC,3)+ln(X-6,PB,X-6,PB+14+ext,moon?'#e6edf2':INK,3)+ln(X-6,ptr,X-6,PB,INK,2.5);
  const bot=PB+14+ext;o+=`<rect x="${X-34}" y="${f1(bot)}" width="68" height="${f1(30+ms/30)}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`+tx(X,bot+26+ms/60,`${M.ms}g`,'#7a5a2a',16)+tx(X+20,PB-4,'N','#55697a',12);
  o+=lab(moon,tx(X,T-26,'ばねばかり',moon?'#fff':INK,16));
  // 上皿てんびん（いつもつり合う）
  const C=440,BY=250;o+=`<path d="M${C-20} ${GD}L${C} ${BY+10}L${C+20} ${GD}Z" fill="#b8c4cc" stroke="${INK}" stroke-width="2.5"/>`+`<rect x="${C-120}" y="${BY}" width="240" height="10" rx="4" fill="#8a96a1" stroke="${INK}" stroke-width="2"/>`;
- for(const s of[-1,1]){const px=C+s*100;o+=ln(px,BY,px,BY-40,INK,3)+`<ellipse cx="${px}" cy="${BY-42}" rx="44" ry="8" fill="#dfe5ea" stroke="${INK}" stroke-width="2.5"/>`}
+ for(const s of[-1,1]){const px=C+s*100;o+=ln(px,BY,px,BY-40,moon?'#e6edf2':INK,moon?4:3)+`<ellipse cx="${px}" cy="${BY-42}" rx="44" ry="8" fill="#dfe5ea" stroke="${INK}" stroke-width="2.5"/>`}
  o+=`<rect x="${C-130}" y="${f1(BY-48-(30+ms/30))}" width="60" height="${f1(30+ms/30)}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`;
  const ws=[];let r=M.ms;for(const w of[500,200,100]){while(r>=w){ws.push(w);r-=w}}ws.forEach((w,i)=>{const hh=w>=500?30:w>=200?22:16;o+=`<rect x="${C+78+i*14-(ws.length-1)*7}" y="${BY-48-hh}" width="14" height="${hh}" rx="3" fill="#c9a43a" stroke="${INK}" stroke-width="2"/>`});
- o+=lab(moon,tx(C-100,BY-108-ms/30,'物体','#7a5a2a',15))+lab(moon,tx(C+100,BY-108,'分銅',moon?'#e8d07a':'#7a5a1a',15))+lab(moon,tx(C,BY+48,'上皿てんびん',moon?'#fff':INK,16));
+ o+=lab(moon,tx(C-100,BY-108-ms/30,'物体',moon?'#ffdf9e':'#7a5a2a',15))+lab(moon,tx(C+100,BY-108,'分銅',moon?'#e8d07a':'#7a5a1a',15))+lab(moon,tx(C,BY+48,'上皿てんびん',moon?'#fff':INK,16));
  $('wqb1').firstChild.innerHTML=o;$('wqbmo').textContent=M.ms+'g';
  const Wn=M.ms/100/(M.pl?6:1);cellsV('wqbcell',[['重さ（ばねばかり）',`${M.pl&&M.ms%600?'約':''}${n2(Wn)}N`],['質量（てんびん）',`${M.ms}g`]]);
  put('wqbsay',`<b>重さ</b>は、物体にはたらく<b>重力</b>の大きさで、単位はN（ニュートン）です。地球では、100gの物体の重さが約1Nです。${M.pl?'月の重力は地球の約<b>6分の1</b>なので、ばねばかりの値も6分の1になります。':''}<b>質量</b>は物体そのものの量で、単位はgやkg。てんびんは分銅とくらべてはかるので、<b>どこでも同じ</b>です。`)};
@@ -174,7 +174,7 @@ const step=dt=>{const S=FS[M.f],n=10,h=dt/n;for(let k=0;k<n;k++){P=touch();
   if(B.x<10+BW/2){B.x=10+BW/2;B.v=0}if(B.x>610-BW/2){B.x=610-BW/2;B.v=0}}
  const L=B.x-BW/2,R=B.x+BW/2,y0=FL-BH/2,lt=M.hx<B.x,inY=M.hy>FL-BH-14&&M.hy<FL+4,hx=inY?(lt?Math.min(M.hx,L-16):Math.max(M.hx,R+16)):M.hx,hy=M.hy;
  let o=card()+`<rect x="10" y="${FL}" width="600" height="80" fill="${S.c}"/>`+ln(10,FL,610,FL,INK,3)+tx(596,FL+30,S.nm,'#55697a',16,'end');
- if(M.f===2)for(let x=16;x<610;x+=10)o+=ln(x,FL+2,x+3,FL+10,'#a86a6a',2);if(M.f===1)for(let x=30;x<610;x+=80)o+=ln(x,FL+18,x+50,FL+22,'#c9a36a',2);
+ if(M.f===2)for(let x=16;x<610;x+=10)o+=ln(x,FL+2,x+3,FL+10,'#a86a6a',2);if(M.f===1)for(let x=30;x<600;x+=80)o+=ln(x,FL+18,Math.min(x+50,604),FL+22,'#c9a36a',2);
  o+=`<rect x="${f1(L)}" y="${FL-BH}" width="${BW}" height="${BH}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`+tx(B.x,y0-14,'箱 1kg','#7a5a2a',15);
  if(Math.abs(P)>.05){const e=P>0?L:R;o+=arw(e-P*14,FL-BH-16,e,FL-BH-16,RC,8)+tx(e-P*14+(P>0?-6:6),FL-BH-10,`押す力 ${n1(Math.abs(P))}N`,RC,15,P>0?'end':'start')}
  if(Math.abs(Fr)>.05)o+=arw(B.x,FL,B.x+Fr*12,FL,BL,8)+tx(B.x+Fr*12+(Fr<0?-6:6),FL+48,`摩擦力 ${n1(Math.abs(Fr))}N`,BL,15,Fr<0?'end':'start');
@@ -225,7 +225,7 @@ const step=dt=>{const n=10,h=dt/n,T=tip();for(let k=0;k<n;k++){const[bx,by]=tip(
   const tq=fx*Math.cos(B.a)-9.8*.6*Math.sin(B.a);B.w+=tq*h*3.2;B.w*=1-2.2*h;B.a=clamp(B.a+B.w*h,-1.1,1.1)}
  let o=card()+ln(PV[0]-60,PV[1],PV[0]+60,PV[1],'#8a96a1',8)+ln(...PV,...T,'#8a7a6a',2);
  const[bx,by]=T;o+=`<g transform="translate(${f1(bx)} ${f1(by)}) rotate(${f1(-B.a/DEG)})"><rect x="-8" y="-4" width="16" height="90" rx="7" fill="#e8f4ff" stroke="${INK}" stroke-width="2.5"/>${[0,1,2,3,4,5].map(i=>`<text x="0" y="${12+i*13}" text-anchor="middle" style="fill:${BL};font-size:14px;font-weight:900">−</text>`).join('')}</g>`;
- o+=tx(PV[0]+70,PV[1]+24,'つるしたストロー（−の電気）','#55697a',13,'start');
+ o+=tx(PV[0]-70,PV[1]+7,'つるしたストロー（−の電気）','#55697a',14,'end');
  // 手に持つストローと布
  o+=`<rect x="${f1(M.sx-80)}" y="${f1(M.sy-9)}" width="160" height="18" rx="9" fill="#fff3a8" stroke="${INK}" stroke-width="2.5"/>`+sym(M.sx,M.sy,-M.n)+tx(M.sx,M.sy+34,'ストロー','#55697a',13);
  o+=`<rect x="${f1(M.cx-42)}" y="${f1(M.cy-22)}" width="84" height="44" rx="10" fill="#f6d2e0" stroke="${INK}" stroke-width="2.5" opacity=".92"/>`+sym(M.cx,M.cy,M.n,.8)+tx(M.cx,M.cy+40,'布','#55697a',13);

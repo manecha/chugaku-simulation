@@ -55,8 +55,8 @@ const app=()=>{
  o+=burner(100,264,M.fire,M.t);
  // 石灰水の試験管
  const cl=sm(.2,.75,M.cl||0),y=M.ly,suck=M.bad==='back'?sm(0,.7,M.b):0;
- o+=liqV(470,LQ+y+suck*24,343+y,26,mix('#cfe7f3','#fffbe6',cl));
- if(cl>.1)for(let i=0;i<16;i++)o+=`<circle cx="${450+(i*37)%40}" cy="${f1(294+y+suck*20+(i*23)%(42-suck*18))}" r="2.6" fill="#d9d2b4" opacity="${f1(cl)}"/>`;
+ o+=liqV(470,LQ+y+suck*24,343+y,26,mix('#cfe7f3','#e6ebed',cl));
+ if(cl>.1)for(let i=0;i<16;i++)o+=`<circle cx="${450+(i*37)%40}" cy="${f1(294+y+suck*20+(i*23)%(42-suck*18))}" r="2.6" fill="#a9b5bc" opacity="${f1(cl)}"/>`;
  const mp=R(326,170),pd=`M${f1(mp[0])} ${f1(mp[1])}H470V${TIP}`;
  o+=pipe(pd);
  if(suck>0)o+=`<path d="M470 ${TIP}V${f1(mp[1])}H${f1(mp[0])}" pathLength="100" stroke-dasharray="${f1(suck*100)} 200" fill="none" stroke="#8fcbe8" stroke-width="5"/>`;
@@ -405,7 +405,7 @@ const QH=[['Cu',90,120,90,250],['O',146,120,350,232],['Cu',90,240,146,250],['O',
 const step=dt=>{M.t+=dt;if(M.on){M.p=Math.min(1,M.p+dt/8);setv('kgrp',M.p*100,1);if(M.p>=1)M.on=false}
  const k=[M.w,M.on,M.p,M.on&&!calm?M.t:0].join();if(k===M.key)return;M.key=k;const p=M.p,cb=M.w==='C',q=sm(.1,.95,p),col=mix('#262322','#d07a42',q);let o=card2()+`<rect x="16" y="410" width="488" height="8" rx="4" fill="#c9b79a"/>`+`<rect x="62" y="336" width="96" height="74" rx="5" fill="#d9c3a3" stroke="${INK}" stroke-width="2"/>`+burner(110,254,M.on,M.t);
  if(cb){const a=6*Math.PI/180,R=(x,y)=>[90+(x-90)*Math.cos(a)-(y-160)*Math.sin(a),160+(x-90)*Math.sin(a)+(y-160)*Math.cos(a)],mp=R(296,160),cl=sm(.25,.75,p);
-  o+=`<rect x="232" y="60" width="9" height="342" fill="#b7c2c9"/><rect x="192" y="400" width="90" height="10" rx="4" fill="#8a98a1"/>`+liqV(420,296,362,27,mix('#cfe7f3','#fffbe6',cl));if(cl>.1)for(let i=0;i<16;i++)o+=`<circle cx="${f1(400+hs(i)*40)}" cy="${f1(302+hs(i+30)*48)}" r="2.6" fill="#d9d2b4" opacity="${f1(cl)}"/>`;
+  o+=`<rect x="232" y="60" width="9" height="342" fill="#b7c2c9"/><rect x="192" y="400" width="90" height="10" rx="4" fill="#8a98a1"/>`+liqV(420,296,362,27,mix('#cfe7f3','#e6ebed',cl));if(cl>.1)for(let i=0;i<16;i++)o+=`<circle cx="${f1(400+hs(i)*40)}" cy="${f1(302+hs(i+30)*48)}" r="2.6" fill="#a9b5bc" opacity="${f1(cl)}"/>`;
   o+=pipe(`M${f1(mp[0])} ${f1(mp[1])}H420V334`)+tubeV(420,250,364,28)+tx(456,316,'石灰水',BL,15,'start')+(cl>.7?tx(420,392,'白くにごった',RC,15):'');
   o+=`<g transform="rotate(6 90 160)"><path d="M270 133H75A27 27 0 0 0 75 187H270Z" fill="#fff" opacity=".85"/><path d="M54 180Q104 142 172 187H75Q64 187 54 180Z" fill="${col}" stroke="#5f5148" stroke-width="2"/>${q<.8?Array.from({length:12},(_,i)=>`<circle cx="${f1(76+hs(i)*76)}" cy="${f1(176+hs(i+4)*8)}" r="2.6" fill="#0c0c0c" opacity="${f1(1-q)}"/>`).join(''):''}<path d="M274 133H75A27 27 0 0 0 75 187H274" fill="none" stroke="${INK}" stroke-width="3.5"/><rect x="270" y="129" width="26" height="62" rx="4" fill="#c9a37a" stroke="${INK}" stroke-width="2.5"/><rect x="222" y="125" width="24" height="70" rx="5" fill="none" stroke="#8a98a1" stroke-width="6"/></g>`;
   if(M.on&&p>.08)o+=[0,1].map(i=>flow([R(88+i*32,170),R(100+i*30,150),R(264,152),mp,[420,mp[1]],[420,334]],8,M.t+i*1.6,'#5f7885')).join('')+tx(...R(180,122),'二酸化炭素','#5f7885',14);
@@ -455,15 +455,17 @@ parts.heatchem={get:()=>({x:M.x,T:M.T}),start:d=>{if(d){M.x=d.x;M.T=d.T}M.S={};M
 /* ---- 10. 質量保存の法則 ---- */
 {
 const WX={gas:['気体が<br>できる',-.52,'炭酸水素ナトリウム ＋ 塩酸<br>→ 塩化ナトリウム ＋ 水 ＋ 二酸化炭素'],ppt:['沈殿が<br>できる',0,'硫酸 ＋ 水酸化バリウム → 硫酸バリウム ＋ 水'],burn:['密閉して<br>燃やす',.38,'鉄 ＋ 酸素 → 酸化鉄']};
-const M={x:'gas',cy:0,ct:0,go:false,p:0,e:0,v:'app',rp:0,t:0,key:''},W0=90;
-const home=()=>{Object.assign(M,{cy:0,ct:0,go:false,p:0,e:0,rp:0,key:''});setv('kgwp',0,1)};
+const M={x:'gas',cy:0,ct:0,r:0,go:false,p:0,e:0,v:'app',rp:0,t:0,key:''},W0=90;
+const home=()=>{Object.assign(M,{cy:0,ct:0,r:0,go:false,p:0,e:0,rp:0,key:''});setv('kgwp',0,1)};
 const sb=btns('kgwx',Object.entries(WX).map(([k,v])=>[k,v[0]]),()=>M.x,k=>{M.x=k;home()}),sv=btns('kgwv',[['app','装置'],['atom','原子で見る']],()=>M.v,k=>{M.v=k;M.key=''});
 const open=()=>M.cy<-22;
 $('kgwgo').onclick=()=>{M.go=true};$('kgwlid').onclick=()=>{M.ct=open()?0:-76};$('kgwre').onclick=home;inp('kgwp',v=>{M.rp=v});
 $('kgw1').innerHTML='<g></g>'+hit('kgwh',48);
-dragOn('kgw1','kgwh',p=>{M.ct=null;M.cy=clamp(p.y-M.gy,-90,0)},p=>{M.gy=p.y-M.cy},()=>{M.ct=M.cy<-38?-76:0});
+// 開けたふたは、はかりの上に置く（r：0＝びんの上、1＝はかりの上）
+let back=false;const LX=404,LY=311,lid=()=>{const u=M.r*M.r*(3-2*M.r);return[X+(LX-X)*u,110+M.cy+(LY-110-M.cy)*u-Math.sin(u*Math.PI)*34]};
+dragOn('kgw1','kgwh',p=>{if(back)return;M.ct=null;M.cy=clamp(p.y-M.gy,-90,0)},p=>{back=M.r>.02;if(back)M.ct=0;M.gy=p.y-M.cy},()=>{if(!back)M.ct=M.cy<-38?-76:0});
 const X=260,app=()=>{const p=M.p,m=W0+WX[M.x][1]*M.e;let o=card();
- o+=`<rect x="130" y="350" width="260" height="84" rx="14" fill="#e3eaee" stroke="${INK}" stroke-width="3"/><rect x="160" y="337" width="200" height="13" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2.5"/><rect x="176" y="364" width="168" height="56" rx="8" fill="#23343c"/><text x="260" y="403" text-anchor="middle" style="fill:#c9f27a;font-size:32px;font-weight:900">${m.toFixed(2)} g</text>`;
+ o+=`<rect x="130" y="350" width="312" height="84" rx="14" fill="#e3eaee" stroke="${INK}" stroke-width="3"/><rect x="160" y="337" width="282" height="13" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2.5"/><rect x="176" y="364" width="168" height="56" rx="8" fill="#23343c"/><text x="260" y="403" text-anchor="middle" style="fill:#c9f27a;font-size:32px;font-weight:900">${m.toFixed(2)} g</text>`;
  o+=`<path d="M${X-24} 116V150Q${X-74} 160 ${X-74} 206V318Q${X-74} 336 ${X-56} 336H${X+56}Q${X+74} 336 ${X+74} 318V206Q${X+74} 160 ${X+24} 150V116" fill="#fff"/>`;
  if(M.x!=='burn'){const mxd=sm(.05,.3,p),tl=mxd*62,lv=286-10*mxd;
   o+=`<path d="M${X-72} ${lv}H${X+72}V318Q${X+72} 334 ${X+56} 334H${X-56}Q${X-72} 334 ${X-72} 318Z" fill="${M.x==='ppt'?mix('#dcecf4','#f7f5ef',sm(.2,.6,p)):'#dcecf4'}"/>`;
@@ -475,7 +477,7 @@ const X=260,app=()=>{const p=M.p,m=W0+WX[M.x][1]*M.e;let o=card();
   const N=22,left=Math.round(N*(1-c));for(let i=0;i<N;i++){const inside=i<left;if(inside||M.e>0&&(i-left)/(N-left||1)<M.e){const nw=!inside&&M.e<1,u=nw?(M.t*.7+hs(i))%1:1;const x=X-60+hs(i+21)*120,y=180+hs(i+31)*74;o+=`<circle cx="${f1(nw?X+(x-X)*u:x+Math.sin(M.t*1.3+i)*4)}" cy="${f1(nw?96+(y-96)*u:y)}" r="4.5" fill="${inside?'#e8505f':'#8fb4c8'}"/>`}}
   o+=ln(X-10,150,X-10,262,'#8a98a1',4)+ln(X+10,150,X+10,262,'#8a98a1',4)}
  o+=`<path d="M${X-24} 116V150Q${X-74} 160 ${X-74} 206V318Q${X-74} 336 ${X-56} 336H${X+56}Q${X+74} 336 ${X+74} 318V206Q${X+74} 160 ${X+24} 150V116" fill="none" stroke="${INK}" stroke-width="4"/>`;
- const cy=110+M.cy;o+=`<rect x="${X-32}" y="${f1(cy)}" width="64" height="26" rx="6" fill="${OR}" stroke="${INK}" stroke-width="3"/>`+(M.cy===0&&!M.go?`<path d="M${X+48} 128v-32m-9 9l9 -10l9 10" stroke="${OR}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:'')+tx(X+66,cy+20,open()?'ふたが開いている':'ふた',OR,15,'start');
+ const[lx,cy]=lid();o+=`<rect x="${f1(lx-32)}" y="${f1(cy)}" width="64" height="26" rx="6" fill="${OR}" stroke="${INK}" stroke-width="3"/>`+(M.cy===0&&!M.go?`<path d="M${X+48} 128v-32m-9 9l9 -10l9 10" stroke="${OR}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:'')+(M.r>.5?tx(lx,cy+19,'ふた',OR,14):tx(lx+40,cy+20,'ふた',OR,15,'start'));
  const T=(y,s,c)=>tx(478,y,s,c,16);
  if(M.x==='gas')o+=p>=1?(M.e>.5?T(230,'気体が外へ',RC)+T(252,'出ていった',RC):T(230,'気体は容器の',INK)+T(252,'中にある',INK)):T(318,'うすい塩酸',BL)+(p<.1?T(258,'炭酸水素',INK)+T(278,'ナトリウム',INK):'');
  if(M.x==='ppt')o+=p>=1?T(310,'白い沈殿',INK):T(300,'水酸化バリウム水溶液',BL)+(p<.1?T(262,'うすい硫酸',INK):'');
@@ -486,9 +488,9 @@ const AG={gas:[['Na',70,140,90,120],['H',230,198,310,308],['C',160,150,480,170],
  burn:[['Fe',90,130,250,140],['Fe',90,200,310,196],['Fe',152,165,370,140],['O',400,130,250,200],['O',456,130,310,136],['O',400,230,370,200],['O',456,230,310,256]]};
 const LB={gas:[[[130,250,'炭酸水素ナトリウム'],[440,210,'塩酸']],[[120,182,'塩化ナトリウム'],[344,350,'水'],[480,220,'二酸化炭素']]],ppt:[[[110,250,'硫酸'],[420,210,'水酸化バリウム']],[[160,300,'硫酸バリウム（沈殿）'],[386,170,'水'],[386,326,'水']]],burn:[[[120,256,'鉄'],[428,184,'酸素'],[428,284,'酸素']],[[310,312,'酸化鉄']]]};
 const atomv=()=>{const p=M.rp/100;let o=card()+morph(AG[M.x],p);if(p<.06)LB[M.x][0].forEach(([x,y,s])=>o+=tx(x,y,s,INK,17));if(p>.92)LB[M.x][1].forEach(([x,y,s])=>o+=tx(x,y,s,INK,17));return o+tx(310,404,p<.06?'バーを右へ動かそう':p>.92?'原子の種類と数は同じ → 質量も同じ':'原子の組み合わせだけが変わる',OR,18)};
-const step=dt=>{M.t+=dt;if(M.ct!==null){M.cy=calm?M.ct:ease(M.cy,M.ct,dt,8);if(Math.abs(M.cy-M.ct)<.4)M.cy=M.ct}if(M.go&&M.p<1)M.p=Math.min(1,M.p+dt/4);if(open()&&M.p>.15&&M.e<sm(.15,1,M.p)&&M.v==='app')M.e=Math.min(sm(.15,1,M.p),M.e+dt/2);
- const mov=!calm&&M.v==='app'&&(M.x!=='ppt'||M.go&&M.p<1),k=[M.x,f1(M.cy),M.p,M.e,M.v,M.rp,M.go,mov?M.t:0].join();if(k===M.key)return;M.key=k;const ap=M.v==='app',d=M.p>=1,m=W0+WX[M.x][1]*M.e;
- $('kgw1').firstChild.innerHTML=ap?app():atomv();at('kgwh',X,122+M.cy,ap?50:0);sb();sv();$('kgwgo').disabled=M.go||!ap;$('kgwlid').disabled=!ap;$('kgwlid').textContent=open()?'ふたを閉める':'ふたを開ける';$('kgwpw').hidden=ap;$('kgwcell').hidden=!ap;$('kgwpo').textContent=M.rp+'%';
+const step=dt=>{M.t+=dt;{const rt=M.ct===-76&&M.cy<=-75.6?1:0;M.r=calm?rt:rt?Math.min(1,M.r+dt/.7):M.ct===0||M.ct===null?Math.max(0,M.r-dt/.5):M.r}if(M.ct!==null&&!(M.ct===0&&M.r>0)){M.cy=calm?M.ct:ease(M.cy,M.ct,dt,8);if(Math.abs(M.cy-M.ct)<.4)M.cy=M.ct}if(M.go&&M.p<1)M.p=Math.min(1,M.p+dt/4);if(open()&&M.p>.15&&M.e<sm(.15,1,M.p)&&M.v==='app')M.e=Math.min(sm(.15,1,M.p),M.e+dt/2);
+ const mov=!calm&&M.v==='app'&&(M.x!=='ppt'||M.go&&M.p<1),k=[M.x,f1(M.cy),M.r,M.p,M.e,M.v,M.rp,M.go,mov?M.t:0].join();if(k===M.key)return;M.key=k;const ap=M.v==='app',d=M.p>=1,m=W0+WX[M.x][1]*M.e;
+ $('kgw1').firstChild.innerHTML=ap?app():atomv();at('kgwh',lid()[0],lid()[1]+12,ap?50:0);sb();sv();$('kgwgo').disabled=M.go||!ap;$('kgwlid').disabled=!ap;$('kgwlid').textContent=open()?'ふたを閉める':'ふたを開ける';$('kgwpw').hidden=ap;$('kgwcell').hidden=!ap;$('kgwpo').textContent=M.rp+'%';
  cellsV('kgwcell',[['反応前',W0.toFixed(2)+' g'],['今',m.toFixed(2)+' g']]);put('kgweq',WX[M.x][2]);
  put('kgwsay',!ap?'化学変化では、原子の<b>組み合わせ</b>は変わりますが、原子の<b>種類と数</b>は変わりません。だから、反応の前後で全体の質量は変わりません。これを<b>質量保存の法則</b>といいます。':
  !d?(M.go?'反応しています。はかりの値に注目しよう。':'反応させると、はかりの値は増える？ 減る？ 変わらない？ 予想してから「反応させる」を押そう。'):

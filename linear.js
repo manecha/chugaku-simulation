@@ -23,13 +23,13 @@ const man=(x,y,c,s,on,m)=>{const k=on?Math.sin(m*9)*9:0;return`<g stroke="${INK}
 
 /* ---- 1. 一次関数とは（水そう） ---- */
 {
-const M={a:3,c:6,m:0,play:false,key:''},g0=glide(),TX=6,H=h=>372-h*9.6,X=t=>64+t*70,Y=h=>372-h*9.6;
+const M={a:3,c:6,m:0,play:false,key:''},g0=glide(),TX=6,H=h=>372-h*8,X=t=>64+t*70,Y=h=>372-h*8.4;
 const step=dt=>{if(M.play){M.m+=dt*.9;if(M.m>=TX){M.m=TX;M.play=false}}const gk=g0.step({a:M.a,c:M.c},dt),k=[gk,M.a,M.c,M.m.toFixed(3),M.play].join();if(k===M.key)return;M.key=k;const va=g0.V.a,vc=g0.V.c,h=vc+va*M.m,n=Math.floor(M.m+1e-6);
  let o=card('水そうに水を入れる');o+=`<path d="M60 64H262V84" fill="none" stroke="#7d8f9a" stroke-width="20" stroke-linejoin="round"/>`+(M.play?`<rect x="255" y="84" width="14" height="${H(h)-84}" fill="#7fc4ea"/>`:'');
- o+=`<rect x="130" y="${H(vc)}" width="260" height="${372-H(vc)}" fill="#cdb5f0"/>`;for(let i=0;i<M.m-1e-6;i++){const e=Math.min(i+1,M.m);o+=`<rect x="130" y="${H(vc+va*e)}" width="260" height="${va*(e-i)*9.6}" fill="${i%2?'#ffd9b0':'#ffc587'}"/>`}
- for(let i=1;i<=n;i++)if(va>1)o+=dkT(260,H(vc+va*(i-.5))+5,`＋${M.a}`,Math.min(16,va*8),'middle','font-weight:900');if(vc>.3)o+=dkT(260,H(vc/2)+5,`最初の ${M.c}cm`,Math.min(17,vc*9),'middle','font-weight:900');
+ o+=`<rect x="130" y="${H(vc)}" width="260" height="${372-H(vc)}" fill="#cdb5f0"/>`;for(let i=0;i<M.m-1e-6;i++){const e=Math.min(i+1,M.m);o+=`<rect x="130" y="${H(vc+va*e)}" width="260" height="${va*(e-i)*8}" fill="${i%2?'#ffd9b0':'#ffc587'}"/>`}
+ for(let i=1;i<=n;i++)if(va>1)o+=dkT(260,H(vc+va*(i-.5))+5,`＋${M.a}`,Math.min(15,va*7),'middle','font-weight:900');if(vc>.3)o+=dkT(260,H(vc/2)+5,`最初の ${M.c}cm`,Math.min(17,vc*7.5),'middle','font-weight:900');
  o+=`<path d="M130 100V372H390V100" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M108 372V${H(h).toFixed(1)}M100 372h16M100 ${H(h).toFixed(1)}h16" stroke="${INK}" stroke-width="2.5"/>`+oT(96,(372+H(h))/2+6,`${n1(h)}cm`,INK,19,'end')+dkT(504,66,`${n1(M.m)}分後`,26,'end','font-weight:900')+dkT(260,408,`1分に ${M.a}cm ずつふえる`,17);$('la1').innerHTML=o;
- let g=card('グラフにすると','#fff')+`<rect x="1" y="1" width="518" height="428" rx="18" fill="none" stroke="#b9cbd5" stroke-width="2"/>`;for(let i=1;i<=6;i++)g+=`<path d="M${X(i)} 62V372M64 ${Y(i*5)}H492" stroke="#dbe5ea" stroke-width="1.4"/>`+dkT(X(i),393,i,15)+dkT(54,Y(i*5)+5,i*5,15,'end');
+ let g=card('グラフにすると','#fff')+`<rect x="1" y="1" width="518" height="428" rx="18" fill="none" stroke="#b9cbd5" stroke-width="2"/>`;for(let i=1;i<=7;i++)g+=`<path d="${i<7?`M${X(i)} 62V372`:''}M64 ${Y(i*5)}H492" stroke="#dbe5ea" stroke-width="1.4"/>`+(i<7?dkT(X(i),393,i,15):'')+dkT(54,Y(i*5)+5,i*5,15,'end');
  for(let i=0;i<n;i++){const y0=vc+va*i;g+=`<path d="M${X(i)} ${Y(y0)}H${X(i+1)}" stroke="#8a9aa3" stroke-width="2" stroke-dasharray="5 5"/><path d="M${X(i+1)} ${Y(y0)}V${Y(y0+va)}" stroke="${SLC}" stroke-width="6"/>`}
  g+=`<path d="M64 56V372H498" fill="none" stroke="${INK}" stroke-width="3"/>`+(vc?`<path d="M64 372V${Y(vc)}" stroke="${ITC}" stroke-width="9"/>`:'')+`<path d="M64 ${Y(vc)}L${X(M.m).toFixed(1)} ${Y(h).toFixed(1)}" stroke="${L1C}" stroke-width="5"/><circle cx="${X(M.m).toFixed(1)}" cy="${Y(h).toFixed(1)}" r="9" fill="#ffd21f" stroke="${INK}" stroke-width="3"/>`+dkT(60,50,'水の深さ y（cm）',14,'start')+dkT(498,414,'時間 x（分）',14,'end');$('la2').innerHTML=g;
  $('laeq').innerHTML=`${YV} ＝ <span style="color:${SLC}">${M.a===1?'':M.a}${XV}</span>${M.c?` ＋ <span style="color:${ITC}">${M.c}</span>`:''}`;$('lago').textContent=M.m>=TX?'もう一度はじめから':M.play?'止める':M.m>0?'続きを入れる':'水を入れる';
@@ -85,7 +85,7 @@ const le=' ≦ ',step=dt=>{const gk=g.step({a:M.a,c:M.c,p:M.p,q:M.q},dt),k=[gk,M
  for(const[x,X]of[[p,M.p],[q,M.q]]){const y=h(x),s=Math.abs(x)<.6?0:x>0?1:-1;o+=dotG(0,y,ITC,13)+oT(gx(0)+(s>0?-22:22),gy(y)+7,fs(hf(f(X))),ITC,21,s>0?'end':'start')}
  for(const[x,X]of[[p,M.p],[q,M.q]])o+=dotG(x,0,SLC,13)+oT(gx(x),gy(0)+(h(x)>=0?38:-22),nh(X),SLC,21);
  paint('ld1',o);setC('ldh1',gx(p),gy(0));setC('ldh2',gx(q),gy(0));setC('ldh3',gx(0),gy(h(p)));setC('ldh4',gx(0),gy(h(q)));
- const A=hf(M.a);$('ldeq').innerHTML=eqL(A,Q(M.c));$('ldx').innerHTML=`${nh(M.p)}${le}${XV}${le}${nh(M.q)}`;$('ldy').innerHTML=`${qh(hf(lo))}${le}${YV}${le}${qh(hf(hi))}`;$('ldao').innerHTML=qh(A);$('ldco').textContent=nh(M.c);
+ const A=hf(M.a);$('ldeq').innerHTML=eqL(A,Q(M.c));$('ldx').innerHTML=`${nh(M.p)}${le}${XV}${le}${nh(M.q)}`;$('ldy').innerHTML=lo===hi?`${YV} ＝ ${qh(hf(lo))}`:`${qh(hf(lo))}${le}${YV}${le}${qh(hf(hi))}`;$('ldao').innerHTML=qh(A);$('ldco').textContent=nh(M.c);
  put('ldsay',M.a>0?`両はしの ${XV} から、直線を通って ${YV} を読みます。右上がりなので、${XV}が大きいほど${YV}も大きくなります。`:M.a<0?`右下がりなので、${XV}の<b>左はしが${YV}の最大</b>、<b>右はしが最小</b>です。大小が入れかわります。`:`傾きが0なので、${YV}はいつも同じ値です。`)};
 inp('lda',v=>{M.a=v;fix()},g.live('a'));inp('ldc',v=>{M.c=v;fix()},g.live('c'));
 // 動かせる範囲は、直線が図からはみ出さない所まで

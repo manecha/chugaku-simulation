@@ -439,10 +439,10 @@ parts.heart={get:()=>({nm:M.nm}),start:d=>{if(d)M.nm=d.nm;M.s=0;M.go=false;M.key
 
 /* ---- 血液の循環 ---- */
 {
-const V={pa:['肺動脈',VEN,[[282,152],[282,112],[130,112],[130,52],[222,52]]],pv:['肺静脈',ART,[[398,52],[490,52],[490,112],[338,112],[338,152]]],ao:['大動脈',ART,[[372,196],[548,196],[548,412]]],vc:['大静脈',VEN,[[72,412],[72,196],[248,196]]],
+const V={pa:['肺動脈',VEN,[[300,214],[300,112],[130,112],[130,52],[222,52]]],pv:['肺静脈',ART,[[398,52],[490,52],[490,112],[338,112],[338,152]]],ao:['大動脈',ART,[[366,216],[548,216],[548,412]]],vc:['大静脈',VEN,[[72,412],[72,172],[254,172]]],
  pt:['小腸から肝臓への血管（肝門脈）',VEN,[[252,328],[196,328],[196,284],[252,284]]],rv:['じん臓から出る血管',VEN,[[252,372],[72,372]]]};
 const Q=[['酸素を<b>最も多く</b>ふくむ血液が流れる血管は？','pv','<b>肺静脈</b>です。肺で酸素を受けとった<b>直後</b>の血液が流れます。'],['二酸化炭素を<b>最も多く</b>ふくむ血液が流れる血管は？','pa','<b>肺動脈</b>です。全身から集まった血液が、<b>肺に入る直前</b>に通ります。'],['食後に、ブドウ糖やアミノ酸を<b>最も多く</b>ふくむ血液が流れる血管は？','pt','<b>小腸から肝臓への血管</b>です。小腸で吸収した養分を、まず<b>肝臓</b>へ運びます。'],['尿素が<b>最も少ない</b>血液が流れる血管は？','rv','<b>じん臓から出る血管</b>です。じん臓で<b>尿素がこし出された</b>直後の血液です。'],['<b>動脈</b>なのに、<b>静脈血</b>が流れる血管は？','pa','<b>肺動脈</b>です。心臓から<b>出る</b>血管なので動脈ですが、流れるのは酸素の少ない静脈血です。'],['<b>静脈</b>なのに、<b>動脈血</b>が流れる血管は？','pv','<b>肺静脈</b>です。心臓に<b>もどる</b>血管なので静脈ですが、流れるのは酸素の多い動脈血です。']];
-const M={go:false,t:0,q:-1,a:'',ng:'',key:''},RT=[[310,194],[282,170],...V.pa[2],[310,52],...V.pv[2],[338,170],[352,196],...V.ao[2],[310,412],...V.vc[2],[310,194]],TL=plen(RT);
+const M={go:false,t:0,q:-1,a:'',ng:'',key:''},RT=[[271,172],[282,216],...V.pa[2],[310,52],...V.pv[2],[338,170],[345,214],...V.ao[2],[310,412],...V.vc[2],[271,172]],TL=plen(RT);
 const LU=(plen(RT.slice(0,8)))/TL,BO=plen(RT.slice(0,19))/TL;
 $('bdkgo').onclick=()=>{M.go=true;M.t=0;M.q=-1;M.a='';M.ng=''};$('bdkq').onclick=()=>{M.q=(M.q+1)%Q.length;M.a='';M.ng='';M.go=false;M.t=0};
 const pick=k=>{if(M.q<0){M.a=M.a===k?'':k;return}if(M.a===Q[M.q][1])return;if(k===Q[M.q][1]){M.a=k;M.ng=''}else M.ng=k};
@@ -455,11 +455,11 @@ const step=dt=>{if(M.go){M.t+=dt/(calm?20:11);if(M.t>=1){M.t=0;M.go=false}}const
  for(const n of['pa','pv','ao','vc','pt','rv']){const w=n==='pt'||n==='rv'?11:17;if(M.a===n||M.ng===n)o+=pipe(V[n][2],M.a===n?'#ffd21f':'#9fb0ba',w+14);o+=pipe(V[n][2],V[n][1],w)}
  // 流れの向き
  const ar=(x,y,r)=>`<path d="M-6 -7L6 0L-6 7" transform="translate(${x} ${y}) rotate(${r})" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
- o+=ar(200,112,180)+ar(130,80,-90)+ar(490,84,90)+ar(420,112,180)+ar(470,196,0)+ar(548,236,90)+ar(548,350,90)+ar(460,412,180)+ar(160,412,180)+ar(72,316,-90)+ar(72,232,-90)+ar(150,196,0)+ar(460,270,180)+ar(460,328,180)+ar(460,372,180)+ar(196,306,-90)+ar(130,372,180)+ar(130,270,180);
+ o+=ar(200,112,180)+ar(130,80,-90)+ar(490,84,90)+ar(420,112,180)+ar(470,216,0)+ar(548,246,90)+ar(548,350,90)+ar(460,412,180)+ar(160,412,180)+ar(72,316,-90)+ar(72,232,-90)+ar(150,172,0)+ar(460,270,180)+ar(460,328,180)+ar(460,372,180)+ar(196,306,-90)+ar(130,372,180)+ar(130,270,180);
  const box=(x,y,w,h,t,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12" fill="${c}" stroke="${INK}" stroke-width="3"/>`+tx(x,y+6,t,INK,17);
  o+=box(310,52,176,50,'肺','#fbd0cc')+box(310,276,118,42,'肝臓','#e3b5a4')+box(310,328,118,36,'小腸','#f7cfc4')+box(310,372,118,34,'じん臓','#e7b8bd')+box(310,412,118,34,'全身の細胞','#fdeadb');
- o+=`<rect x="248" y="148" width="124" height="92" rx="22" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M308 150H270Q250 150 250 170V218Q250 238 270 238H308Z" fill="${mix(VEN,'#ffffff',.6)}"/><path d="M312 150H350Q370 150 370 170V218Q370 238 350 238H312Z" fill="${mix(ART,'#ffffff',.6)}"/><path d="M310 150V238M250 194H370" stroke="${INK}" stroke-width="3"/>`+tx(279,176,'右心房',INK,13)+tx(279,222,'右心室',INK,13)+tx(341,176,'左心房',INK,13)+tx(341,222,'左心室',INK,13);
- o+=tx(130,140,'肺動脈',VEN,16)+tx(490,140,'肺静脈',ART,16)+tx(560,178,'大動脈',ART,16)+tx(64,178,'大静脈',VEN,16)+tx(186,310,'肝門脈',VEN,13,'end');
+ o+=`<rect x="248" y="148" width="124" height="92" rx="22" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M308 150H270Q250 150 250 170V218Q250 238 270 238H308Z" fill="${mix(VEN,'#ffffff',.6)}"/><path d="M312 150H350Q370 150 370 170V218Q370 238 350 238H312Z" fill="${mix(ART,'#ffffff',.6)}"/><path d="M310 150V238M250 194H370" stroke="${INK}" stroke-width="3"/>`+(M.a==='pa'||M.ng==='pa'?`<path d="M300 214V146" stroke="${M.a==='pa'?'#ffd21f':'#9fb0ba'}" stroke-width="21"/>`:'')+`<path d="M300 216V140" stroke="${INK}" stroke-width="16"/><path d="M300 213V139" stroke="${VEN}" stroke-width="11"/>`+tx(270,176,'右心房',INK,12)+tx(271,230,'右心室',INK,12)+tx(341,176,'左心房',INK,13)+tx(341,222,'左心室',INK,13);
+ o+=tx(130,140,'肺動脈',VEN,16)+tx(490,140,'肺静脈',ART,16)+tx(560,196,'大動脈',ART,16)+tx(46,156,'大静脈',VEN,16)+tx(186,310,'肝門脈',VEN,13,'end');
  if(M.go){const[x,y]=along(RT,M.t),r=M.t>LU&&M.t<BO,c=r?ART:VEN;o+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="17" ry="13" fill="${c}" stroke="#ffd21f" stroke-width="5"/>`;const bx=clamp(x,78,542),by=y<60?y+44:y-26;o+=`<rect x="${f1(bx-70)}" y="${f1(by-17)}" width="140" height="25" rx="9" fill="#fff" stroke="${c}" stroke-width="2.5"/>`+tx(bx,by+1,r?'酸素が多い':'酸素が少ない',c,15)}
  for(const n in V)o+=`<path data-v="${n}" d="${pth(V[n][2])}" fill="none" stroke="transparent" stroke-width="34" pointer-events="stroke" style="cursor:pointer"/>`;
  $('bdk1').innerHTML=o;sb();$('bdkgo').disabled=M.go;$('bdkq').textContent=M.q<0?'問題を出す':'次の問題';$('bdkv').querySelectorAll('button').forEach(b=>b.style.textDecoration=b.dataset.k===M.ng?'line-through':'');
@@ -556,12 +556,12 @@ const step=()=>{const now=performance.now();if(M.st==='ready'&&now>=M.at){M.st='
  const y0=HY+Math.min(M.d,CMX+30)*PXC,x=150,got=M.st==='done'&&M.d<=CMX;   // y0：0cmの目もりの高さ
  let o=card()+`<clipPath id="bdrq"><rect width="620" height="450" rx="18"/></clipPath><g clip-path="url(#bdrq)">`;
  // 手（親指と人さし指）
- o+=`<path d="M0 ${HY+22}H70C96 ${HY+22} 104 ${HY-16} ${got?x-24:x-44} ${HY-10}" fill="none" stroke="#f3c7a6" stroke-width="30" stroke-linecap="round"/>`;
+ const sh=got?0:-46,SK=`fill="#f6cfb0" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`;o+=`<g transform="translate(${sh} 0)">`+[[4,86],[24,82],[44,74]].map(([y,r])=>`<rect x="76" y="${HY+y}" width="${x+r-76}" height="21" rx="10.5" ${SK}/>`).join('')+`<path d="M-70 ${HY+2}L30 ${HY-4}C60 ${HY-8} 88 ${HY-6} 104 ${HY+4}V${HY+64}C84 ${HY+76} 50 ${HY+70} -70 ${HY+76}Z" ${SK}/></g>`;
  o+=`<rect x="${x-30}" y="${f1(y0-CMX*PXC-8)}" width="96" height="${CMX*PXC+14}" rx="5" fill="#fbe7a8" stroke="${INK}" stroke-width="3"/>`;
  for(let c=0;c<=CMX;c+=5){const y=y0-c*PXC;o+=ln(x-30,y,x-(c%10?18:10),y,INK,2);if(c%10===0)o+=`<text x="${x-5}" y="${f1(y+5)}" style="fill:${INK};font-size:14px;font-weight:900">${c}</text>`}
  for(const t of[.1,.2,.25,.3,.35,.4]){const y=y0-dist(t)*PXC;o+=ln(x+66,y,x+54,y,RC,2.5)+`<text x="${x+51}" y="${f1(y+5)}" text-anchor="end" style="fill:${RC};font-size:13px;font-weight:900">${t}</text>`}
- o+=`<path d="M0 ${HY+52}H80C110 ${HY+54} 112 ${HY+20} ${got?x-26:x-40} ${HY+8}" fill="none" stroke="#f0b48e" stroke-width="26" stroke-linecap="round"/><path d="M${got?x+88:x+112} ${HY}H300" stroke="none"/>`;
- o+='</g>'+ln(x-52,HY,x+82,HY,RC,3,'stroke-dasharray="7 5"')+(M.st==='done'&&got?tx(x+92,HY+6,`${M.d.toFixed(1)} cm`,RC,20,'start'):tx(x+92,HY+6,'ここを読む',RC,14,'start'))+tx(x-8,26,'cm',INK,14)+tx(x+44,26,'秒',RC,14);
+ o+=`<g transform="translate(${sh} 0)"><path d="M44 ${HY+50}C58 ${HY+24} 92 ${HY+13} ${x} ${HY+12}H${x+22}C${x+38} ${HY+13} ${x+38} ${HY+35} ${x+22} ${HY+36}H${x}C116 ${HY+38} 104 ${HY+46} 92 ${HY+58}" ${SK}/><path d="M${x+17} ${HY+17}H${x+24}C${x+32} ${HY+18} ${x+32} ${HY+30} ${x+24} ${HY+31}H${x+17}Z" fill="#fde9dc" stroke="#c99a7a" stroke-width="1.5"/></g>`;
+ o+='</g>'+ln(x-52,HY,x+82,HY,RC,3,'stroke-dasharray="7 5"')+(M.st==='done'&&got?tx(x+98,HY-8,`${M.d.toFixed(1)} cm`,RC,20,'start'):tx(x+92,HY-2,'ここを読む',RC,14,'start'))+tx(x-8,26,'cm',INK,14)+tx(x+44,26,'秒',RC,14);
  // 記録
  o+=`<rect x="330" y="20" width="272" height="300" rx="16" fill="#fff"/>`+tx(466,50,'記録',INK,18);
  for(let i=0;i<5;i++){const y=88+i*44,r=M.R[i];o+=tx(346,y+6,`${i+1}回目`,INK,15,'start');if(r)o+=ln(410,y,410+r[1]*250,y,'#8cc63f',14)+tx(590,y+6,r[1].toFixed(2)+'秒',INK,15,'end')}
@@ -582,13 +582,15 @@ $('bdxgo').onclick=()=>{M.go=true;M.t=calm?99:0};$('bdxre').onclick=()=>{M.go=fa
 // 道すじ（体の中心を0とした座標）。s＝感覚神経、c＝せきずいと脳、m＝運動神経
 const PT={eye:{s:[[-26,92],[-8,72]],c:[[-8,72],[8,84],[8,248]],m:[[8,248],[70,248],[104,300]],br:1},skin:{s:[[-118,330],[-84,262],[-8,240]],c:[[-8,240],[-8,76],[8,76],[8,262]],m:[[8,262],[70,248],[104,300]],br:1},ref:{s:[[-118,330],[-90,250],[-8,236]],c:[[-8,236],[-8,262]],m:[[-8,262],[-76,286],[-96,318]],br:0}};
 const time=P=>(plen(P.s)+plen(P.c)+plen(P.m))/V+P.br*BR,TB=P=>(plen(P.s)+(P===PT.eye?0:plen(P.c.slice(0,2))))/V;
-const fig=(cx,P,t,ref)=>{const T=k=>P[k].map(([x,y])=>[x+cx,y]),d=t>=time(P),brOn=!ref&&t>TB(P)&&t<TB(P)+BR;
- const back=ref&&d?-1:0;let o=`<path d="M${cx} 34c36 0 46 26 42 50c-4 20 -14 28 -20 34c2 10 6 14 22 18c24 6 34 18 36 40V410H${cx-80}V176c2 -22 12 -34 36 -40c16 -4 20 -8 22 -18c-6 -6 -16 -14 -20 -34c-4 -24 6 -50 42 -50Z" fill="#fff" stroke="#b9cbd5" stroke-width="3"/>`;
+const REFUP={s:[[-102,286],[-94,250],[-8,236]],m:[[-8,262],[-78,264],[-100,284]]};
+const fig=(cx,P,t,ref)=>{const lf=ref?clamp((t-time(P))/.45,0,1):0,T=k=>P[k].map(([x,y],i)=>{const u=REFUP[k]?.[i];return u&&lf?[cx+x+(u[0]-x)*lf,y+(u[1]-y)*lf]:[x+cx,y]}),d=t>=time(P),brOn=!ref&&t>TB(P)&&t<TB(P)+BR;
+ let o=`<path d="M${cx} 34c36 0 46 26 42 50c-4 20 -14 28 -20 34c2 10 6 14 22 18c24 6 34 18 36 40V410H${cx-80}V176c2 -22 12 -34 36 -40c16 -4 20 -8 22 -18c-6 -6 -16 -14 -20 -34c-4 -24 6 -50 42 -50Z" fill="#fff" stroke="#b9cbd5" stroke-width="3"/>`;
  // うで（左＝刺激を受ける手、右＝もう一方の手）
  const arm=(s,lift)=>`<path d="M${cx+s*74} 190L${cx+s*102} 262L${cx+s*(118-lift*16)} ${330-lift*44}" fill="none" stroke="#b9cbd5" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M${cx+s*74} 190L${cx+s*102} 262L${cx+s*(118-lift*16)} ${330-lift*44}" fill="none" stroke="#fbe3d3" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${cx+s*(118-lift*16)}" cy="${330-lift*44}" r="17" fill="#fbe3d3" stroke="#b9cbd5" stroke-width="3"/>`;
- o+=arm(-1,back?1:0)+arm(1,!ref&&d?.7:0);
+ o+=arm(-1,lf)+arm(1,!ref&&d?.7:0);
  // 脳とせきずい
  o+=`<path d="M${cx-30} 76c-4 -30 22 -34 30 -30c10 -6 34 0 30 30c-2 16 -16 18 -30 16c-14 2 -28 0 -30 -16Z" fill="${brOn?'#ffd21f':'#f6cfe0'}" stroke="${INK}" stroke-width="3"/><rect x="${cx-15}" y="92" width="30" height="210" rx="13" fill="${ref&&t>plen(P.s)/V&&t<(plen(P.s)+plen(P.c)+40)/V?'#ffd21f':'#fdeec0'}" stroke="${INK}" stroke-width="3"/>`;
+ for(const s of[-1,1])o+=`<circle cx="${cx+s*24}" cy="97" r="6.5" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${cx+s*24-(P===PT.eye?2:0)}" cy="${P===PT.eye?95.5:97}" r="3" fill="${INK}"/>`;
  const seg=(k,c)=>`<path d="${pth(T(k))}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
  o+=seg('s',BL)+seg('c','#8a5cc0')+seg('m',RC);
  if(ref)o+=`<path d="M${cx-8} 236V84" fill="none" stroke="#8a5cc0" stroke-width="3" stroke-dasharray="5 6"/>`;
@@ -602,7 +604,7 @@ const step=dt=>{const TE=Math.max(time(PT[M.m]),time(PT.ref)+3);if(M.go&&M.t<TE)
  let o=card()+ln(303,14,303,436,'#c8d6de',2)+tx(L,26,'意識して起こす反応',BL,18)+tx(R,26,'反射',RC,18);
  o+=fig(L,A,t,0)+fig(R,B,t,1);
  const dA=t>=time(A),dB=t>=time(B);
- if(M.m==='eye'){o+=`<circle cx="${L-26}" cy="94" r="7" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${L-27}" cy="94" r="3" fill="${INK}"/>`;o+=dA?dot(L+107,300-14,15,OR,INK,3):dot(L-124,82,15,OR,INK,3)}
+ if(M.m==='eye'){o+=dA?dot(L+107,300-14,15,OR,INK,3):dot(L-124,82,15,OR,INK,3)}
  else o+=`<rect x="${L-150}" y="334" width="44" height="20" rx="6" fill="${GR}" stroke="${INK}" stroke-width="2.5"/>`;
  // 熱いやかん（火にかかっていて、赤く熱されている。湯気は刺激を与えると動く）
  {const kx=R-120,wv=calm?0:Math.sin(t*5)*3,fl=(x,y,w,h,c)=>`<path d="M${x-w} ${y}C${x-w-3} ${y-h*.5} ${x-w*.2} ${y-h*.55} ${f1(x+wv*.6)} ${y-h}C${x+w*.4} ${y-h*.6} ${x+w+3} ${y-h*.45} ${x+w} ${y}Z" fill="${c}"/>`;
@@ -610,10 +612,10 @@ const step=dt=>{const TE=Math.max(time(PT[M.m]),time(PT.ref)+3);if(M.go&&M.t<TE)
   for(const d of[-17,0,17])o+=fl(kx+d,420,9,26,'#ff8a1c')+fl(kx+d,420,4.5,14,'#ffe14a');
   o+=`<path d="M${kx-22} 372L${kx-40} 356L${kx-34} 351L${kx-14} 360Z" fill="#f0603a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${kx-20} 350H${kx+20}C${kx+32} 362 ${kx+34} 384 ${kx+28} 396H${kx-28}C${kx-34} 384 ${kx-32} 362 ${kx-20} 350Z" fill="url(#bdxk)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${kx-17} 362q-7 10 -5 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
   for(const[x,y]of[[kx-40,340],[kx-31,334]])o+=`<path d="M${x} ${y}q${f1(-7+wv)} -9 0 -17t0 -17" fill="none" stroke="#8fa3ae" stroke-width="3.5" stroke-linecap="round"/>`;
-  o+=tx(kx-5,441,'熱いやかん',RC,13)}
+  o+=tx(kx-14,441,'熱いやかん',RC,13)}
  o+=tx(L+66,72,'脳',INK,15)+tx(L+22,322,'せきずい',INK,14)+tx(R+22,322,'せきずい',INK,14)+tx(R-52,72,'脳',INK,15);
  o+=(M.m==='eye'?tx(L-42,136,'感覚神経',BL,13,'end').replace(/x="114\.0"/,'x="84.0"'):tx(L-34,222,'感覚神経',BL,13,'end'))+tx(L+34,226,'運動神経',RC,13,'start')+tx(R-26,222,'感覚神経',BL,13,'end')+tx(R-24,312,'運動神経',RC,13,'end');
- o+=tx(L,432,dA?'動いた！':t>0?(t>TB(A)&&t<TB(A)+BR?'脳が判断して命令を出す':'信号が伝わっている'):'',dA?GR:INK,17)+tx(R,432,dB?'もう手を引っこめた！':t>0?'せきずいから命令が出る':'',dB?GR:INK,17);
+ o+=tx(L,432,dA?'動いた！':t>0?(t>TB(A)&&t<TB(A)+BR?'脳が判断して命令を出す':'信号が伝わっている'):'',dA?GR:INK,17)+tx(R+30,432,dB?'もう手を引っこめた！':t>0?'せきずいから命令が出る':'',dB?GR:INK,17);
  $('bdxf').innerHTML=o;sb();$('bdxgo').disabled=M.go&&t<TE;
  const way=M.m==='eye'?'目 → 感覚神経（視神経）→ <b>脳</b> → せきずい → 運動神経 → 筋肉':'皮膚 → 感覚神経 → せきずい → <b>脳</b> → せきずい → 運動神経 → 筋肉';
  put('bdxsay',`<b>意識して起こす反応</b>：${way}<br><b>反射</b>：皮膚 → 感覚神経 → <b>せきずい</b> → 運動神経 → 筋肉<br>`+(t>=TE&&M.go?'反射は、信号が<b>脳を通る前</b>に命令が出るので、反応が<b>早く</b>、体を<b>危険から守る</b>のに役立ちます。「熱い」と感じるのは、手を引っこめた<b>あと</b>です。':'どちらが先に動くかな？「刺激を与える」を押そう（動きは、実際よりずっとゆっくりです）。'))};

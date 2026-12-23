@@ -92,7 +92,7 @@ const step=dt=>{M.T=ease(M.T,M.t,dt,7);M.Mm=ease(M.Mm,M.m,dt,7);if(Math.abs(M.T-
  let o=card();
  for(let v=0;v<=YM;v+=20)o+=ln(GX0,gy(v),GX1,gy(v),'#dde7ec',1.2,'stroke-dasharray="4 4"')+tx(GX0-8,gy(v)+5,v,GY,12,'end');
  for(let t=0;t<=80;t+=10)o+=ln(gx(t),GY0,gx(t),GY1,'#dde7ec',1.2,'stroke-dasharray="4 4"')+tx(gx(t),GY0+20,t,GY,12);
- o+=tx(GX0-4,GY1-14,'水100gにとける量（g）',GY,12,'start')+tx(GX1,GY0+40,'水の温度（℃）',GY,12,'end');
+ o+=tx(GX0+10,GY1-14,'水100gにとける量（g）',GY,12,'start')+tx(GX1,GY0+39,'水の温度（℃）',GY,12,'end');
  // 曲線（ほかの物質はうすく）
  for(const[kk,[n,YY,cc]]of Object.entries(SB)){const d=TT.map((t,i)=>`${i?'L':'M'}${f1(gx(t))} ${f1(gy(YY[i]))}`).join('');o+=`<path d="${d}" fill="none" stroke="${cc}" stroke-width="${kk===M.s?4:2}" opacity="${kk===M.s?1:.25}" clip-path="url(#pqkc)"/>`}
  o=o.replace('<rect width="620"',`<clipPath id="pqkc"><rect x="${GX0}" y="${GY1-6}" width="${GX1-GX0+10}" height="${GY0-GY1+6}"/></clipPath><rect width="620"`);
@@ -108,8 +108,8 @@ const step=dt=>{M.T=ease(M.T,M.t,dt,7);M.Mm=ease(M.Mm,M.m,dt,7);if(Math.abs(M.T-
  if(cr>0)o+=box(bx,yc,112,[f1(cr)+'gは','結晶になる'],RC);
  o+=box(bx,yd,112,[Math.round(T)+'℃：'+f1(dis)+'g','はとけている']);
  // 式
- o+=`<rect x="40" y="372" width="540" height="66" rx="12" fill="#eaf4fb" stroke="#1f6fd0" stroke-width="2.5"/>`;
- o+=cr>0?tx(310,404,`${Math.round(m)}g − ${f1(S)}g ＝ ${f1(cr)}g`,'#1f6fd0',24)+tx(310,428,`${Math.round(T)}℃では、${f1(cr)}gが結晶として出てくる。`,INK,14):tx(310,404,`${Math.round(m)}g ≦ ${f1(S)}g`,'#1f6fd0',22)+tx(310,428,`${Math.round(T)}℃では全部とける。結晶は出てこない。`,INK,14);
+ o+=`<rect x="40" y="382" width="540" height="60" rx="12" fill="#eaf4fb" stroke="#1f6fd0" stroke-width="2.5"/>`;
+ o+=cr>0?tx(310,411,`${Math.round(m)}g − ${f1(S)}g ＝ ${f1(cr)}g`,'#1f6fd0',24)+tx(310,428,`${Math.round(T)}℃では、${f1(cr)}gが結晶として出てくる。`,INK,14).replace('y="428.0"','y="433.0"'):tx(310,411,`${Math.round(m)}g ≦ ${f1(S)}g`,'#1f6fd0',22)+tx(310,428,`${Math.round(T)}℃では全部とける。結晶は出てこない。`,INK,14).replace('y="428.0"','y="433.0"');
 
  $('pqk1').firstChild.innerHTML=o;{const h=$('pqkh'),top=Math.min(gy(mm),GY0-40);h.setAttribute('x',f1(x-w/2-14));h.setAttribute('y',f1(top-10));h.setAttribute('width',w+28);h.setAttribute('height',f1(GY0-top+10))}sb();$('pqkto').textContent=M.t+' ℃';$('pqkmo').textContent=M.m+' g';
  cellsV('pqkcell',[[Math.round(T)+'℃でとける最大の量',f1(S)+' g'],['出てくる結晶',f1(cr)+' g']]);
@@ -204,7 +204,7 @@ const step=dt=>{if(M.run){M.t=Math.min(20,M.t+dt*1.6);if(M.t>=20)M.run=false}
  const[n,T0,mp,bp]=SB[M.s];o+=tx(GX1-4,gy(bp)-8,'沸点 '+bp+'℃',BL,13,'end');if(M.s==='w')o+=tx(GX1-4,gy(mp)-8,'融点 '+mp+'℃',BL,13,'end');
  // ビーカー
  const ice=M.s==='w'?Math.max(0,Math.min(1,1-(M.t/M.q-1)/4)):0,boil=ph.includes('ふっとう');
- const big=M.q>1,BXL=big?444:462,BR=big?596:578,LT=big?198:230,RIM=big?166:200;o+=`<rect x="${BXL}" y="${LT}" width="${BR-BXL}" height="${340-LT}" fill="${M.s==='w'?'#bfe3f5':'#e3f1f7'}"/>`;for(let i=0;i<Math.ceil(ice*(big?7:5));i++)o+=`<rect x="${BXL+8+i*20}" y="${300-((i*17)%30)}" width="24" height="24" rx="4" fill="#fff" stroke="#7d93a0" stroke-width="2" transform="rotate(${i*11} ${482+i*20} ${312})"/>`;
+ const big=M.q>1,BXL=big?444:462,BR=big?596:578,LT=big?198:230,RIM=big?166:200;o+=`<rect x="${BXL}" y="${LT}" width="${BR-BXL}" height="${340-LT}" fill="${M.s==='w'?'#bfe3f5':'#e3f1f7'}"/>`;if(ice>0){const sol=ice>=1&&M.t/M.q<1,r=Math.sqrt(ice),W=BR-BXL-6,H=344-LT,w=sol?BR-BXL:W*(.35+.6*r),h=sol?H:Math.max(16,(H-14)*r),x=(BXL+BR)/2-w/2,y=sol?LT-9:LT-Math.max(4,h*.09);o+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h+(sol?6:0))}" rx="${sol?2:9}" fill="#f7fcfe" stroke="#8fb6c9" stroke-width="2.5"/>`+[[.18,.2,.4,.12],[.6,.3,.82,.18],[.25,.62,.5,.5],[.62,.8,.8,.66]].map(([a,b,c,d])=>ln(x+w*a,y+h*b,x+w*c,y+h*d,'#c4dde8',2.5)).join('')}
  if(boil)for(let i=0;i<8;i++){const y=330-((M.t*90+i*37)%100);o+=`<circle cx="${476+i*13}" cy="${f1(y)}" r="${3+i%3}" fill="#fff" stroke="#7d93a0" stroke-width="1.5"/>`}
  o+=`<path d="M${BXL} ${RIM}V340Q${BXL} 348 ${BXL+8} 348H${BR-8}Q${BR} 348 ${BR} 340V${RIM}" fill="none" stroke="#7d93a0" stroke-width="5"/>`+therm(big?578:560,T)+burner(520,368,M.run)+tx(500,72,Math.round(T)+'℃',RC,22);
  $('pqh1').innerHTML=o;ss();press($('pqhq1'),M.q===1);press($('pqhq2'),M.q===2);$('pqhgo').textContent=M.run?'止める':M.t>=20?'加熱しおわり':'加熱する';
@@ -225,11 +225,11 @@ for(let i=0;i<3;i++)$('pqrt'+i).onclick=()=>{M.sel=i;M.key=''};
 const step=dt=>{if(M.run){M.t=Math.min(10,M.t+dt*.8);if(M.t>=10)M.run=false}
  const k=[M.t.toFixed(2),M.run,M.sel].join();if(k===M.key)return;M.key=k;
  const T=temp(M.t),boil=M.t>3&&M.t<10,cur=TB.findIndex(b=>M.t>=b[1]&&M.t<b[2]);
- let o=card();
+ const LV=190+24*(fill(0)+fill(1)+fill(2))/3;let o=card();
  // フラスコ
- o+=`<defs><clipPath id="pqrcl"><circle cx="120" cy="190" r="48"/></clipPath></defs><circle cx="120" cy="190" r="50" fill="#e9f3f6"/><rect x="70" y="196" width="100" height="50" fill="#efe1f0" clip-path="url(#pqrcl)"/>`;
+ o+=`<defs><clipPath id="pqrcl"><circle cx="120" cy="190" r="48"/></clipPath></defs><circle cx="120" cy="190" r="50" fill="#e9f3f6"/><rect x="70" y="${f1(LV)}" width="100" height="60" fill="#e6cfe9" clip-path="url(#pqrcl)"/>`+ln(120-Math.sqrt(2300-(LV-190)**2),LV,120+Math.sqrt(2300-(LV-190)**2),LV,'#a98bb0',1.8);
  if(boil)for(let i=0;i<6;i++)o+=`<circle cx="${92+i*11}" cy="${f1(228-((M.t*60+i*23)%34))}" r="${2+i%3}" fill="#fff" stroke="#9aa7b0"/>`;
- o+=`<path d="M108 30V142A50 50 0 1 0 132 142V30" fill="none" stroke="#7d93a0" stroke-width="4"/><path d="M132 70L300 120" stroke="#7d93a0" stroke-width="8" stroke-linecap="round"/><path d="M132 70L300 120" stroke="#f3f8fa" stroke-width="3" stroke-linecap="round"/>`+ln(120,20,120,82,INK,3)+`<circle cx="120" cy="84" r="5" fill="${RC}"/>`+tx(120,14,Math.round(T)+'℃',RC,18)+tx(140,34,'温度計の球は枝の高さに',GY,12,'start');
+ o+=`<path d="M108 30V142A50 50 0 1 0 132 142V30" fill="none" stroke="#7d93a0" stroke-width="4"/><path d="M132 70L300 120" stroke="#7d93a0" stroke-width="8" stroke-linecap="round"/><path d="M132 70L300 120" stroke="#f3f8fa" stroke-width="3" stroke-linecap="round"/>`+`<path d="M103 22H137L131 46H109Z" fill="#7a5a48" stroke="${INK}" stroke-width="2"/>`+ln(120,18,120,82,INK,3)+`<circle cx="120" cy="84" r="5" fill="${RC}"/>`+tx(120,16,Math.round(T)+'℃',RC,16)+tx(146,40,'温度計の球は枝の高さに',GY,12,'start')+tx(98,40,'ゴム栓',GY,12,'end');
  o+=`<circle cx="98" cy="226" r="4" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`+tx(178,226,'水＋エタノール',INK,13,'start')+burner(120,286,M.run);
  // 試験管と氷水
  o+=`<rect x="290" y="150" width="290" height="110" rx="8" fill="#d6eef9" stroke="#7d93a0" stroke-width="3"/>`+tx(560,276,'氷水',GY,12,'end');
@@ -262,7 +262,7 @@ const step=dt=>{if(M.on){M.t=Math.min(6,M.t+dt);M.T+=dt}const k=[M.g,M.m,M.on,Ma
  let o=card();
  // 気体を発生させる装置
  if(nh)o+=`<g transform="rotate(-12 120 230)"><path d="M60 230H190a18 18 0 0 1 0 36H60Z" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="120" y="244" width="66" height="18" rx="6" fill="#eee6d6"/></g>`+burner(150,300,M.on);
- else o+=`<path d="M105 156V200L66 300a12 12 0 0 0 11 18H183a12 12 0 0 0 11-18L155 200V156" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M84 262H176L194 300a12 12 0 0 1-11 18H77a12 12 0 0 1-11-18Z" fill="#e3f1f7"/>`+(M.on?[0,1,2,3,4].map(i=>`<circle cx="${95+i*18}" cy="${f1(306-((M.T*70+i*19)%40))}" r="4" fill="#fff" stroke="${c}" stroke-width="2"/>`).join(''):'')+`<rect x="118" y="80" width="8" height="215" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M104 50H140L126 80H118Z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="98" y="140" width="64" height="18" rx="4" fill="#c9a37a" stroke="${INK}" stroke-width="2"/>`;
+ else o+=`<path d="M105 156V200L66 300a12 12 0 0 0 11 18H183a12 12 0 0 0 11-18L155 200V156" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M84 262H176L194 300a12 12 0 0 1-11 18H77a12 12 0 0 1-11-18Z" fill="#e3f1f7"/>`+(M.on?[0,1,2,3,4].map(i=>`<circle cx="${95+i*18}" cy="${f1(306-((M.T*70+i*19)%40))}" r="4" fill="#fff" stroke="${c}" stroke-width="2"/>`).join(''):'')+({o2:[...Array(34)].map((_,i)=>`<circle cx="${f1(82+i*2.85)}" cy="${f1(314-(i*13)%9)}" r="${2.4+i%3*.5}" fill="#2f2b2a"/>`).join(''),co2:[[86,307,11],[106,309,9],[124,306,11],[145,309,9],[164,307,11],[114,298,7],[152,299,7]].map(([x,y,r])=>`<path d="M${x-r} ${y+r*.7}L${x-r*.8} ${y-r*.4}L${x-r*.1} ${y-r*.8}L${x+r*.8} ${y-r*.3}L${x+r} ${y+r*.7}Z" fill="#e9e4d8" stroke="#8d8676" stroke-width="1.8" stroke-linejoin="round"/>`).join(''),h2:[[88,309,0],[108,311,12],[128,308,-10],[148,311,8],[168,309,-6],[118,301,20],[144,301,-18]].map(([x,y,a])=>`<rect x="${x-10}" y="${y-4}" width="20" height="8" rx="2" fill="#a9b5bd" stroke="#55656f" stroke-width="1.8" transform="rotate(${a} ${x} ${y})"/>`).join('')}[M.g]||'')+`<rect x="118" y="80" width="8" height="215" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M104 50H140L126 80H118Z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="98" y="140" width="64" height="18" rx="4" fill="#c9a37a" stroke="${INK}" stroke-width="2"/>`;
  const S0=nh?'M62 238V110':'M150 140V110';const rg=G[1].split('＋');o+=tx(130,30,G[0]+'を発生',c,16)+tx(130,408,rg[0]+'＋',GY,12)+tx(130,426,rg.slice(1).join('＋'),GY,12);
  const tube=d=>`<path d="${d}" fill="none" stroke="${GL}" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f3f8fa" stroke-width="2.5" stroke-linejoin="round"/>`;
  const dots=(n,x0,x1,y0,y1)=>{let s='';if(y1<y0+4)return s;for(let i=0;i<n;i++){const fx=((i*53)%100)/100,fy=((i*37)%100)/100,x=x0+fx*(x1-x0)+Math.sin(M.T*(1.1+(i%5)*.37)+i)*7,y=y0+fy*(y1-y0)+Math.cos(M.T*(1.3+(i%4)*.41)+i*2)*6;s+=`<circle cx="${f1(Math.max(x0,Math.min(x1,x)))}" cy="${f1(Math.max(y0,Math.min(y1,y)))}" r="4" fill="${c}"/>`}return s};  // 集めた気体の粒は、その場でゆらゆら動く
@@ -309,7 +309,7 @@ const step=dt=>{if(M.t>=0)M.t=Math.min(13,M.t+dt);const k=M.ind+Math.floor(M.t*4
  const dis=t<.7?0:Math.min(1,(t-.7)/1.9),suck=t<3.8?0:Math.min(1,(t-3.8)/1.4),fill=t<5.2?0:Math.min(.8,(t-5.2)/7*.8);
  let o=card();
  // 手順の一覧
- o+=`<rect x="14" y="20" width="196" height="200" rx="12" fill="#fff" stroke="#c8d6de" stroke-width="2"/>`+ST.map(([,s],i)=>{const on=i===stage,done=i<stage;return`<circle cx="34" cy="${48+i*38}" r="12" fill="${on?RC:done?'#7d8b94':'#fff'}" stroke="${on?RC:'#9aa7b0'}" stroke-width="2"/><text x="34" y="${53+i*38}" text-anchor="middle" style="fill:${on||done?'#fff':'#6b7a83'};font-size:14px;font-weight:900">${i+1}</text>`+`<text x="52" y="${53+i*38}" style="fill:${on?RC:done?INK:GY};font-size:12.5px;font-weight:900">${s}</text>`}).join('');
+ o+=`<rect x="12" y="20" width="228" height="200" rx="12" fill="#fff" stroke="#c8d6de" stroke-width="2"/>`+ST.map(([,s],i)=>{const on=i===stage,done=i<stage;return`<circle cx="34" cy="${48+i*38}" r="12" fill="${on?RC:done?'#7d8b94':'#fff'}" stroke="${on?RC:'#9aa7b0'}" stroke-width="2"/><text x="34" y="${53+i*38}" text-anchor="middle" style="fill:${on||done?'#fff':'#6b7a83'};font-size:14px;font-weight:900">${i+1}</text>`+`<text x="52" y="${53+i*38}" style="fill:${on?RC:done?INK:GY};font-size:12.5px;font-weight:900">${s}</text>`}).join('');
  // ビーカーの水（フェノールフタレイン液入り、無色）
  const lv=WB+fill*26;o+=`<rect x="260" y="${f1(lv)}" width="200" height="${f1(430-lv)}" fill="${I[1]}"/><path d="M260 340V430H460V340" fill="none" stroke="#7d93a0" stroke-width="4"/>`;
  if(stage===2)for(const x of[290,330,390,430])o+=`<path d="M${x} ${WB-34}v22" stroke="#1f6fd0" stroke-width="4"/><path d="M${x-7} ${WB-14}l7 10l7 -10Z" fill="#1f6fd0"/>`;
@@ -459,11 +459,16 @@ const step=dt=>{if(M.p<1){M.p=Math.min(1,M.p+dt/2.4);if(M.p>=1)M.res[M.s+'_'+M.t
  const[nm,met,mag,c]=MT[M.s],p=M.p,j=M.t;let o=card();
  let ox=0;if(j===1&&mag)ox=sm(.4,.7,p)*58;
  const X0=240+ox,X1=380+ox,Y=150;
- const obj=()=>{let s=`<rect x="${X0}" y="${Y-9}" width="${X1-X0}" height="18" rx="${M.s===1?2:9}" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`;
-  if(met&&j===2&&p<.55)s+=`<rect x="${X0}" y="${Y-9}" width="${X1-X0}" height="18" rx="9" fill="#6b5a4a" opacity="${f1(.45*(1-sm(.15,.55,p)))}"/>`;
-  if(met&&j===2&&p>.55){const g=sm(.55,.8,p);s+=`<rect x="${X0+10}" y="${Y-6}" width="${X1-X0-20}" height="5" rx="2.5" fill="#fff" opacity="${f1(.9*g)}"/>`+[0,1,2].map(i=>`<path d="M${X0+30+i*40} ${Y-22}l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z" fill="#ffd21f" opacity="${f1(g)}"/>`).join('')}
+ const shp=(f,op=1,e=1)=>{const st=e?`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`:'';
+  if(M.s===0)return`<path d="M${X0} ${Y-17}H${X0+8}V${Y-6}H${X1-22}L${X1} ${Y-4}L${X1-22} ${Y+6}H${X0+8}V${Y+17}H${X0}Z" fill="${f}" ${st} opacity="${f1(op)}"/>`;
+  if(M.s===1)return`<path d="M${X0} ${Y-22}L${X0+38} ${Y-27}L${X0+76} ${Y-23}L${X0+108} ${Y-28}L${X1} ${Y-23}V${Y+20}L${X0+104} ${Y+25}L${X0+66} ${Y+20}L${X0+30} ${Y+26}L${X0} ${Y+21}Z" fill="${f}" ${st} opacity="${f1(op)}"/>`+(e?`<path d="M${X0+14} ${Y-18}L${X0+34} ${Y+4}L${X0+22} ${Y+20}M${X0+52} ${Y-20}L${X0+64} ${Y}L${X0+56} ${Y+16}M${X0+90} ${Y-21}L${X0+82} ${Y-2}L${X0+100} ${Y+18}M${X0+126} ${Y-18}L${X0+114} ${Y+6}" fill="none" stroke="#8b979f" stroke-width="1.6"/>`:'');
+  if(M.s===2){const d=`M${X0} ${Y-6}C${X0+30} ${Y-6} ${X0+62} ${Y+18} ${X0+86} ${Y+8}C${X0+108} ${Y-4} ${X0+84} ${Y-28} ${X0+62} ${Y-16}C${X0+42} ${Y-2} ${X0+92} ${Y+16} ${X1} ${Y-6}`;return(e?`<path d="${d}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`:'')+`<path d="${d}" fill="none" stroke="${f}" stroke-width="5.5" stroke-linecap="round" opacity="${f1(op)}"/>`}
+  return`<rect x="${X0}" y="${Y-9}" width="${X1-X0}" height="18" rx="9" fill="${f}" ${st} opacity="${f1(op)}"/>`};
+ const obj=()=>{let s=shp(c);
+  if(met&&j===2&&p<.55)s+=shp('#6b5a4a',.45*(1-sm(.15,.55,p)),0);
+  if(met&&j===2&&p>.55){const g=sm(.55,.8,p);s+=(M.s===2?shp('#ffd2ad',.8*g,0):M.s===1?`<path d="M${X0+20} ${Y+18}L${X0+58} ${Y-20}H${X0+74}L${X0+36} ${Y+18}Z" fill="#fff" opacity="${f1(.9*g)}"/>`:`<rect x="${X0+12}" y="${Y-4}" width="${X1-X0-38}" height="3.6" rx="1.8" fill="#fff" opacity="${f1(.9*g)}"/>`)+[0,1,2].map(i=>`<path d="M${X0+30+i*40} ${Y-(M.s===1?46:34)}l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z" fill="#ffd21f" opacity="${f1(g)}"/>`).join('')}
   return s};
- o+=tx(310,Y+44,nm,INK,17);
+ o+=tx(310,Y+50,nm,INK,17);
  if(j===0){const a=sm(0,.3,p),lit=met&&p>.35;
   o+=`<rect x="80" y="${Y-26}" width="70" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="150" y="${Y-14}" width="8" height="16" fill="${INK}"/>`+pt(115,Y,'電池',INK,13);
   o+=`<path d="M115 ${Y-26}V60H500V${Y-60}" fill="none" stroke="${RC}" stroke-width="3"/>`;
@@ -555,7 +560,7 @@ const step=dt=>{M.T+=dt;M.G=ease(M.G,M.g,dt,6);M.A=ease(M.A,M.a,dt,6);
  // 元栓・ホース
  o+=`<rect x="448" y="380" width="104" height="42" rx="6" fill="#f4e4c8" stroke="${INK}" stroke-width="2"/><rect x="456" y="388" width="88" height="8" fill="#8a5a3a"/>`+pt(500,414,M.match?'マッチを消す':'マッチをする',INK,12);
  o+='';
- o+=`<path d="M60 392H120Q160 392 170 376H246" fill="none" stroke="#e0782a" stroke-width="10" stroke-linecap="round"/><rect x="30" y="378" width="36" height="28" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`+`<rect x="${M.v?24:42}" y="${M.v?366:352}" width="${M.v?48:12}" height="${M.v?12:40}" rx="5" fill="${RC}"/>`+pt(48,430,'元栓',INK,13);
+ o+=`<path d="M60 392H120Q160 392 170 376H246" fill="none" stroke="#e0782a" stroke-width="10" stroke-linecap="round"/><rect x="30" y="378" width="36" height="28" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`+`<rect x="${M.v?24:42}" y="${M.v?366:352}" width="${M.v?48:12}" height="${M.v?12:40}" rx="5" fill="${RC}"/>`+pt(48,430,'元栓',INK,13)+`<rect x="190" y="365" width="30" height="22" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/><rect x="${M.v?186:200}" y="${M.v?371:353}" width="${M.v?38:10}" height="${M.v?10:34}" rx="5" fill="${RC}"/>`+pt(205,406,'コック',INK,13);
  // バーナー
  o+=`<rect x="240" y="368" width="120" height="18" rx="6" fill="#7d8b94"/><rect x="288" y="200" width="24" height="170" fill="#b8c3ca" stroke="${INK}" stroke-width="2"/>`;
  const ring=(y,h,w,v,lab,ly)=>{let s=`<rect x="${300-w/2}" y="${y}" width="${w}" height="${h}" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`;for(let i=0;i<4;i++){const ph=(v*0.06+i/4)%1,x=300-w/2+4+ph*(w-8);s+=ln(x,y+3,x,y+h-3,INK,1.5)}return s+ln(300+w/2+4,y+h/2,420,ly,GY,1.5)+pt(424,ly+5,lab,INK,13,'start')};
@@ -614,7 +619,7 @@ const step=dt=>{M.E=ease(M.E,M.e,dt,10);
  o+=ln(EX,e,CX,y0,ok?GR:RC,2.5,'stroke-dasharray="7 5"')+`<circle cx="${CX}" cy="${f1(y0)}" r="4" fill="${BL}"/><circle cx="${W1}" cy="${f1(ys)}" r="6" fill="${ok?GR:RC}"/>`;
  // 目
  o+=`<path d="M${EX-24} ${f1(e)}Q${EX} ${f1(e-18)} ${EX+24} ${f1(e)}Q${EX} ${f1(e+18)} ${EX-24} ${f1(e)}Z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${EX-6}" cy="${f1(e)}" r="7" fill="${INK}"/>`;
- o+=tx(EX-6,e-28,R.toFixed(1)+' mL',ok?GR:RC,18)+(ok?tx(EX-6,e+42,'正しい高さ',GR,14):tx(EX-6,e+42,e<y0?'上から見ている':'下から見ている',RC,14));
+ o+=tx(EX-6,e<54?e+42:e-28,R.toFixed(1)+' mL',ok?GR:RC,18)+(ok?tx(EX-6,e<54?e+64:e+42,'正しい高さ',GR,14):tx(EX-6,e<54?e+64:e+42,e<y0?'上から見ている':'下から見ている',RC,14));
  $('pqy1').firstChild.innerHTML=o;at('pqyh',EX,e);$('pqyeo').textContent=ok?'液面と同じ':e<y0?'高い':'低い';
  $('pqyq').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===M.ch;press(b,on);b.classList.toggle('ok',M.ch!=null&&+b.dataset.v===M.V);b.classList.toggle('ng',M.ch!=null&&on&&+b.dataset.v!==M.V)});
  put('pqysay',M.ch==null?'目の高さを変えて、目もりを読んでみよう。液面は真ん中がへこんでいます。正しい値はどれかな？':(+M.ch===M.V?'<b>正解！</b>':`<b>おしい！</b>正しくは ${M.V.toFixed(1)} mL です。`)+'目の高さを<b>液面と同じ</b>にして、<b>液面のいちばん低いところ</b>を読みます。最小目もりの<b>10分の1</b>まで目分量で読みましょう。上から見ると大きく、下から見ると小さく読んでしまいます。')};

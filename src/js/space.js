@@ -100,11 +100,11 @@ const step=dt=>{if(M.play)M.l+=dt*28;M.sl=M.play?M.l:ease(M.sl,M.l,dt,5);const k
  const eq=cir(0),jp=cir(F);g+=`<path d="${eq.join('')}" stroke="#fff" stroke-width="1.5" opacity=".6"/><path d="${jp[0]}" stroke="#ffd84a" stroke-width="6" stroke-linecap="round"/><path d="${jp[1]}" stroke="#a9b6d6" stroke-width="5" stroke-linecap="round"/>`;
  const p=[0,1,2].map(i=>ax[i]*sinD(F)+cosD(F)*u[i]),jx=x+R*p[0],jy=y-R*p[2];g+=`<circle cx="${jx}" cy="${jy}" r="8" fill="#ff6b7a" stroke="#fff" stroke-width="2"/>`+T(x+ax[0]*R*1.28+(ax[0]<0?-18:18),y-ax[2]*R*1.28+8,'北極','style="font-size:14px"')+`<text x="${x+R+12}" y="${y-30}" class="w" style="font-size:14px">北緯35°の</text><text x="${x+R+12}" y="${y-10}" class="w" style="font-size:14px">昼（黄）</text><text x="${x+R+12}" y="${y+10}" class="w" style="font-size:14px">夜（灰）</text>`;
  // 1年のグラフ
- const gx=m=>62+m/12*420,gy=v=>396-(v-8)/8*92,at=m=>Math.asin(sinD(M.e)*sinD((m-2.65)*30))/RAD,cur=((M.sl/30+2.65)%12+12)%12;
- let pa='';for(let m=0;m<=12;m+=.1)pa+=(m?'L':'M')+gx(m).toFixed(1)+' '+gy(clamp(dayLen(at(m),F),8,16)).toFixed(1);
- g+=`<rect x="62" y="304" width="420" height="92" fill="#0c1529" stroke="#7f93bd"/><path d="M62 ${gy(12)}H482" stroke="#7f93bd" stroke-dasharray="4 5"/><path d="${pa}" fill="none" stroke="#ffd84a" stroke-width="4"/><circle cx="${gx(cur)}" cy="${gy(clamp(Ln,8,16))}" r="8" fill="#ff6b7a" stroke="#fff" stroke-width="2"/>`+[1,4,7,10].map(m=>T(gx(m-1)+18,414,m+'月','style="font-size:13px"')).join('')+T(44,gy(12)+5,'12','style="font-size:13px"')+T(150,296,'昼の長さ（時間）','style="font-size:14px"');
+ const gx=m=>62+m/12*420,gy=v=>396-(v-6)/12*92,at=m=>Math.asin(sinD(M.e)*sinD((m-2.65)*30))/RAD,cur=((M.sl/30+2.65)%12+12)%12;
+ let pa='';for(let m=0;m<=12;m+=.1)pa+=(m?'L':'M')+gx(m).toFixed(1)+' '+gy(clamp(dayLen(at(m),F),6,18)).toFixed(1);
+ g+=`<rect x="62" y="304" width="420" height="92" fill="#0c1529" stroke="#7f93bd"/><path d="M62 ${gy(12)}H482" stroke="#7f93bd" stroke-dasharray="4 5"/><path d="${pa}" fill="none" stroke="#ffd84a" stroke-width="4"/><circle cx="${gx(cur)}" cy="${gy(clamp(Ln,6,18))}" r="8" fill="#ff6b7a" stroke="#fff" stroke-width="2"/>`+[1,4,7,10].map(m=>T(gx(m-1)+18,414,m+'月','style="font-size:13px"')).join('')+T(44,gy(12)+5,'12','style="font-size:13px"')+T(150,296,'昼の長さ（時間）','style="font-size:14px"');
  $('teD').innerHTML=g;
- cells('tcell',[['南中高度',h.toFixed(1)+'°'],['昼の長さ',`約${Ln.toFixed(1)}時間`]]);
+ cells('tcell',[['南中高度',(h>90?180-h:h).toFixed(1)+'°'+(h>90.05?'<small>（北の空）</small>':'')],['昼の長さ',`約${Ln.toFixed(1)}時間`]]);
  put('tsay',M.e<.5?'地軸の傾きが0°だと、南中高度も昼の長さも1年中同じで、<b>季節の変化はなくなります</b>。':de>3?'<b>北半球が太陽のほうへ傾いています</b>。南中高度が高く、昼が長いので、地面があたたまりやすくなります。':de<-3?'<b>北半球が太陽と反対のほうへ傾いています</b>。南中高度が低く、昼が短いので、気温が下がります。':'傾きの向きが太陽に対して横向きなので、<b>昼と夜の長さがほぼ同じ</b>です。');
  $('teo').textContent=M.e.toFixed(1)+'°';$('tplay').textContent=M.play?'止める':'1年を動かす';LB.forEach(([,l],i)=>press($('tb'+i),Math.abs(near180(l-M.sl))<4))};
 $('ts').insertAdjacentHTML('beforeend','<circle id="tsh" r="46" fill="transparent" class="grab"/>');

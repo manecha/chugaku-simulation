@@ -152,21 +152,23 @@ parts.wire2={home:()=>mode(false),get:()=>({i:I(),on:M.on,c:C.get()}),start:d=>{
 svgBase('cs','<g id="cb"></g><g id="cl"></g><g id="cf"></g><g id="ca"></g><g id="cp"></g><g id="cc"></g>');
 const R=64,LEN=250,M={i:0,ph:0,n:0,F:null};
 const I=()=>+$('ci').value,N=()=>+$('cn').value;
-const field=(x,y)=>{const b=M.F.B(x,y);return[b[0]*M.i,b[1]*M.i-.0004]};
+const field=(x,y)=>{const b=M.F.B(x,y);return[b[0]*M.i/M.k,b[1]*M.i/M.k-.0004]};
 const C=compasses($('cs'),()=>$('cc'),field,{h:185});
 const T=tools('ct',C,[[-200,0],[-170,-120],[0,-130],[170,-120],[200,0],[170,120],[0,130],[-170,120],[0,0]],$('cl'));
 $('cflip').onclick=()=>{$('ci').value=-I();say()};
 // 手前側の巻き線の曲線
 const bez=(x,p,t)=>{const u=1-t,q=[[x,-R],[x-16,-R*.55],[x+p/2-16,R*.55],[x+p/2,R]],w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return[0,1].map(a=>q.reduce((s,v,n)=>s+v[a]*w[n],0))};
 let key='';
-const build=n=>{M.n=n;const p=LEN/n,x0=-LEN/2;M.F=solenoid([...Array(n)].map((_,j)=>x0+(j+.5)*p),R);let f='',b='';
+const build=n=>{M.n=n;const p=LEN/n,x0=-LEN/2;// 巻数が少ないときも磁力線がなめらかになるように、1巻きを k 個に分けて計算する
+ const k=M.k=Math.ceil(10/n);M.F=solenoid([...Array(n*k)].map((_,j)=>x0+(j+.5)*p/k),R);M.fx=0;for(let y=0;y<R-3;y++)M.fx+=M.F.B(0,y+.5)[0]; // 少なくとも2本は磁力線をかく
+let f='',b='';
  for(let j=0;j<n;j++){const x=x0+j*p;f+=`M${x} ${-R}C${x-16} ${-R*.55} ${x+p/2-16} ${R*.55} ${x+p/2} ${R}`;if(j<n-1)b+=`M${x+p/2} ${R}C${x+p/2+16} ${R*.55} ${x+p+16} ${-R*.55} ${x+p} ${-R}`}
  const e=x0+LEN-p/2;
  $('cb').innerHTML=`<path d="${b}" fill="none" stroke="color-mix(in srgb,var(--a) 55%,var(--bg))" stroke-width="7" stroke-linecap="round"/>`;
  $('cf').innerHTML=`<path d="${f}" fill="none" stroke="var(--a)" stroke-width="8" stroke-linecap="round"/><path d="M${x0} ${-R}C${x0-34} ${-R} ${x0-34} ${-R+10} ${x0-34} 0V196H-45M${e} ${R}V196H45" fill="none" stroke="var(--a)" stroke-width="5" stroke-linejoin="round"/><g id="cbat"></g>`;key=''};
 const step=dt=>{if(N()!==M.n)build(N());M.i=ease(M.i,I(),dt);const i=M.i,A=Math.abs(i),n=M.n,p=LEN/n;
  const nk=i.toFixed(3);
- if(nk!==key){key=nk;$('cl').innerHTML=A>.06?M.F.lines(5.6/A,i):'';
+ if(nk!==key){key=nk;$('cl').innerHTML=A>.06?M.F.lines(Math.min(5.6/A*M.k,M.fx/2.4),i):'';
   $('cbat').innerHTML=`<rect x="-45" y="181" width="90" height="30" rx="5" fill="#3a3f49"/><rect x="${i>=0?-45:11}" y="181" width="34" height="30" rx="5" fill="#e08a2e"/><text x="-28" y="203" text-anchor="middle" style="fill:#fff;font-size:20px">${i>=0?'＋':'−'}</text><text x="28" y="203" text-anchor="middle" style="fill:#fff;font-size:20px">${i>=0?'−':'＋'}</text>`;
   const b=(x,nn)=>`<g transform="translate(${x} 0)" opacity="${clamp(A*2,0,1)}"><circle r="17" fill="var(--${nn?'n':'s'})"/><text y="8" text-anchor="middle" style="fill:#fff;font-size:22px;font-weight:900">${nn?'N':'S'}</text></g>`;
   $('cp').innerHTML=A>.06?b(152,i>0)+b(-152,i<0):''}

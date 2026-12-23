@@ -152,7 +152,7 @@ const step=dt=>{const gk=g.step({an:M.an},dt),k=[gk,M.wh].join();if(k===M.key)re
  for(const[nm,c,nI]of L){const{pts,out}=trace(S,nI);if(!out)tir=true;let d='M'+pts.map(p=>p.map(f1).join(' ')).join('L');if(out){d+=`L${f1(out[0][0]+out[1][0]*420)} ${f1(out[0][1]+out[1][1]*420)}`}
   o+=`<path d="${d}" fill="none" stroke="${M.wh&&pts.length<3?'#f6f2e0':c}" stroke-width="${M.wh?3:5}" stroke-linejoin="round" opacity="${M.wh?.95:1}"/>`;
   if(!M.wh){o+=ah(...S,...P1,c);if(out){o+=ah(...out[0],out[0][0]+out[1][0]*150,out[0][1]+out[1][1]*150,c,.6);o+=`<circle cx="${f1(P1[0])}" cy="${f1(P1[1])}" r="7" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="${f1(out[0][0])}" cy="${f1(out[0][1])}" r="7" fill="#fff" stroke="${c}" stroke-width="3"/>`;turns=pts.length-2+1}}
-  else if(out&&(nm==='赤'||nm==='紫')){const e=[out[0][0]+out[1][0]*130,out[0][1]+out[1][1]*130];o+=tx(e[0]+out[1][0]*24,e[1]+out[1][1]*24+6,nm,c,16)}}
+  else if(out&&(nm==='赤'||nm==='紫')){const[ux,uy]=out[1],w=(ux>0?1:-1)*(nm==='赤'?20:-20);o+=tx(out[0][0]+ux*140+uy*w,out[0][1]+uy*140-ux*w+6,nm,c,17)}}
  if(M.wh)o+=ln(S[0],S[1],P1[0],P1[1],'#f0e6c8',7)+ln(S[0],S[1],P1[0],P1[1],'#fff',3)+tx(S[0],S[1]+40,'白色光','#55697a',15);
  o+=torch(S[0],S[1],Math.atan2(P1[1]-S[1],P1[0]-S[0])/DEG)+`<circle cx="${f1(S[0])}" cy="${f1(S[1])}" r="12" fill="#fff" stroke="#ff9a3d" stroke-width="5"/>`;
  $('vqh1').children[1].innerHTML=o;at('vqhh1',S[0],S[1]);[0,1].forEach(i=>press($('vqhw'+i),M.wh===i));
@@ -174,7 +174,7 @@ const eyeG=(x,y,deg=0)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(
 /* ---- 凸レンズの像（実像とスクリーン。見る向きを変えられる） ---- */
 {
 // 3次元の位置（x：光軸、y：上、z：手前）を、見る向き yaw で図に写す
-const M={dist:30,fl:10,yaw:0,key:''},g=glide(),LX=290,Y=225,H=8,amin=f=>44*f/(44-f);
+const M={dist:30,fl:10,yaw:0,key:''},g=glide(),LX=290,Y=225,H=8,amin=f=>Math.max(38*f/(38-f),1.3*f); // 像とスクリーンが、図の中に収まる所まで
 $('vqc1').innerHTML='<rect id="vqch0" width="620" height="450" rx="18" fill="#f3f8fa" style="cursor:grab;touch-action:none"/><g style="pointer-events:none"></g>'+hit('vqch1')+hit('vqch2');
 let V0=null;const pj=(x,y,z)=>{const p=V0.yaw*DEG,c=Math.cos(p),s=Math.sin(p),q=p*.3;return[LX+(x*c+z*s)*CM,Y-(y*Math.cos(q)+(x*s-z*c)*Math.sin(q))*CM]};
 const P=(...a)=>pj(...a).map(f1).join(' '),poly=(L,fill,st='none',w=2,e='')=>`<path d="M${L.map(p=>P(...p)).join('L')}Z" fill="${fill}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,sg3=(a,b,c,w,e='')=>`<path d="M${P(...a)}L${P(...b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${e}/>`;

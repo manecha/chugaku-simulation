@@ -28,7 +28,7 @@ const step=dt=>{if(M.an>=0){M.an+=dt/1.6;for(const p of pts)p.t=Math.min(1,M.an*
  M.L.forEach(([lv,s0],i)=>{const lo=T[i],hi=T[i+1];for(const[a,b,nm]of[[s0,s0+110,'れき'],[s0+110,s0+260,'砂'],[s0+260,700,'泥']]){const J=XS.map((x,j)=>j).filter(j=>XS[j]>=a-10&&XS[j]<=b+10&&lo[j]-hi[j]>.3).filter(j=>XS[j]>=Math.max(a,s0)-0&&XS[j]<=b);if(J.length<2)continue;
   o+=`<path d="M${J.map(j=>`${XS[j]} ${f1(lo[j])}`).join('L')}L${[...J].reverse().map(j=>`${XS[j]} ${f1(hi[j])}`).join('L')}Z" fill="${PT[nm]}" stroke="#6b5a45" stroke-width=".8"/>`}});
  o+=`<path d="M${f1(sh)} ${f1(sl)}H620V${f1(Math.max(sl,cur[62]))}${XS.filter(x=>x>sh).reverse().map(x=>`L${x} ${f1(Math.max(sl,cur[x/10]))}`).join('')}Z" fill="#7cc4e8" opacity=".45"/>`+ln(sh,sl,620,sl,'#3b8fc0',2.5)+tx(600,sl-10,'海水面','#3b6f8f',14,'end');
- {const RX=Math.max(20,sh-150);o+=`<path d="M0 ${f1(cur[0]-2)}${XS.filter(x=>x<sh).map(x=>`L${x} ${f1(cur[x/10]-2)}`).join('')}L${f1(sh)} ${f1(sl-2)}" fill="none" stroke="#7aa35a" stroke-width="6" stroke-linejoin="round"/>`+`<path d="M${f1(RX)} ${f1(topAt(RX)-34)}Q${f1((RX+sh)/2)} ${f1(topAt((RX+sh)/2)-10)} ${f1(sh)} ${f1(sl)}" fill="none" stroke="#3b8fc0" stroke-width="7" stroke-linecap="round"/>`+tx(RX+16,topAt(RX)-46,'川','#3b6f8f',15)}
+ {o+=`<path d="M0 ${f1(cur[0]-2)}${XS.filter(x=>x<sh).map(x=>`L${x} ${f1(cur[x/10]-2)}`).join('')}L${f1(sh)} ${f1(sl-2)}" fill="none" stroke="#7aa35a" stroke-width="6" stroke-linejoin="round"/>`+`<path d="M0 ${f1(cur[0]-6)}${XS.filter(x=>x>0&&x<sh).map(x=>`L${x} ${f1(cur[x/10]-6)}`).join('')}L${f1(sh)} ${f1(sl)}" fill="none" stroke="#3b8fc0" stroke-width="6" stroke-linejoin="round"/>`+tx(Math.min(sh*.45,70),topAt(Math.min(sh*.45,70))-20,'川','#3b6f8f',15)}
  for(const p of pts){const x=sh+p.d*p.t,y=sl+(topAt(sh+p.d)-4-sl)*p.t*p.t;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${p.r}" fill="${p.c}" stroke="#6b5a45" stroke-width=".8"/>`}
  // 調べる場所と、その場所の地層
  const ty=topAt(px);o+=mark(px,ty-2,RC,'ここ');const jp=clamp(rd(M.px/10),0,62),col=M.L.map(([lv,s0],i)=>T[i][jp]-T[i+1][jp]>.3?kind(M.px,s0):null).filter(Boolean);
@@ -64,7 +64,7 @@ const step=dt=>{const gk=g.step({t:M.t,x0:M.xs[0],x1:M.xs[1],x2:M.xs[2]},dt),k=[
  o+=`<path d="M20 ${f1(Y(surf(20)))}${Array.from({length:59},(_,i)=>`L${20+i*10} ${f1(Y(surf(20+i*10)))}`).join('')}L600 ${f1(Y(surf(600)))}" fill="none" stroke="#5f8a3a" stroke-width="5"/>`+tx(28,22,'西',INK,15,'start')+tx(592,22,'東',INK,15,'end');
  xs.forEach((x,i)=>{o+=ln(x,Y(surf(x)),x,Y(surf(x)-30),CL[i],3,'stroke-dasharray="5 4"')+mark(x,Y(surf(x)),CL[i],NM[i])});
  // 柱状図（下の図）：標高をそろえてならべる
- o+=`<rect x="10" y="262" width="600" height="182" rx="10" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`;for(let a=30;a<=80;a+=10)o+=ln(56,YC(a),590,YC(a),'#e3eaee',1.2)+tx(50,YC(a)+4,a+'m','#6b7f8a',11,'end');o+=tx(18,280,'標高','#6b7f8a',11,'start');
+ o+=`<rect x="10" y="262" width="600" height="182" rx="10" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`;for(let a=30;a<=80;a+=10)o+=ln(56,YC(a),590,YC(a),'#e3eaee',1.2)+tx(50,YC(a)+4,a+'m','#6b7f8a',11,'end');o+=tx(50,434,'標高','#6b7f8a',12,'end');
  const cx=[150,320,490],ash=[];xs.forEach((x,i)=>{const s=surf(x);let z=Z0(x);for(const[nm,th]of[...LY,['泥',99]]){const t=Math.min(z,s),b=Math.max(z-th,s-30);if(t>b)o+=`<rect x="${cx[i]-26}" y="${f1(YC(t))}" width="52" height="${f1((t-b)*2.9)}" fill="${PT[nm]}" stroke="#6b5a45" stroke-width=".6"/>`;z-=th}
   o+=`<rect x="${cx[i]-26}" y="${f1(YC(s))}" width="52" height="${f1(30*2.9)}" fill="none" stroke="${CL[i]}" stroke-width="2.5"/>`+tx(cx[i],YC(s)-8,NM[i],CL[i],16);const at_=ashTop(x);if(at_<=s&&at_>s-30)ash.push([cx[i]+26,YC(at_),at_,cx[i]-26]);else ash.push(null)});
  if(M.kg){const A=ash.filter(Boolean);for(let i=1;i<A.length;i++)o+=ln(A[i-1][0],A[i-1][1],A[i][3],A[i][1],RC,3,'stroke-dasharray="7 5"')}
@@ -82,8 +82,8 @@ parts.column={get:()=>({xs:[...M.xs],t:M.t,sec:M.sec,kg:M.kg}),start:d=>{if(d){M
 /* ---- 3. 断層としゅう曲 ---- */
 {
 // 手を左へ動かすと押す力（f＞0）、右へ動かすと引く力（f＜0）
-const X0=90,X1=530,T0=130,T1=370,NL=6,LH=(T1-T0)/NL,FT=[250,T0],FB=[370,T1],M={f:0,fold:0,key:''},g=glide(),KND=['砂','泥','れき','砂','火山灰','泥'];
-$('yqc1').innerHTML='<defs><clipPath id="yqcL"><path d="M0 0H185L410 450H0Z"/></clipPath><clipPath id="yqcR"><path d="M185 0H620V450H410Z"/></clipPath></defs><g></g>'+hit('yqch1',30);
+const X0=90,X1=530,T0=130,T1=370,NL=6,LH=(T1-T0)/NL,FT=[250,T0],FB=[370,T1],M={f:0,fold:0,key:''},g=glide(),KND=['砂','泥','れき','砂','火山灰','泥','砂','れき'];
+$('yqc1').innerHTML='<defs><clipPath id="yqcL"><path d="M0 0H185L410 450H0Z"/></clipPath><clipPath id="yqcR"><path d="M185 0H620V450H410Z"/></clipPath><clipPath id="yqcB"><rect x="0" y="0" width="620" height="370"/></clipPath></defs><g></g>'+hit('yqch1',30);
 const step=dt=>{const gk=g.step({f:M.f,fold:M.fold},dt);if(gk===M.key)return;M.key=gk;const f=g.V.f,fd=g.V.fold,push=f>.02,pull=f<-.02;
  let o=card('#eaf5fb')+`<rect x="10" y="${T1}" width="600" height="70" fill="#8a7a6a" opacity=".25"/>`;
  const band=(i,dx,dy)=>`<rect x="${X0-40+dx}" y="${f1(T0+i*LH+dy)}" width="${X1-X0+80}" height="${f1(LH+.5)}" fill="${PT[KND[i]]}" stroke="#6b5a45" stroke-width=".8"/>`;
@@ -91,7 +91,7 @@ const step=dt=>{const gk=g.step({f:M.f,fold:M.fold},dt);if(gk===M.key)return;M.k
  if(fd>.01&&f>0){// しゅう曲：層を波の形に曲げ、横に縮める
   const A=f*fd*46,w=1-f*fd*.14,cx=310,X=x=>cx+(x-cx)*w;for(let i=0;i<NL;i++){let d='';const y0=T0+i*LH;for(let x=X0;x<=X1;x+=8)d+=(x===X0?'M':'L')+f1(X(x))+' '+f1(y0-A*Math.sin((x-X0)/(X1-X0)*Math.PI*2));for(let x=X1;x>=X0;x-=8)d+='L'+f1(X(x))+' '+f1(y0+LH-A*Math.sin((x-X0)/(X1-X0)*Math.PI*2));o+=`<path d="${d}Z" fill="${PT[KND[i]]}" stroke="#6b5a45" stroke-width=".8"/>`}
   o+=`<path d="M${f1(X(X0))} ${T0-60}V${T1}H${f1(X(X1))}V${T0-60}" fill="none" stroke="none"/>`}
- if(!(fd>.01&&f>0)||fd<.99){const op=f>0?1-fd:1;o+=`<g opacity="${f1(op)}"><g clip-path="url(#yqcL)">${Array.from({length:NL},(_,i)=>band(i,0,0)).join('')}</g><g transform="translate(${f1(dx)} ${f1(dy)})"><g clip-path="url(#yqcR)">${Array.from({length:NL},(_,i)=>band(i,0,0)).join('')}</g></g>`+(Math.abs(sh)>1?ln(FT[0]-20,FT[1]-40,FB[0],FB[1],RC,3.5):'')+`</g>`}
+ if(!(fd>.01&&f>0)||fd<.99){const op=f>0?1-fd:1;o+=`<g opacity="${f1(op)}"><g clip-path="url(#yqcB)"><g clip-path="url(#yqcL)">${Array.from({length:NL},(_,i)=>band(i,0,0)).join('')}</g><g transform="translate(${f1(dx)} ${f1(dy)})"><g clip-path="url(#yqcR)">${Array.from({length:NL+2},(_,i)=>band(i,0,0)).join('')}</g></g></g>`+(Math.abs(sh)>1?ln(FT[0]-20,FT[1]-40,FB[0],FB[1],RC,3.5):'')+`</g>`}
  // 両側の手と力の矢印
  const hx=560-f*60,lx=60+f*60;o+=hand(hx,250)+hand(lx,250);if(Math.abs(f)>.05){const L2=Math.abs(f)*60+20;if(push)o+=arw(X1+48+L2,200,X1+48,200,RC,7)+arw(X0-48-L2,200,X0-48,200,RC,7);else o+=arw(X1+28,200,X1+28+L2,200,BL,7)+arw(X0-28,200,X0-28-L2,200,BL,7)}
  o+=tx(310,60,push?(fd>.5?'押す力で、地層が曲がった（しゅう曲）':'押す力で、ずれ目の上の地層がずり上がった'):pull?'引く力で、ずれ目の上の地層がずり下がった':'力を加えてみよう',push?RC:pull?BL:'#55697a',18)+(Math.abs(sh)>8?tx(320,100,'断層',RC,16):'');
@@ -117,7 +117,7 @@ const step=dt=>{if(M.an>=0){M.an+=dt/4;if(M.an>=1)M.an=-1}const gk=g.step({v:M.v
  // マグマだまりと通り道
  const mc=mixC('#c4301a','#f0a040',t);o+=`<ellipse cx="${CX}" cy="410" rx="120" ry="28" fill="${mc}" opacity=".9"/>`+`<path d="M${CX-7} 400V${f1(GY-H+6)}H${CX+7}V400Z" fill="${mc}"/>`+tx(CX+130,420,'マグマ','#fff',14,'start').replace('stroke:#fff','stroke:#7a3a1a');
  // 山の形
- let d=`M10 ${GY}`;for(let x=10;x<=610;x+=5)d+=`L${x} ${f1(GY-hgt(v,Math.abs(x-CX)))}`;o+=`<path d="${d}L610 ${GY}Z" fill="${mixC('#4a4440','#c9c0b2',t)}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`+`<path d="M${CX-7} ${f1(GY-H)}V${f1(GY-H+12)}H${CX+7}V${f1(GY-H)}" fill="${mc}"/>`;
+ let d=`M10 ${GY}`;for(let x=10;x<=610;x+=5)d+=`L${x} ${f1(GY-hgt(v,Math.abs(x-CX)))}`;o+=`<path d="${d}L610 ${GY}Z" fill="${mixC('#4a4440','#c9c0b2',t)}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`+`<path d="M${CX-7} 400V${f1(GY-hgt(v,7)-1)}H${CX+7}V400Z" fill="${mc}"/>`;
  if(an>=0){const w0=Math.max(0,1-v),w2=Math.max(0,v-1),flow=1-w2*.85;
   // 溶岩が流れる（ねばりけが弱いほど遠くまで）
   if(flow>.1){const R=(v<1?250:200)*flow*Math.min(1,an*1.6);for(const s of[-1,1]){let q=`M${CX} ${f1(GY-H)}`;for(let dd=0;dd<=R;dd+=6){const x=CX+s*dd;q+=`L${f1(x)} ${f1(GY-hgt(v,dd)+3)}`}o+=`<path d="${q}" fill="none" stroke="#ff6a1a" stroke-width="${f1(9*flow+3)}" stroke-linecap="round" opacity=".95"/><path d="${q}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>`}}
@@ -138,23 +138,25 @@ parts.volcano={get:()=>({v:M.v}),start:d=>{if(d)M.v=d.v;M.an=-1;g.clear();M.key=
 {
 // 見える範囲（顕微鏡で見たようす）の中に結晶の種をまき、ボロノイ分割の形で結晶を育てる
 const VX=30,VY=56,VS=340,M={p:0,c:0,an:0,key:''},RN=[['花こう岩','閃緑岩','はんれい岩'],['流紋岩','安山岩','玄武岩']],DK=[.15,.4,.7];
+// 石基の色（白っぽい・中間・黒っぽい）と、有色の鉱物の色（緑は黒っぽい岩石だけ）
+const GM=[['#efebe2','#e3ddd2','#f6f3ec'],['#a8a39b','#98938b','#b6b0a7'],['#56514c','#484340','#625c56']],GB=['#e2dcd0','#989289','#4c4743'],DKC=[['#2e2a28','#3a3533','#252220'],['#2e2a28','#3a3533','#4a4642'],['#2e2a28','#3d4a35','#4c5a3a']];
 let rs=1;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const cell=(S,i)=>{let P=[[VX,VY],[VX+VS,VY],[VX+VS,VY+VS],[VX,VY+VS]];const[a,b]=S[i];for(let j=0;j<S.length&&P.length;j++){if(j===i)continue;const[c,d]=S[j];if(Math.abs(c-a)>160||Math.abs(d-b)>160)continue;const nx=c-a,ny=d-b,mx=(a+c)/2,my=(b+d)/2,f=([x,y])=>(x-mx)*nx+(y-my)*ny,Q=[];
  for(let k=0;k<P.length;k++){const p=P[k],q=P[(k+1)%P.length],fp=f(p),fq=f(q);if(fp<=0)Q.push(p);if(fp*fq<0){const t=fp/(fp-fq);Q.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}P=Q}return P};
 // 結晶のデータを作る：mode 0 は大きな結晶だけ、mode 1 は斑晶と小さな結晶
 const build=(p,c)=>{rs=7+p*13+c*101;const X=[];if(!p){for(let i=0;i<24;i++)X.push({s:[VX+rnd()*VS,VY+rnd()*VS],t0:rnd()*.35,max:1})}
  else{for(let i=0;i<170;i++)X.push({s:[VX+rnd()*VS,VY+rnd()*VS],t0:.05+rnd()*.15,max:.42+rnd()*.12})}
- const S=X.map(x=>x.s);X.forEach((x,i)=>{x.P=cell(S,i);x.dark=rnd()<DK[c];x.col=x.dark?['#2e2a28','#3d4a35','#4c5a3a'][Math.floor(rnd()*3)]:['#f4f1ea','#dcd8d2','#efe2d6'][Math.floor(rnd()*3)]});
- let ph=[];if(p){for(let i=0;i<8;i++){const cx=VX+30+rnd()*(VS-60),cy=VY+30+rnd()*(VS-60),r=20+rnd()*16,n=6,a0=rnd();const dark=rnd()<DK[c];ph.push({P:Array.from({length:n},(_,k)=>{const a=a0+k/n*Math.PI*2;return[cx+Math.cos(a)*r*(k%2?.8:1.15),cy+Math.sin(a)*r*(k%2?.85:1)]}),col:dark?'#2e2a28':'#f4f1ea',dark})}}return{X,ph}};
+ const S=X.map(x=>x.s);X.forEach((x,i)=>{x.P=cell(S,i);x.dark=rnd()<DK[c];const i3=Math.floor(rnd()*3);x.col=p?GM[c][i3]:x.dark?DKC[c][i3]:['#f4f1ea','#dcd8d2','#efe2d6'][i3]});
+ let ph=[];if(p){for(let i=0;i<8;i++){const cx=VX+30+rnd()*(VS-60),cy=VY+30+rnd()*(VS-60),r=20+rnd()*16,n=6,a0=rnd();const dark=rnd()<DK[c];ph.push({P:Array.from({length:n},(_,k)=>{const a=a0+k/n*Math.PI*2;return[cx+Math.cos(a)*r*(k%2?.8:1.15),cy+Math.sin(a)*r*(k%2?.85:1)]}),col:dark?(c===2?'#1d1a18':'#2e2a28'):(c===0?'#c9d3d8':'#f4f1ea'),dark,cx,cy})}}return{X,ph}};
 let D=build(0,0);
 $('yqe1').innerHTML='<defs><clipPath id="yqeV"><rect x="30" y="56" width="340" height="340" rx="12"/></clipPath></defs><g></g>';
 const step=dt=>{if(M.an>0&&M.an<1)M.an=Math.min(1,M.an+dt/(M.p?1.6:3.2));const k=[M.p,M.c,M.an.toFixed(3)].join();if(k===M.key)return;M.key=k;const an=M.an;
- let o=card('#eaf5fb')+`<rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="${an>0?(M.p?'#8f8a85':'#e85a2a'):'#e85a2a'}"/>`;
+ let o=card('#eaf5fb')+`<rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="${an>0&&M.p?GB[M.c]:'#e85a2a'}"/>`;
  if(M.p&&an>0)o+=`<rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="#e85a2a" opacity="${f1(Math.max(0,1-an*1.4))}"/>`;
  let q='';D.X.forEach(x=>{const f=clamp((an-x.t0)/(M.p?.35:.6),0,1)*x.max;if(f<=0)return;const[a,b]=x.s;q+=`<path d="M${x.P.map(([u,w])=>`${f1(a+(u-a)*f)} ${f1(b+(w-b)*f)}`).join('L')}Z" fill="${x.col}" stroke="#6b6460" stroke-width=".8"/>`});
  if(M.p)D.ph.forEach(p=>q+=`<path d="M${p.P.map(v=>v.map(f1).join(' ')).join('L')}Z" fill="${p.col}" stroke="#4a4440" stroke-width="1.6"/>`);
  o+=`<g clip-path="url(#yqeV)">${q}</g><rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="none" stroke="${INK}" stroke-width="3"/>`+tx(VX+VS/2,40,'岩石を拡大したようす',INK,15);
- if(M.p&&an>=1)o+=ln(VX+VS-10,VY+30,VX+VS+28,VY+10,'#55697a',2)+tx(VX+VS+32,VY+14,'斑晶','#55697a',14,'start')+tx(VX+VS+32,VY+92,'石基','#55697a',14,'start')+ln(VX+VS-6,VY+96,VX+VS+28,VY+88,'#55697a',2);
+ if(M.p&&an>=1){const h=D.ph.reduce((a,b)=>b.cx-Math.abs(b.cy-110)*.8>a.cx-Math.abs(a.cy-110)*.8?b:a);const hi=h.cy<112,lh=hi?VY+14:VY+88,lg=hi?VY+88:VY+14;let gy=lg;for(let y=hi?VY+70:VY+16;y<VY+200;y+=6)if(D.ph.every(q=>Math.hypot(q.cx-(VX+VS-14),q.cy-y)>48)){gy=y;break}const pt=(x,y,ty,s)=>`<path d="M${f1(x)} ${f1(y)}L${VX+VS+28} ${ty}" stroke="#fff" stroke-width="5"/>`+ln(x,y,VX+VS+28,ty,'#33475a',2.5)+`<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="#33475a" stroke="#fff" stroke-width="1.5"/>`+tx(VX+VS+32,ty+5,s,'#33475a',15,'start');o+=pt(h.cx,h.cy,lh,'斑晶')+pt(VX+VS-14,gy,lg,'石基')}
  // 右：冷える場所
  const RX=430;o+=`<rect x="${RX-30}" y="250" width="200" height="150" fill="#a8977f"/>`+`<path d="M${RX-30} 250L${RX+50} 190L${RX+80} 186L${RX+170} 250Z" fill="#6b625a"/>`+`<ellipse cx="${RX+65}" cy="376" rx="60" ry="16" fill="#e85a2a"/>`+`<path d="M${RX+60} 370V188H${RX+70}V370Z" fill="#e85a2a"/>`;
  const my=M.p?205:372;o+=`<circle cx="${RX+65}" cy="${my}" r="15" fill="none" stroke="${RC}" stroke-width="4"/>`+tx(RX+92,my+5,M.p?'地表付近':'地下深く',RC,14,'start')+tx(RX+70,170,'冷える場所','#55697a',13);
@@ -234,8 +236,8 @@ const birds=T=>{const W=(15+55*clamp(T/.5,0,1))*Math.PI/180,P=meander(W),fa=clam
  // 川。大雨で川があふれ、曲がった所をまっすぐつらぬく新しい流れができる。とり残された曲がりが三日月湖になる
  const X=[];for(let i=2;i<P.length-2;i++)if((P[i][0]-310)*(P[i+1][0]-310)<0)X.push(i);const i0=X[0],i1=X.at(-1);
  if(fa>0&&fa<1){const fl=Math.sin(fa*Math.PI);o+=`<path d="${path(P.slice(1))}" fill="none" stroke="#5aa8d8" stroke-width="${f1(9+fl*40)}" stroke-linecap="round" stroke-linejoin="round" opacity="${f1(.2+fl*.35)}"/>`;for(let i=0;i<40;i++){const x=(i*97+fa*900)%620,y=(i*53+fa*1400)%440;o+=ln(x,y,x-5,y+14,'#6aa0c8',1.6,'opacity=".7"')}}
- if(cutoff){const age=clamp((T-.7)/.3,0,1);for(let k=0;k+1<X.length;k++){const L=P.slice(X[k]+3,X[k+1]-2);if(L.length>2)o+=`<path d="${path(L)}" fill="none" stroke="${age>.4?'#6aa8c8':'#3b8fc0'}" stroke-width="${f1(9-age*3)}" stroke-linecap="round"/>`}
-  o+=`<path d="${path([...P.slice(0,i0+1),...P.slice(i1)])}" fill="none" stroke="#3b8fc0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;{let best=null;for(let k=0;k+1<X.length;k++){const m=P[Math.round((X[k]+X[k+1])/2)];if(m[0]>310&&(!best||Math.abs(m[1]-250)<Math.abs(best[1]-250)))best=m}if(best)o+=ln(best[0]+8,best[1],best[0]+46,best[1]-18,BL,1.8)+tx(best[0]+50,best[1]-14,'三日月湖',BL,16,'start')}}
+ if(cutoff){const OX=9;const age=clamp((T-.7)/.3,0,1);for(let k=0;k+1<X.length;k++){const L=P.slice(X[k]+3,X[k+1]-2).filter((p,i,a)=>{const m=Math.max(...a.map(q=>Math.abs(q[0]-310)));return m>16&&Math.abs(p[0]-310)>m*.42}).map(p=>[p[0]+Math.sign(p[0]-310)*OX,p[1]]);if(L.length>4)o+=`<path d="${path(L)}" fill="none" stroke="${age>.4?'#6aa8c8':'#3b8fc0'}" stroke-width="${f1(9-age*3)}" stroke-linecap="round"/>`}
+  o+=`<path d="${path([...P.slice(0,i0+1),...P.slice(i1)])}" fill="none" stroke="#3b8fc0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;{let best=null;for(let k=0;k+1<X.length;k++){const m=P[Math.round((X[k]+X[k+1])/2)];if(m[0]>310&&(!best||Math.abs(m[1]-250)<Math.abs(best[1]-250)))best=m}if(best)o+=ln(best[0]+OX+7,best[1],best[0]+OX+46,best[1]-18,BL,1.8)+tx(best[0]+OX+50,best[1]-14,'三日月湖',BL,16,'start')}}
  else{o+=`<path d="${path(P)}" fill="none" stroke="#3b8fc0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(fa>.3){const k=clamp((fa-.3)/.6,0,1),A=P[i0],B=P[i1];o+=ln(A[0],A[1],A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,'#2f7fb0',10)+tx(A[0]+14,A[1]+(B[1]-A[1])*k*.5,'新しい流れ',BL,14,'start')}}
  if(fa>0&&fa<1)o+=tx(310,60,'大雨で川があふれた！','#1f5f9a',20);
@@ -287,7 +289,7 @@ const step=dt=>{if(M.an>0)M.an=Math.max(0,M.an-dt*.5);const i=M.seq[M.q],R=RK[i]
  let o=card('#f6f3ea')+tx(170,40,`なぞの岩石（${M.q+1} / 6）`,INK,17);
  // 岩石
  o+=`<path d="M70 230Q60 150 140 130Q230 105 270 170Q300 240 240 290Q140 320 90 280Z" fill="${R.c}" stroke="${INK}" stroke-width="3"/>`;
- const r=rnd(i+5);if(R.g==='big')for(let n=0;n<9;n++)o+=`<ellipse cx="${f1(110+r()*130)}" cy="${f1(160+r()*100)}" rx="${f1(8+r()*8)}" ry="${f1(6+r()*6)}" fill="#9a8468" stroke="#6b5a45" stroke-width="1"/>`;
+ const r=rnd(i+5);if(R.g==='big')for(const[x,y,a,b]of[[108,190,14,11],[148,162,17,12],[196,150,13,10],[236,172,17,13],[140,206,12,9],[184,194,19,14],[228,214,14,11],[112,234,15,12],[156,246,18,13],[202,252,15,12],[240,250,14,11],[134,280,11,8],[180,284,14,9],[262,208,9,11]])o+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${['#9a8468','#c9b48a','#7a6a58'][x%3]}" stroke="#6b5a45" stroke-width="1"/>`;
  if(R.g==='mid')for(let n=0;n<120;n++)o+=`<circle cx="${f1(100+r()*160)}" cy="${f1(150+r()*130)}" r="1.4" fill="#9a8468"/>`;
  // 塩酸のあわ・くぎの傷
  if(M.done[1]){o+=`<path d="M230 150q10 -40 30 -60" fill="none" stroke="#8ac" stroke-width="3"/>`+tx(280,80,'うすい塩酸','#3b6f8f',13);if(R.acid){for(let n=0;n<14;n++){const a=n*2.3,y=170+((n*17+(1-M.an)*60)%60);o+=`<circle cx="${f1(210+Math.sin(a)*28)}" cy="${f1(y)}" r="${3+n%3}" fill="#fff" stroke="#6aa0c0" stroke-width="1.5"/>`}o+=tx(200,320,'あわ（二酸化炭素）が出た！',BL,15)}else o+=tx(200,320,'あわは出ない',GY,15)}
@@ -313,7 +315,7 @@ const SEA=300,N=125,M={on:false,U:0,uT:0,key:''};let Yl=[],shells=[],acc=0,ev=[]
 const reset=()=>{Yl=Array.from({length:N},(_,i)=>{const x=i*5;return x<330?140+x*.12:Math.min(440,180+(x-330)*1.6)});shells=[];M.U=0;M.uT=0;M.on=false;ev=[]};
 const step=dt=>{M.U+=(M.uT-M.U)*Math.min(1,dt*3);
  if(M.on&&Math.abs(M.uT-M.U)<1){acc+=dt;// 波が、海面の高さの陸地を少しずつけずって平らにする
-  const sl=SEA+M.U;let c=-1;for(let i=N-1;i>=0;i--){if(Yl[i]<sl-1){c=i;break}}if(c>=0){let w=0;for(let i=c+1;i<N&&Math.abs(Yl[i]-sl)<2;i++)w++;const need=.06+w*.004;if(acc>need){acc=0;Yl[c]=sl;if(Math.random()<.3)shells.push([c*5+2,sl])}}}
+  const sl=SEA+M.U;let c=-1;for(let i=N-1;i>=0;i--){if(Yl[i]<sl-1){c=i;break}}if(c>=0){let w=0;for(let i=c+1;i<N&&Math.abs(Yl[i]-sl)<2;i++)w++;const need=.06+w*.004;if(acc>need){acc=0;Yl[c]=sl;shells=shells.filter(([x,y])=>Yl[Math.floor(x/5)]<=y+1);if(Math.random()<.3)shells.push([c*5+2,sl])}}}
  const k=[M.on,M.U.toFixed(2),Yl.join()].join();if(k===M.key)return;M.key=k;const U=M.U;
  let o=card('#eaf5fb');let d=`M0 450`;for(let i=0;i<N;i++)d+=`L${i*5} ${f1(Yl[i]-U)}`;o+=`<path d="${d}L620 ${f1(Yl[N-1]-U)}L620 450Z" fill="#a8977f" stroke="#5f8a3a" stroke-width="4" stroke-linejoin="round"/>`;
  o+=`<rect x="0" y="${SEA}" width="620" height="150" fill="#7cc4e8" opacity=".55"/>`+ln(0,SEA,620,SEA,'#3b8fc0',2.5)+tx(604,SEA-10,'海面','#3b6f8f',14,'end');
@@ -346,8 +348,8 @@ const step=dt=>{if(M.on){M.t+=dt;if(M.q<0)M.s=Math.min(1,M.s+dt/7);acc+=dt;if(ac
  let o=card('#f4ecdf')+`<g transform="translate(${f1(sh)} 0)">`+`<rect x="0" y="${SY}" width="620" height="300" fill="#e9c9a3" opacity=".55"/>`;
  for(let km=0;km<=200;km+=50)o+=ln(0,SY+km*1.25,14,SY+km*1.25,'#8a7a6a',1.5)+`<text x="18" y="${f1(SY+km*1.25+4)}" style="fill:#8a7a6a;font-size:11px;font-weight:700">${km}km</text>`;
  // 海
- o+=`<path d="M${TRX-70} ${SY}H620V100H${TRX-70}Z" fill="#7cc4e8" opacity=".65"/>`;
- if(M.q>=0&&M.q<2.5){const r=M.q*140;for(const s of[-1,1]){const x=TRX-20+s*r;if(x>TRX-70&&x<620)o+=`<path d="M${f1(x-18)} 100q18 -16 36 0" fill="#7cc4e8" stroke="#3b8fc0" stroke-width="3"/>`}o+=tx(560,86,'津波',BL,14)}
+ o+=`<path d="M340 ${SY}H620V122H340ZM0 ${SY-10}H90V122H0Z" fill="#a9d8ef"/><path d="M340 122H620M0 122H90" stroke="#3b8fc0" stroke-width="2.5"/>`;
+ if(M.q>=0&&M.q<2.5){const r=M.q*140;for(const s of[-1,1]){const x=TRX-20+s*r;if(x>TRX-64&&x<600)o+=`<path d="M${f1(x-18)} 123q18 -16 36 0" fill="#7cc4e8" stroke="#3b8fc0" stroke-width="3"/>`}o+=tx(560,98,'津波',BL,14)}
  // 海洋プレート（しずみこむ）
  o+=`<path d="${slab()}" fill="#6f8fa8" stroke="${INK}" stroke-width="2"/>`;
  let dd='';for(let u=-200;u<=450;u+=6){const[x,y]=top(u);dd+=(dd?'L':'M')+f1(x-(u<=0?0:Math.sin(ANG))*TH/2)+' '+f1(y+(u<=0?TH/2:Math.cos(ANG)*TH/2))}
@@ -356,10 +358,10 @@ const step=dt=>{if(M.on){M.t+=dt;if(M.q<0)M.s=Math.min(1,M.s+dt/7);acc+=dt;if(ac
  // 大陸プレート：下の面は、しずみこむプレートの上の面にそう。先はゆがみで引きずりこまれる
  const cb=[];for(let u=200;u>=0;u-=10){const[x,y]=top(u);cb.push([x,y-1])}const tipx=TRX-6,tipy=SY+tip;
  o+=`<path d="M0 ${SY-10}H${TRX-40}Q${TRX-14} ${f1(SY-8+tip*.3)} ${f1(tipx)} ${f1(tipy)}L${cb.slice(-6).reverse().map(p=>`${f1(p[0])} ${f1(p[1]+tip*Math.max(0,1-(TRX-p[0])/60))}`).join('L')}L${cb.map(p=>p.map(f1).join(' ')).join('L')}L0 ${f1(top(200)[1]-1)}Z" fill="#c9b48a" stroke="${INK}" stroke-width="2"/>`.replace(/L\s*L/g,'L');
- o+=`<path d="M40 ${SY-10}Q140 ${SY-34} 240 ${SY-26}Q320 ${SY-34} ${TRX-50} ${SY-10}Z" fill="#7aa35a"/>`+tx(170,SY-40,'日本列島',INK,15)+tx(110,SY+40,'大陸プレート','#6b5a3a',14);
+ o+=`<path d="M40 ${SY-10}Q140 ${SY-58} 240 ${SY-48}Q320 ${SY-56} ${TRX-50} ${SY-10}Z" fill="#7aa35a"/>`+tx(160,SY-60,'日本列島',INK,15)+tx(110,SY+40,'大陸プレート','#6b5a3a',14);
  // 火山：しずみこんだプレートが深さ100kmくらいの所で、マグマができる
- const[vx,vy]=top(100/Math.sin(ANG)*1.25);o+=`<path d="M${f1(vx-22)} ${SY-22}L${f1(vx)} ${SY-52}L${f1(vx+22)} ${SY-22}Z" fill="#8a5a3a" stroke="${INK}" stroke-width="2"/>`+tx(vx+26,SY-48,'火山',RC,13,'start');
- if(M.on||M.t>0)for(let i=0;i<5;i++){const f=((M.t*.25+i/5)%1),y=vy-8-f*(vy-8-(SY-22));o+=`<circle cx="${f1(vx+Math.sin(f*9+i)*4)}" cy="${f1(y)}" r="4" fill="#e85a2a" opacity="${f1(.9-f*.4)}"/>`}
+ const[vx,vy]=top(100/Math.sin(ANG)*1.25);o+=`<path d="M${f1(vx-24)} ${SY-44}L${f1(vx)} ${SY-78}L${f1(vx+24)} ${SY-44}Z" fill="#8a5a3a" stroke="${INK}" stroke-width="2"/>`+tx(vx+22,SY-66,'火山',RC,13,'start');
+ if(M.on||M.t>0)for(let i=0;i<5;i++){const f=((M.t*.25+i/5)%1),y=vy-8-f*(vy-8-(SY-50));o+=`<circle cx="${f1(vx+Math.sin(f*9+i)*4)}" cy="${f1(y)}" r="4" fill="#e85a2a" opacity="${f1(.9-f*.4)}"/>`}
  o+=tx(TRX-4,SY-16,'海溝',BL,13,'start');
  for(const[x,y]of hyp)o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="${RC}" opacity=".8"/>`;
  if(M.q>=0&&M.q<1.8){const[x,y]=top(40);o+=`<path d="M${f1(x)} ${f1(y-8)}l5 -13l4 10l9 -6l-3 11l11 3l-11 5l4 11l-10 -5l-5 12l-3 -12l-12 3l8 -9l-10 -7Z" fill="#ffd21f" stroke="${RC}" stroke-width="2"/>`+tx(TRX-40,60,'大きな地震（海溝型地震）！',RC,17)}

@@ -156,7 +156,7 @@ const n2=v=>+v.toFixed(2);
 /* ---- 7. 水圧 ---- */
 {
 const M={d:12,D:12,v:false,t:0,key:''},Y0=80,S=8.4,X=220,yd=d=>Y0+d*S;
-lay('kwp1',rh('kwph',170,130));let q=0;dragOn('kwp1','kwph',p=>{M.d=clamp((p.y-q-Y0)/S,6,34);setv('kwpd',Math.round(M.d),1)},p=>q=p.y-yd(M.d));
+lay('kwp1',rh('kwph',170,130));let q=0;dragOn('kwp1','kwph',p=>{M.d=clamp((p.y-q-Y0)/S,6,26);setv('kwpd',Math.round(M.d),1)},p=>q=p.y-yd(M.d));
 inp('kwpd',v=>{M.d=v});const vb=pick('kwpv',[['0','横に向ける'],['1','たてに向ける']],()=>+M.v,k=>{M.v=k==='1'});
 const step=dt=>{M.D=ease(M.D,M.d,dt,14);M.t=ease(M.t,M.v?1:0,dt,8);const k=[M.D.toFixed(2),M.t.toFixed(3),M.v].join();if(k===M.key)return;M.key=k;
  const y=yd(M.D),a=M.t*90,R=44,H=30;let o=cardM()+`<path d="M44 ${Y0}V434H396V${Y0}Z" fill="#c9e6f6"/><path d="M40 50V436H400V50" fill="none" stroke="#7d93a0" stroke-width="6"/>`+ln(43,Y0,397,Y0,'#4aa3df',3);
@@ -177,20 +177,21 @@ parts.wpress={get:()=>({d:M.d,v:M.v}),start:d=>{if(d){M.d=d.d;M.v=d.v}M.D=M.d;M.
 
 /* ---- 8. 浮力 ---- */
 {
-const M={W:3,V:100,z:0,Z:0,h:60,w:3,vw:'f',key:''},SF=236,TOP=216,X=200,mx=()=>430-TOP; // z：手で下げた長さ（px）。1cm＝12px、底面積20cm²
+const M={W:3,V:100,z:0,Z:0,h:60,w:3,vw:'f',key:''},SF=236,TOP=216,X=200,mx=()=>M.V>100?154:120,UN=22; // ばねばかりが水に入らない深さまで
+ // z：手で下げた長さ（px）。1cm＝12px、底面積20cm²
 lay('kbu1',rh('kbuh',150,250));let q=0;dragOn('kbu1','kbuh',p=>{M.z=clamp(p.y-q,0,mx());setv('kbuz',M.z/mx()*100,1)},p=>q=p.y-M.z);
 inp('kbuz',v=>{M.z=v/100*mx()});inp('kbuw',v=>{M.W=v});
-const vb=pick('kbuv',[['100','100cm³'],['200','200cm³']],()=>M.V,k=>{M.V=+k}),wb=pick('kbus',[['f','力'],['p','水圧']],()=>M.vw,k=>{M.vw=k});
+const vb=pick('kbuv',[['100','100cm³'],['200','200cm³']],()=>M.V,k=>{M.V=+k;M.z=Math.min(M.z,mx());setv('kbuz',M.z/mx()*100,1)}),wb=pick('kbus',[['f','力'],['p','水圧']],()=>M.vw,k=>{M.vw=k});
 const step=dt=>{M.Z=ease(M.Z,M.z,dt,16);M.h=ease(M.h,M.V/20*12,dt,10);M.w=ease(M.w,M.W,dt,10);const k=[M.Z.toFixed(1),M.h.toFixed(1),M.w.toFixed(3),M.V,M.W,M.vw].join();if(k===M.key)return;M.key=k;
- const h=M.h,Fm=h/60,W=M.w,dr=Math.min(1,W/Fm)*h,want=TOP+M.Z,bot=W<Fm?Math.min(want,SF+dr):want,sub=clamp(bot-SF,0,h),F=sub/60,T=Math.max(0,W-F),flo=T<.004&&sub>0,top=bot-h,sy=want-h;
+ const h=M.h,Fm=h/60,W=M.w,dr=Math.min(1,W/Fm)*h,want=TOP+M.Z,bot=W<Fm?Math.min(want,SF+dr):want,sub=clamp(bot-SF,0,h),F=sub/60,T=Math.max(0,W-F),flo=T<.004&&sub>0,top=bot-h,sy=Math.min(want-h,top+10)-(100-h*.5)+32;
  let o=cardM()+`<path d="M64 ${SF}V432H336V${SF}Z" fill="#c9e6f6"/>`;
  // ばねばかり
  o+=ln(X,-10,X,sy-86,INK,3)+rc(X-15,sy-88,30,56,'#fff')+ln(X-9,sy-80+Math.min(1,T/4)*40,X+9,sy-80+Math.min(1,T/4)*40,RC,4)+(flo&&want>bot+2?`<path d="M${X} ${f1(sy-32)}q22 ${f1((top-sy+32)/2)} 0 ${f1(top-sy+32)}" fill="none" stroke="${INK}" stroke-width="2.5"/>`:ln(X,sy-32,X,top,INK,2.5))+tx(X+62,sy-55,n2(T)+' N',RC,21);
  o+=rc(X-42,top,84,h,'#d9a86c')+`<path d="M64 ${SF}V432H336V${SF}Z" fill="#7cc0ea" opacity=".28"/><path d="M60 200V434H340V200" fill="none" stroke="#7d93a0" stroke-width="6"/>`+ln(63,SF,337,SF,'#4aa3df',3);
- if(M.vw==='f'){o+=arrow(X-14,bot-h/2,X-14,bot-h/2+W*30,PU,7)+tx(X-54,bot-h/2+W*30-4,'重力',PU,15);if(F>.02)o+=arrow(X+14,bot-h/2,X+14,bot-h/2-F*30,GR,7)+tx(X+70,bot-h/2-F*30+10,'浮力',GR,15)}
+ if(M.vw==='f'){o+=arrow(X-14,bot-h/2,X-14,bot-h/2+W*UN,PU,7)+tx(X-54,bot-h/2+W*UN-4,'重力',PU,15);if(F>.02)o+=arrow(X+14,bot-h/2,X+14,bot-h/2-F*UN,GR,7)+tx(X+70,bot-h/2-F*UN+10,'浮力',GR,15)}
  else{const dt_=Math.max(0,top-SF),db=Math.max(0,bot-SF);for(const g of[-28,0,28]){if(dt_>2)o+=arrow(X+g,top-dt_*.42,X+g,top,BL,5);if(db>2)o+=arrow(X+g,bot+Math.min(db*.42,60),X+g,bot,BL,5)}for(let i=1;i<4;i++){const y=top+h*i/4,d=y-SF;if(d>6)o+=arrow(X-42-d*.42,y,X-42,y,'#8fbbe8',4)+arrow(X+42+d*.42,y,X+42,y,'#8fbbe8',4)}}
  // 棒でくらべる
- const bx=372,u=54,row=(y,n,v,c,x=0)=>pt(bx,y-8,n,INK,14,'start')+rc(bx+x*u,y,v*u,26,c,INK,2)+pt(bx+(x+v)*u+8,y+19,n2(v)+'N',c,17,'start');
+ const bx=372,u=49,row=(y,n,v,c,x=0)=>pt(bx,y-8,n,INK,14,'start')+rc(bx+x*u,y,v*u,26,c,INK,2)+pt(bx+(x+v)*u+8,y+19,n2(v)+'N',c,17,'start');
  o+=row(80,'重力（空気中のばねばかりの値）',W,PU)+row(168,'浮力',F,GR,W-F)+row(256,'ばねばかりの値',T,RC)+ln(bx+W*u,80,bx+W*u,282,GY,2,'stroke-dasharray="5 5"')+ln(bx+T*u,168,bx+T*u,282,GY,2,'stroke-dasharray="5 5"')+rc(362,318,244,50,'#fff',GR,2.5,12)+pt(484,349,`${n2(W)} − ${n2(F)} ＝ ${n2(T)} N`,INK,18)+pt(484,392,flo?'浮いている（重力と浮力がつり合う）':sub>=h-.5?'全部しずんでいる':sub>.5?`水中の体積 約${Math.round(sub/h*M.V)}cm³`:'まだ水に入っていない',GY,14);
  drw('kbu1',o);ra('kbuh',X-75,Math.max(0,bot-230));vb();wb();$('kbuwo').textContent=n2(M.W)+' N';
  put('kbusay',M.vw==='p'?'物体の<b>下の面</b>にはたらく水圧は、<b>上の面</b>より大きくなります。この差によって生じる上向きの力が<b>浮力</b>です。深くしずめても<b>差は変わらない</b>ので、浮力も変わりません。左右の水圧は打ち消し合います。':flo?'浮力が重力と<b>同じ大きさ</b>になったところで浮きます。このとき、ばねばかりは0Nです。':sub>=h-.5?'全部しずむと、それ以上深くしても<b>浮力は変わりません</b>。浮力の大きさは、<b>水中にある部分の体積</b>で決まり、物体の重さには関係しません。':'<b>浮力 ＝ 空気中での値 − 水中での値</b>。物体を下ろしていくと、水に入った分だけ、ばねばかりの値が小さくなります。')};
@@ -200,16 +201,18 @@ parts.buoy={get:()=>({W:M.W,V:M.V,z:M.z,vw:M.vw}),start:d=>{if(d){M.W=d.W;M.V=d.
 
 /* ---- 9. 作用・反作用 ---- */
 {
-const PB={40:'軽い人（40kg）',60:'同じ人（60kg）',90:'重い人（90kg）',wall:'かべ'},M={b:'60',who:'a',f:2,sec:-1,key:''},PT=.9;
+const PB={40:'軽い人（40kg）',60:'同じ人（60kg）',90:'重い人（90kg）',wall:'かべ'},M={b:'60',who:'a',f:2,sec:-1,key:''},PT=.3,SC=m=>.86+m/60*.14+(m-60)*.002;
 const bb=pick('kacb',Object.entries(PB).map(([k,n])=>[k,n]),()=>M.b,k=>{M.b=k;M.sec=-1}),wb=pick('kacw',[['a','Aだけ'],['b','Bだけ'],['ab','両方']],()=>M.who,k=>{M.who=k;M.sec=-1});
 inp('kacf',v=>{M.f=v;M.sec=-1});$('kacgo').onclick=()=>{M.sec=M.sec<0?0:-1};
-const man=(x,m,dir,arm,c,n)=>{const s=.86+m/60*.14+(m-60)*.002,Y=338;return`<g transform="translate(${f1(x)} ${Y}) scale(${dir*s} ${s})"><path d="M-14 0L-6 -52L10 0" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 6H0M0 6H24" stroke="#7d8b94" stroke-width="5" stroke-linecap="round"/><rect x="-19" y="-116" width="${f1(28+(m-60)*.25)}" height="68" rx="13" fill="${c}" stroke="${INK}" stroke-width="3"/><path d="M-2 -98L${f1(18+arm*20)} -90L${f1(22+arm*28)} -92" fill="none" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round"/><circle cx="-4" cy="-137" r="20" fill="#ffd9b3" stroke="${INK}" stroke-width="3"/></g>`+pt(x-dir*4,Y-72,n,'#fff',22)};
-const step=dt=>{if(M.sec>=0)M.sec=Math.min(5,M.sec+dt);const k=[M.b,M.who,M.f,M.sec.toFixed(3)].join();if(k===M.key)return;M.key=k;
+const man=(x,m,dir,arm,c,n)=>{const s=SC(m),Y=338;return`<g transform="translate(${f1(x)} ${Y}) scale(${dir*s} ${s})"><path d="M-14 0L-6 -52L10 0" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 6H0M0 6H24" stroke="#7d8b94" stroke-width="5" stroke-linecap="round"/><rect x="-19" y="-116" width="${f1(28+(m-60)*.25)}" height="68" rx="13" fill="${c}" stroke="${INK}" stroke-width="3"/><path d="M-2 -98L${f1(18+arm*20)} -90L${f1(22+arm*28)} -92" fill="none" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round"/><circle cx="-4" cy="-137" r="20" fill="#ffd9b3" stroke="${INK}" stroke-width="3"/></g>`+pt(x-dir*4,Y-72,n,'#fff',22)};
+const step=dt=>{if(M.sec>=0)M.sec=Math.min(5,M.sec+dt*(M.sec<PT?.22:1)); // 押している間は、ゆっくり見せる
+ const k=[M.b,M.who,M.f,M.sec.toFixed(3)].join();if(k===M.key)return;M.key=k;
  const wl=M.b==='wall',mb=wl?60:+M.b,t=M.sec,go=t>=0,pu=go&&t<PT,u=Math.max(0,t),J=M.f*62,xs=m=>{const a=J*60/m/PT;return u<PT?a*u*u/2:a*PT*PT/2+a*PT*(u-PT)*Math.exp(-.12*(u-PT))};
- const c0=310,g=44,xa=Math.max(44,c0-g-xs(60)),xb=wl?c0+g:Math.min(576,c0+g+xs(mb)),arm=go?clamp(Math.min(t/PT,1),0,1)*(t<PT+.6?1:Math.max(0,1-(t-PT-.6)*2)):0;
+ const c0=310,g=34,xa=Math.max(44,c0-g-xs(60)),xb=wl?c0+g:Math.min(576,c0+g+xs(mb)),// 押している間は、手のひらどうし（またはかべ）がふれているように、うでの長さを決める
+  arm=m=>clamp(((g+(u<PT?xs(m):J*60/m*PT/2)-5)/SC(m)-22)/28,0,2)*(t<PT+.4?1:Math.max(0,1-(t-PT-.4)*2));
  let o=cardM()+`<rect x="0" y="346" width="620" height="104" fill="#dcebf3"/>`+ln(0,346,620,346,'#a9c3d1',4)+pt(310,382,'つるつるの氷の上',GY,14);
- if(wl)o+=`<rect x="${c0+34}" y="176" width="60" height="170" fill="#c9b79a" stroke="${INK}" stroke-width="3"/>`+pt(c0+64,250,'B',INK,22);
- o+=man(xa,60,1,M.who!=='b'?arm:arm*.4,BL,'A')+(wl?'':man(xb,mb,-1,M.who!=='a'?arm:arm*.4,GR,'B'));
+ if(wl)o+=`<rect x="${c0+2}" y="176" width="60" height="170" fill="#c9b79a" stroke="${INK}" stroke-width="3"/>`+pt(c0+32,290,'B',INK,22);
+ o+=man(xa,60,1,arm(60),BL,'A')+(wl?'':man(xb,mb,-1,arm(mb),GR,'B'));
  const L=30+M.f*34;if(!go||pu){const op=go?1:.35;o+=`<g opacity="${op}">`+arrow(c0-6,150,c0-6-L,150,RC,9)+arrow(c0+6,150,c0+6+L,150,OR,9)+'</g>'+tx(c0-14-L/2,126,'BがAを押す力',RC,15,'end').replace('text-anchor="end"','text-anchor="middle"')+tx(c0+34+L/2,126,'AがBを押す力',OR,15)}else o+=tx(c0,126,'はなれたあとは、押し合う力ははたらかない',GY,15);
  o+=tx(310,48,!go?(M.who==='ab'?'おたがいに押し合うと？':(M.who==='a'?'A':wl?'かべ':'B')+'だけが押すと？'):pu?'2つの力は、同じ大きさで、向きが反対':wl?'Aだけが動いた':mb===60?'同じ速さで、反対向きに動く':mb<60?'軽いBのほうが、速く動く':'軽いAのほうが、速く動く',go?RC:GY,20);
  $('kac1').innerHTML=o;bb();wb();$('kacgo').textContent=go?'はじめから':'押す';$('kacfo').textContent=['','弱い','ふつう','強い'][M.f];
