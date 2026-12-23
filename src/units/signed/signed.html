@@ -1,0 +1,83 @@
+<!-- 数学：正負の数（中1） -->
+<main data-view="signed" class="math unit" hidden>
+<style>
+.ng2,.ng3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.ng3{grid-template-columns:repeat(3,minmax(0,1fr))}.ng2 button{padding-inline:6px}
+.ng3 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.ng3 b{display:block;font-size:26px;line-height:1.35}
+.ngeq{overflow-wrap:anywhere;font-size:clamp(22px,2.5vw,27px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.ngeq span{white-space:nowrap}
+.ngp{color:light-dark(#cf2438,#ff8d98)}.ngn{color:light-dark(#1f6fd0,#86bbff)}.ngeq .ngp{color:#cf2438}.ngeq .ngn{color:#1f6fd0}
+.ngeq small{font-size:15px}.ngeq sup{font-size:.62em;line-height:0;vertical-align:.7em}.ngeq.s{font-size:clamp(19px,2vw,22px)}
+.ng4{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.ng4 button{font-size:22px;padding-inline:4px}.nghi{background:var(--soft);border-radius:14px;padding:8px 18px;font-weight:900}.nghi::before{content:"ためした順番";font-size:15px;font-weight:700}
+.ngst{display:grid}.ngst>span{grid-area:1/1}.ngh{visibility:hidden}.ngl{display:block;font-size:.8em}
+.ngm{display:inline-block;margin:0 .14em;min-width:1.15em;border-radius:8px;border:2.5px solid #e0782a;line-height:1.15;color:#c85a00}.ngm.on{background:#e0782a;color:#fff}.ngeq .ngm.on{color:#fff}
+</style>
+<div class="head"><h1>正負の数</h1><div class="tabs"><div class="grp"><span>正負の数</span><div><a href="#abs">符号と絶対値</a><a href="#compare">数の大小</a></div></div><div class="grp"><span>加法と減法</span><div><a href="#plus">加法</a><a href="#minus">減法</a><a href="#terms">項</a></div></div><div class="grp"><span>乗法</span><div><a href="#times">乗法</a><a href="#signs">積の符号</a><a href="#powers">累乗</a></div></div><div class="grp"><span>利用</span><div><a href="#kmean">仮平均</a></div></div><div class="grp"><span>素数</span><div><a href="#prime">素数</a><a href="#factor">素因数分解</a></div></div></div></div>
+
+<section data-tab="abs"><h2 data-reset="abs">絶対値は、0からの距離</h2><p>数直線の○を、指で左右に動かしてみよう。</p>
+<div class="lab"><svg id="nga1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の点と、0からの距離"></svg>
+<div class="ctl"><div class="ng3 wide" id="ngacell"></div>
+<div class="wide"><label for="ngav">数 <output id="ngavo"></output></label><input type="range" id="ngav" min="-6" max="6" step="0.5" value="-4"></div>
+<button id="ngam" class="main wide"></button>
+<p class="say wide" id="ngasay"></p></div></div></section>
+
+<section data-tab="compare" hidden><h2 data-reset="compare">右にある数ほど大きい</h2><p>AとBの○を、指で左右に動かしてくらべよう。</p>
+<div class="lab"><svg id="ngb1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の2つの数と、それぞれの絶対値"></svg>
+<div class="ctl"><div class="wide"><label for="ngba">A <output id="ngbao"></output></label><input type="range" id="ngba" min="-6" max="6" step="0.5" value="-5"></div><div class="wide"><label for="ngbb">B <output id="ngbbo"></output></label><input type="range" id="ngbb" min="-6" max="6" step="0.5" value="-2"></div>
+<p class="say wide" id="ngbsay"></p></div></div></section>
+
+<section data-tab="plus" hidden><h2 data-reset="plus">たすことは、続けて進むこと</h2><p>＋は右、−は左へ進みます。矢印の先の○を、指で動かしてみよう。</p>
+<div class="lab"><svg id="ngc1" viewBox="0 0 620 450" role="img" aria-label="数直線の上で、2つの矢印をつなげるようす"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngceq"></p>
+<div><label for="ngca">たされる数 <output id="ngcao"></output></label><input type="range" id="ngca" min="-6" max="6" step="1" value="4"></div><div><label for="ngcb">たす数 <output id="ngcbo"></output></label><input type="range" id="ngcb" min="-6" max="6" step="1" value="-6"></div><button id="ngcsw" class="main wide">たす順番を入れかえる</button>
+<p class="say wide" id="ngcsay"></p></div></div></section>
+
+<section data-tab="minus" hidden><h2 data-reset="minus">「ひく」は、矢印を反転させること</h2><p>正の数は右向き、負の数は左向きの矢印です。「ひく」のボタンを押してみよう。</p>
+<div class="lab"><svg id="ngd1" viewBox="0 0 620 450" role="img" aria-label="数直線の上で、ひく数の矢印が反転するようす"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngdeq"></p>
+<button id="ngdgo" class="main wide"></button>
+<div><label for="ngda">ひかれる数 <output id="ngdao"></output></label><input type="range" id="ngda" min="-5" max="5" step="1" value="3"></div><div><label for="ngdb">ひく数 <output id="ngdbo"></output></label><input type="range" id="ngdb" min="-5" max="5" step="1" value="-4"></div>
+<p class="say wide" id="ngdsay"></p></div></div></section>
+
+<section data-tab="terms" hidden><h2 data-reset="terms">正の項と負の項に分けて、まとめる</h2><p>ボタンを押して、1つずつ進めよう。</p>
+<div class="lab"><svg id="nge1" viewBox="0 0 620 450" role="img" aria-label="式の項を、赤と青のブロックで表した図"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngeeq"></p>
+<button id="ngego" class="main wide"></button><button id="ngerd" class="wide">別の式にする</button>
+<p class="say wide" id="ngesay"></p></div></div></section>
+
+<section data-tab="times" hidden><h2 data-reset="times">負の数をかけると、向きが反転する</h2><p>先に「−」をのぞいてかけ算をして、最後に矢印をひっくり返そう。</p>
+<div class="lab"><svg id="ngf1" viewBox="0 0 620 450" role="img" aria-label="矢印を何つ分かつなげて、−の記号で反転させるようす"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngfeq"></p>
+<button id="ngfgo" class="main wide"></button>
+<div class="ng2 wide" id="ngfq"></div>
+<div class="ng2 wide" style="column-gap:20px"><div><label for="ngfu">かけられる数 <output id="ngfuo"></output></label><input type="range" id="ngfu" min="-4" max="4" step="1" value="-2"></div><div><label for="ngfn">かける数 <output id="ngfno"></output></label><input type="range" id="ngfn" min="-3" max="3" step="1" value="-3"></div></div>
+<p class="say wide" id="ngfsay"></p></div></div></section>
+
+<section data-tab="signs" hidden><h2 data-reset="signs">− が何個あるかで、積の符号が決まる</h2><p>カードをタップすると、符号が変わります。</p>
+<div class="lab"><svg id="ngh1" viewBox="0 0 620 450" role="img" aria-label="5枚の数のカードと、−の数の数え方"></svg>
+<div class="ctl"><p class="ngeq s wide" id="ngheq"></p>
+<div class="ng2 wide"><button id="nghp" class="main">−を1個ふやす</button><button id="nghm">−を1個へらす</button></div>
+<p class="say wide" id="nghsay"></p></div></div></section>
+
+<section data-tab="powers" hidden><h2 data-reset="powers">(−3)² と −3² は、ちがう計算</h2><p>かっこがあるときとないときで、何を何個かけるのかをくらべよう。</p>
+<div class="lab"><svg id="ngi1" viewBox="0 0 620 450" role="img" aria-label="かっこのある累乗とない累乗のちがい"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngieq"></p>
+<div class="ng2 wide"><button id="ngi2">2乗</button><button id="ngi3">3乗</button></div><div class="wide"><label for="ngiv">数 <output id="ngivo"></output></label><input type="range" id="ngiv" min="1" max="5" step="1" value="3"></div>
+<p class="say wide" id="ngisay"></p></div></div></section>
+
+<section data-tab="kmean" hidden><h2 data-reset="kmean">仮平均を使うと、平均が楽に求められる</h2><p>5回の小テストの平均を求めます。オレンジの線と、点数の○を、上下に動かしてみよう。</p>
+<div class="lab"><svg id="ngj1" viewBox="0 0 620 450" role="img" aria-label="5回の点数と、仮平均との差を表した図"></svg>
+<div class="ctl"><p class="ngeq s wide" id="ngjeq"></p>
+<div class="wide"><label for="ngjk">仮平均 <output id="ngjko"></output></label><input type="range" id="ngjk" min="55" max="95" step="5" value="70"></div><button id="ngjs" class="main wide"></button>
+<p class="say wide" id="ngjsay"></p></div></div></section>
+
+<section data-tab="prime" hidden><h2 data-reset="prime">約数が2個だけの数が、素数</h2><p>50までの数から、素数でない数を順に消していこう。</p>
+<div class="lab"><svg id="ngk1" viewBox="0 0 620 450" role="img" aria-label="1から50までの数の表"></svg>
+<div class="ctl"><button id="ngkgo" class="main wide"></button>
+<p class="ngeq s wide" id="ngkdv"></p>
+<p class="say wide" id="ngksay"></p></div></div></section>
+
+<section data-tab="factor" hidden><h2 data-reset="factor">素数だけのかけ算で表す</h2><p>割る素数を選んで、枝をのばしていこう。</p>
+<div class="lab"><svg id="ngl1" viewBox="0 0 620 450" role="img" aria-label="数を素数で割っていく図"></svg>
+<div class="ctl"><p class="ngeq wide" id="ngleq"></p>
+<div class="wide"><p style="font-weight:700;margin-bottom:6px">割る素数をえらぶ</p><div class="ng4" id="nglb"></div></div><button id="nglre" class="wide">割る前に戻す</button><div class="wide"><label for="ngln">分解する数 <output id="nglno"></output></label><input type="range" id="ngln" min="4" max="100" step="1" value="60"></div>
+<p class="say wide" id="nglsay"></p><div id="nglhi" class="nghi wide" hidden></div></div></div></section>
+</main>
