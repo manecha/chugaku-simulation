@@ -1,0 +1,71 @@
+<!-- 数学：比例と反比例（中1） -->
+<main data-view="proportion" class="math unit" hidden>
+<style>
+.pr2,.pr3,.pr4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.pr3{grid-template-columns:repeat(3,minmax(0,1fr))}.pr4{grid-template-columns:repeat(4,minmax(0,1fr))}.pr2 button,.pr3 button,.pr4 button{padding-inline:6px}
+.prv{font-family:"Times New Roman",serif!important;font-style:italic;font-size:1.12em;font-weight:inherit}
+.prf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.74em;line-height:1.12;margin:0 .08em}.prf>span{padding:0 4px}.prf>span+span{border-top:2.5px solid}
+.preq{background:#fff6dc;color:#233b47;border-radius:14px;padding:8px 10px;font-size:clamp(23px,2.6vw,28px);font-weight:900;line-height:1.4;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}.preq.s{font-size:18px;line-height:1.55}
+.prx{color:light-dark(#c85a00,#ff9a3d)}.pry{color:light-dark(#7433c9,#b98aff)}.pra{color:light-dark(#cf2438,#ff8d98)}.preq .prx,.prs .prx{color:#c85a00}.preq .pry,.prs .pry{color:#7433c9}.preq .pra,.prs .pra{color:#cf2438}
+.prt{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700;font-size:17px}.prt td,.prt th{border:2px solid var(--line);padding:2px 0;height:42px;line-height:1.15}.prt th{background:var(--c);font-weight:900}.prt .on{background:#ffe9a8;color:#233b47;font-weight:900}
+.prs{display:grid;gap:8px}.prs>div{display:flex;align-items:center;gap:10px;min-height:56px;background:#fff6dc;color:#233b47;border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.45}.prs>div>b{flex:none;width:28px;height:28px;border-radius:50%;background:#233b47;color:#fff;text-align:center;line-height:28px;font-size:16px}.prs>div>span>strong{font-size:21px;font-weight:900;white-space:nowrap}.prs>.off{background:var(--soft)}.prs>.off>b{background:var(--field)}.prs>.off>span{visibility:hidden}
+#prd1,#pre1,#pri1,#prm1{overflow:visible}
+.prt td>span{display:block;line-height:1.3}.prt td.tall{height:92px}
+.prk{display:grid}.prk>span{grid-area:1/1}.prh{visibility:hidden}
+</style>
+<div class="head"><h1>比例と反比例</h1><div class="tabs"><div class="grp"><span>関数</span><div><a href="#funcdef">関数とは</a></div></div><div class="grp"><span>比例</span><div><a href="#coords">座標</a><a href="#propgraph">比例のグラフ</a></div></div><div class="grp"><span>反比例</span><div><a href="#invdef">反比例とは</a><a href="#invgraph">反比例のグラフ</a></div></div><div class="grp"><span>利用</span><div><a href="#gears">歯車とてんびん</a><a href="#propinv">グラフと図形</a></div></div></div></div>
+
+<section data-tab="funcdef"><h2 data-reset="funcdef">xを決めると、yが1つに決まる関係が「関数」</h2><p>図の○を指で動かして、表をうめよう。1つのxに、yはいくつ入るでしょう。</p>
+<div class="lab"><svg id="pra1" viewBox="0 0 620 450" role="img" aria-label="xの値と、それに対応するyの値を表した図"></svg>
+<div class="ctl"><div class="pr2 wide" id="praex"></div>
+<p class="preq s wide" id="praq"></p>
+<table class="prt wide" id="prat"></table>
+<div class="pr2 wide"><button id="prayes">関数である</button><button id="prano">関数でない</button></div>
+<p class="say wide" id="prasay"></p><div class="wide"><label for="prax"><i class="prv">x</i> の値 <output id="praxo"></output></label><input type="range" id="prax" min="4" max="9" step="1" value="4"></div>
+</div></div></section>
+
+<section data-tab="coords" hidden><h2 data-reset="coords">座標は、点の住所</h2><p>点Pを、指で好きな所へ動かしてみよう。</p>
+<div class="lab"><svg id="prd1" viewBox="0 0 620 450" role="img" aria-label="座標平面の上の点P"></svg>
+<div class="ctl"><div class="pr2 wide"><button id="prdf">座標を読む</button><button id="prdg">点を置くゲーム</button></div>
+<p class="preq wide" id="prdeq"></p>
+<button id="prdok" class="main wide"></button>
+<p class="say wide" id="prdsay"></p></div></div></section>
+
+<section data-tab="propgraph" hidden><h2 data-reset="propgraph">比例のグラフは、原点を通る直線</h2><p>赤い○（<i class="prv">x</i>＝1 の点）を、指で上下に動かしてみよう。</p>
+<div class="lab"><svg id="pre1" viewBox="0 0 620 450" role="img" aria-label="比例のグラフ"></svg>
+<div class="ctl"><p class="preq wide" id="preeq"></p>
+<table class="prt wide" id="pret"></table>
+<div class="wide"><label for="prea">比例定数 <i class="prv">a</i> <output id="preao"></output></label><input type="range" id="prea" min="-4" max="4" step="0.5" value="2"></div>
+<button id="pred" class="main wide"></button>
+<p class="say wide" id="presay"></p></div></div></section>
+
+<section data-tab="invdef" hidden><h2 data-reset="invdef">xが2倍、3倍になると、yは1/2、1/3になる</h2><p>面積が変わらない長方形です。角の○を、指で動かしてみよう。</p>
+<div class="lab"><svg id="prg1" viewBox="0 0 620 450" role="img" aria-label="面積が一定の長方形と、縦と横の長さの表"></svg>
+<div class="ctl"><p class="preq wide" id="prgeq"></p>
+<div class="pr2 wide"><button id="prg2" class="main">横を2倍にする</button><button id="prg3" class="main">横を3倍にする</button></div>
+<div class="wide"><p style="font-weight:700;margin-bottom:6px">長方形の面積</p><div class="pr3" id="prgs"></div></div>
+<p class="say wide" id="prgsay"></p></div></div></section>
+
+<section data-tab="invgraph" hidden><h2 data-reset="invgraph">反比例のグラフは、なめらかな2つの曲線</h2><p>点Pを指で動かすと、長方形の角の通った跡が残ります。</p>
+<div class="lab"><svg id="pri1" viewBox="0 0 620 450" role="img" aria-label="反比例のグラフと、面積が一定の長方形"></svg>
+<div class="ctl"><p class="preq wide" id="prieq"></p>
+<button id="prif" class="main wide"></button>
+<table class="prt wide" id="prit"></table>
+<div class="wide"><label for="pria">比例定数 <i class="prv">a</i> <output id="priao"></output></label><input type="range" id="pria" min="-12" max="12" step="1" value="6"></div>
+<p class="say wide" id="prisay"></p></div></div></section>
+
+<section data-tab="gears" hidden><h2 data-reset="gears">身のまわりにある反比例</h2><p id="prklead"></p>
+<div class="lab"><svg id="prk1" viewBox="0 0 620 450" role="img" aria-label="かみ合う歯車、または、おもりをつるしたてんびん"></svg>
+<div class="ctl"><div class="pr2 wide"><button id="prkg">歯車</button><button id="prkb">てんびん</button></div>
+<div class="wide" id="prkgc"><p style="font-weight:700;margin-bottom:6px">歯車Bの歯の数</p><div class="pr4" id="prkn"></div><button id="prkgo" class="main" style="width:100%;margin-top:10px"></button></div>
+<div class="wide" id="prkbc"><label for="prkw">右のおもりの重さ <output id="prkwo"></output></label><input type="range" id="prkw" min="10" max="60" step="2" value="20"></div>
+<table class="prt wide" id="prkt"></table>
+<p class="preq s wide" id="prkeq"></p>
+<p class="say wide" id="prksay"></p></div></div></section>
+
+<section data-tab="propinv" hidden><h2 data-reset="propinv">交点の座標から、式と面積を求める</h2><p>点Aは、比例と反比例のグラフの交点です。指で動かしてみよう。</p>
+<div class="lab"><svg id="prm1" viewBox="0 0 620 450" role="img" aria-label="比例と反比例のグラフの交点と三角形"></svg>
+<div class="ctl"><div class="pr2 wide"><button id="prmo">三角形OAC</button><button id="prmb">三角形ABC</button></div>
+<div class="prs wide" id="prms"></div>
+<div class="pr2 wide"><button id="prmgo" class="main"></button><button id="prmk"></button></div>
+<p class="say wide" id="prmsay"></p></div></div></section>
+</main>
