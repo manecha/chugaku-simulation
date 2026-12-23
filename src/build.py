@@ -50,7 +50,7 @@ FO = {'数学': ['数と式', '関数', '図形', 'データの活用'], '理科
 for sub in ('数学', '理科'):
     L = [u for u in U if u['subject'] == sub]; ho = ''
     for f in FO[sub]:
-        G = sorted([u for u in L if u['field'] == f], key=lambda u: (u['status'] != '公開', u['grade']))
+        G = sorted([u for u in L if u['field'] == f], key=lambda u: (u['status'] != '公開', u['grade'], u.get('order', 9)))
         if G: ho += f'<li class="fld">{f}</li>' + ''.join(map(li, G))
     s = s.replace('@@HOME:' + sub + '@@', '<ul>' + ho + '</ul>')
 s = s.replace('</main>', '<script type="application/json" id="units">' + json.dumps(U, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></main>', 1)
