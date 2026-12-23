@@ -150,3 +150,9 @@ parts.flower={get:()=>({a:M.a}),start:d=>{if(d){M.a=d.a}M.run=false;M.key='';set
 1. `unit/<名前>` を最新の `main` と合わせ、`src/units/<id>/` 以外の変更がないか確かめる
 2. `python3 src/build.py --check`、`python3 src/build.py`、`python3 src/check.py` で表示・動作・はみ出しを点検し、デザインの統一と中学の範囲を確認する
 3. 問題がなければ `main` に統合し、`src/history.txt` に1行足して組み立て直し、README とトップ画面を更新して保存する
+
+## アクセス数の記録
+
+- GoatCounter（https://chugaku-sim.goatcounter.com/ ）に、どのページが開かれたかを送っています。Cookie は使わず、個人を特定する情報は送りません。プログラムは `src/js/common.js` の `tally`
+- 数えるのは chugaku-sim.com で開いたときだけです。確認用ページや点検では数えません
+- 自分の端末を数えないようにするには、トップ画面のいちばん下の文を、続けて5回タップします。もう一度5回タップすると元に戻ります。ブラウザーとホーム画面のアプリは別々に設定します
