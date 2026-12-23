@@ -1,0 +1,89 @@
+<!-- 理科：化学変化と原子・分子（中2） -->
+<main data-view="change" class="sci unit" hidden>
+<style>.kg2,.kg3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kg3{grid-template-columns:repeat(3,minmax(0,1fr))}.kg2 button,.kg3 button{padding:9px 6px}
+.kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
+.kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
+.kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style>
+<div class="head"><h1>化学変化と原子・分子</h1><div class="tabs"><div class="grp"><span>物質の成り立ち</span><div><a href="#bakesoda">炭酸水素ナトリウムの分解</a><a href="#silver">酸化銀の分解</a><a href="#watersplit">水の電気分解</a><a href="#molecule">原子・分子と化学式</a></div></div><div class="grp"><span>化学変化</span><div><a href="#equation">化学反応式</a><a href="#ironsulfur">鉄と硫黄</a></div></div><div class="grp"><span>酸化と還元</span><div><a href="#oxidation">酸化と燃焼</a><a href="#reduction">酸化銅の還元</a></div></div><div class="grp"><span>化学変化と熱</span><div><a href="#heatchem">発熱と吸熱</a></div></div><div class="grp"><span>化学変化と質量</span><div><a href="#massconserve">質量保存の法則</a><a href="#massratio">結びつく質量の割合</a><a href="#leftover">反応で余る物質</a></div></div></div></div>
+
+<section data-tab="bakesoda"><h2 data-reset="bakesoda">1つの物質が、3つの物質に分かれる</h2><p>火をつけて、何が出てくるか見よう。石灰水の試験管は、指で上下に動かせます。最後に<b>安全に火を消せる</b>かな？</p>
+<div class="lab"><svg id="kga1" viewBox="0 0 620 450" role="img" aria-label="炭酸水素ナトリウムを加熱する実験"></svg>
+<div class="ctl"><div class="wide"><p><b>試験管の口の向き</b></p><div class="kg2" id="kgam"></div></div>
+<div class="kg2 wide"><button id="kgago" class="main">火をつける</button><button id="kgapp">ガラス管を抜く</button></div><button id="kgare" class="wide">はじめから</button>
+<div class="wide"><p><b>できた物質を調べる</b></p><div class="kg3" id="kgav"></div></div>
+<p class="kge wide" id="kgaeq"></p><p class="say wide" id="kgasay"></p></div></div></section>
+
+<section data-tab="silver" hidden><h2 data-reset="silver">酸化銀は、銀と酸素に分かれる</h2><p>黒い酸化銀を加熱しよう。色はどう変わるかな？ 終わったら、出てきた気体と残った固体を調べよう。</p>
+<div class="lab"><svg id="kgb1" viewBox="0 0 620 450" role="img" aria-label="酸化銀を加熱する実験"></svg>
+<div class="ctl"><div class="kg2 wide"><button id="kgbgo" class="main">加熱する</button><button id="kgbre">はじめから</button></div>
+<div class="wide"><p><b>見るもの</b></p><div class="kg2" id="kgbv"></div></div>
+<div class="wide" id="kgbtw"><p><b>固体の調べ方</b></p><div class="kg3" id="kgbt"></div></div>
+<div class="wide" id="kgbpw"><label for="kgbp">反応の進み方 <output id="kgbpo"></output></label><input type="range" id="kgbp" min="0" max="100" step="1" value="0"></div>
+<p class="kge wide" id="kgbeq"></p><p class="say wide" id="kgbsay"></p></div></div></section>
+
+<section data-tab="watersplit" hidden><h2 data-reset="watersplit">水は、水素と酸素に分かれる</h2><p>電源を入れて、2本の管にたまる気体の体積をくらべよう。たまったら、火を近づけて何の気体か調べよう。</p>
+<div class="lab"><svg id="kgd1" viewBox="0 0 620 450" role="img" aria-label="水の電気分解の装置"></svg>
+<div class="ctl"><div class="kg2 wide"><button id="kgdgo" class="main">電源を入れる</button><button id="kgdre">はじめから</button></div>
+<div class="wide"><p><b>見るもの</b></p><div class="kg2" id="kgdv"></div></div>
+<div class="wide" id="kgdaw"><label for="kgdu">電圧 <output id="kgduo"></output></label><input type="range" id="kgdu" min="3" max="9" step="1" value="6"><p><b>たまった気体を調べる</b></p><div class="kg2"><button id="kgdta">陰極の気体に<br>マッチの火</button><button id="kgdtb">陽極の気体に<br>火のついた線香</button></div></div>
+<div class="wide" id="kgdpw"><label for="kgdp">反応の進み方 <output id="kgdpo"></output></label><input type="range" id="kgdp" min="0" max="100" step="1" value="0"></div>
+<div class="kgc wide" id="kgdcell"></div><p class="kge wide" id="kgdeq"></p><p class="say wide" id="kgdsay"></p></div></div></section>
+
+<section data-tab="molecule" hidden><h2 data-reset="molecule">原子が結びついて、分子ができる</h2><p id="kgmlead"></p>
+<div class="lab"><svg id="kgm1" viewBox="0 0 620 450" role="img" aria-label="原子を組み合わせて分子を作る図"></svg>
+<div class="ctl"><div class="kg2 wide" id="kgmv"></div>
+<div class="wide" id="kgmaw"><p><b>作れる分子</b>（押すと、お手本が出ます）</p><div class="kg3" id="kgml"></div></div><button class="wide" id="kgmre">作業台を空にする</button>
+<div class="wide" id="kgmbw"><p><b>物質</b></p><div class="kg2" id="kgms"></div><label for="kgmn" style="margin-top:12px">数える組の数 <output id="kgmno"></output></label><input type="range" id="kgmn" min="1" max="8" step="1" value="1"></div>
+<div class="kgc wide" id="kgmcell"></div><p class="say wide" id="kgmsay"></p></div></div></section>
+
+<section data-tab="equation" hidden><h2 data-reset="equation">左と右で、原子の数をそろえる</h2><p>図の<b>＋と−</b>を押して分子の数（係数）を変え、下の原子の数を左右で同じにしよう。</p>
+<div class="lab"><div class="fig"><svg id="kgq1" viewBox="0 0 620 450" role="img" aria-label="化学反応式の係数を合わせる図"></svg>
+<div class="kg2" style="margin-top:12px"><button id="kgqans">答えを見る</button><button id="kgqre">1にもどす</button></div></div>
+<div class="ctl"><div class="wide"><p><b>反応を選ぶ</b></p><div class="kg2" id="kgqr"></div></div>
+<p class="kge wide" id="kgqeq"></p><p class="say wide" id="kgqsay"></p></div></div></section>
+
+<section data-tab="ironsulfur" hidden><h2 data-reset="ironsulfur">結びつくと、まったく別の物質になる</h2><p>鉄と硫黄の混合物を加熱しよう。赤くなり始めたら<b>火を消して</b>、反応がどうなるか見よう。</p>
+<div class="lab"><svg id="kgi1" viewBox="0 0 620 450" role="img" aria-label="鉄と硫黄の混合物を加熱する実験"></svg>
+<div class="ctl"><div class="kg2 wide"><button id="kgigo" class="main">火をつける</button><button id="kgire">はじめから</button></div>
+<div class="wide"><p><b>見るもの</b></p><div class="kg2" id="kgiv"></div></div>
+<div class="wide" id="kgipw"><label for="kgip">反応の進み方 <output id="kgipo"></output></label><input type="range" id="kgip" min="0" max="100" step="1" value="0"></div>
+<p class="kge wide" id="kgieq"></p><p class="say wide" id="kgisay"></p></div></div></section>
+
+<section data-tab="oxidation" hidden><h2 data-reset="oxidation">酸素と結びつくと、その分だけ重くなる</h2><p>金属を選んで加熱しよう。燃え方、色、質量はどう変わるかな？</p>
+<div class="lab"><svg id="kgo1" viewBox="0 0 620 450" role="img" aria-label="金属を加熱して酸化させる実験"></svg>
+<div class="ctl"><div class="wide"><p><b>金属</b></p><div class="kg3" id="kgom"></div></div><div class="kg2 wide"><button id="kgogo" class="main">加熱する</button><button id="kgore">はじめから</button></div>
+<div class="kgc wide" id="kgocell"></div><p class="kge wide" id="kgoeq"></p><p class="say wide" id="kgosay"></p></div></div></section>
+
+<section data-tab="reduction" hidden><h2 data-reset="reduction">酸化銅から酸素をうばうと、銅にもどる</h2><p>酸化銅に混ぜる物質を選んで、加熱しよう。酸素の原子が、どこへ移るかに注目しよう。</p>
+<div class="duo"><svg id="kgr1" viewBox="0 0 520 430" role="img" aria-label="酸化銅を還元する実験"></svg><svg id="kgr2" viewBox="0 0 520 430" role="img" aria-label="原子で表した酸化と還元"></svg></div>
+<div class="pan"><div class="two wide" id="kgrw"></div><div class="two wide"><button id="kgrgo" class="main">加熱する</button><button id="kgrre">はじめから</button></div>
+<div class="wide"><label for="kgrp">反応の進み方（指で動かせます） <output id="kgrpo"></output></label><input type="range" id="kgrp" min="0" max="100" step="1" value="0"></div>
+<p class="kge wide" id="kgreq"></p><p class="say wide" id="kgrsay"></p></div></section>
+
+<section data-tab="heatchem" hidden><h2 data-reset="heatchem">化学変化では、熱が出たり、うばわれたりする</h2><p>まず<b>温度が上がるか下がるか予想</b>してから、「混ぜる」を押そう。</p>
+<div class="duo"><svg id="kgh1" viewBox="0 0 520 430" role="img" aria-label="物質を混ぜて温度をはかる実験"></svg><svg id="kgh2" viewBox="0 0 520 430" role="img" aria-label="時間と温度のグラフ"></svg></div>
+<div class="pan"><div class="two wide" id="kghx"></div><div class="two wide"><button id="kghgo" class="main">混ぜる</button><button id="kghre">グラフを消す</button></div>
+<div class="wide"><label for="kght">はじめの温度 <output id="kghto"></output></label><input type="range" id="kght" min="10" max="30" step="1" value="20"></div>
+<p class="kge wide" id="kgheq"></p><p class="say wide" id="kghsay"></p></div></section>
+
+<section data-tab="massconserve" hidden><h2 data-reset="massconserve">化学変化の前と後で、全体の質量は変わらない</h2><p>ふたを閉めて反応させ、はかりの値を見よう。次に、<b>ふたを指で持ち上げて</b>開けると、どうなるかな？</p>
+<div class="lab"><svg id="kgw1" viewBox="0 0 620 450" role="img" aria-label="容器の中で反応させて質量をはかる実験"></svg>
+<div class="ctl"><div class="wide"><p><b>反応</b></p><div class="kg3" id="kgwx"></div></div>
+<div class="kg2 wide"><button id="kgwgo" class="main">反応させる</button><button id="kgwlid">ふたを開ける</button></div><button class="wide" id="kgwre">はじめから</button>
+<div class="wide"><p><b>見るもの</b></p><div class="kg2" id="kgwv"></div></div>
+<div class="wide" id="kgwpw"><label for="kgwp">反応の進み方 <output id="kgwpo"></output></label><input type="range" id="kgwp" min="0" max="100" step="1" value="0"></div>
+<div class="kgc wide" id="kgwcell"></div><p class="kge wide" id="kgweq"></p><p class="say wide" id="kgwsay"></p></div></div></section>
+
+<section data-tab="massratio" hidden><h2 data-reset="massratio">結びつく質量の割合は、いつも決まっている</h2><p>質量が増えなくなるまで、くり返し加熱しよう。金属の質量を変えて点を増やすと、右のグラフはどうなるかな？</p>
+<div class="duo"><svg id="kgs1" viewBox="0 0 520 430" role="img" aria-label="金属をくり返し加熱して質量をはかる実験"></svg><svg id="kgs2" viewBox="0 0 520 430" role="img" aria-label="金属の質量と酸素の質量のグラフ"></svg></div>
+<div class="pan"><div class="two wide" id="kgsm"></div><div class="two wide"><button id="kgsgo" class="main">加熱する</button><button id="kgsre">点を全部消す</button></div>
+<div class="wide"><label for="kgsa">金属の質量 <output id="kgsao"></output></label><input type="range" id="kgsa" min="1" max="5" step="1" value="2"></div>
+<div class="two wide" id="kgsy"></div><div class="four wide" id="kgscell"></div><p class="say wide" id="kgssay"></p></div></section>
+
+<section data-tab="leftover" hidden><h2 data-reset="leftover">片方がなくなると、もう片方は余る</h2><p>2つの物質の量を変えて、「反応させる」を押そう。<b>ちょうど反応する量</b>を見つけられるかな？</p>
+<div class="duo"><svg id="kgl1" viewBox="0 0 520 430" role="img" aria-label="反応する物質と余る物質を原子で表した図"></svg><svg id="kgl2" viewBox="0 0 520 430" role="img" aria-label="加えた量と、できる物質の質量のグラフ"></svg></div>
+<div class="pan"><div class="three wide" id="kglm"></div><div><label for="kgla"><span id="kglan"></span> <output id="kglao"></output></label><input type="range" id="kgla" min="1" max="4" step="1" value="2"></div>
+<div><label for="kglb"><span id="kglbn"></span> <output id="kglbo"></output></label><input type="range" id="kglb" min="0" max="6" step="1" value="3"></div>
+<button id="kglgo" class="main wide">反応させる</button><div class="four wide" id="kglcell"></div><p class="kge wide" id="kgleq"></p><p class="say wide" id="kglsay"></p></div></section>
+</main>
