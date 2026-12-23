@@ -1,0 +1,18 @@
+{
+ "id": "data",
+ "subject": "数学",
+ "name": "データの活用",
+ "grade": "中1",
+ "field": "データの活用",
+ "start": "bins",
+ "status": "公開",
+ "sheet": [
+  "度数分布表・ヒストグラム",
+  "代表値（平均値・中央値・最頻値）",
+  "相対度数・累積度数",
+  "多数回の試行と相対度数"
+ ],
+ "prefix": "dt",
+ "page": "data.html",
+ "script": "data.js"
+}

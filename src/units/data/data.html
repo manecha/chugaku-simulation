@@ -1,0 +1,79 @@
+<!-- 数学：データの活用（中1） -->
+<main data-view="data" class="math unit" hidden>
+<style>
+.dtt{border-collapse:separate;border-spacing:0;width:100%;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.dtt th,.dtt td{padding:3px 10px;border-bottom:1.5px solid var(--line);text-align:center}.dtt th{font-size:15px;background:var(--soft)}
+.dtt td:first-child{white-space:nowrap}.dtt td:nth-child(2){width:40%;text-align:left}.dtt td:last-child{font-size:21px;font-weight:900}.dtt tr.on td{background:light-dark(#ffe9d8,#5a3a1f)}.dtt tr:last-child td{border-bottom:0;font-weight:900}
+.dtt svg{display:inline-block;width:24px;height:24px;margin-right:5px;vertical-align:middle;stroke:currentColor}
+.dt3,.dt5{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.dt5{grid-template-columns:repeat(4,minmax(0,1fr))}.dt2 button,.dt3 button,.dt5 button{padding-inline:4px}.dtt.f td:nth-child(n){width:auto;text-align:center;font-size:17px;font-weight:700}.dtt.f td:last-child,.dtt.f tr:last-child td{font-weight:900}.dtt.f th{line-height:1.25}.dt4.m b{font-size:21px}.dtk small{font-size:15px}.dtk.q{font-size:19px;text-align:left;padding:12px 18px}
+.dt4,.dt2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dt4 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:16px;font-weight:700;line-height:1.4}.dt4 b{display:block;font-size:26px;line-height:1.35}
+.dt4 small{font-size:18px}@media(max-width:430px){.dtt th,.dtt td{padding-inline:5px}.dtt td:first-child{font-size:16px}.dtt svg{width:21px;height:21px;margin-right:2px}}
+.dtr{color:light-dark(#cf2438,#ff8d98)}.dtb{color:light-dark(#1f6fd0,#86bbff)}.dtg{color:light-dark(#1f8a4c,#74d69c)}
+.dta{color:light-dark(#7433c9,#c3a0ff)}.dto{color:light-dark(#c85a00,#ff9a3d)}.dtgl{color:#1f8a4c}
+.dtk{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.dtk span{white-space:nowrap}.dtk b{color:#c85a00}
+.dts{display:grid}.dts>span{grid-area:1/1}.dth{visibility:hidden}
+</style>
+<div class="head"><h1>データの活用</h1><div class="tabs"><div class="grp"><span>度数分布</span><div><a href="#bins">階級と度数</a><a href="#histogram">ヒストグラム</a></div></div><div class="grp"><span>代表値</span><div><a href="#averages">3つの代表値</a><a href="#median">中央値</a><a href="#classmean">表から求める</a><a href="#whichavg">使い分け</a></div></div><div class="grp"><span>相対度数</span><div><a href="#relfreq">相対度数</a><a href="#cumfreq">累積度数</a></div></div><div class="grp"><span>起こりやすさ</span><div><a href="#toss">回数と確率</a></div></div></div></div>
+
+<section data-tab="bins"><h2 data-reset="bins">データを階級に分けて、数える</h2><p>オレンジの点を10分ちょうどに合わせてみよう。どちらの階級に入るかな？</p>
+<div class="lab"><svg id="dta1" viewBox="0 0 620 450" role="img" aria-label="20人の通学時間を表す点と、5分ごとに区切った階級"></svg>
+<div class="ctl"><div class="wide" id="dtatb"></div>
+<div class="wide"><label for="dtav">オレンジの人の通学時間 <output id="dtavo"></output></label><input type="range" id="dtav" min="5" max="29" step="1" value="12"></div>
+<button id="dtago" class="main wide"></button>
+<p class="say wide" id="dtasay"></p></div></div></section>
+
+<section data-tab="histogram" hidden><h2 data-reset="histogram">階級の幅を変えると、形の印象が変わる</h2><p>同じ40人のデータです。バーを動かして、階級の幅を変えてみよう。</p>
+<div class="lab"><svg id="dtb1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間のヒストグラム"></svg>
+<div class="ctl"><div class="wide"><label for="dtbw">階級の幅 <output id="dtbwo"></output></label><input type="range" id="dtbw" min="0" max="4" step="1" value="2"><div class="ends"><span>せまい</span><span>広い</span></div></div>
+<p class="dtk wide" id="dtbk"></p>
+<button id="dtbl" class="main wide"></button>
+<p class="say wide" id="dtbsay"></p><p class="say wide" id="dtbsay2" hidden><b>度数折れ線</b>は、柱の上の辺の真ん中を順に結んだ線です。左右の端には、度数が0の階級があると考えて結びます。</p></div></div></section>
+
+<section data-tab="averages" hidden><h2 data-reset="averages">1人だけ離れていると、平均値は大きく動く</h2><p>9人の小テスト（10点満点）です。点を左右に動かして、3つの値の動き方をくらべよう。</p>
+<div class="lab"><svg id="dtc1" viewBox="0 0 620 450" role="img" aria-label="9人の点数を表す点と、平均値・中央値・最頻値の位置"></svg>
+<div class="ctl"><div class="dt4 wide" id="dtccell"></div>
+<div class="wide"><label for="dtcv">オレンジの人の点数 <output id="dtcvo"></output></label><input type="range" id="dtcv" min="0" max="10" step="1" value="10"></div>
+<button id="dtcgo" class="main wide"></button>
+<p class="say wide" id="dtcsay"></p></div></div></section>
+
+<section data-tab="median" hidden><h2 data-reset="median">中央値は、並べかえてから真ん中を見る</h2><p>カードを指で動かして、小さい順に並べよう。ボタンでも並べられます。</p>
+<div class="lab"><svg id="dtd1" viewBox="0 0 620 450" role="img" aria-label="点数を書いたカードを並べかえ、両端から消していくようす"></svg>
+<div class="ctl"><div class="wide"><label for="dtdn">人数 <output id="dtdno"></output></label><input type="range" id="dtdn" min="3" max="11" step="1" value="7"></div>
+<button id="dtdgo" class="main wide"></button><button id="dtdrd" class="wide">別のデータにする</button>
+<p class="say wide" id="dtdsay"></p></div></div></section>
+
+<section data-tab="classmean" hidden><h2 data-reset="classmean">度数分布表では、階級の真ん中の値を使う</h2><p>柱の上の○を指で上下に動かすと、度数が変わります。</p>
+<div class="lab"><svg id="dte1" viewBox="0 0 620 450" role="img" aria-label="1人を1つのブロックで表したヒストグラムと、階級値"></svg>
+<div class="ctl"><div class="dt3 wide"><button id="dtem0">最頻値</button><button id="dtem1">中央値</button><button id="dtem2">平均値</button></div>
+<p class="dtk wide" id="dtek"></p><div class="wide" id="dtetb"></div>
+<p class="say wide" id="dtesay"></p></div></div></section>
+
+<section data-tab="whichavg" hidden><h2 data-reset="whichavg">知りたいことに合わせて、代表値を選ぶ</h2><p>それぞれの場面で、どの代表値を使えばよいか選んでみよう。合わないものも、ためしてみよう。</p>
+<div class="lab"><svg id="dti1" viewBox="0 0 620 450" role="img" aria-label="場面ごとのデータと、選んだ代表値の位置"></svg>
+<div class="ctl"><div class="dt3 wide"><button id="dtis0">くつ屋</button><button id="dtis1">テスト</button><button id="dtis2">読書</button></div>
+<p class="dtk q wide" id="dtiq"></p>
+<div class="dt3 wide"><button id="dtic0">平均値</button><button id="dtic1">中央値</button><button id="dtic2">最頻値</button></div>
+<p class="say wide" id="dtisay"></p></div></div></section>
+
+<section data-tab="relfreq" hidden><h2 data-reset="relfreq">人数がちがうときは、割合でくらべる</h2><p>10分以上20分未満の人の割合が大きいのは、A中とB中のどちらかな？</p>
+<div class="lab"><svg id="dtf1" viewBox="0 0 620 450" role="img" aria-label="人数のちがう2つの学校の通学時間を重ねたグラフ"></svg>
+<div class="ctl"><div class="dt2 wide"><button id="dtfm0">度数で見る</button><button id="dtfm1">相対度数で見る</button></div>
+<div class="dt4 m wide" id="dtfc"></div>
+<div class="wide"><label for="dtfn">B中の人数 <output id="dtfno"></output></label><input type="range" id="dtfn" min="50" max="200" step="50" value="50"></div>
+<p class="say wide" id="dtfsay"></p></div></div></section>
+
+<section data-tab="cumfreq" hidden><h2 data-reset="cumfreq">小さい階級から順に、度数を積み上げる</h2><p>オレンジの線を左右に動かして、「○分未満の人」が何人いるか調べよう。</p>
+<div class="lab"><svg id="dtg1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間の度数を順に積み上げたグラフ"></svg>
+<div class="ctl"><p class="dtk wide" id="dtgk"></p><div class="wide" id="dtgtb"></div>
+<button id="dtggo" class="main wide"></button>
+<p class="say wide" id="dtgsay"></p></div></div></section>
+
+<section data-tab="toss" hidden><h2 data-reset="toss">たくさん投げると、割合が落ち着いてくる</h2><p>どれくらいの割合になるか予想してから、投げてみよう。</p>
+<div class="lab"><svg id="dth1" viewBox="0 0 620 450" role="img" aria-label="投げた結果と、投げた回数ごとの相対度数のグラフ"></svg>
+<div class="ctl"><div class="dt3 wide"><button id="dthi0">画びょう</button><button id="dthi1">コイン</button><button id="dthi2">さいころ</button></div>
+<p class="dtk wide" id="dthk"></p>
+<div class="dt5 wide"><button id="dthn0" class="main">1回</button><button id="dthn1" class="main">10回</button><button id="dthn2" class="main">100回</button><button id="dthn3" class="main">1000回</button></div>
+<button id="dthre" class="wide">最初から投げ直す</button>
+<p class="say wide" id="dthsay"></p></div></div></section>
+</main>
