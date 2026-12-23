@@ -1,0 +1,55 @@
+<!-- 数学：一次方程式（中1） -->
+<main data-view="lineq" class="math unit" hidden>
+<style>
+.he2,.he3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.he3{grid-template-columns:repeat(3,minmax(0,1fr))}.he2 button,.he3 button{padding-inline:6px}
+.heeq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.55;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.heeq span{display:block}.heeq small{font-size:15px}
+.hest{display:grid}.hest>span{grid-area:1/1}.heh{visibility:hidden}
+</style>
+<div class="head"><h1>一次方程式</h1><div class="tabs"><div class="grp"><span>方程式とその解き方</span><div><a href="#eqsol">方程式と解</a><a href="#eqbal">等式の性質</a><a href="#eqmove">移項</a><a href="#eqfrac">かっこ・小数・分数</a></div></div><div class="grp"><span>一次方程式の利用</span><div><a href="#eqshare">過不足</a><a href="#eqspeed">速さ</a><a href="#eqratio">比例式</a></div></div></div></div>
+
+<section data-tab="eqsol"><h2 data-reset="eqsol">左辺と右辺が等しくなる x が、解</h2><p>○を左右に動かして、2本の棒の長さがそろう所をさがそう。</p>
+<div class="lab"><svg id="hea1" viewBox="0 0 620 450" role="img" aria-label="左辺と右辺の大きさを表す2本の棒と、x に数を入れた結果の表"></svg>
+<div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">方程式をえらぶ</p><div class="he3" id="heaq"></div></div>
+<div class="wide"><label for="heax">x の値 <output id="heaxo"></output></label><input type="range" id="heax" min="0" max="6" step="1" value="0"></div>
+<p class="say wide" id="heasay"></p></div></div></section>
+
+<section data-tab="eqbal" hidden><h2 data-reset="eqbal">両側に同じことをすれば、つり合ったまま</h2><p>袋 x 1つと、同じ重さのおもりの数をさがします。のっている物は、タップ（連打もOK）するか、つまんで皿の外へ動かすと取れます。</p>
+<div class="lab"><svg id="heb1" viewBox="0 0 620 450" role="img" aria-label="x の袋とおもりをのせたてんびん"></svg>
+<div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">問題をえらぶ</p><div class="he2" id="hebq"></div></div>
+<div class="wide"><p style="font-weight:700;margin-bottom:6px">両側に同じことをする</p><div class="he2"><button id="hebm" class="main">おもりを1つ取る</button><button id="hebx" class="main">x を1つ取る</button><button id="hebp" class="main">おもりを1つのせる</button><button id="hebd" class="main"></button></div></div>
+<button id="hebu" class="wide">1つ前に戻す</button>
+<p class="say wide" id="hebsay"></p></div></div></section>
+
+<section data-tab="eqmove" hidden><h2 data-reset="eqmove">「＝」をまたぐと、符号が反転する</h2><p>カードを指でつまんで、「＝」の反対側へ動かそう。x の項は左、数の項は右に集めます。</p>
+<div class="lab"><svg id="hec1" viewBox="0 0 620 450" role="img" aria-label="方程式の項のカード。＝をまたぐと符号が変わる"></svg>
+<div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">方程式をえらぶ</p><div class="he2" id="hecq"></div></div>
+<button id="hecw" class="main wide"></button>
+<p class="say wide" id="hecsay"></p></div></div></section>
+
+<section data-tab="eqfrac" hidden><h2 data-reset="eqfrac">かける数は、すべての項にかける</h2><p>3つの形からえらんで、バーで数を変えてみよう。</p>
+<div class="lab"><svg id="hee1" viewBox="0 0 620 450" role="img" aria-label="かっこや小数、分数のある方程式を、整数だけの形に直すようす"></svg>
+<div class="ctl"><div class="he3 wide"><button id="heet0">かっこ</button><button id="heet1">小数</button><button id="heet2">分数</button></div>
+<div class="wide" id="heew0"><label for="heek">かっこの外の数 <output id="heeko"></output></label><input type="range" id="heek" min="2" max="5" step="1" value="3"></div>
+<div class="wide" id="heew1" hidden><label for="heem">両辺にかける数 <output id="heemo"></output></label><input type="range" id="heem" min="1" max="12" step="1" value="1"></div>
+<button id="heef" class="main wide"></button><button id="heerd" class="wide">別の方程式にする</button>
+<p class="say wide" id="heesay"></p></div></div></section>
+
+<section data-tab="eqshare" hidden><h2 data-reset="eqshare">あめの数を、2通りの式で表す</h2><p id="hegp"></p>
+<div class="lab"><svg id="heg1" viewBox="0 0 620 450" role="img" aria-label="あめを配ったときの余りと不足をくらべる図"></svg>
+<div class="ctl"><div class="wide"><label for="hegx">子どもの人数 x <output id="hegxo"></output></label><input type="range" id="hegx" min="2" max="10" step="1" value="3"></div>
+<p class="heeq wide" id="hegeq"></p><div class="he2 wide"><button id="heggo" class="main"></button><button id="hegrd">別の問題にする</button></div>
+<p class="say wide" id="hegsay"></p></div></div></section>
+
+<section data-tab="eqspeed" hidden><h2 data-reset="eqspeed">道のりの関係から、方程式をつくる</h2><p id="hehp"></p>
+<div class="lab"><svg id="heh1" viewBox="0 0 620 450" role="img" aria-label="2人が進むようすと、道のりの線分図"></svg>
+<div class="ctl"><div class="he3 wide"><button id="heht0">追いつく</button><button id="heht1">出会う</button><button id="hehpl" class="main"></button></div>
+<div class="wide"><label for="hehx"><span id="hehxl"></span> <output id="hehxo"></output></label><input type="range" id="hehx" min="0" max="18" step="1" value="0"></div>
+<p class="heeq wide" id="heheq"></p><div class="he2 wide"><button id="hehgo" class="main"></button><button id="hehrd">別の問題にする</button></div>
+<p class="say wide" id="hehsay"></p></div></div></section>
+
+<section data-tab="eqratio" hidden><h2 data-reset="eqratio">外側の積と、内側の積が等しい</h2><p>大きい長方形の右上の○を動かして、小さい長方形と同じ形にしよう。</p>
+<div class="lab"><svg id="hei1" viewBox="0 0 620 450" role="img" aria-label="2つの長方形の縦と横の比と、外側の積・内側の積の棒"></svg>
+<div class="ctl"><div class="wide"><label for="heix">大きい長方形の横 x <output id="heixo"></output></label><input type="range" id="heix" min="1" max="20" step="1" value="6"></div>
+<p class="heeq wide" id="heieq"></p><div class="he2 wide"><button id="heigo" class="main"></button><button id="heird">別の問題にする</button></div>
+<p class="say wide" id="heisay"></p></div></div></section>
+</main>

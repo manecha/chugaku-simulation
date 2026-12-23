@@ -1,0 +1,18 @@
+{
+ "id": "lineq",
+ "subject": "数学",
+ "name": "一次方程式",
+ "grade": "中1",
+ "field": "数と式",
+ "start": "eqsol",
+ "status": "公開",
+ "sheet": [
+  "等式の性質",
+  "移項と解き方",
+  "利用：速さ・道のり",
+  "利用：過不足・代金・比例式"
+ ],
+ "prefix": "he",
+ "page": "lineq.html",
+ "script": "lineq.js"
+}
