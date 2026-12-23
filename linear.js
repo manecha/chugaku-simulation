@@ -136,6 +136,60 @@ animate($('lf1'),step);
 parts.cross={get:()=>({s1:M.a,c1:M.c,s2:M.d,c2:M.e,cal:M.cal}),start:d=>{if(d){M.a=d.s1;M.c=d.c1;M.d=d.s2;M.e=d.c2;M.cal=d.cal}M.hint=true;g.clear();M.key='';step(0)}};
 }
 
+/* ---- 二元一次方程式 ax + by = c の式と直線 ---- */
+const abT=(a,b,z)=>{const t=(k,v)=>(Math.abs(k)===1?'':Math.abs(k))+v;return (a||z?(a<0?'−':'')+t(a,XV):'')+(b||z?(a||z?(b<0?' − ':' ＋ '):(b<0?'−':''))+t(b,YV):'')||'0'};
+// 直線 ax + by = c を、図の範囲で切り取る
+const abG=(a,b,c,col,w=6,X=8.2,Y=6.1)=>{const n=a*a+b*b;if(n<.03)return'';const x0=a*c/n,y0=b*c/n;let l=-99,r=99;for(const[p,d,m]of[[x0,-b,X],[y0,a,Y]]){if(Math.abs(d)<1e-6){if(Math.abs(p)>m)return'';continue}const u=(-m-p)/d,v=(m-p)/d;l=Math.max(l,Math.min(u,v));r=Math.min(r,Math.max(u,v))}return l<r?bar5(x0-b*l,y0+a*l,x0-b*r,y0+a*r,col,w):''};
+const ptS=(x,y)=>`(${x}, ${y})`,qt=r=>(r[0]<0?'−':'')+Math.abs(r[0])+(r[1]>1?'/'+r[1]:'');
+
+/* ---- 方程式の解とグラフ ---- */
+{
+const EQ=[[1,1,4],[2,1,5],[1,-2,2],[2,3,6]],NX=['xが整数の解を、すべて打つ','間の解も打つ（0.5きざみ）','もっと細かく打つ（0.1きざみ）','解をすべて打つ','点を消して、はじめから'],SP=[0,1,.5,.1];
+const M={i:0,P:[1,1],n:0,q:1,F:[[],[],[],[]],key:''},g=glide();$('lh1').innerHTML='<g></g>'+hitC('lhh',34);
+$('lheq').innerHTML=EQ.map((e,i)=>`<button data-i="${i}">${abT(e[0],e[1])} ＝ ${e[2]}</button>`).join('');
+const okP=()=>{const[a,b,c]=EQ[M.i];return a*M.P[0]+b*M.P[1]===c},mark=()=>{const k=M.P.join(),L=M.F[M.i];if(okP()&&!L.includes(k))L.push(k)};
+const step=dt=>{if(M.q<1)M.q=calm?1:Math.min(1,M.q+dt/1.6);const gk=g.step({x:M.P[0],y:M.P[1]},dt),k=[gk,M.i,M.P,M.n,M.q.toFixed(3),M.q<1,M.F[M.i].length].join();if(k===M.key)return;M.key=k;
+ const[a,b,c]=EQ[M.i],[x,y]=M.P,v=a*x+b*y,ok=v===c,Y=x=>(c-a*x)/b,edge=-8.2+16.4*M.q,done=M.n===4&&M.q>=1;let o=plane();
+ // 解の点。前の段階はすべて、今の段階は左から順に
+ if(M.n===4)o+=`<clipPath id="lhcp"><rect x="0" y="0" width="${gx(edge).toFixed(1)}" height="450"/></clipPath><g clip-path="url(#lhcp)">${abG(a,b,c,L1C,7)}</g>`;
+ for(let s=1;s<=Math.min(3,M.n);s++){const st=SP[s],N=Math.round(8/st),R=[0,8,6,3.6][s];for(let j=-N;j<=N;j++){const X=j*st;if(s===M.n&&X>edge||M.n===4&&X<edge||Math.abs(Y(X))>6.05)continue;o+=`<circle cx="${gx(X).toFixed(1)}" cy="${gy(Y(X)).toFixed(1)}" r="${R}" fill="${L1C}"/>`}}
+ for(const p of M.F[M.i]){const[X,W]=p.split(',').map(Number);o+=`<circle cx="${gx(X)}" cy="${gy(W)}" r="9" fill="${PTC}"/>`}
+ const px=g.V.x,py=g.V.y,l=px>4.5;o+=`<circle cx="${gx(px).toFixed(1)}" cy="${gy(py).toFixed(1)}" r="13" fill="${ok?'#ffd21f':'#fff'}" stroke="${ok?PTC:'#6b7f8a'}" stroke-width="5"/>`+oT(gx(px)+(l?-20:20),gy(py)-14,ptS(nh(x),nh(y)),ok?PTC:'#55697a',20,l?'end':'start');
+ paint('lh1',o);setC('lhh',gx(px),gy(py));all('#lheq button').forEach((e,i)=>press(e,i===M.i));$('lhgo').textContent=NX[M.n];$('lhgo').disabled=M.q<1;
+ const pr=n=>n<0?`(${nh(n)})`:n,t1=a===1?nh(x):`${a}×${pr(x)}`,t2=(b<0?' − ':' ＋ ')+(Math.abs(b)===1?pr(y):`${Math.abs(b)}×${pr(y)}`);
+ put('lhck',`<p>${XV} ＝ ${nh(x)}、${YV} ＝ ${nh(y)} を代入すると</p><p style="font-size:21px;font-weight:900">${t1}${t2} ＝ ${nh(v)}</p><p style="color:${ok?'#1b7a4b':PTC};font-weight:900">${ok?`○ ${c} になるので、解です`:`× ${c} にならないので、解ではありません`}</p>`);
+ const L=M.F[M.i].length;
+ put('lhsay',M.n===0?(L?`見つけた解は <b>${L}個</b>。解は1つだけではありません。${L>1?'点は、どんな並び方をしているかな？':'ほかの解もさがそう。'}`:'式に合う組を見つけると、赤い点が残ります。'):M.n<3?`${XV}が整数でなくても、解はあります。${M.n===1?'点と点の間は、どうなるかな？':'もっと細かくすると、どうなるかな？'}`:M.n===3?'点のすきまが、ほとんどなくなりました。':done?`解は<b>無数</b>にあり、集まると<b>直線</b>になります。これを<b>方程式のグラフ</b>といいます。<br>${abT(a,b)} ＝ ${c} を${YV}について解くと <b>${eqL(Q(-a,b),Q(c,b))}</b>。一次関数のグラフと同じ直線です。`:'解をすべて打つと…')};
+$('lheq').onclick=e=>{const b=e.target.closest('button');if(b)M.i=+b.dataset.i};
+$('lhgo').onclick=()=>{if(M.n===4){M.n=0;M.q=1;M.F[M.i]=[]}else{M.n++;M.q=0}};
+const set=p=>{const x=clamp((p.x-310)/36,-8,8),y=clamp((225-p.y)/36,-6,6);M.P=[Math.round(x)||0,Math.round(y)||0];return[x,y]};
+dragOn('lh1','lhh',p=>{const[x,y]=set(p);g.hold('x',x);g.hold('y',y)},null,()=>{g.free('x','y');mark()});
+$('lh1').addEventListener('click',e=>{if(e.target.id==='lhh')return;const v=$('lh1');set(new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse()));mark()});
+animate($('lh1'),step);
+parts.eqdots={get:()=>({eq:M.i,P:[...M.P],num:M.n,F:M.F.map(l=>[...l])}),start:d=>{if(d){M.i=d.eq;M.P=d.P;M.n=d.num;M.F=d.F}M.q=1;g.clear();M.key='';step(0)}};
+}
+
+/* ---- ax + by = c のグラフ ---- */
+{
+const M={a:2,b:3,c:6,a1:2,b1:3,key:''},g=glide();
+const step=dt=>{const gk=g.step({a:M.a,b:M.b,c:M.c},dt),k=[gk,M.a,M.b,M.c].join();if(k===M.key)return;M.key=k;const{a,b,c}=M,V=g.V,no=!a&&!b,up=-a*b>0;let o=plane()+abG(V.a,V.b,V.c,L1C,7);
+ const yi=V.c/V.b,xi=V.c/V.a,YI=b&&Q(c,b),XI=a&&Q(c,a);
+ if(b&&a&&!c){const x=Math.abs(b),y=-a*x/b;o+=dotG(0,0,ITC,12)+oT(gx(0)+18,gy(0)+(up?42:-14),'(0, 0)',ITC,20,'start')+dotG(x,-V.a*x/V.b,SLC,12)+oT(gx(x)+18,gy(-V.a*x/V.b)+(up?26:-12),ptS(x,nh(y)),SLC,20,'start')}
+ else{if(b&&Math.abs(yi)<=6.2)o+=dotG(0,yi,ITC,12)+oT(gx(0)+18,gy(yi)+(up?28:-14),ptS(0,qt(YI)),ITC,20,'start');if(a&&Math.abs(xi)<=8.2){const l=up||xi>5.5&&b;o+=dotG(xi,0,SLC,12)+(up&&xi>-6?oT(gx(xi)-16,gy(0)-16,ptS(qt(XI),0),SLC,20,'end'):up?oT(gx(xi)+16,gy(0)+42,ptS(qt(XI),0),SLC,20,'start'):oT(gx(xi)+16,gy(0)-16,ptS(qt(XI),0),SLC,20,'start'))}}
+ $('li1').innerHTML=o;
+ $('lieq').innerHTML=`${abT(a,b,1)} ＝ ${nh(c)}<br><span style="color:light-dark(${L1C},#7cc4ea)">${no?'―':b?eqL(Q(-a,b),Q(c,b)):`${XV} ＝ ${qh(XI)}`}</span>`;
+ for(const[i,v]of[['a',a],['b',b],['c',c]]){$('li'+i+'o').textContent=nh(v);setv('li'+i,v)}
+ for(const[i,v]of[['a',a],['b',b]]){press($(`li${i}0`),!v);$(`li${i}0`).innerHTML=v?`<i class="v">${i}</i> を 0 にする`:`<i class="v">${i}</i> をもとにもどす`}
+ const cy=`color:${ITC}`,cx=`color:${SLC}`,W=(k,v)=>(k<0?'−':'')+(Math.abs(k)===1?'':Math.abs(k))+v;
+ put('list',no?'<p>直線になりません</p>':!a?`<p>${b===1?'':`${W(b,YV)} ＝ ${nh(c)}　→　`}<b style="${cy}">${YV} ＝ ${qh(YI)}</b></p><p>${XV}がどんな値でも、${YV}はいつも ${qh(YI)}</p>`:!b?`<p>${a===1?'':`${W(a,XV)} ＝ ${nh(c)}　→　`}<b style="${cx}">${XV} ＝ ${qh(XI)}</b></p><p>${YV}がどんな値でも、${XV}はいつも ${qh(XI)}</p>`:
+  `<p>${XV} ＝ 0 のとき　${YV} ＝ ${qh(YI)}　→　<b style="${cy}">(0, ${qh(YI)})</b></p>`+(c?`<p>${YV} ＝ 0 のとき　${XV} ＝ ${qh(XI)}　→　<b style="${cx}">(${qh(XI)}, 0)</b></p>`:`<p>${XV} ＝ ${Math.abs(b)} のとき　${YV} ＝ ${nh(-a*Math.abs(b)/b)}　→　<b style="${cx}">(${Math.abs(b)}, ${nh(-a*Math.abs(b)/b)})</b></p>`));
+ put('lisay',no?`<i class="v">a</i>と<i class="v">b</i>が両方0だと、${XV}も${YV}もなくなってしまいます。`:!a?`${YV} ＝ <i class="v">k</i> のグラフは、<b>${XV}軸に平行</b>な直線です。${c?'':`${YV} ＝ 0 は、${XV}軸そのものです。`}`:!b?`${XV} ＝ <i class="v">h</i> のグラフは、<b>${YV}軸に平行</b>な直線です。${c?'':`${XV} ＝ 0 は、${YV}軸そのものです。`}`:c?`${XV} ＝ 0 と ${YV} ＝ 0 を代入すると、<b>軸と交わる2点</b>がわかります。その2点を結べば、グラフがかけます。`:`<i class="v">c</i>が0のときは<b>原点</b>を通ります。もう1つ、別の点を求めて結びます。`)};
+for(const k of['a','b','c'])inp('li'+k,v=>{M[k]=v;if(v&&k!=='c')M[k+'1']=v},g.live(k));
+for(const k of['a','b'])$(`li${k}0`).onclick=()=>{const o=k==='a'?'b':'a';if(M[k]){M[k]=0;if(!M[o])M[o]=M[o+'1']}else M[k]=M[k+'1'];setv('li'+k,M[k],1);setv('li'+o,M[o],1)};
+animate($('li1'),step);
+parts.eqline={get:()=>({p:M.a,q:M.b,r:M.c}),start:d=>{if(d){M.a=d.p;M.b=d.q;M.c=d.r;M.a1=d.p||2;M.b1=d.q||3}g.clear();M.key='';for(const k of['a','b','c'])setv('li'+k,M[k],1);step(0)}};
+}
+
 /* ---- 7. 追いつく問題 ---- */
 {
 const VB=60,D=1200,TM=20,M={v:180,t0:6,m:0,play:false,key:''},yb=t=>Math.min(D,VB*t),ya=t=>clamp(M.v*(t-M.t0),0,D),X=t=>70+t*21,Y=d=>372-d/D*300,RX=d=>62+d/D*396;
