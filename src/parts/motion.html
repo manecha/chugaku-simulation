@@ -1,7 +1,7 @@
 <!-- 理科：力と運動 -->
 <main data-view="motion" class="sci unit" hidden>
 <style>.j2,.j3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.j3{grid-template-columns:repeat(3,minmax(0,1fr))}.j3>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.5}.j3 b{display:block;font-size:20px}.j2 button{padding:9px 6px}.jeqn{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:24px;font-weight:700}</style>
-<div class="head"><h1>力と運動</h1><div class="tabs"><div class="grp"><span>力の合成と分解</span><div><a href="#fline">力の矢印</a><a href="#fsum">力の合成</a><a href="#fsplit">力の分解</a></div></div><div class="grp"><span>斜面の運動</span><div><a href="#slopef">斜面の力</a><a href="#slopem">斜面を下る運動</a><a href="#inertia">下りたあと</a></div></div></div></div>
+<div class="head"><h1>運動とエネルギー</h1><div class="tabs"><div class="grp"><span>力の合成と分解</span><div><a href="#fline">力の矢印</a><a href="#fsum">力の合成</a><a href="#fsplit">力の分解</a></div></div><div class="grp"><span>斜面の運動</span><div><a href="#slopef">斜面の力</a><a href="#slopem">斜面を下る運動</a><a href="#inertia">下りたあと</a></div></div><div class="grp"><span>力のはたらき合い</span><div><a href="#action">作用・反作用</a></div></div><div class="grp"><span>水中の力</span><div><a href="#wpress">水圧</a><a href="#buoy">浮力</a></div></div><div class="grp"><span>仕事</span><div><a href="#work">仕事の原理</a><a href="#wrate">仕事率</a></div></div><div class="grp"><span>エネルギー</span><div><a href="#enehit">位置と運動のエネルギー</a><a href="#enecons">エネルギーの保存</a><a href="#enetrans">エネルギーの変換</a><a href="#heatway">熱の伝わり方</a></div></div></div></div>
 
 <section data-tab="fline"><h2 data-reset="fline">2つの力を、1つの力にまとめる</h2><p>矢印の先を、指で引っ張ってみよう。</p>
 <div class="lab"><svg id="ja1" viewBox="0 0 620 450" role="img" aria-label="箱を引く2つの力と、その合力"></svg>
@@ -29,6 +29,43 @@
 <div class="duo"><svg id="jf1" viewBox="0 0 520 430" role="img" aria-label="斜面から水平な面へ進む台車"></svg><svg id="jf2" viewBox="0 0 520 430" role="img" aria-label="時間と速さ、時間と距離のグラフ"></svg></div>
 <div class="pan"><button id="jfgo" class="main wide">台車をはなす</button><p class="say wide" id="jfsay"></p><div class="j2 wide"><button id="jff0">水平な面：まさつなし</button><button id="jff1">水平な面：まさつあり</button></div>
 <div><label for="jfq">斜面の角度 <output id="jfqo"></output></label><input type="range" id="jfq" min="5" max="30" step="5" value="15"></div><div><label for="jft">時間を動かす <output id="jfto"></output></label><input type="range" id="jft" min="0" max="100" step="0.5" value="0"></div></div></section>
+
+<style>.kec{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.kec div{background:#f3f8fa;border-radius:12px;padding:8px;text-align:center;font-size:14px}.kec b{display:block;font-size:20px}#kwkt table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}#kwkt th,#kwkt td{padding:5px 2px;border-bottom:1.5px solid #d3e0e6}</style>
+<section data-tab="action" hidden><h2 data-reset="action">押すと、同じ大きさの力で押し返される</h2><p>氷の上でAとBが押し合うと、どう動くかな？押す人や相手を変えてみよう。</p>
+<div class="lab"><svg id="kac1" viewBox="0 0 620 450" role="img" aria-label="氷の上で押し合う2人"></svg>
+<div class="ctl"><button id="kacgo" class="main wide">押す</button><div class="wide"><p><b>押す人</b></p><div class="three" id="kacw"></div></div><div class="wide"><p><b>Aの相手（Aは60kg）</b></p><div class="two" id="kacb"></div></div><div class="wide"><label for="kacf">押す強さ <output id="kacfo"></output></label><input type="range" id="kacf" min="1" max="3" step="1" value="2"></div><p class="say wide" id="kacsay"></p></div></div></section>
+
+<section data-tab="wpress" hidden><h2 data-reset="wpress">水圧は、深いほど大きい</h2><p>うすいゴムの膜（赤）をはった筒を、指で上下に動かそう。膜はどうへこむかな？</p>
+<div class="lab"><svg id="kwp1" viewBox="0 0 620 450" role="img" aria-label="水の中のゴム膜のへこみ"></svg>
+<div class="ctl"><div class="wide"><p><b>筒の向き</b></p><div class="two" id="kwpv"></div></div><div class="wide"><label for="kwpd">深さ <output id="kwpo"></output></label><input type="range" id="kwpd" min="6" max="34" step="1" value="12"></div><div class="kec wide" id="kwpc"></div><p class="say wide" id="kwpsay"></p></div></div></section>
+
+<section data-tab="buoy" hidden><h2 data-reset="buoy">水の中では、浮力の分だけ軽くなる</h2><p>物体を指で下げて、水に入れよう。ばねばかりの値はどう変わるかな？</p>
+<div class="lab"><svg id="kbu1" viewBox="0 0 620 450" role="img" aria-label="ばねばかりにつるした物体を水に入れるようす"></svg>
+<div class="ctl"><div class="wide"><p><b>図に表すもの</b></p><div class="two" id="kbus"></div></div><div class="wide"><label for="kbuz">下げる</label><input type="range" id="kbuz" min="0" max="100" step="1" value="0"></div><div class="wide"><label for="kbuw">物体の重さ <output id="kbuwo"></output></label><input type="range" id="kbuw" min="0.5" max="4" step="0.5" value="3"></div><div class="wide"><p><b>物体の体積</b></p><div class="two" id="kbuv"></div></div><p class="say wide" id="kbusay"></p></div></div></section>
+
+<section data-tab="work" hidden><h2 data-reset="work">道具を使っても、仕事の大きさは変わらない</h2><p>手を動かして、荷物を0.5m持ち上げよう。力と距離をくらべよう。</p>
+<div class="lab"><svg id="kwk1" viewBox="0 0 620 450" role="img" aria-label="荷物を持ち上げる道具"></svg>
+<div class="ctl"><div class="wide"><p><b>持ち上げ方</b></p><div class="two" id="kwkk"></div></div><div class="wide"><label for="kwkp">手を動かす</label><input type="range" id="kwkp" min="0" max="100" step="1" value="0"></div><div class="kec wide" id="kwkc"></div><div class="wide" id="kwkt"></div><p class="say wide" id="kwksay"></p></div></div></section>
+
+<section data-tab="wrate" hidden><h2 data-reset="wrate">仕事率は、1秒あたりにする仕事</h2><p>2台のクレーンで、荷物を2m持ち上げます。重さと時間を変えて、仕事率をくらべよう。</p>
+<div class="lab"><svg id="kpr1" viewBox="0 0 620 450" role="img" aria-label="2台のクレーン"></svg>
+<div class="ctl"><button id="kpgo" class="main wide">同時に持ち上げる</button><div class="wide"><label for="kpwa">Aの荷物 <output id="kpwao"></output></label><input type="range" id="kpwa" min="10" max="60" step="10" value="30"></div><div class="wide"><label for="kpta">Aの時間 <output id="kptao"></output></label><input type="range" id="kpta" min="1" max="6" step="1" value="2"></div><div class="wide"><label for="kpwb">Bの荷物 <output id="kpwbo"></output></label><input type="range" id="kpwb" min="10" max="60" step="10" value="30"></div><div class="wide"><label for="kptb">Bの時間 <output id="kptbo"></output></label><input type="range" id="kptb" min="1" max="6" step="1" value="4"></div><div class="kec wide" id="kprc"></div><p class="say wide" id="kprsay"></p></div></div></section>
+
+<section data-tab="enehit" hidden><h2 data-reset="enehit">高いほど、重いほど、大きな仕事ができる</h2><p>球を指で動かして高さを決め、転がして木片に当てよう。</p>
+<div class="lab"><svg id="kmh1" viewBox="0 0 620 450" role="img" aria-label="斜面を転がる球と木片、結果のグラフ"></svg>
+<div class="ctl"><button id="kmhgo" class="main wide">転がす</button><div class="wide"><label for="kmhs">球の高さ <output id="kmhso"></output></label><input type="range" id="kmhs" min="5" max="30" step="5" value="20"></div><div class="wide"><p><b>球の質量</b></p><div class="three" id="kmhm"></div></div><div class="wide"><p><b>グラフの横じく</b></p><div class="two" id="kmha"></div></div><button id="kmhc" class="wide">記録を消す</button><p class="say wide" id="kmhsay"></p></div></div></section>
+
+<section data-tab="enecons" hidden><h2 data-reset="enecons">位置エネルギーと運動エネルギーの和は、変わらない</h2><p>おもりを指で持ち上げて、はなしてみよう。</p>
+<div class="lab"><svg id="kec1" viewBox="0 0 620 450" role="img" aria-label="ふりことジェットコースターのエネルギー"></svg>
+<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="two" id="kecm"></div></div><div class="two wide"><button id="kecgo" class="main">はなす</button><button id="kecre">もとにもどす</button></div><button id="kecn" class="wide"></button><div class="wide"><p><b>摩擦や空気の抵抗</b></p><div class="two" id="kecl"></div></div><p class="say wide" id="kecsay"></p></div></div></section>
+
+<section data-tab="enetrans" hidden><h2 data-reset="enetrans">エネルギーは、形を変えても、なくならない</h2><p>道具を選んで、何エネルギーが何エネルギーに変わるか見よう。</p>
+<div class="lab"><svg id="ket1" viewBox="0 0 620 450" role="img" aria-label="エネルギーの変換の流れ"></svg>
+<div class="ctl"><button id="ketgo" class="main wide">使ってみる</button><div class="wide"><p><b>道具</b></p><div class="two" id="ketk"></div></div><div class="kec wide" id="ketc"></div><p class="say wide" id="ketsay"></p></div></div></section>
+
+<section data-tab="heatway" hidden><h2 data-reset="heatway">熱の伝わり方は、3つある</h2><p>伝導・対流・放射を切りかえて、熱がどう伝わるか見よう。</p>
+<div class="lab"><svg id="kht1" viewBox="0 0 620 450" role="img" aria-label="熱の伝わり方"></svg>
+<div class="ctl"><div class="wide"><p><b>伝わり方</b></p><div class="three" id="khtm"></div></div><div class="two wide"><button id="khtgo" class="main">熱する</button><button id="khtre">冷ます</button></div><div class="wide" id="khtA"><p><b>棒の材料</b></p><div class="three" id="khtk"></div></div><p class="say wide" id="khtsay"></p></div></div></section>
 
 </main>
 
