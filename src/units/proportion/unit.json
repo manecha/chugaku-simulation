@@ -1,0 +1,19 @@
+{
+ "id": "proportion",
+ "subject": "数学",
+ "name": "比例と反比例",
+ "grade": "中1",
+ "field": "関数",
+ "start": "funcdef",
+ "status": "公開",
+ "sheet": [
+  "関数と変域（関数のみ）",
+  "座標",
+  "比例のグラフ",
+  "反比例のグラフ",
+  "利用"
+ ],
+ "prefix": "pr",
+ "page": "proportion.html",
+ "script": "proportion.js"
+}
