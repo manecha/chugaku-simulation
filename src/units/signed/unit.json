@@ -1,0 +1,18 @@
+{
+ "id": "signed",
+ "subject": "数学",
+ "name": "正負の数",
+ "grade": "中1",
+ "field": "数と式",
+ "start": "abs",
+ "status": "公開",
+ "sheet": [
+  "符号・絶対値・数の大小",
+  "加法・減法",
+  "乗法・除法",
+  "素数・素因数分解"
+ ],
+ "prefix": "ng",
+ "page": "signed.html",
+ "script": "signed.js"
+}
