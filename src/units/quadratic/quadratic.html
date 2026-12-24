@@ -1,0 +1,97 @@
+<!-- 数学：二次方程式（中3） -->
+<!-- √{12}・@x・[1/2] は、quadratic.js が根号・ななめの文字・分数の形に書きかえる -->
+<main data-view="quadratic" class="math unit" hidden>
+<style>
+.nj2,.nj3,.nj4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.nj3{grid-template-columns:repeat(3,minmax(0,1fr))}.nj4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nj2 button,.nj3 button,.nj4 button{padding-inline:4px}.nj3 button{white-space:nowrap;font-size:clamp(14px,3.7vw,17px)}
+.njq{font-weight:900;margin-bottom:6px}
+.njeq{font-size:clamp(19px,2.1vw,23px);font-weight:900;line-height:1.7;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.njeq>span{display:block;white-space:nowrap}.njeq small{font-size:15px;font-weight:700}
+.njx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.njr{display:inline-block;position:relative;padding-left:.56em;line-height:1.12;white-space:nowrap;margin-inline:.05em}.njr>svg{position:absolute;left:0;top:0;width:.58em;height:100%;overflow:visible}.njr>svg path{fill:none;stroke:currentColor;stroke-width:.095em;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.njr>span{display:block;border-top:.095em solid currentColor;padding:.05em .1em 0 .06em}
+.njf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.86em}.njf>span{display:block;padding:0 .25em}.njf>span+span{border-top:2px solid currentColor}
+.njst{display:grid}.njst>span{grid-area:1/1}.njh{visibility:hidden}
+.njc1{color:#7433c9}.njc2{color:#c85a00}.njc3{color:#1f6fd0}.njc4{color:#1f7a44}.njc5{color:#cf2438}
+.njno{color:#6d7f89}.njno small{color:#cf2438}
+.njeq .njf{margin-block:.22em}.nj4 button{white-space:nowrap;font-size:clamp(13px,3.4vw,16px)}
+</style>
+<div class="head"><h1>二次方程式</h1><div class="tabs"><div class="grp"><span>二次方程式とその解き方</span><div><a href="#zeroprod">積が0</a><a href="#divx">xでわると？</a><a href="#midroot">(x＋m)²＝n</a><a href="#makesq">正方形を作る</a></div></div><div class="grp"><span>二次方程式の利用</span><div><a href="#crossroad">道はば</a><a href="#foldbox">箱を作る</a><a href="#stones">石の三角形</a><a href="#linept">直線上の点</a><a href="#movept">動く点</a><a href="#throwup">ボール</a></div></div></div></div>
+
+<section data-tab="zeroprod"><h2 data-reset="zeroprod">かけて0なら、どちらかが0</h2><p>数直線の○を動かして、矢印の長さが0になる @x を全部さがそう。バーで、かっこの中の数も変えられます。</p>
+<div class="lab"><svg id="njb1" viewBox="0 0 620 450" role="img" aria-label="2つのかっこの中の値を矢印で表した数直線と、その積"></svg>
+<div class="ctl"><div class="wide"><label for="njbf">1つ目のかっこの中の数 <output id="njbfo"></output></label><input type="range" id="njbf" min="-5" max="5" step="1" value="3"><label for="njbg">2つ目のかっこの中の数 <output id="njbgo"></output></label><input type="range" id="njbg" min="-5" max="5" step="1" value="-2"></div>
+<p class="njeq wide" id="njbeq"></p>
+<p class="say wide" id="njbsay"></p></div></div></section>
+
+<section data-tab="divx" hidden><h2 data-reset="divx">両辺を @x でわると、解が1つ消える</h2><p id="njap"></p>
+<div class="lab"><svg id="nja1" viewBox="0 0 620 450" role="img" aria-label="横の長さが同じ x の、正方形と長方形"></svg>
+<div class="ctl"><div class="wide"><label for="njax">横の長さ @x <output id="njaxo"></output></label><input type="range" id="njax" min="0" max="7" step="1" value="2"><label for="njak">長方形の縦の長さ <output id="njako"></output></label><input type="range" id="njak" min="1" max="7" step="1" value="5"></div>
+<p class="say wide" id="njasay"></p>
+<p class="njeq wide" id="njaeq"></p></div></div></section>
+
+<section data-tab="midroot" hidden><h2 data-reset="midroot">解は、真ん中から左右に √{@n} ずつ</h2><p>下の○で真ん中の場所を、青い○で正方形の面積を変えてみよう。</p>
+<div class="lab"><svg id="njc1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の真ん中の点と、左右に置いた同じ面積の正方形"></svg>
+<div class="ctl"><p class="njeq wide" id="njceq"></p>
+<div class="wide"><label for="njcm">かっこの中の数 @m <output id="njcmo"></output></label><input type="range" id="njcm" min="-4" max="4" step="1" value="1"></div>
+<div class="wide"><label for="njcn">右辺の数 @n <output id="njcno"></output></label><input type="range" id="njcn" min="0" max="16" step="1" value="5"></div>
+<p class="say wide" id="njcsay"></p></div></div></section>
+
+<section data-tab="makesq" hidden><h2 data-reset="makesq">@x の係数の「半分の2乗」をたすと、正方形になる</h2><p>オレンジの棒を、右から下へ移します。○を上下に動かして、縦と横が同じ長さになる分け方をさがそう。</p>
+<div class="lab"><svg id="njd1" viewBox="0 0 620 450" role="img" aria-label="面積 x² の正方形と、面積 x の棒を並べた図"></svg>
+<div class="ctl"><div class="wide"><p class="njq">方程式をえらぶ</p><div class="nj4" id="njdb"></div></div>
+<div class="wide"><label for="njdk">下へ移す棒の数 <output id="njdko"></output></label><input type="range" id="njdk" min="0" max="6" step="1" value="0"></div>
+<button id="njdgo" class="main wide"></button>
+<p class="say wide" id="njdsay"></p>
+<p class="njeq wide" id="njdeq"></p></div></div></section>
+
+<section data-tab="crossroad" hidden><h2 data-reset="crossroad">道を端に寄せると、畑は1つの長方形</h2><p id="njfp"></p>
+<div class="lab"><svg id="njf1" viewBox="0 0 620 450" role="img" aria-label="長方形の土地に作った、同じ幅の縦と横の道"></svg>
+<div class="ctl"><div class="wide"><p class="njq">土地をえらぶ（縦×横）</p><div class="nj3" id="njfb"></div></div>
+<button id="njfgo" class="main wide"></button>
+<div class="wide"><label for="njfx">道はば @x <output id="njfxo"></output></label><input type="range" id="njfx" min="0" max="8" step="0.5" value="4"></div>
+<p class="say wide" id="njfsay"></p>
+<button id="njfs" class="wide"></button>
+<p class="njeq wide" id="njfeq"></p></div></div></section>
+
+<section data-tab="foldbox" hidden><h2 data-reset="foldbox">四すみを切って折ると、ふたのない箱になる</h2><p id="njgp"></p>
+<div class="lab"><svg id="njg1" viewBox="0 0 620 450" role="img" aria-label="四すみを切り取った紙と、折ってできる箱"></svg>
+<div class="ctl"><div class="wide"><p class="njq">紙の形をえらぶ</p><div class="nj3" id="njgb"></div></div>
+<div class="wide"><label for="njgx">紙の縦 @x <output id="njgxo"></output></label><input type="range" id="njgx" min="7" max="14" step="1" value="8"><label for="njgf">折る <output id="njgfo"></output></label><input type="range" id="njgf" min="0" max="90" step="1" value="0"></div>
+<p class="say wide" id="njgsay"></p>
+<button id="njgs" class="wide"></button>
+<p class="njeq wide" id="njgeq"></p></div></div></section>
+
+<section data-tab="stones" hidden><h2 data-reset="stones">さかさにして合わせると、長方形になる</h2><p id="njep"></p>
+<div class="lab"><svg id="nje1" viewBox="0 0 620 450" role="img" aria-label="1段目に1個、2段目に2個と、三角形に並べた石"></svg>
+<div class="ctl"><div class="wide"><p class="njq">石の数</p><div class="nj4" id="njeb"></div></div>
+<button id="njego" class="main wide"></button>
+<div class="wide"><label for="njex">段の数 @x <output id="njexo"></output></label><input type="range" id="njex" min="1" max="12" step="1" value="4"></div>
+<p class="say wide" id="njesay"></p>
+<button id="njes" class="wide"></button>
+<p class="njeq wide" id="njeeq"></p></div></div></section>
+
+<section data-tab="linept" hidden><h2 data-reset="linept">「合わない解」にも、その点がある</h2><p id="njjp"></p>
+<div class="lab"><svg id="njj1" viewBox="0 0 620 450" role="img" aria-label="直線の上の点Pと、原点とを結ぶ長方形"></svg>
+<div class="ctl"><div class="wide"><p class="njq">直線をえらぶ</p><div class="nj3" id="njjb"></div></div>
+<div class="wide"><label for="njjx">点Pの @x 座標 <output id="njjxo"></output></label><input type="range" id="njjx" min="-7" max="5" step="1" value="1"></div>
+<p class="say wide" id="njjsay"></p>
+<button id="njjs" class="wide"></button>
+<p class="njeq wide" id="njjeq"></p></div></div></section>
+
+<section data-tab="movept" hidden><h2 data-reset="movept">同じ面積になる時間が、2回ある</h2><p id="njhp"></p>
+<div class="lab"><svg id="njh1" viewBox="0 0 620 450" role="img" aria-label="正方形の辺の上を動く点PとQ、三角形PBQの面積"></svg>
+<div class="ctl"><div class="wide"><p class="njq">めざす面積</p><div class="nj4" id="njhb"></div></div>
+<button id="njhgo" class="main wide"></button>
+<div class="wide"><label for="njhx">出発してからの時間 @x <output id="njhxo"></output></label><input type="range" id="njhx" min="0" max="8" step="0.1" value="0"></div>
+<p class="say wide" id="njhsay"></p>
+<button id="njhs" class="wide"></button>
+<p class="njeq wide" id="njheq"></p></div></div></section>
+
+<section data-tab="throwup" hidden><h2 data-reset="throwup">上りと下りで、同じ高さを2回通る</h2><p id="njip"></p>
+<div class="lab"><svg id="nji1" viewBox="0 0 620 450" role="img" aria-label="真上に打ち上げたボールと、高さの目もり"></svg>
+<div class="ctl"><div class="wide"><p class="njq">調べる高さ</p><div class="nj4" id="njib"></div></div>
+<button id="njigo" class="main wide"></button>
+<div class="wide"><label for="njix">打ち上げてからの時間 @x <output id="njixo"></output></label><input type="range" id="njix" min="0" max="4" step="0.05" value="0"></div>
+<p class="say wide" id="njisay"></p>
+<button id="njis" class="wide"></button>
+<p class="njeq wide" id="njieq"></p></div></div></section>
+</main>

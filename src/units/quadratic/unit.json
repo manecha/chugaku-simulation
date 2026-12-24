@@ -1,0 +1,18 @@
+{
+ "id": "quadratic",
+ "subject": "数学",
+ "name": "二次方程式",
+ "grade": "中3",
+ "order": 3,
+ "field": "数と式",
+ "start": "zeroprod",
+ "status": "公開",
+ "sheet": [
+  "因数分解による解き方",
+  "平方の形・解の公式",
+  "利用"
+ ],
+ "prefix": "nj",
+ "page": "quadratic.html",
+ "script": "quadratic.js"
+}
