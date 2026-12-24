@@ -1,0 +1,19 @@
+{
+ "id": "similarity",
+ "subject": "数学",
+ "name": "相似",
+ "grade": "中3",
+ "field": "図形",
+ "start": "scaleup",
+ "status": "公開",
+ "sheet": [
+  "相似な図形と相似比",
+  "三角形の相似条件",
+  "平行線と線分の比・中点連結定理",
+  "面積比・体積比",
+  "相似の利用"
+ ],
+ "prefix": "sj",
+ "page": "similarity.html",
+ "script": "similarity.js"
+}
