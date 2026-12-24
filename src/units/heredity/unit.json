@@ -1,0 +1,18 @@
+{
+ "id": "heredity",
+ "subject": "理科",
+ "name": "生命の連続性",
+ "grade": "中3",
+ "field": "生物",
+ "start": "rootgrow",
+ "status": "公開",
+ "prefix": "hr",
+ "page": "heredity.html",
+ "script": "heredity.js",
+ "sheet": [
+  "細胞分裂と成長",
+  "無性生殖と有性生殖・減数分裂",
+  "遺伝の規則性",
+  "生物の多様性と進化"
+ ]
+}
