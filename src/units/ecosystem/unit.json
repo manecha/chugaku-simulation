@@ -1,0 +1,16 @@
+{
+ "id": "ecosystem",
+ "subject": "理科",
+ "name": "自然と人間",
+ "grade": "中3",
+ "field": "生物",
+ "start": "foodweb",
+ "status": "公開",
+ "prefix": "sz",
+ "page": "ecosystem.html",
+ "script": "ecosystem.js",
+ "sheet": [
+  "食物連鎖と生物の数のつり合い",
+  "物質の循環と分解者"
+ ]
+}
