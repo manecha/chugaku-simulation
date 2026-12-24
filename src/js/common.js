@@ -26,9 +26,9 @@ function tally(v,h){
  try{const a=h&&document.querySelector(`.tabs a[href="#${h}"]`),n=h&&a?.closest('main')?.querySelector('h1');
   navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
 }
-// トップ画面の説明文を続けて5回タップすると、その端末を数えない（もう一度5回で、数える）
+// トップ画面の説明文を続けて25回タップすると、その端末を数えない（もう一度25回で、数える）。生徒がうっかり切りかえないよう、多めにしてある
 {const e=$('tally');let n=0,z=0;const say=()=>e.textContent=off()?'この端末は、アクセス数に入れていません':'アクセス数を、個人を特定しない形で記録しています';
- if(e){say();e.onclick=()=>{const t=Date.now();n=t-z<900?n+1:1;z=t;if(n<5)return;n=0;try{off()?localStorage.removeItem('nocount'):localStorage.setItem('nocount','1')}catch{}say()}}}
+ if(e){say();e.onclick=()=>{const t=Date.now();n=t-z<900?n+1:1;z=t;if(n<25)return;n=0;try{off()?localStorage.removeItem('nocount'):localStorage.setItem('nocount','1')}catch{}say()}}}
 
 // クイズ。Q は [問題文, 選択肢, 正解の番号(0から), 解説, 図で確かめるときの動作] の一覧
 const quizReset={};
