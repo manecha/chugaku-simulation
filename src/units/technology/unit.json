@@ -1,0 +1,16 @@
+{
+ "id": "technology",
+ "subject": "理科",
+ "name": "科学技術と人間",
+ "grade": "中3",
+ "field": "物理",
+ "start": "powerplant",
+ "status": "公開",
+ "sheet": [
+  "エネルギー資源と発電",
+  "さまざまな物質とその利用（プラスチックなど）"
+ ],
+ "prefix": "gj",
+ "page": "technology.html",
+ "script": "technology.js"
+}

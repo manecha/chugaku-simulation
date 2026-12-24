@@ -1,0 +1,40 @@
+<!-- 理科：科学技術と人間（中3） -->
+<main data-view="technology" class="sci unit" hidden>
+<style>.gj2,.gj3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.gj3{grid-template-columns:repeat(3,minmax(0,1fr))}.gj2 button,.gj3 button{padding:9px 6px}
+.gjc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.gjc.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gjc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.gjc b{display:block;font-size:20px}
+.gjt{width:100%;border-collapse:collapse;text-align:center;font-size:15px;line-height:1.4;table-layout:fixed}.gjt th,.gjt td{padding:6px 2px;border-bottom:1.5px solid var(--line)}.gjt td b{font-size:17px}
+.gja{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-top:6px}.gja b{text-align:center}.gja button{padding:8px 2px;font-size:15px;min-height:46px}.gja button.ok{background:var(--c);border-color:var(--ink);font-weight:900}.gja button.ng{text-decoration:line-through;opacity:.6}</style>
+<div class="head"><h1>科学技術と人間</h1><div class="tabs"><div class="grp"><span>エネルギー</span><div><a href="#powerplant">発電のしくみ</a><a href="#cogen">捨てる熱を使う</a><a href="#biomass">バイオマスとCO₂</a><a href="#dayload">1日の電気</a></div></div><div class="grp"><span>放射線</span><div><a href="#protect">放射線から身を守る</a></div></div><div class="grp"><span>物質</span><div><a href="#plastic">プラスチックの見分け</a><a href="#plasort">まざったプラスチック</a><a href="#newmat">新しい素材</a></div></div></div></div>
+
+<section data-tab="powerplant"><h2 data-reset="powerplant">多くの発電は、タービンを回して電気をつくる</h2><p>発電方法を選んで、バーを右へ動かそう。何がタービンを回しているかな？</p>
+<div class="lab"><svg id="gjp1" viewBox="0 0 620 450" role="img" aria-label="発電所のしくみと、エネルギーの移り変わり"></svg>
+<div class="ctl"><div class="wide"><label for="gjpv"><span id="gjpn"></span> <output id="gjpo"></output></label><input type="range" id="gjpv" min="0" max="100" step="1" value="0"></div><div class="wide"><p><b>発電方法</b></p><div class="gj3" id="gjpk"></div></div><div class="gjc wide" id="gjpc"></div><p class="say wide" id="gjpsay"></p></div></div></section>
+
+<section data-tab="cogen" hidden><h2 data-reset="cogen">捨てていた熱も使えば、むだが減る</h2><p>火力発電所を指で左右に動かそう。熱を送る管をつなぐと、使えるエネルギーはどう変わるかな？</p>
+<div class="lab"><svg id="gjg1" viewBox="0 0 620 450" role="img" aria-label="発電所と町、燃料のエネルギーのゆくえ"></svg>
+<div class="ctl"><div class="wide"><p><b>発電で出た熱</b></p><div class="gj2" id="gjgk"></div></div><div class="wide"><label for="gjgd">町までの距離 <output id="gjgdo"></output></label><input type="range" id="gjgd" min="0" max="100" step="1" value="100"></div><div class="gjc wide" id="gjgc"></div><p class="say wide" id="gjgsay"></p></div></div></section>
+
+<section data-tab="biomass" hidden><h2 data-reset="biomass">木のCO₂は、もとは空気中にあったもの</h2><p>木や石油を燃やして発電しよう。空気中のCO₂を、はじめの量にもどせるかな？</p>
+<div class="lab"><svg id="gjb1" viewBox="0 0 620 450" role="img" aria-label="発電所と森と地下の石油、空気中の二酸化炭素"></svg>
+<div class="ctl"><div class="gj2 wide"><button id="gjbw">木を燃やして発電</button><button id="gjbo">石油を燃やして発電</button></div><button id="gjbg" class="main wide">木を植えて育てる</button><div class="gjc n3 wide" id="gjbc"></div><svg id="gjb2" class="wide" viewBox="0 0 400 130" role="img" aria-label="空気中の二酸化炭素の量のグラフ"></svg><p class="say wide" id="gjbsay"></p></div></div></section>
+
+<section data-tab="dayload" hidden><h2 data-reset="dayload">使う量に合わせて、つくる量を変え続ける</h2><p>「1日を始める」を押して、火力発電のバーを動かそう。つくる量を、黒い線（使う量）にぴったり合わせられるかな？</p>
+<div class="lab"><svg id="gjd1" viewBox="0 0 620 450" role="img" aria-label="1日の電気の使用量と、発電量のグラフ"></svg>
+<div class="ctl"><button id="gjdgo" class="main wide">1日を始める</button><div class="wide"><label for="gjdv">火力発電 <output id="gjdvo"></output></label><input type="range" id="gjdv" min="0" max="80" step="1" value="20"></div><div class="wide"><p><b>天気</b></p><div class="gj3" id="gjdk"></div></div><div class="gjc wide" id="gjdc"></div><p class="say wide" id="gjdsay"></p></div></div></section>
+
+<section data-tab="protect" hidden><h2 data-reset="protect">離れる・短くする・さえぎると、受ける量が減る</h2><p>人を指で動かしたり、時間や板を変えたりしてから、「はかる」を押そう。受ける量をいちばん少なくできるかな？</p>
+<div class="lab"><svg id="gjr1" viewBox="0 0 620 450" role="img" aria-label="放射線を出す物質と人"></svg>
+<div class="ctl"><button id="gjrgo" class="main wide">はかる</button><div class="wide"><label for="gjrd">① 距離 <output id="gjrdo"></output></label><input type="range" id="gjrd" min="1" max="5" step="0.5" value="1"></div><div class="wide"><label for="gjrt">② 時間 <output id="gjrto"></output></label><input type="range" id="gjrt" min="1" max="10" step="1" value="4"></div><div class="wide"><p><b>③ さえぎる板</b></p><div class="gj3" id="gjrk"></div></div><svg id="gjr2" class="wide" viewBox="0 0 400 170" role="img" aria-label="受けた放射線の量の記録"></svg><p class="say wide" id="gjrsay"></p></div></div></section>
+
+<section data-tab="plastic" hidden><h2 data-reset="plastic">プラスチックは、浮き沈みで見分けられる</h2><p>破片A〜Dを指でつかんで、3つの液体に入れよう。どれが何のプラスチックか、当てられるかな？</p>
+<div class="lab"><svg id="gjs1" viewBox="0 0 620 450" role="img" aria-label="3つの液体とプラスチックの破片"></svg>
+<div class="ctl"><div class="wide" id="gjst"></div><div class="wide" id="gjsd"></div><div class="wide"><p><b>何のプラスチックかな？</b></p><div id="gjsa"></div></div><div class="gj2 wide"><button id="gjsok" class="main">答え合わせ</button><button id="gjsnew">別の問題にする</button></div><p class="say wide" id="gjssay"></p></div></div></section>
+
+<section data-tab="plasort" hidden><h2 data-reset="plasort">密度が「間」の液体を使うと、2つに分けられる</h2><p>液体を選んでから、トレーを指で水そうへ運ぼう。4種類のプラスチックを、いちばん少ない回数で分けられるかな？</p>
+<div class="lab"><svg id="gjm1" viewBox="0 0 620 450" role="img" aria-label="水そうと、まざったプラスチックの破片"></svg>
+<div class="ctl"><div class="wide"><p><b>水そうの液体</b>（g/cm³）</p><div class="gj3" id="gjmk"></div></div><div class="wide" id="gjmd"></div><div class="gjc wide" id="gjmc"></div><svg id="gjm2" class="wide" viewBox="0 0 400 236" role="img" aria-label="分けた手順の図"></svg><button id="gjmre" class="wide">はじめから</button><p class="say wide" id="gjmsay"></p></div></div></section>
+
+<section data-tab="newmat" hidden><h2 data-reset="newmat">新しい素材は、特別な性質をもつ</h2><p id="gjnp"></p>
+<div class="lab"><svg id="gjn1" viewBox="0 0 620 450" role="img" aria-label="新しい素材の実験"></svg>
+<div class="ctl"><div class="wide"><p><b>素材</b></p><div class="gj2" id="gjnk"></div></div><div class="gj2 wide" id="gjnA"><button id="gjnhot" class="main">お湯をかける</button><button id="gjncold">冷たい水をかける</button></div><div class="wide" id="gjnB"><button id="gjngo" class="main" style="width:100%">水を注ぐ</button><div style="margin-top:14px"><label for="gjnw">注ぐ水の量 <output id="gjnwo"></output></label><input type="range" id="gjnw" min="100" max="300" step="50" value="200"></div><div><label for="gjna">ビーカーをかたむける <output id="gjnao"></output></label><input type="range" id="gjna" min="0" max="100" step="1" value="0"></div></div><p class="say wide" id="gjnsay"></p></div></div></section>
+</main>
