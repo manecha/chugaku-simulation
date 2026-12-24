@@ -77,7 +77,7 @@ const swing=V=>{let g=null;return{go:(y,e)=>g=[y,e],stop:()=>g=null,step(dt){if(
 const KN=['','','','三','四','五','六','七','八','九','十','十一','十二'],R=1.35,Z=1.15,YL='#ffe08a';
 const M={n:5,k:0,round:false,see:0,t:1,key:''},V=orbit('kza1'),mark=pick('kzas',i=>M.k=i),markS=pick('kzac',i=>M.see=M.see===i+1?0:i+1);
 const make=(n,t)=>{const ph=-Math.PI/2-Math.PI/n,lo=ringP(n,R,-Z,ph),q=(i,k)=>(i+k)%n,I=Array.from({length:n},(_,i)=>i);return t<.004?solid([...lo,[0,0,Z]],[I,...I.map(i=>[i,q(i,1),n])]):solid([...lo,...ringP(n,R*t,Z,ph)],[I,I.map(i=>i+n),...I.map(i=>[i,q(i,1),q(i,1)+n,i+n])])};
-const step=dt=>{const to=M.k?0:1;M.t=calm?to:Math.abs(M.t-to)<.004?to:ease(M.t,to,dt,7);const k=[V.step(dt),M.n,M.k,M.round,M.see,M.t.toFixed(4)].join();if(k===M.key)return;M.key=k;
+const step=dt=>{const to=M.k?0:1;M.t=calm?to:Math.abs(M.t-to)<.004?to:ease(M.t,to,dt,7);const k=[V.step(dt),M.n,M.k,M.round,M.see,M.t.toFixed(4),M.t%1===0].join();if(k===M.key)return;M.key=k;
  const n=M.n,N=M.round?48:n,S=make(N,M.t),c=camera(V.y,V.e),scr=place(310,218,118),still=M.t===to,P=S.v.map(p=>scr(c(p))),caps=M.t<.004?1:2,fr=S.n.map(x=>c(x)[2]>1e-4);
  let o=card+paint(S,c,scr,{face:i=>i<caps?YL:'#bfe3f5',op:.72});
  // 数えているものに印をつける
@@ -189,7 +189,7 @@ const zero=()=>{M.to=null;M.q=M.m?.3:.35},mark=pick('kzmm',i=>{M.m=i;zero()}),ma
 // 底面のまわりを x（0〜1）だけ進んだ点
 const on=x=>{const L=BP[M.b],n=L.length,k=clamp(x,0,1)*n,i=Math.min(n-1,Math.floor(k));return add(L[i],sub(L[(i+1)%n],L[i]),k-i)},top=p=>M.m===2?[0,0,H]:[p[0],p[1],H];
 const step=dt=>{W.step(dt);if(M.to!==null){M.q=calm?1:Math.min(1,M.q+dt*(M.m?.38:.6));if(M.q>=1)M.to=null}
- const k=[V.step(dt),M.m,M.b,M.q.toFixed(4)].join();if(k===M.key)return;M.key=k;const c=camera(V.y,V.e),sc=p=>scr(c(p)),F=BF[M.b],n=F.length,full=M.q>=.999,rd=M.b===2,nm=['三角','四角','円'][M.b],fig=['三角形','四角形','円'][M.b];let o=card,kn;
+ const k=[V.step(dt),M.m,M.b,M.q.toFixed(4),M.q%1===0].join();if(k===M.key)return;M.key=k;const c=camera(V.y,V.e),sc=p=>scr(c(p)),F=BF[M.b],n=F.length,full=M.q>=.999,rd=M.b===2,nm=['三角','四角','円'][M.b],fig=['三角形','四角形','円'][M.b];let o=card,kn;
  if(!M.m){const h=M.q*H,up=F.map(p=>[p[0],p[1],h]),I=F.map((_,i)=>i);if(h>.02){const S=solid([...F.map(p=>[p[0],p[1],0]),...up],[I,I.map(i=>i+n),...I.map(i=>[i,(i+1)%n,(i+1)%n+n,i+n])]);o+=paint(S,c,scr,{face:i=>i?i===1?OF[0]:'#bfe3f5':OF[1],op:.78})}else o+=poly(F.map(sc),OF[0],`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`);
   // 頂点が動いたあとは、辺になる
   if(!rd&&h>.05)F.forEach((p,i)=>o+=seg(sc([p[0],p[1],0]),sc(up[i]),OC,3,'stroke-dasharray="1 9"'));const a=sc([0,0,h]),b=sc([0,0,h+.42]);o+=wire(`M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`,RC,5)+poly([[b[0],b[1]-12],[b[0]-10,b[1]+4],[b[0]+10,b[1]+4]],RC);kn=a}
@@ -257,7 +257,7 @@ V.lo=-90;V.hi=25;
 const newNet=()=>{M.sel=0;M.seen=false;M.o=1;M.to=null;V.set(0,0)};
 const mark=pick('kzfs',i=>{M.s=i;M.n=0;if(i&&M.mode===2)M.mode=0;newNet()}),markM=pick('kzfm',i=>{if(i===M.mode)return;M.mode=i;M.sel=0;M.seen=M.o<.02});
 const step=dt=>{if(M.to!==null){const d=M.to-M.o,w=dt*.75;M.o=calm||Math.abs(d)<=w?M.to:M.o+Math.sign(d)*w;if(!V.on){V.vy=V.ve=0;V.y=ease(V.y,0,dt,4);V.e=ease(V.e,0,dt,4)}if(M.o===M.to)M.to=null}
- if(M.o<.02)M.seen=true;const k=[V.step(dt),M.s,M.n,M.o.toFixed(4),M.to,M.mode,M.sel,M.seen].join();if(k===M.key)return;M.key=k;
+ if(M.o<.02)M.seen=true;const k=[V.step(dt),M.s,M.n,M.o.toFixed(4),M.o%1===0,M.to,M.mode,M.sel,M.seen].join();if(k===M.key)return;M.key=k;
  const B=SO[M.s],{v,f}=B.s,N=net(),q=sm(M.o),cm=camera(mix(24,N.turn,q)+V.y,mix(24,90,q)+V.e),R=f.map((g,i)=>Object.fromEntries(g.map(x=>[x,cm(N.at(i,x,sm(M.o)))]))),al=R.flatMap(r=>Object.values(r)),X=al.map(p=>p[0]),Y=al.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),S=Math.min(108,520/(x1-x0),350/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2,scr=p=>[310+(p[0]-cx)*S,216+(p[1]-cy)*S,p[2]];
  for(const r of R)for(const x in r)r[x]=scr(r[x]);const P=f.map((g,i)=>g.map(x=>R[i][x])),ord=f.map((_,i)=>i).sort((a,b)=>mid(P[a])[2]-mid(P[b])[2]);H={P,ord,q:(i,x)=>R[i][x]};
  const op=B.op?.[M.sel],lab=1-clamp((.75-M.o)*4,0,1);let o=card;
@@ -324,7 +324,7 @@ const look=(S,d,ax)=>{const fr=S.n.map(n=>dot(n,d)>1e-4),[a,b]=edges(S,fr),q=i=>
 const DR=L.map(l=>[look(l[1],[0,-1,0],[0,2]),look(l[1],[0,0,1],[0,1]),look(l[1],[-1,0,0],[1,2])]);
 const M={s:0,side:false,o:0,to:null,key:''},V=orbit('kzh1'),mark=pick('kzhs',i=>M.s=i);V.lo=-18;V.hi=50;
 const step=dt=>{if(M.to!==null){const d=M.to-M.o,w=dt*.7;M.o=calm||Math.abs(d)<=w?M.to:M.o+Math.sign(d)*w;if(!V.on){V.y=ease(V.y,0,dt,5);V.e=ease(V.e,0,dt,5);V.vy=V.ve=0}if(M.o===M.to)M.to=null}V.y=clamp(V.y,-24,45);
- const k=[V.step(dt),M.s,M.side,M.o.toFixed(4)].join();if(k===M.key)return;M.key=k;const q=sm(M.o),[nm,S,ky,n1,n2,n3]=L[M.s],key=ky||S.v,c=camera(mix(28,0,q)+V.y*(1-q*.6),mix(24,0,q)+V.e*(1-q*.6)),fl=p=>rot([p[0],p[1],-H],[0,D,-H],[1,0,0],RA*q),sd=p=>rot([W,p[1],p[2]],[W,D,0],[0,0,1],RA*q),wl=p=>[p[0],D,p[2]];
+ const k=[V.step(dt),M.s,M.side,M.o.toFixed(4),M.o%1===0].join();if(k===M.key)return;M.key=k;const q=sm(M.o),[nm,S,ky,n1,n2,n3]=L[M.s],key=ky||S.v,c=camera(mix(28,0,q)+V.y*(1-q*.6),mix(24,0,q)+V.e*(1-q*.6)),fl=p=>rot([p[0],p[1],-H],[0,D,-H],[1,0,0],RA*q),sd=p=>rot([W,p[1],p[2]],[W,D,0],[0,0,1],RA*q),wl=p=>[p[0],D,p[2]];
  const f=-1.45,P1=[[-W,D,-H],[W,D,-H],[W,D,H],[-W,D,H]],P2=[[-W,f],[W,f],[W,D],[-W,D]].map(p=>fl(p)),P3=[[W,f,-H],[W,D,-H],[W,D,H],[W,f,H]].map(p=>sd(p)),scr=fit([...P1,...P2,...(M.side?P3:[])].map(c),112,560,392,310,214),sc=p=>scr(c(p)),ED=`stroke="${GY}" stroke-width="2"`;
  let o=card+poly(P1.map(sc),'#e3f1fa',ED)+poly(P2.map(sc),'#eef6df',ED)+(M.side?poly(P3.map(sc),'#fdeee0',ED):'');
  const dr=(d,t,col)=>{const w=g=>g.map(l=>pathD(l.map(p=>sc(t(p))))).join('');return wire(w(d[1]),col,2.8,'stroke-dasharray="3 8"')+wire(w(d[0]),col,4)};
@@ -356,7 +356,7 @@ const pyLines=(c,scr,P,q)=>{const b=M.b,top=scr(c(B.at(0,4,q))),ft=scr(c([0,-b/2
  if(f>.9)o+=tx(ft[0]+(top[0]-ft[0])*.45+14,ft[1]+(top[1]-ft[1])*.45,'側面の三角形の高さ',GC,18,'start')+tx(ce[0]-12,ce[1]+(ap[1]-ce[1])*.42,'立体の高さ',OC,18,'end');
  if(g>0&&Math.abs(V.y)+Math.abs(V.e)<6){const m=mid(P[4]),s=mid(P[1]);o+=`<g opacity="${g.toFixed(2)}">${tx(top[0]+(ft[0]-top[0])*.6+12,top[1]+(ft[1]-top[1])*.35,M.h+' cm',GC,20,'start')+tx(m[0],m[1]+8,'底面',OC,20)+tx(s[0],s[1]+8,'側面',BC,20)+tx(Math.min(...P[4].map(p=>p[0]))-6,ft[1]+24,b+' cm',INK,18,'end')}</g>`}return o};
 const step=dt=>{if(M.to!==null){const d=M.to-M.o,w=dt*.6;M.o=calm||Math.abs(d)<=w?M.to:M.o+Math.sign(d)*w;if(!V.on){V.y=ease(V.y,0,dt,5);V.e=ease(V.e,0,dt,5);V.vy=V.ve=0}if(M.o===M.to)M.to=null}
- const k=[V.step(dt),M.s,M.h,M.b,M.o.toFixed(4)].join();if(k===M.key)return;M.key=k;const h=M.h,b=M.b,bk=[M.s,h,b].join(),rd=M.s===2;
+ const k=[V.step(dt),M.s,M.h,M.b,M.o.toFixed(4),M.o%1===0].join();if(k===M.key)return;M.key=k;const h=M.h,b=M.b,bk=[M.s,h,b].join(),rd=M.s===2;
  if(bk!==M.bk){M.bk=bk;B=M.s===3?tent(b,h):roll(M.s===0?[[-b/2,-b/2],[b/2,-b/2],[b/2,b/2],[-b/2,b/2]]:M.s===1?[[-2,-1.5],[2,-1.5],[2,1.5]]:ringP(48,b,0,-Math.PI/2-Math.PI/48).map(p=>[p[0],p[1]]),h)}
  const{S,n}=B,py=M.s===3,q=sm(M.o),c=camera(mix(24,0,q)+V.y,mix(22,py?90:0,q)+V.e),T=openAt(B,q),cr=T.map(r=>{const o={};for(const x in r)o[x]=c(r[x]);return o}),scr=fit(cr.flatMap(r=>Object.values(r)),250/Math.max(h,b*2),470,330,310,212),P=S.f.map((f,i)=>f.map(x=>scr(cr[i][x]))),fr=P.map(front),ord=S.f.map((_,i)=>i).sort((i,j)=>mid(P[i])[2]-mid(P[j])[2]);
  let o=card;
@@ -377,7 +377,7 @@ parts.surface={get:()=>({body:M.s,high:M.h,base:M.b,open:M.o,view:[V.y,V.e]}),st
 {
 const N=48,M={l:6,r:2,o:0,to:null,key:'',bk:''},V=orbit('kzj1');V.lo=-60;V.hi=60;let B=null;
 const step=dt=>{if(M.to!==null){const d=M.to-M.o,w=dt*.6;M.o=calm||Math.abs(d)<=w?M.to:M.o+Math.sign(d)*w;if(!V.on){V.y=ease(V.y,0,dt,5);V.e=ease(V.e,0,dt,5);V.vy=V.ve=0}if(M.o===M.to)M.to=null}
- const k=[V.step(dt),M.l,M.r,M.o.toFixed(4)].join();if(k===M.key)return;M.key=k;const{l,r}=M,bk=l+'/'+r;
+ const k=[V.step(dt),M.l,M.r,M.o.toFixed(4),M.o%1===0].join();if(k===M.key)return;M.key=k;const{l,r}=M,bk=l+'/'+r;
  if(bk!==M.bk){M.bk=bk;const h=Math.sqrt(l*l-r*r),I=Array.from({length:N},(_,i)=>i),S=solid([...ringP(N,r,-h/2,-Math.PI/2-Math.PI/N),[0,0,h/2]],[...I.map(i=>[i,(i+1)%N,N]),I]),par=[...I.map(i=>i?i<=N/2?i-1:(i+1)%N:-1),0];B={S,n:N,par,...hinges(S,par)}}
  const{S,n}=B,q=sm(M.o),e1=Math.asin(S.n[0][2])*180/Math.PI,c=camera(mix(20,0,q)+V.y,mix(16,e1,q)+V.e),cr=openAt(B,q).map(o=>{const z={};for(const x in o)z[x]=c(o[x]);return z}),scr=fit(cr.flatMap(o=>Object.values(o)),270/Math.max(l,r*2),470,366,310,212),P=S.f.map((f,i)=>f.map(x=>scr(cr[i][x]))),fr=P.map(front),ord=S.f.map((_,i)=>i).sort((i,j)=>mid(P[i])[2]-mid(P[j])[2]);
  let o=card;for(const i of ord){const cap=i===n,col=cap?(fr[i]?'#ffe08a':'#fff0bf'):fr[i]?'#bfe3f5':'#e2f2fa',f=S.f[i];o+=poly(P[i],col,`opacity=".93" stroke="${cap?'none':col}" stroke-width="1.2"`);
@@ -407,7 +407,7 @@ const BD=6,SU=4,LN=40,GR=[];for(let b=0;b<BD;b++){const a0=Math.asin(-1+2*b/BD),
 const skin=(f,l,u)=>{const t=Math.min(1,u),o=Math.max(0,u-1),z=Math.sin(f),R=mix(Math.cos(f),1,sm(t)),a=(l/LN*2-1)*Math.PI;if(o<=0)return[R*Math.sin(a),-R*Math.cos(a),z];const w=Math.max(1e-3,1-sm(o)),k=1/w;return[k*Math.sin(a*w),-k*Math.cos(a*w)+k-1,z]};
 const HI=(b,l)=>(l>>1)===10&&(b===5||b===3);
 const toSide=dt=>{if(M.z!==M.st){const d=M.st-M.z,w=dt*.55;M.z=calm||Math.abs(d)<=w?M.st:M.z+Math.sign(d)*w;if(M.z>1&&!V.on){V.y=ease(V.y,0,dt,4);V.e=ease(V.e,0,dt,4);V.vy=V.ve=0}}
- const k=['b',V.step(dt),M.r,M.st,M.z.toFixed(4)].join();if(k===M.key)return;M.key=k;const r=M.r,u=M.z,o1=Math.max(0,u-1),c=camera(V.y,mix(16,0,sm(o1))+V.e),A=GR.map(g=>[[g[0],g[2]],[g[0],g[2]+1],[g[1],g[2]+1],[g[1],g[2]]].map(([f,l])=>c(skin(f,l,u)))),cyl=turned([[0,-1],[1,-1],[1,1],[0,1]]),scr=fit(o1>0?A.flat():cyl.v.map(c),130,470,300,310,205);
+ const k=['b',V.step(dt),M.r,M.st,M.z.toFixed(4),M.z%1===0].join();if(k===M.key)return;M.key=k;const r=M.r,u=M.z,o1=Math.max(0,u-1),c=camera(V.y,mix(16,0,sm(o1))+V.e),A=GR.map(g=>[[g[0],g[2]],[g[0],g[2]+1],[g[1],g[2]+1],[g[1],g[2]]].map(([f,l])=>c(skin(f,l,u)))),cyl=turned([[0,-1],[1,-1],[1,1],[0,1]]),scr=fit(o1>0?A.flat():cyl.v.map(c),130,470,300,310,205);
  let o=card;if(!o1)o+=paint(cyl,c,scr,{op:.12,lc:GY,lw:2});const L=A.map((q,i)=>[q.map(scr),q[0][2]+q[2][2],GR[i]]).sort((a,b)=>a[1]-b[1]);
  for(const[P,,[,,l,b,s]]of L){const f=front(P),h=HI(b,l),col=h?(f?'#ff9f43':'#ffd9b0'):(b+(l>>1))%2?(f?'#8fcdec':'#d5eaf5'):(f?'#c9e9f8':'#eaf5fb');o+=poly(P,col,`stroke="${col}" stroke-width="1"`);if(h){if(l%2===0)o+=seg(P[0],P[3],INK,2);else o+=seg(P[1],P[2],INK,2);if(!s)o+=seg(P[0],P[1],INK,2);if(s===SU-1)o+=seg(P[3],P[2],INK,2)}}
  if(u<.02)o+=paint(turned(halfArc(1,20)),c,scr,{op:0,hid:false});const g=clamp((u-1.85)*8,0,1);
@@ -417,7 +417,7 @@ const toSide=dt=>{if(M.z!==M.st){const d=M.st-M.z,w=dt*.55;M.z=calm||Math.abs(d)
  put('kzkeq',`円柱の側面積　${2*r} × ${2*r}π ＝ <b>${4*r*r}π</b><br><span class="kzb">球の表面積</span>　4 × π × ${r}² ＝ <b class="kzb">${4*r*r}π</b> <small>cm²</small>`);
  say([6,7,8][u>1.85?2:u>.95?1:0])};
 const step=dt=>{if(M.s===3)return toSide(dt);if(M.ph===1){M.u=calm?1:Math.min(1,M.u+dt*2.2);if(M.u>=1)M.ph=2}else if(M.ph===2){M.u=calm?0:Math.max(0,M.u-dt*.42);if(M.u<=0){M.u=0;M.ph=0;M.n++}}
- const k=[V.step(dt),M.s,M.r,M.h,M.n,M.u.toFixed(4),M.ph].join();if(k===M.key)return;M.key=k;const h=H(),r=M.r,gp=h*.12,s=Math.min(178/h,130/r*(M.s===1?1.5:1)),f=(M.n+(M.ph===2?1-M.u:0))*part(),lv=f*h,c=camera((M.s===1?22:0)+V.y,12+V.e),off=gp/2+h,scr=p=>[330+p[0]*s,212+(p[1]+0)*s,p[2]],mv=p=>[p[0],p[1],p[2]-off],shift=S=>({...S,v:S.v.map(mv)}),ball=M.s===2;$('kzkh').disabled=ball;
+ const k=[V.step(dt),M.s,M.r,M.h,M.n,M.u.toFixed(4),M.u%1===0,M.ph].join();if(k===M.key)return;M.key=k;const h=H(),r=M.r,gp=h*.12,s=Math.min(178/h,130/r*(M.s===1?1.5:1)),f=(M.n+(M.ph===2?1-M.u:0))*part(),lv=f*h,c=camera((M.s===1?22:0)+V.y,12+V.e),off=gp/2+h,scr=p=>[330+p[0]*s,212+(p[1]+0)*s,p[2]],mv=p=>[p[0],p[1],p[2]-off],shift=S=>({...S,v:S.v.map(mv)}),ball=M.s===2;$('kzkh').disabled=ball;
  let o=card;const glass={f:'#d9edf7',op:.35,hid:false,lw:3},wat={f:WC,op:.62,hid:false,line:false};
  // 下の柱
  const tank=shift(pris(r,0,h));if(lv>1e-3)o+=paint(shift(pris(r,0,lv)),c,scr,{...wat,face:i=>i===1?'#8ccbf5':WC});
@@ -452,7 +452,7 @@ const mark=pick('kzlx',i=>{M.x=i;M.p=EX[i][1].map(x=>[...x]);W.go(...EX[i][2])})
 const name=L=>{const n=L.length,q=(a,b)=>Math.abs(a-b)<.012,s=L.map((p,i)=>sub(L[(i+1)%n],p)),l=s.map(v=>Math.hypot(...v)),pl=(i,j)=>Math.hypot(...crs(s[i],s[j]))<.02*l[i]*l[j],same=l.every(x=>q(x,l[0]));
  if(n===3)return same?'正三角形':q(l[0],l[1])||q(l[1],l[2])||q(l[0],l[2])?'二等辺三角形':'三角形';if(n===4){const a=pl(0,2),b=pl(1,3),R=Math.abs(dot(s[0],s[1]))<.012;return a&&b?(same?(R?'正方形':'ひし形'):R?'長方形':'平行四辺形'):a||b?'台形':'四角形'}
  if(n===5)return'五角形';const m=mid(L),d=L.map(p=>Math.hypot(...sub(p,m)));return n===6&&same&&d.every(x=>q(x,d[0]))?'正六角形':'六角形'};
-const step=dt=>{W.step(dt);const to=M.cut&&M.see?1:0;M.g=calm?to:Math.abs(M.g-to)<.003?to:ease(M.g,to,dt,6);const k=[V.step(dt),M.g.toFixed(4),JSON.stringify(M.p),M.x,M.see,M.cut].join();if(k===M.key)return;M.key=k;
+const step=dt=>{W.step(dt);const to=M.cut&&M.see?1:0;M.g=calm?to:Math.abs(M.g-to)<.003?to:ease(M.g,to,dt,6);const k=[V.step(dt),M.g.toFixed(4),M.g%1===0,JSON.stringify(M.p),M.x,M.see,M.cut].join();if(k===M.key)return;M.key=k;
  const c=camera(V.y,V.e),X=M.p.map(at),n0=crs(sub(X[1],X[0]),sub(X[2],X[0])),ok=Math.hypot(...n0)>.03,n=ok?unit(n0):[0,0,1],d=dot(n,X[0]),L=ok?section(S,n,d):[],flat=ok&&S.n.some((m,i)=>S.f[i].every(j=>Math.abs(dot(n,S.v[j])-d)<1e-6)),good=ok&&L.length>2&&!flat,sc=p=>scr(c(p)),show=M.see&&good;let o=card;
  const lab=(off=()=>[0,0,0])=>S.v.map((p,i)=>{const q=sc(add(p,off(p))),w=sc(off(p)),x=q[0]-310,y=q[1]-218,l=Math.hypot(x,y)||1;let a=q[0]+x/l*(l<20?0:23),b=q[1]+y/l*23;if(M.g<.02)X.map(sc).forEach(k=>{const e=Math.hypot(a-k[0],b-k[1]);if(e<30){a=q[0]+(q[0]-k[0]>=0?20:-20);b=q[1]+(q[1]-k[1]>=0?18:-18)}});return tx(a,b+8,AB[i],INK,22)}).join('');
  if(show&&M.g>.01){// 2つに分ける

@@ -65,7 +65,7 @@ const M={l:80,L:80,m:'two',B:0,t:0,key:''},O2=BL,CO=OR;
 inp('bdbl',v=>{M.l=v});
 const sm=btns('bdbm',[['two','別々に見る'],['net','合わせて見る']],()=>M.m,k=>{M.m=k});
 const step=dt=>{M.L=ease(M.L,M.l,dt,10);M.B=ease(M.B,M.m==='net'?1:0,dt,8);
- const k=[M.L.toFixed(2),M.B.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const k=[M.L.toFixed(2),M.L%1===0,M.B.toFixed(3),M.B%1===0].join();if(k===M.key)return;M.key=k;
  const L=M.L,ph=L/20,re=1,net=ph-re,sky=mix('#26364f','#e2f3fb',L/55),W=7;   // 光の強さ20で、光合成と呼吸の量が同じになる
  let o=card(sky);
  if(L<30)for(const[x,y]of[[60,60],[150,34],[470,36],[590,90],[240,70]])o+=`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff" opacity="${f2(1-L/30)}"/>`;
@@ -179,7 +179,7 @@ const zoom=di=>{const xc=mix(XN,XY,dye());let o='';
   o+=tx(CX,82,di?'根の先（主根と側根をもつ）':'根の先（ひげ根をもつ）',INK,17)+tx(CX+84,262,'根毛',INK,16)+tx(CX,372,'根毛で、土とふれる面積が広くなる',GR,16)}
  return o};
 const step=dt=>{if(M.go&&M.w<1)M.w=Math.min(1,M.w+dt/3.5);const fl=!calm&&(M.nu||M.go&&M.w<1);if(fl)M.t+=dt;
- const k=[M.p,M.c,M.w,M.go,M.nu,M.t.toFixed(3)].join();if(k===M.key)return;M.key=k;const di=M.p==='di';
+ const k=[M.p,M.c,M.w,M.go,M.nu,M.t.toFixed(3),M.t%1===0].join();if(k===M.key)return;M.key=k;const di=M.p==='di';
  let o=card()+plant(di,M.w);
  // 養分：葉でできて、師管を通って茎や根へ
  if(M.nu){const LV=di?[[260,1,1],[240,-1,1],[180,1,.95],[160,-1,.95],[105,1,.75]]:[[270,1,1],[225,-1,1],[180,1,.95],[135,-1,.9],[95,1,.75]];
@@ -268,7 +268,7 @@ const tgt=G=>{const T=[];let x=322,y=158,g=0;const W=G.length>1?20:0;for(const n
 const step=dt=>{M.S=ease(M.S,M.L??M.s,dt,M.L!=null?20:7);const s=M.s,N=NU[M.n];let mv='';
  if(N[2]){const T=tgt(N[2][s]);if(!M.U)M.U=T.map(t=>[t[0],t[1]]);M.U.forEach((u,i)=>{u[0]=ease(u[0],T[i][0],dt,6);u[1]=ease(u[1],T[i][1],dt,6)});mv=M.U.map(u=>u.map(f1)).join()}
  M.q=ease(M.q,M.n==='fa'&&s>=3?1:0,dt,5);
- const k=[M.n,s,M.S.toFixed(3),mv,M.q.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const k=[M.n,s,M.S.toFixed(3),M.S%1===0,mv,M.q.toFixed(3),M.q%1===0].join();if(k===M.key)return;M.key=k;
  const on=[...ONN[s]];if(s===3){if(M.n!=='fa')on.splice(0,2);on.push('pan')}if(s===4)on.push('sin');
  let o=card()+bodyFig(on,['mouth','eso','sto','liv','gal','pan','sin','lin']);
  const lb=(x,y,t,a,x2,y2,k)=>ln(x+(a==='end'?3:-3),y-5,x2,y2,on.includes(k)?INK:'#9fb0ba',1.6)+tx(x,y,t,on.includes(k)?INK:GY,14,a);
@@ -327,7 +327,7 @@ const M={n:3,V:3,go:false,t:0,key:''},H=86,W0=250,X0=30;
 inp('bdjn',v=>{M.n=v});$('bdjgo').onclick=()=>{M.go=!M.go;M.key=''};
 // 図の線の長さが、平らなときの何倍か（山1つで、上り下りの長さ 2H が加わる）
 const ratio=n=>(W0+2*H*n)/W0;
-const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go&&!calm)M.t+=dt;const k=[M.V.toFixed(3),M.n,M.go,M.t].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go&&!calm)M.t+=dt;const k=[M.V.toFixed(3),M.V%1===0,M.n,M.go,M.t].join();if(k===M.key)return;M.key=k;
  const n=M.n,h=n?H:0;let o=card()+tx(155,40,'小腸の壁の断面',INK,17)+tx(462,40,'1本の柔毛を拡大',INK,17);
  // 左：壁の断面
  let d=`M${X0} 270`;if(n){const w=W0/n,b=w*.62;for(let i=0;i<n;i++){const x=X0+w*i+(w-b)/2,r=Math.min(b/2,14);d+=`H${f1(x)}V${f1(270-H+r)}Q${f1(x)} ${270-H} ${f1(x+r)} ${270-H}H${f1(x+b-r)}Q${f1(x+b)} ${270-H} ${f1(x+b)} ${f1(270-H+r)}V270`}}d+=`H${X0+W0}`;
@@ -358,7 +358,7 @@ inp('bdlp',v=>{M.v=v;M.go=false});$('bdlgo').onclick=()=>{M.go=!M.go;M.t=Math.ac
 $('bdl1').innerHTML='<g></g>'+hit('bdlh',38);dragOn('bdl1','bdlh',p=>{M.v=clamp((p.y-352)/60*100,0,100);M.V=M.v;setv('bdlp',M.v,1)},()=>{M.go=false});
 const step=dt=>{if(M.go){M.t+=dt;M.v=50-50*Math.cos(M.t*1.7);setv('bdlp',M.v,1)}const b=M.V;M.V=M.go?M.v:ease(M.V,M.v,dt,14);
  const r=dt>0?(M.V-b)/dt:0,d=r>6?1:r<-6?-1:0;if(d)M.h=.25;else M.h=(M.h||0)-dt;if(d)M.d=d;else if(M.h<=0)M.d=0;
- const k=[M.V.toFixed(2),M.d,M.go].join();if(k===M.key)return;M.key=k;const q=M.V/100,my=352+q*60;
+ const k=[M.V.toFixed(2),M.V%1===0,M.d,M.go].join();if(k===M.key)return;M.key=k;const q=M.V/100,my=352+q*60;
  let o=card()+tx(20,36,'模型',INK,18,'start')+tx(330,36,'人の体',INK,18,'start');
  const air=(x,y)=>M.d>0?arrow(x,y-26,x,y+18,8,BL)+tx(x+20,y,'吸う',BL,17,'start'):M.d<0?arrow(x,y+18,x,y-26,8,OR)+tx(x+20,y,'はく',OR,17,'start'):'';
  // 模型：ペットボトル、ストロー、風船、ゴム膜
@@ -475,7 +475,7 @@ parts.circulate={get:()=>({q:M.q}),start:d=>{M.q=d?d.q:-1;M.a='';M.ng='';M.go=fa
 {
 const ST=['全身の細胞','肝臓','じん臓','ぼうこう'],NHC='#8a3fb0',UR='#d9a51c',M={s:0,L:null,S:0,p:0,key:''};
 inp('bdup',v=>{if(v!==M.s)M.p=0;M.s=v},v=>{M.L=v});
-const step=dt=>{M.S=ease(M.S,M.L??M.s,dt,M.L!=null?20:7);M.p=calm?1:Math.min(1,M.p+dt/2.6);const k=[M.s,M.S.toFixed(3),M.p].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.S=ease(M.S,M.L??M.s,dt,M.L!=null?20:7);M.p=calm?1:Math.min(1,M.p+dt/2.6);const k=[M.s,M.S.toFixed(3),M.S%1===0,M.p].join();if(k===M.key)return;M.key=k;
  const s=M.s,p=M.p,on=[[],['liv'],['kid'],['ure','bla']][s];let o=card()+bodyFig(on,['liv','ure','kid','bla']);
  const lb=(x,y,t,a,x2,y2,k)=>ln(x+(a==='end'?3:-3),y-5,x2,y2,on.includes(k)?INK:'#9fb0ba',1.6)+tx(x,y,t,on.includes(k)?INK:GY,14,a);
  o+=lb(257,216,'肝臓','start',160,204,'liv')+lb(257,290,'じん臓','start',214,288,'kid')+lb(257,350,'輸尿管','start',178,346,'ure')+lb(257,410,'ぼうこう','start',176,406,'bla');
@@ -506,7 +506,7 @@ parts.excrete={get:()=>({s:M.s}),start:d=>{if(d)M.s=d.s;M.S=M.s;M.L=null;M.p=0;M
 {
 const M={m:'eye',l:50,L:50,go:false,t:0,key:''},sb=btns('bdym',[['eye','目'],['ear','耳']],()=>M.m,k=>{M.m=k;M.go=false;M.t=0});
 inp('bdyl',v=>{M.l=v});$('bdygo').onclick=()=>{M.go=!M.go;if(M.go)M.t=0};
-const step=dt=>{M.L=ease(M.L,M.l,dt,5);if(M.go)M.t+=dt;const k=[M.m,M.L.toFixed(2),M.go,M.t].join();if(k===M.key)return;M.key=k;let o='';
+const step=dt=>{M.L=ease(M.L,M.l,dt,5);if(M.go)M.t+=dt;const k=[M.m,M.L.toFixed(2),M.L%1===0,M.go,M.t].join();if(k===M.key)return;M.key=k;let o='';
  if(M.m==='eye'){const L=M.L/100,pr=34-L*23,op=26-L*17,cx=450,cy=190,r=122;o=card(mix('#5b6b82','#fffbe6',Math.sqrt(L)))+`<rect x="14" y="14" width="592" height="422" rx="16" fill="#fff" opacity=".82"/>`;
   // 目を正面から見た図
   o+=tx(140,268,'正面から見た目',INK,16)+`<clipPath id="bdye"><path d="M40 345Q140 262 240 345Q140 428 40 345Z"/></clipPath><path d="M40 345Q140 262 240 345Q140 428 40 345Z" fill="#fff"/><g clip-path="url(#bdye)"><circle cx="140" cy="345" r="45" fill="#8a5a32"/><circle cx="140" cy="345" r="${f1(pr)}" fill="#1a1a1a"/><circle cx="${f1(140-pr*.35)}" cy="${f1(345-pr*.35)}" r="5" fill="#fff"/></g><path d="M40 345Q140 262 240 345Q140 428 40 345Z" fill="none" stroke="${INK}" stroke-width="4"/>`+ln(196,410,166,366,INK,2)+tx(204,426,'虹彩',INK,15)+ln(96,410,136,350,INK,2)+tx(88,426,'ひとみ',INK,15);

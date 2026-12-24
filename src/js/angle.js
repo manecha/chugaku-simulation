@@ -5,7 +5,7 @@ night('pl','北極の真上から見た地球','',50);night('pk','その場所�
 // t：時刻  s：太陽のある向き（画面の角度。0＝右、90＝上）
 const M={t:18,st:18,s:0,ss:0,hd:false,ht:false,play:false,key:''},X=260,Y=222,R=104,D4=[['正午',12],['夕方',18],['真夜中',0],['明け方',6]];
 const pt=(a,r)=>[X+r*cosD(a),Y-r*sinD(a)];
-const step=dt=>{if(M.play)M.t+=dt*2;M.st=M.play?M.t:ease(M.st,M.t,dt,6);M.ss=ease(M.ss,M.s,dt,5);const k=[M.st.toFixed(3),M.ss.toFixed(2),M.hd,M.ht].join();if(k===M.key)return;M.key=k;
+const step=dt=>{if(M.play)M.t+=dt*2;M.st=M.play?M.t:ease(M.st,M.t,dt,6);M.ss=ease(M.ss,M.s,dt,5);const k=[M.st.toFixed(3),M.st%1===0,M.ss.toFixed(2),M.ss%1===0,M.hd,M.ht].join();if(k===M.key)return;M.key=k;
  const L=15*(M.st-12),a=M.ss+L,alt=cosD(L),t=((M.st%24)+24)%24;let o='';
  for(let i=-2;i<=2;i++)o+=`<g transform="translate(${X} ${Y}) rotate(${-M.ss})"><path d="M${i?214:240} ${i*27}H${i?176:194}m11 -6l-11 6l11 6" fill="none" stroke="#ffd84a" stroke-width="3"/></g>`;
  o+=half(X,Y,R,-M.ss,'#4aa8e8');for(let g=0;g<360;g+=30)o+=`<path d="M${pt(a+g,16)}L${pt(a+g,R)}" stroke="#fff" opacity=".22"/>`;o+=`<circle cx="${X}" cy="${Y}" r="${R*.6}" fill="none" stroke="#fff" opacity=".22"/><circle cx="${X}" cy="${Y}" r="5" fill="#fff"/>`+T(X,Y+23,'北極','style="font-size:14px"');
@@ -45,7 +45,7 @@ const deg=v=>`${Math.abs(v)<.05?0:+Math.abs(v).toFixed(1)}°`;
 $('an').insertAdjacentHTML('beforeend','<circle id="anh" r="52" fill="transparent" class="grab"/>');
 // 星座を指で動かすと、時刻のちがいが変わる（30分きざみ）
 dragOn('an','anh',p=>{const N=M.north,a=Math.atan2((N?212:352)-p.y,N?p.x-260:260-p.x)/RAD,now=M.sb+M.d/DY*360+M.h*15;M.h=clamp(Math.round((M.h+near180(a-now)/15)*2)/2,-12,12);setv('ahr',M.h,1)});
-const step=dt=>{M.sh=ease(M.sh,M.h,dt,9);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb,M.b,dt,7);const k=[M.sh.toFixed(3),M.sd.toFixed(2),M.sb.toFixed(2),M.north,M.h,M.d].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.sh=ease(M.sh,M.h,dt,9);M.sd=ease(M.sd,M.d,dt,7);M.sb=ease(M.sb,M.b,dt,7);const k=[M.sh.toFixed(3),M.sh%1===0,M.sd.toFixed(2),M.sd%1===0,M.sb.toFixed(2),M.sb%1===0,M.north,M.h,M.d].join();if(k===M.key)return;M.key=k;
  const A=M.sd/DY*360,H=M.sh*15,N=M.north,cx=260,cy=N?212:352,R=N?128:226,c=CON[N?'北斗七星':'オリオン座'],kS=N?3.1:3.2;
  // p：もとの位置から動いた角度。北の空は反時計回り、南の空は東（左）から西（右）
  const P=(p,r=R)=>N?[cx+r*cosD(M.sb+p),cy-r*sinD(M.sb+p)]:[cx-r*cosD(M.sb+p),cy-r*sinD(M.sb+p)];

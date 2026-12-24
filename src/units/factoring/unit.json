@@ -1,0 +1,18 @@
+{
+ "id": "factoring",
+ "subject": "数学",
+ "name": "展開と因数分解",
+ "grade": "中3",
+ "order": 1,
+ "field": "数と式",
+ "start": "sumprod",
+ "status": "公開",
+ "sheet": [
+  "展開・乗法公式",
+  "因数分解",
+  "式の計算の利用"
+ ],
+ "prefix": "ib",
+ "page": "factoring.html",
+ "script": "factoring.js"
+}

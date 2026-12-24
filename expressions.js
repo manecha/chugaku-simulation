@@ -108,7 +108,7 @@ const U1=25,tile=(x,y,w,s,l,a=1,sx=1)=>a<.02?'':`<g opacity="${a.toFixed(2)}" tr
 {
 const T=[[[3,'x'],[2,''],[2,'x'],[1,'']],[[5,'x'],[-3,''],[-2,'x'],[4,'']],[[4,'x'],[1,''],[-1,'x'],[-5,'']],[[2,'x'],[3,''],[-5,'x'],[-1,'']]];
 const M={i:0,s:0,f:0,len:2.6,key:''};
-const step=dt=>{M.f=calm?M.s:M.s>M.f?Math.min(M.s,M.f+dt*1.1):M.s;const k=[M.i,M.s,M.f.toFixed(3),M.len].join();if(k===M.key)return;M.key=k;const L=T[M.i],w=M.len*U1,X0=132,q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1));let o=card(),c={};
+const step=dt=>{M.f=calm?M.s:M.s>M.f?Math.min(M.s,M.f+dt*1.1):M.s;const k=[M.i,M.s,M.f.toFixed(3),M.f%1===0,M.len].join();if(k===M.key)return;M.key=k;const L=T[M.i],w=M.len*U1,X0=132,q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1));let o=card(),c={};
  const sum=l=>L.filter(t=>t[1]===l).reduce((a,t)=>a+t[0],0),sx=sum('x'),s1=sum(''),pos=l=>L.filter(t=>t[1]===l&&t[0]>0).reduce((a,t)=>a+t[0],0),neg=l=>pos(l)-sum(l);
  if(q1>0)o+=`<g opacity="${q1.toFixed(2)}">`+rc(16,34,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+rc(16,186,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(70,96,'文字',INK,21)+tx(70,122,'の項',INK,21)+tx(70,248,'数の項',INK,21)+'</g>';
  let tl='';L.forEach(([n,l],r)=>{const y0=66+r*82;o+=`<g opacity="${(1-q1).toFixed(2)}">${tx(108,y0+9,term(n,l,false),col(n),30,'end')}</g>`;for(let j=0;j<Math.abs(n);j++){const sg=Math.sign(n),id=l+sg,m=c[id]=(c[id]??-1)+1,W=l?w:U1,pair=Math.min(pos(l),neg(l)),both=pair>0,gy=l?100:252,y1=gy+(both?(sg>0?-24:24):0),x1=X0+m*(W+3),gone=m<pair,x2=gone?x1:X0+(m-pair)*(W+3),y2=gone?gy:gy;
@@ -134,7 +134,7 @@ const flip=o=>{const w=62,L=[...rep(M.c,()=>[1,'x']),...rep(Math.abs(M.d),()=>[M
  L.forEach(([s,l],i)=>{const W=l?w:U1;if(i===M.c)x+=22;const q=clamp(M.q*1.9-i*.9/Math.max(1,L.length-1),0,1),cs=Math.cos(Math.PI*sm(q));A.push(tile(x,140,W,s,l));B.push(tile(x,292,W,cs>=0?s:-s,l,1,Math.max(.04,Math.abs(cs))));x+=W+3});
  const inn=term(M.c,'x',true)+term(M.d,'',false),out=term(-M.c,'x',true)+term(-M.d,'',false);
  return o+rc(16,50,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(32,88,`かっこの中　${inn}`,INK,24,'start')+A.join('')+rc(16,202,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(32,240,M.q===1?`反転したあと　${out}`:'これを反転させると…',INK,24,'start')+B.join('')+(M.q===1?tx(310,398,`−(${inn}) ＝ ${out}`,INK,34):'')};
-const step=dt=>{const mv=(v,t,s)=>calm?t:v<t?Math.min(t,v+dt*s):Math.max(t,v-dt*s);M.p=mv(M.p,+M.cut,2.2);M.q=M.flip?mv(M.q,1,.75):0;const k=[g.step({a:M.a,b:M.b},dt),M.m,M.a,M.b,M.c,M.d,M.cut,M.flip,M.p.toFixed(3),M.q.toFixed(3)].join();if(k===M.key)return;M.key=k;
+const step=dt=>{const mv=(v,t,s)=>calm?t:v<t?Math.min(t,v+dt*s):Math.max(t,v-dt*s);M.p=mv(M.p,+M.cut,2.2);M.q=M.flip?mv(M.q,1,.75):0;const k=[g.step({a:M.a,b:M.b},dt),M.m,M.a,M.b,M.c,M.d,M.cut,M.flip,M.p.toFixed(3),M.p%1===0,M.q.toFixed(3),M.q%1===0].join();if(k===M.key)return;M.key=k;
  const h=$('mjgh');h.style.display=M.m?'none':'';$('mjg1').firstChild.innerHTML=M.m?flip(card()):area(card(),g.V);at('mjgh',X0+WX+30*sm(M.p)+g.V.b*U+30,Y0+g.V.a*U/2);
  press($('mjgA'),!M.m);press($('mjgB'),!!M.m);$('mjgra').hidden=!!M.m;$('mjgrb').hidden=!M.m;put('mjgp',M.m?'− は「反転」のしるしです。ボタンを押して、どの項が反転するか見てみよう。':'たてが外の数、横がかっこの中の長方形です。右の○やバーで、大きさを変えてみよう。');
  $('mjgao').textContent=M.a;$('mjgbo').textContent=M.b;$('mjgco').textContent=M.c;$('mjgdo').textContent=sn(M.d);setv('mjga',M.a);setv('mjgb',M.b);setv('mjgc',M.c);setv('mjgd',M.d);

@@ -193,7 +193,7 @@ parts.eqline={get:()=>({p:M.a,q:M.b,r:M.c}),start:d=>{if(d){M.a=d.p;M.b=d.q;M.c=
 /* ---- 7. 追いつく問題 ---- */
 {
 const VB=60,D=1200,TM=20,M={v:180,t0:6,m:0,play:false,key:''},yb=t=>Math.min(D,VB*t),ya=t=>clamp(M.v*(t-M.t0),0,D),X=t=>70+t*21,Y=d=>372-d/D*300,RX=d=>62+d/D*396;
-const step=dt=>{if(M.play){M.m+=dt*1.6;if(M.m>=TM){M.m=TM;M.play=false}}const k=[M.v,M.t0,M.m.toFixed(3),M.play].join();if(k===M.key)return;M.key=k;const t=M.m,tc=M.v*M.t0/(M.v-VB),dc=VB*tc,b=yb(t),a=ya(t),met=t>=tc-1e-6;
+const step=dt=>{if(M.play){M.m+=dt*1.6;if(M.m>=TM){M.m=TM;M.play=false}}const k=[M.v,M.t0,M.m.toFixed(3),M.m%1===0,M.play].join();if(k===M.key)return;M.key=k;const t=M.m,tc=M.v*M.t0/(M.v-VB),dc=VB*tc,b=yb(t),a=ya(t),met=t>=tc-1e-6;
  let o=card('弟を、兄が追いかける');for(const[y,c]of[[210,L1C],[330,L2C]])o+=`<path d="M40 ${y}H480" stroke="#c9d5db" stroke-width="12" stroke-linecap="round"/><path d="M62 ${y-8}v16M458 ${y-8}v16" stroke="${INK}" stroke-width="3"/>`;
  if(met)o+=`<path d="M${RX(dc)} 96V350" stroke="${PTC}" stroke-width="3" stroke-dasharray="7 6"/>`+oT(RX(dc),88,'追いついた所',PTC,16);o+=man(RX(b),206,L1C,'弟',M.play&&b<D,t)+man(RX(a),326,L2C,'兄',M.play&&a>0&&a<D,t)+dkT(62,366,'家',17)+dkT(458,366,'駅',17)+dkT(260,366,'1200m',15)+dkT(504,36,`${n1(t)}分後`,24,'end','font-weight:900');
  o+=dkT(260,404,`弟 ${Math.round(b)}m　　兄 ${Math.round(a)}m`,18,'middle','font-weight:900');$('lg1').innerHTML=o;

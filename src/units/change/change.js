@@ -104,7 +104,7 @@ const step=dt=>{M.t+=dt;
   if(Math.abs(M.dx-190)<26&&M.c0<1){M.drop=true;M.c0=Math.min(1,M.c0+dt/1.4)}if(Math.abs(M.dx-430)<26&&M.c1<1){M.drop=true;M.c1=Math.min(1,M.c1+dt/1.4)}
   if(M.da===1&&M.c0>=1)M.da=2;if(M.da===2&&M.c1>=1)M.da=0}
  const mov=M.fire||M.drop||M.bad==='back'&&M.b<1;
- const k=[M.up,M.fire,M.heat,f1(M.ly),M.v,M.bad,f1(M.px),f1(M.py),M.wet,f1(M.dx),f1(M.dy),M.c0,M.c1,M.an.toFixed(2),mov?M.t:0].join();if(k===M.key)return;M.key=k;
+ const k=[M.up,M.fire,M.heat,f1(M.ly),M.v,M.bad,f1(M.px),f1(M.py),M.wet,f1(M.dx),f1(M.dy),M.c0,M.c1,M.an.toFixed(2),M.an%1===0,mov?M.t:0].join();if(k===M.key)return;M.key=k;
  $('kga1').firstChild.innerHTML=M.v==='app'?app():M.v==='liq'?liq():sol();
  at('kgah',470,296+M.ly,M.v==='app'?46:0);at('kgap',M.px,M.py,M.v==='liq'?50:0);at('kgad',M.dx,M.dy,M.v==='sol'?46:0);
  const d=done();sup(()=>M.fire);sv(v=>v!=='app'&&!d);
@@ -158,7 +158,7 @@ const atomv=()=>{const p=M.rp/100;let o=card()+morph(A,p);if(p<.06)o+=tx(176,190
 const step=dt=>{M.t+=dt;if(M.on){M.h=Math.min(1,M.h+dt/7);if(M.h>=1)M.on=false}
  if(M.v==='sol'&&M.p<1)M.p=Math.min(1,M.p+dt/2.2);
  if(M.v==='gas'){if(M.sa){if(M.sy<=172||Math.abs(M.sx-400)<34){M.sx=ease(M.sx,400,dt,5)}if(Math.abs(M.sx-400)<12)M.sy=ease(M.sy,270,dt,5);else M.sy=ease(M.sy,150,dt,5)}M.fl=ease(M.fl,M.sy>215?1:0,dt,5)}
- const k=[M.h,M.on,M.v,M.s,M.p,f1(M.sx),f1(M.sy),M.fl.toFixed(2),M.rp,(M.on||M.v==='gas')&&!calm?M.t:0].join();if(k===M.key)return;M.key=k;
+ const k=[M.h,M.on,M.v,M.s,M.p,f1(M.sx),f1(M.sy),M.fl.toFixed(2),M.fl%1===0,M.rp,(M.on||M.v==='gas')&&!calm?M.t:0].join();if(k===M.key)return;M.key=k;
  $('kgb1').firstChild.innerHTML=M.v==='app'?app():M.v==='gas'?gasv():M.v==='sol'?solv():atomv();
  at('kgbh',M.sx-14,M.sy-18,M.v==='gas'?50:0);const d=M.h>=1;sv(v=>(v==='gas'||v==='sol')&&!d);st();
  $('kgbgo').disabled=M.on||d;$('kgbtw').hidden=M.v!=='sol';$('kgbpw').hidden=M.v!=='atom';$('kgbpo').textContent=M.rp+'%';

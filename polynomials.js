@@ -30,7 +30,7 @@ const T=[[[[2,'x²'],[3,'x'],[1,'x²'],[-1,'x']],[[3,'x²'],[-2,'x'],[-1,'x²'],
  [[[3,'x'],[2,'y'],[2,'x'],[-1,'y']],[[4,'x'],[-3,'y'],[-2,'x'],[5,'y']],[[2,'x'],[-4,'y'],[-5,'x'],[1,'y']]]];
 const M={m:0,i:0,s:0,f:0,x:70,y:48,key:''},H=42;
 const tile=(x,y,w,h,s,l,a=1)=>a<.02?'':`<g opacity="${a.toFixed(2)}">${rc(x+1,y-h/2,w-2,h,s>0?PC:NC,l==='y'?'stroke="#fff" stroke-width="2"':'',l==='y'?H/2:5)}${tw(x+w/2,y+8,(s<0?'−':'')+l,23)}</g>`;
-const step=dt=>{M.f=mv(M.f,M.s,dt,1.1);const k=[M.m,M.i,M.s,M.f.toFixed(3),M.x,M.y].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.f=mv(M.f,M.s,dt,1.1);const k=[M.m,M.i,M.s,M.f.toFixed(3),M.f%1===0,M.x,M.y].join();if(k===M.key)return;M.key=k;
  const L=T[M.m][M.i],A=M.m?['x','y']:['x²','x'],sz={x:[M.x,H],y:[M.y,H],'x²':[M.x,M.x]},q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1)),X0=130,c={};
  const P=l=>L.filter(t=>t[1]===l&&t[0]>0).reduce((a,t)=>a+t[0],0),N=l=>L.filter(t=>t[1]===l&&t[0]<0).reduce((a,t)=>a-t[0],0),sum=l=>P(l)-N(l);
  // はじめ：式の順に1行ずつ
@@ -62,7 +62,7 @@ const M={m:0,p:2,n:3,u:76,v:100,open:false,q:0,P:null,key:''},g=glide(),K=12;
 const pt=i=>[Math.floor(i/M.p),i%M.p],nm=(k,l)=>(k===1?'':k)+l;
 const step=dt=>{const D=M.m===2,bl=M.m===1?'a':'b',a=M.u,b=M.m===1?M.u:M.v,n=D?K/M.p:M.n;M.q=mv(M.q,+M.open,dt,2.5);
  const am=86,bm=M.m===1?86:110,s=Math.min(1,470/(n*bm),272/(M.p*am)),k1=g.step({p:M.p,n,s},dt);M.P??=rep(K,pt);rep(K,i=>{const t=pt(i);M.P[i]=M.P[i].map((v,j)=>calm?t[j]:ease(v,t[j],dt,9))});
- const k=[k1,M.m,M.p,M.n,a,b,M.open,M.q.toFixed(3),D?M.P.flat().map(v=>v.toFixed(2)).join():''].join();if(k===M.key)return;M.key=k;
+ const k=[k1,M.m,M.p,M.n,a,b,M.open,M.q.toFixed(3),M.q%1===0,D?M.P.flat().map(v=>v.toFixed(2)).join():''].join();if(k===M.key)return;M.key=k;
  const V=g.V,ca=a*V.s,cb=b*V.s,h=V.p*ca,w=V.n*cb,X0=334-w/2,Y0=216-h/2,sp=D?1:sm(M.q),gp=2.5*sp;let o=card();
  if(D)M.P.forEach(([c,r])=>o+=rc(X0+c*cb+1.2,Y0+r*ca+1.2,cb-2.4,ca-2.4,'#ffe2cc',`stroke="${OR}" stroke-width="3"`,4)+tw(X0+(c+.5)*cb,Y0+(r+.5)*ca+8,'ab',clamp(cb*.36,14,30),LT));
  else{if(sp<1)o+=G(1-sp,rc(X0,Y0,w,h,'#ffe2cc',`stroke="${OR}" stroke-width="4"`,4));
@@ -240,7 +240,7 @@ const angOf=w=>w<.001?Math.PI/2:bis(0,Math.PI/2,t=>below(cor(t),0)>w),lev=(th,w)
 const cup=(px,py,th,w)=>{const ry=R*TL,d=`M${-2*R} 0V${H}A${R} ${f1(ry)} 0 0 0 0 ${H}V0`,tr=`transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(th*180/Math.PI)})"`,L=lev(th,w);
  return`<clipPath id="tkkc"><path d="${d}Z" ${tr}/></clipPath><g ${tr}><path d="${d}Z" fill="#fff" opacity=".7"/></g>`+(w>.002?`<rect x="${f1(px-130)}" y="${f1(py+L)}" width="160" height="200" fill="#7cc0ee" clip-path="url(#tkkc)"/>`:'')+`<g ${tr}><path d="${d}" fill="none" stroke="${INK}" stroke-width="3"/><ellipse cx="${-R}" cy="0" rx="${R}" ry="${f1(ry)}" fill="${th<.02&&w>.999?'#b5dcf6':'none'}" stroke="${INK}" stroke-width="3"/></g>`};
 const step=dt=>{const[vn,vd]=vol(),V=vn/vd,N=Math.ceil(V-1e-9),du=Math.min(2.8,10/N);if(M.run){M.T=calm?N:M.T+dt/du;if(M.T>=N){M.T=N;M.run=false;M.done=true}}
- const k=[g.step({i:M.i,j:M.j},dt),M.i,M.j,M.run,M.done,M.T.toFixed(4)].join();if(k===M.key)return;M.key=k;
+ const k=[g.step({i:M.i,j:M.j},dt),M.i,M.j,M.run,M.done,M.T.toFixed(4),M.T%1===0].join();if(k===M.key)return;M.key=k;
  const kr=at2(KR,g.V.i),kh=at2(KH,g.V.j),rx=R*kr,h=H*kh,top=YF-h,A=KR[M.i],B=KH[M.j];let o=card(),n=Math.min(Math.floor(M.T),N-1),t=M.T-n,am=Math.min(1,V-n),got=M.done?V:n,cp='';
  if(M.run){const th1=angOf(1-am),th=t<.28?0:t<.72?th1*sm((t-.28)/.44):th1*(1-win(t,.72,.84)),w=t<.28?1:t<.72?below(cor(th),0):1-am,mvq=t<.72?win(t,0,.28):1-win(t,.8,1);got=n+(1-w);
   const px=X2-rx-4+16*Math.sin(th),py=Math.min(top-10,YF-H*Math.cos(th)-4),x=mix(X1+R,px,mvq),y=mix(YF-H,py,mvq)-34*Math.sin(Math.PI*mvq)*(mvq<1?1:0),pour=t>.29&&t<.72&&w>.001;

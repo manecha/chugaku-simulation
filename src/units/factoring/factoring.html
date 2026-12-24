@@ -1,0 +1,74 @@
+<!-- 数学：展開と因数分解（中3） -->
+<main data-view="factoring" class="math unit" hidden>
+<style>
+.ib2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ib2 button{padding-inline:4px}.ibg{column-gap:20px}
+.ibx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.ibeq{overflow-wrap:anywhere;font-size:clamp(19px,2.1vw,23px);font-weight:900;line-height:1.6;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.ibeq>span{white-space:nowrap}.ibeq .ibx{color:#c85a00}
+.ibeq small{font-size:15px;font-weight:700}.ibp{color:#cf2438}.ibn{color:#1f6fd0}.ibr{color:#1f7a44}
+.ibst{display:grid}.ibst>span{grid-area:1/1}.ibh{visibility:hidden}
+[data-view=factoring] .tabs{gap:14px}
+@media(min-width:960px){[data-view=factoring] .tabs a{padding-inline:11px;font-size:16px}}
+</style>
+<div class="head"><h1>展開と因数分解</h1><div class="tabs"><div class="grp"><span>多項式の計算</span><div><a href="#sumprod">(x＋a)(x＋b)</a><a href="#squareof">平方の公式</a><a href="#sumdiff">和と差の積</a></div></div><div class="grp"><span>因数分解</span><div><a href="#tilefact">タイル</a><a href="#numhunt">数さがし</a></div></div><div class="grp"><span>式の計算の利用</span><div><a href="#intproof">整数の性質</a><a href="#crossdiff">数の表</a><a href="#roadarea">道の面積</a></div></div></div></div>
+
+<section data-tab="sumprod"><h2 data-reset="sumprod">たした数が <i class="ibx">x</i> の係数、かけた数が数の項</h2><p>かけ算の形の式を、かっこをはずして表すことを<b>展開する</b>といいます。2つの○で、辺を長くしたり短くしたりしてみよう。</p>
+<div class="lab"><svg id="ibb1" viewBox="0 0 620 450" role="img" aria-label="辺の長さが x＋a と x＋b の長方形"></svg>
+<div class="ctl"><p class="ibeq wide" id="ibbeq"></p>
+<div class="ib2 ibg wide"><div><label for="ibba">横にたす数 <output id="ibbao"></output></label><input type="range" id="ibba" min="-4" max="5" step="1" value="3"></div><div><label for="ibbb">たてにたす数 <output id="ibbbo"></output></label><input type="range" id="ibbb" min="-4" max="5" step="1" value="2"></div></div>
+<button id="ibbgo" class="main wide"></button>
+<p class="say wide" id="ibbsay"></p></div></div></section>
+
+<section data-tab="squareof" hidden><h2 data-reset="squareof">まん中の項を忘れない</h2><p id="ibcp"></p>
+<div class="lab"><svg id="ibc1" viewBox="0 0 620 450" role="img" aria-label="正方形の面積を、正方形と長方形に分けた図"></svg>
+<div class="ctl"><div class="ib2 wide" id="ibcb"></div>
+<p class="ibeq wide" id="ibceq"></p>
+<button id="ibcgo" class="main wide"></button>
+<div class="wide"><label for="ibca"><i class="ibx">a</i> の値 <output id="ibcao"></output></label><input type="range" id="ibca" min="1" max="5" step="1" value="3"></div>
+<p class="say wide" id="ibcsay"></p></div></div></section>
+
+<section data-tab="sumdiff" hidden><h2 data-reset="sumdiff">切って移すと、正方形から正方形をひいた形になる</h2><p>横が <i class="ibx">x</i>＋<i class="ibx">a</i>、たてが <i class="ibx">x</i>−<i class="ibx">a</i> の長方形です。オレンジの部分を動かしてみよう。</p>
+<div class="lab"><svg id="ibd1" viewBox="0 0 620 450" role="img" aria-label="長方形の右はしを切って下に移す図"></svg>
+<div class="ctl"><p class="ibeq wide" id="ibdeq"></p>
+<button id="ibdgo" class="main wide"></button>
+<div class="wide"><label for="ibda"><i class="ibx">a</i> の値 <output id="ibdao"></output></label><input type="range" id="ibda" min="1" max="5" step="1" value="3"></div>
+<p class="say wide" id="ibdsay"></p></div></div></section>
+
+<section data-tab="tilefact" hidden><h2 data-reset="tilefact">タイルを並べて、1つの長方形を作る</h2><p>式をかけ算の形で表すことを<b>因数分解する</b>といいます。○を動かして、緑のタイルが、すき間もあまりもなく入る所を探そう。</p>
+<div class="lab"><svg id="ibf1" viewBox="0 0 620 450" role="img" aria-label="正方形と棒と小さなタイルを並べた図"></svg>
+<div class="ctl"><p class="ibeq wide" id="ibfeq"></p>
+<div class="wide"><label for="ibfp">右に並べる棒 <output id="ibfpo"></output></label><input type="range" id="ibfp" min="0" max="8" step="1" value="5"></div>
+<button id="ibfgo" class="main wide">別の式にする</button>
+<div class="ib2 ibg wide"><div><label for="ibfn">棒（<i class="ibx">x</i>）の数 <output id="ibfno"></output></label><input type="range" id="ibfn" min="2" max="8" step="1" value="5"></div><div><label for="ibfc">緑（1）の数 <output id="ibfco"></output></label><input type="range" id="ibfc" min="1" max="16" step="1" value="6"></div></div>
+<p class="say wide" id="ibfsay"></p></div></div></section>
+
+<section data-tab="numhunt" hidden><h2 data-reset="numhunt">かけて数の項、たして <i class="ibx">x</i> の係数になる2つの数</h2><p>2つの○を動かして、「かけると」と「たすと」の両方が合う組を見つけよう。</p>
+<div class="lab"><svg id="ibg1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の2つの数と、その積と和"></svg>
+<div class="ctl"><p class="ibeq wide" id="ibgeq"></p>
+<div class="ib2 ibg wide"><div><label for="ibgp">上の数 <output id="ibgpo"></output></label><input type="range" id="ibgp" min="-12" max="12" step="1" value="1"></div><div><label for="ibgq">下の数 <output id="ibgqo"></output></label><input type="range" id="ibgq" min="-12" max="12" step="1" value="5"></div></div>
+<button id="ibggo" class="main wide">別の式にする</button>
+<p class="say wide" id="ibgsay"></p></div></div></section>
+
+<section data-tab="intproof" hidden><h2 data-reset="intproof">点を並べかえて、いつでも成り立つことを見る</h2><p id="ibip"></p>
+<div class="lab"><svg id="ibi1" viewBox="0 0 620 450" role="img" aria-label="点を長方形や正方形に並べた図"></svg>
+<div class="ctl"><div class="ib2 wide" id="ibib"></div>
+<div class="wide"><label for="ibin"><i class="ibx">n</i> の値 <output id="ibino"></output></label><input type="range" id="ibin" min="1" max="5" step="1" value="3"></div>
+<button id="ibigo" class="main wide"></button>
+<p class="ibeq wide" id="ibieq"></p>
+<p class="say wide" id="ibisay"></p></div></div></section>
+
+<section data-tab="crossdiff" hidden><h2 data-reset="crossdiff">ななめにかけた積の差は、どこでも同じ？</h2><p>数の表の中で、太い枠を動かします。オレンジの2つの数の積から、紫の2つの数の積をひいてみよう。</p>
+<div class="lab"><svg id="ibl1" viewBox="0 0 620 450" role="img" aria-label="数の表と、4つの数を囲む枠"></svg>
+<div class="ctl"><button id="iblgo" class="main wide"></button>
+<div class="wide"><label for="iblw">表の列の数 <output id="iblwo"></output></label><input type="range" id="iblw" min="4" max="9" step="1" value="7"></div>
+<p class="ibeq wide" id="ibleq"></p>
+<p class="say wide" id="iblsay"></p></div></div></section>
+
+<section data-tab="roadarea" hidden><h2 data-reset="roadarea">道の面積 ＝ 道の幅 × まん中の線の長さ</h2><p>池のまわりに、同じ幅の道があります。右の○で道の幅を変えて、道をまっすぐにのばしてみよう。</p>
+<div class="lab"><svg id="ibj1" viewBox="0 0 620 450" role="img" aria-label="池のまわりの道と、まっすぐにのばした道"></svg>
+<div class="ctl"><div class="ib2 wide" id="ibjb"></div>
+<button id="ibjgo" class="main wide"></button>
+<div class="ib2 ibg wide"><div><label for="ibja">道の幅 <i class="ibx">a</i> <output id="ibjao"></output></label><input type="range" id="ibja" min="1" max="3" step="0.5" value="2"></div><div id="ibjrp"><label for="ibjp">池の1辺 <i class="ibx">p</i> <output id="ibjpo"></output></label><input type="range" id="ibjp" min="3" max="6" step="1" value="6"></div><div id="ibjrr"><label for="ibjr">池の半径 <i class="ibx">r</i> <output id="ibjro"></output></label><input type="range" id="ibjr" min="1" max="4" step="1" value="3"></div></div>
+<p class="ibeq wide" id="ibjeq"></p>
+<p class="say wide" id="ibjsay"></p></div></div></section>
+</main>

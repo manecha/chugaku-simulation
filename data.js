@@ -67,7 +67,7 @@ parts.bins={get:()=>({D:[...M.D],sel:M.sel}),start:d=>{if(d){M.D=[...d.D];M.sel=
 const C1=[0,0,0,1,1, 1,0,1,2,0, 1,2,1,1,4, 2,0,0,2,1, 0,0,2,1,1, 1,3,3,0,2, 2,0,1,2,0, 1,0,0,1,0],WS=[2,4,5,8,10],M={wi:2,line:false,at:12,p:0,key:''},g=glide(),Y=386,H=300,X=v=>62+(v+5)*10.6;
 $('dtb1').innerHTML=`<g></g><rect x="${X(0)}" y="60" width="${X(40)-X(0)}" height="${Y-60}" fill="transparent" style="cursor:pointer" id="dtbh"/>`;
 const step=dt=>{const w=WS[M.wi],n=40/w,F=Array.from({length:n},(_,i)=>sum(C1.slice(i*w,i*w+w))),mx=Math.max(...F),top=mx<7?7:mx<=10?10:15,T={top};for(let i=0;i<40;i++)T['h'+i]=F[Math.floor(i/w)];
- const gk=g.step(T,dt);M.p=calm?+M.line:ease(M.p,+M.line,dt,9);const k=[gk,M.wi,M.at,M.line,M.p.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const gk=g.step(T,dt);M.p=calm?+M.line:ease(M.p,+M.line,dt,9);const k=[gk,M.wi,M.at,M.line,M.p.toFixed(3),M.p%1===0].join();if(k===M.key)return;M.key=k;
  const U=H/g.V.top,h=i=>g.V['h'+i]*U,K=Math.floor(M.at/w),st=top>10?5:top>7?2:1;let o=card()+tx(24,34,'40人の通学時間',INK,20,'start')+tx(8,62,'（人）',SB,16,'start');
  for(let v=0;v<=top;v+=st){const y=Y-v*U;if(y>70)o+=ln(62,y,604,y,'#d3dfe6',1.5)+tx(52,y+6,v,SB,17,'end')}
  for(let i=0;i<40;i++){const s=Math.floor(i/w)===K;o+=`<rect x="${f1(X(i)-.3)}" y="${f1(Y-h(i))}" width="11.2" height="${f1(h(i))}" fill="${s?'#f7b78a':'#a9d5ef'}"/>`}

@@ -311,7 +311,7 @@ const force=()=>{const[x,y]=pos(M.t),dx=x-M.x,dy=y-M.y,r=Math.hypot(dx,dy)||1,F=
 const step=dt=>{const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;
  for(let i=0;i<n;i++){const f=force();M.w+=(-900*Math.sin(M.t)+f.F*(f.dx*Math.cos(M.t)-f.dy*Math.sin(M.t)))/L*h*4;M.w*=Math.exp(-2.2*h);M.t=clamp(M.t+M.w*h,-1.35,1.35);
   let q=force();if(q.r<2*R){const s=q.x>=M.x?1:-1;for(let j=0;j<300&&force().r<2*R;j++)M.t+=s*.01;M.w=0}}
- const k=[M.a,M.b,M.x.toFixed(1),M.y.toFixed(1),M.t.toFixed(4)].join();if(k===M.key)return;M.key=k;
+ const k=[M.a,M.b,M.x.toFixed(1),M.y.toFixed(1),M.t.toFixed(4),M.t%1===0].join();if(k===M.key)return;M.key=k;
  const f=force(),{x,y}=f,rep=M.a===M.b,len=clamp(Math.abs(f.F)/7,0,110),c=rep?'#e0782a':GR;
  const ball=(X,Y,s)=>`<circle cx="${f1(X)}" cy="${f1(Y)}" r="${R}" fill="${s>0?'#fbd9de':'#d6e6fa'}" stroke="${INK}" stroke-width="3"/>`+(s>0?plus(X,Y,15):minus(X,Y,15));
  let o=bg()+`<rect x="250" y="36" width="280" height="16" rx="6" fill="#c9b79a"/>`+ln(PX,52,PX,300,'#b9cbd5',2,'stroke-dasharray="6 6"')+ln(PX,52,x,y,INK,2.5)+ln(M.x,M.y,M.x,444,'#c9b79a',9);
@@ -333,7 +333,7 @@ $('espgo').onclick=()=>{M.on=!M.on};
 const zig=(s)=>{let d=`M${LX+R} ${Y}`;const n=9,g=gap();for(let i=1;i<n;i++)d+=`L${f1(LX+R+g*i/n)} ${f1(Y+(i%2?1:-1)*(.35+.65*Math.abs(Math.sin(i*37.7+s*5.3)))*Math.min(26,g*.16))}`;return d+`L${f1(M.x-R)} ${Y}`};
 const step=dt=>{if(M.on&&M.fl<=0)M.q=Math.min(100,M.q+dt*26);if(M.fl>0)M.fl=Math.max(0,M.fl-dt);
  if(M.q>=need()){M.last=M.q;M.q=0;M.fl=.55;M.n++;M.seed=M.n;M.on=false}
- const k=[M.x.toFixed(1),M.q.toFixed(1),M.on,M.fl.toFixed(2),M.n].join();if(k===M.key)return;M.key=k;
+ const k=[M.x.toFixed(1),M.q.toFixed(1),M.on,M.fl.toFixed(2),M.fl%1===0,M.n].join();if(k===M.key)return;M.key=k;
  const sp=M.fl>0;let o=bg(sp?'#e6ebf5':'#f3f8fa')+`<rect x="30" y="404" width="560" height="14" rx="5" fill="#c9b79a"/>`+ln(LX,Y+R,LX,404,'#7d8b94',14)+ln(M.x,Y+R,M.x,404,'#7d8b94',14);
  for(const X of[LX,M.x])o+=`<circle cx="${f1(X)}" cy="${Y}" r="${R}" fill="#d5dde2" stroke="${INK}" stroke-width="3"/>`;
  const c=Math.floor(M.q/7);for(let i=0;i<c;i++){const a=i*2.4,r=9+Math.sqrt(i)*9.2;o+=minus(LX+Math.cos(a)*r,Y+Math.sin(a)*r,8)+plus(M.x+Math.cos(a)*r,Y+Math.sin(a)*r,8)}
@@ -351,7 +351,7 @@ parts.spark={get:()=>({x:M.x}),start:d=>{M.x=d?d.x:440;M.q=0;M.on=false;M.fl=0;M
 const M={on:false,v:2,s:0,T:0,key:'',e:Array.from({length:18},(_,i)=>({x:(i*61.8)%460,y:18+(i*37)%104,p:i*1.7}))};
 $('esegs').onclick=()=>{M.on=!M.on};inp('esev',v=>M.v=v);
 const step=dt=>{M.T+=dt;M.s=ease(M.s,M.on?M.v:0,dt,6);for(const e of M.e){e.x+=M.s*34*dt;if(e.x>460)e.x-=460}
- const k=[M.on,M.v,Math.floor(M.T*(calm?0:60)),M.s.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const k=[M.on,M.v,Math.floor(M.T*(calm?0:60)),M.s.toFixed(3),M.s%1===0].join();if(k===M.key)return;M.key=k;
  const I=M.s/3;const n=M.v,W=84,bx=305-n*W/2;let o=bg()+`<path d="M80 150H40V370H${bx}M${bx+n*W} 370H580V150H540" fill="none" stroke="${INK}" stroke-width="5"/>`;
  // 電池（＋が右）。数だけ直列に並べる
  for(let i=0;i<n;i++){const x=bx+i*W;o+=`<rect x="${x}" y="344" width="50" height="52" rx="6" fill="#3d4a52"/><rect x="${x+46}" y="344" width="29" height="52" rx="4" fill="#e0a93a"/><rect x="${x+75}" y="358" width="9" height="24" fill="#9aa7b0"/>`+pt(x+20,378,'−','#fff',22)+pt(x+60,377,'＋',INK,20)}
@@ -380,7 +380,7 @@ const pb=pick('estpl',[['0','なし'],['1','上が＋極'],['-1','下が＋極']
 const rb=pick('estrv',[['0','左が−極'],['1','右が−極']],()=>M.rev,k=>{M.rev=+k});
 $('estgo').onclick=()=>{M.on=!M.on};
 const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,7);const to=M.pl;M.d=ease(M.d,to,dt,6); // 電子は−なので、＋の電極板へ
- const k=[M.tb,M.on,M.pl,M.rev,M.g.toFixed(3),M.d.toFixed(3),M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;
+ const k=[M.tb,M.on,M.pl,M.rev,M.g.toFixed(3),M.g%1===0,M.d.toFixed(3),M.d%1===0,M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;
  const cr=M.tb==='cross',rev=cr&&M.rev,g=M.g;let o=bg()+(cr?`<path d="M90 200Q90 160 130 160H250Q330 95 480 95Q545 95 545 215Q545 335 480 335Q330 335 250 270H130Q90 270 90 230Z" fill="#26343d" stroke="#7d93a0" stroke-width="6"/>`:`<rect x="70" y="120" width="480" height="190" rx="80" fill="#26343d" stroke="#7d93a0" stroke-width="6"/>`);
  const elL=[70,110],pole=(x,neg)=>`<circle cx="${x}" cy="215" r="17" fill="${neg?BL:RC}" stroke="${INK}" stroke-width="2.5"/>`+pt(x,222,neg?'−':'＋','#fff',22);
  if(cr){
@@ -429,7 +429,7 @@ const VW=[['ななめ',-35,22],['正面',0,4],['−極のうしろ',82,10],['真
 $('esmv').innerHTML=VW.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');$('esmv').onclick=e=>{const b=e.target.closest('button');if(b)[,M.ty,M.tp]=VW[+b.dataset.i]};
 const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,7);M.yaw=ease(M.yaw,M.ty,dt,6);M.pit=ease(M.pit,M.tp,dt,6);M.ds=ease(M.ds,M.dist,dt,9);M.pol=ease(M.pol,M.n,dt,6);
  const st=(80/M.ds)**2.2;M.bend=-M.pol*st*46; // 手前がN極：磁界は奥向き → 陰極線は下へ
- const k=[M.on,M.n,M.g.toFixed(3),M.yaw.toFixed(2),M.pit.toFixed(2),M.ds.toFixed(1),M.pol.toFixed(3),M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;cam();
+ const k=[M.on,M.n,M.g.toFixed(3),M.g%1===0,M.yaw.toFixed(2),M.yaw%1===0,M.pit.toFixed(2),M.pit%1===0,M.ds.toFixed(1),M.pol.toFixed(3),M.pol%1===0,M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;cam();
  const by=x=>{const u=clamp((x+90)/260,0,1);return M.bend*u*u},g=M.g,f=M.ds,near=P(20,0,120)[2]>=P(20,0,0)[2];
  const mag=box(-6,46,-26,26,f,f+48,M.n>0?RC:BL,M.n>0?'N':'S',1),far=box(-6,46,-26,26,f+48,f+96,M.n>0?BL:RC,M.n>0?'S':'N',-1);
  let tube=`<path d="${hull([...ring(-190,62),...ring(190,62)])}" fill="#26343d" opacity=".88" stroke="#7d93a0" stroke-width="4"/>`+line(ring(-190,62),'#a9bdc8',2.5)+line(ring(190,62),'#a9bdc8',2.5);

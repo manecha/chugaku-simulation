@@ -128,7 +128,7 @@ const sphere=()=>{const now=lst(M.t),ring=[];for(let d=0;d<=360;d+=8)ring.push(f
 const TX={北:'<b>北の空</b>：北極星をほぼ中心に、<b>反時計回り</b>に回ります。',東:'<b>東の空</b>：<b>右ななめ上</b>へのぼっていきます。',南:'<b>南の空</b>：東から西へ（<b>左から右へ</b>）、弧をえがいて動きます。',西:'<b>西の空</b>：<b>右ななめ下</b>へしずんでいきます。'};
 const step=dt=>{if(M.play){M.t+=dt*1.1;if(M.t>30)M.t=18}
  let z=M.saz+near180(M.az-M.saz);M.saz=calm?M.az:((ease(M.saz,z,dt,5)%360)+360)%360;
- const k=[M.t.toFixed(3),M.saz.toFixed(2),M.phi,M.len,M.sea,(M.sl=ease(M.sl??M.len,M.len,dt,12)).toFixed(2),cv.clientWidth].join();if(k===M.key)return;M.key=k;draw();sphere();
+ const k=[M.t.toFixed(3),M.t%1===0,M.saz.toFixed(2),M.saz%1===0,M.phi,M.len,M.sea,(M.sl=ease(M.sl??M.len,M.len,dt,12)).toFixed(2),cv.clientWidth].join();if(k===M.key)return;M.key=k;draw();sphere();
  if(M.play||document.activeElement!==$('st'))$('st').value=M.t;$('sto').textContent=clockText(M.t);
  const d=['北','東','南','西'][Math.round(M.saz/90)%4],s=TX[d]+' 地球の自転のため、どの星も<b>1時間に約15°</b>動いて見えます。';if(s!==M.msg){$('stx').innerHTML=M.msg=s;for(const[i,n]of[['sE','東'],['sS','南'],['sW','西'],['sN','北']])press($(i),n===d)}};
 const lab=()=>{$('spl').textContent=M.play?'止める':'時間を動かす';$('sfo').textContent=`北緯${M.phi}°`;$('slo').textContent=M.len?`${M.len}時間分`:'なし';for(const s of'春夏秋冬')press($('sea'+'春夏秋冬'.indexOf(s)),s===M.sea)};

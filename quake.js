@@ -16,7 +16,7 @@ const dist=p=>Math.hypot(...p);
 // 地震計の記録。小さなゆれ（初期微動）のあとに大きなゆれ（主要動）が来る
 const wig=(t,d)=>{const a=t-d/W.p,b=t-d/W.s,g=1.25-d/230;let y=0;if(a>0)y+=.2*(1-Math.exp(-a*4))*(Math.sin(a*9.1)+.6*Math.sin(a*14.7+1))*Math.exp(-a/40);if(b>0)y+=.85*(1-Math.exp(-b*3))*(Math.sin(b*4.3)+.45*Math.sin(b*7.9+.6))*Math.exp(-b/13);return y*g*.72};
 const step=dt=>{if(M.play){M.t+=dt*M.v;if(M.t>=TM){M.t=TM;M.play=false}}
- const gk=g0.step({p:EQ.p,s:EQ.s},dt);W=g0.V;const k=[M.t.toFixed(3),M.play,gk,M.P.flat().map(v=>v.toFixed(1))].join();if(k===M.key)return;M.key=k;
+ const gk=g0.step({p:EQ.p,s:EQ.s},dt);W=g0.V;const k=[M.t.toFixed(3),M.t%1===0,M.play,gk,M.P.flat().map(v=>v.toFixed(1))].join();if(k===M.key)return;M.key=k;
  const rp=M.t*W.p*K,rs=M.t*W.s*K;let o=`<circle cx="${X0}" cy="${Y0}" r="${rp}" fill="${CP}" opacity=".1"/><circle cx="${X0}" cy="${Y0}" r="${rs}" fill="${CS}" opacity=".14"/><circle cx="${X0}" cy="${Y0}" r="${rp}" fill="none" stroke="${CP}" stroke-width="4"/><circle cx="${X0}" cy="${Y0}" r="${rs}" fill="none" stroke="${CS}" stroke-width="5"/>`;
  const lb=(r,c,n)=>{const x=X0+r*cosD(-12),y=Y0-r*sinD(-12);return r>34&&x<480?`<rect x="${x-25}" y="${y-13}" width="50" height="26" rx="13" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" style="fill:#fff;font-size:16px">${n}</text>`:''};
  o+=lb(rp,CP,'P波')+lb(rs,CS,'S波');
@@ -49,7 +49,7 @@ parts.quake={get:()=>({P:M.P.map(p=>[...p]),vp:EQ.p,vs:EQ.s}),start:d=>{if(d){M.
 {
 $('g1').innerHTML='<g id="g1g"></g><rect width="520" height="430" fill="transparent"/>'; // 指の下の部品を作り直さないよう、操作用の面を分ける
 const M={d:120,sd:120,key:''},g1=glide(),gx=d=>66+d/200*430,gy=t=>372-t/70*322,SE=24,PR=4; // SE：震源に近い地震計までの距離、PR：速報を出すまでの時間
-const step=dt=>{M.sd=ease(M.sd,M.d,dt,14);const gk=g1.step({p:EQ.p,s:EQ.s},dt);W=g1.V;const k=[M.sd.toFixed(2),gk].join();if(k===M.key)return;M.key=k;const d=M.sd,a=d/W.p,b=d/W.s;
+const step=dt=>{M.sd=ease(M.sd,M.d,dt,14);const gk=g1.step({p:EQ.p,s:EQ.s},dt);W=g1.V;const k=[M.sd.toFixed(2),M.sd%1===0,gk].join();if(k===M.key)return;M.key=k;const d=M.sd,a=d/W.p,b=d/W.s;
  let o=`<rect width="520" height="430" rx="18" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>${tx(66,28,'地震が発生してからの時間（秒）','style="font-size:15px"','start')}`;
  for(let t=0;t<=70;t+=10)o+=`<path d="M66 ${gy(t)}H496" stroke="#dbe5ea" stroke-width="1.5"/>`+tx(54,gy(t)+5,t,'style="font-size:14px"','end');for(let x=0;x<=200;x+=20)o+=`<path d="M${gx(x)} 372V50" stroke="#dbe5ea" stroke-width="1.5"/>`+(x%40?'':tx(gx(x),393,x,'style="font-size:14px"'));
  o+=`<path d="M66 50V372H496" fill="none" stroke="${DK}" stroke-width="3"/>${tx(496,418,'震源からの距離（km）','style="font-size:15px"','end')}`;
@@ -88,7 +88,7 @@ const draw=(id,ty)=>{const v=V[ty],c=ty==='p'?CP:CS,at=(i,j)=>{const x=X0+i*G,d=
  const h=at(21,0),ar=v*M.t-60>X0+21*G-30,k=h[0]-(X0+21*G),ky=h[1]-Y0;o+=`<g transform="translate(${HX-16+k} ${Y0-10+ky})"><path d="M-22 0V-30L0 -50L22 -30V0Z" fill="#fff" stroke="${DK}" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="-18" width="14" height="18" fill="${DK}"/></g>`;
  o+=`<path d="M90 366H410m-14 -10l14 10l-14 10" fill="none" stroke="${c}" stroke-width="5"/>`+tx(250,396,'波の進む向き')+(ar?`<rect x="300" y="56" width="104" height="32" rx="16" fill="${c}"/><text x="352" y="78" text-anchor="middle" style="fill:#fff">到着！</text>`:'');
  $(id).innerHTML=o};
-const step=dt=>{if(M.play){M.t+=dt;if(M.t>T)M.t=0}M.sa=ease(M.sa??M.a,M.ra??M.a,dt,14);const k=[M.t.toFixed(3),M.sa.toFixed(3),M.a,M.play].join();if(k===M.key)return;M.key=k;draw('w1','p');draw('w2','s');$('wplay').textContent=M.play?'止める':'動かす';$('wre').textContent=M.t>0?'もう一度ゆらす':'ゆらす';setv('wvt',M.t,M.play);$('wvto').textContent=`${M.t.toFixed(1)}秒`;$('wao').textContent=M.a<10?'小さい':M.a<15?'ふつう':'大きい'};
+const step=dt=>{if(M.play){M.t+=dt;if(M.t>T)M.t=0}M.sa=ease(M.sa??M.a,M.ra??M.a,dt,14);const k=[M.t.toFixed(3),M.t%1===0,M.sa.toFixed(3),M.sa%1===0,M.a,M.play].join();if(k===M.key)return;M.key=k;draw('w1','p');draw('w2','s');$('wplay').textContent=M.play?'止める':'動かす';$('wre').textContent=M.t>0?'もう一度ゆらす':'ゆらす';setv('wvt',M.t,M.play);$('wvto').textContent=`${M.t.toFixed(1)}秒`;$('wao').textContent=M.a<10?'小さい':M.a<15?'ふつう':'大きい'};
 $('wplay').onclick=()=>{M.play=!M.play;M.key=''};$('wre').onclick=()=>{M.t=0;setv('wvt',0,1);M.play=true;M.key=''};inp('wvt',v=>{M.play=false;M.t=v;M.key=''});inp('wa',v=>{M.a=v},v=>M.ra=v);
 animate($('w1'),step);
 // ほかのページから来たときも、0秒から始める

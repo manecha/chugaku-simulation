@@ -75,7 +75,7 @@ parts.fsplit={get:()=>({F:[...M.F],d1:M.p,d2:M.q,num:M.n}),start:d=>{if(d){M.F=d
 {
 const M={q:30,sq:30,W:10,sw:10,rq:null,rw:null,u:.45,su:.45,nf:false,key:''},BY=334,K=11,XB=q=>510-Math.max(0,q-30)*2.6,LN=q=>Math.min(440,295/Math.max(sinD(q),.01));
 $('jd1').innerHTML='<g id="jdg"></g>'+hitC('jdh2',46)+hitC('jdh1',34);
-const step=dt=>{M.sq=ease(M.sq,M.rq??M.q,dt,M.rq===null?12:32);M.su=ease(M.su,M.u,dt,28);M.sw=ease(M.sw,M.rw??M.W,dt,M.rw===null?12:32);const k=[M.sw.toFixed(2),M.sq.toFixed(2),M.su.toFixed(3),M.W,M.nf,M.q].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.sq=ease(M.sq,M.rq??M.q,dt,M.rq===null?12:32);M.su=ease(M.su,M.u,dt,28);M.sw=ease(M.sw,M.rw??M.W,dt,M.rw===null?12:32);const k=[M.sw.toFixed(2),M.sw%1===0,M.sq.toFixed(2),M.sq%1===0,M.su.toFixed(3),M.su%1===0,M.W,M.nf,M.q].join();if(k===M.key)return;M.key=k;
  const q=M.sq,BX=XB(q),c=cosD(q),s=sinD(q),W=M.sw,hL=LN(q),tx=BX-hL*c,ty=BY-hL*s,d=hL*(.16+.6*M.su),px=tx+d*c,py=ty+d*s,gx=px+26*s,gy=py-26*c,w=W*K,pa=w*s,pe=w*c,eP=[gx+pa*c,gy+pa*s],eN=[gx-pe*s,gy+pe*c],PA=M.W*sinD(M.q),PE=M.W*cosD(M.q);
  let o=cardM()+`<path d="M${tx} ${ty}L${BX} ${BY}H${tx}Z" fill="#dfe9c4" stroke="#7c9a45" stroke-width="4" stroke-linejoin="round"/><path d="M${BX-62} ${BY}A62 62 0 0 1 ${BX-62*c} ${BY-62*s}" fill="none" stroke="${INK}" stroke-width="2.5"/>`+(q>3?oT(BX-92,BY-12,Math.round(q)+'°',INK,20):'')+`<circle cx="${tx}" cy="${ty}" r="12" fill="#fff" stroke="#7c9a45" stroke-width="5"/>`;
  o+=`<rect x="-36" y="-52" width="72" height="52" rx="7" fill="#f3d9a8" stroke="${INK}" stroke-width="3" opacity=".92" transform="translate(${px} ${py}) rotate(${q})"/>`;
@@ -94,7 +94,7 @@ parts.slopef={get:()=>({q:M.q,W:M.W,u:M.u,nf:M.nf}),start:d=>{if(d){M.q=d.q;M.W=
 const SLOW=.22,M={q:10,sec:0,play:false,hz:50,old:null,key:''},TE=q=>Math.sqrt(2/(GV*sinD(q))),pos=(t,q=M.q)=>Math.min(1,GV*sinD(q)*t*t/2),BX=486,BY=372,PX=400;
 // 0.1秒ごとのテープの長さ（cm）。最後まで0.1秒分あるものだけ
 const tape=(q,t)=>{const o=[],n=Math.floor(Math.min(t,TE(q))*10+1e-6);for(let i=1;i<=n;i++)o.push((pos(i/10,q)-pos((i-1)/10,q))*100);return o};
-const step=dt=>{const te=TE(M.q);if(M.play){M.sec+=dt*SLOW;if(M.sec>=te){M.sec=te;M.play=false}}M.sq=ease(M.sq??M.q,M.q,dt,12);const k=[M.q,M.sq.toFixed(2),M.sec.toFixed(4),M.play,M.hz,M.old&&M.old.q].join();if(k===M.key)return;M.key=k;
+const step=dt=>{const te=TE(M.q);if(M.play){M.sec+=dt*SLOW;if(M.sec>=te){M.sec=te;M.play=false}}M.sq=ease(M.sq??M.q,M.q,dt,12);const k=[M.q,M.sq.toFixed(2),M.sq%1===0,M.sec.toFixed(4),M.sec%1===0,M.play,M.hz,M.old&&M.old.q].join();if(k===M.key)return;M.key=k;
  const q=M.q,vq=M.sq,c=cosD(vq),s=sinD(vq),x=pos(M.sec),tx=BX-PX*c,ty=BY-PX*s,at=d=>[tx+d*PX*c,ty+d*PX*s],v=GV*s*M.sec,[cx,cy]=at(x*.66+.12);
  let o=card('台車が、記録タイマーのテープを引く')+`<path d="M${tx-30*c} ${ty-30*s}L${BX} ${BY}H${tx-30*c}Z" fill="#dfe9c4" stroke="#7c9a45" stroke-width="4" stroke-linejoin="round"/>`;
  const up=(p,h)=>[p[0]+h*s,p[1]-h*c],t0=up(at(-.02),21),t1=up([cx,cy],21);o+=`<path d="M${t0}L${t1}" stroke="#fff" stroke-width="9"/><path d="M${t0}L${t1}" stroke="#b9cbd5" stroke-width="1.5"/>`;
@@ -121,7 +121,7 @@ const L1=.7,L2=1.2,PM=210,SLOW=.3,MU=1.3,TM=2.5,JX=196,JY=316,M={q:15,fr:false,s
 // 時刻 t での [進んだ距離, 速さ]
 const at=(t,q=M.q,fr=M.fr)=>{const a=GV*sinD(q),t1=Math.sqrt(2*L1/a),v1=a*t1;if(t<=t1)return[a*t*t/2,a*t];let u=t-t1;if(!fr)return[L1+v1*u,v1];u=Math.min(u,v1/MU);return[L1+v1*u-MU*u*u/2,v1-MU*u]};
 const end=()=>{const a=GV*sinD(M.q),t1=Math.sqrt(2*L1/a),v=a*t1;if(!M.fr)return t1+L2/v;const st=v*v/2/MU;return st<=L2?t1+v/MU:t1+(v-Math.sqrt(v*v-2*MU*L2))/MU};
-const step=dt=>{const te=end();if(M.play){M.sec+=dt*SLOW;if(M.sec>=te){M.sec=te;M.play=false}}M.sq=ease(M.sq??M.q,M.q,dt,12);const k=[M.q,M.sq.toFixed(2),M.fr,M.sec.toFixed(4),M.play].join();if(k===M.key)return;M.key=k;const q=M.sq,c=cosD(q),s=sinD(q),[x,v]=at(M.sec),on=x<L1-1e-9,P=d=>d<L1?[JX-(L1-d)*PM*c,JY-(L1-d)*PM*s]:[JX+(d-L1)*PM,JY],p=P(x);
+const step=dt=>{const te=end();if(M.play){M.sec+=dt*SLOW;if(M.sec>=te){M.sec=te;M.play=false}}M.sq=ease(M.sq??M.q,M.q,dt,12);const k=[M.q,M.sq.toFixed(2),M.sq%1===0,M.fr,M.sec.toFixed(4),M.sec%1===0,M.play].join();if(k===M.key)return;M.key=k;const q=M.sq,c=cosD(q),s=sinD(q),[x,v]=at(M.sec),on=x<L1-1e-9,P=d=>d<L1?[JX-(L1-d)*PM*c,JY-(L1-d)*PM*s]:[JX+(d-L1)*PM,JY],p=P(x);
  let o=card('斜面から、水平な面へ')+`<path d="M${P(-.12)}L${JX} ${JY}H508V${JY+16}H${P(-.12)[0]}Z" fill="${M.fr?'#e9d7b8':'#dfe9c4'}" stroke="${M.fr?'#a9824a':'#7c9a45'}" stroke-width="4" stroke-linejoin="round"/>`;if(M.fr)for(let i=0;i<18;i++)o+=`<path d="M${JX+10+i*17} ${JY+2}l6 8" stroke="#a9824a" stroke-width="2"/>`;
  for(let i=0;i/10<=M.sec+1e-9;i++){const z=P(at(i/10)[0]);o+=`<circle cx="${z[0].toFixed(1)}" cy="${(z[1]-40).toFixed(1)}" r="5" fill="#ff9a3d" stroke="#fff" stroke-width="1.5"/>`}
  o+=cartG(p[0],p[1],on?q:0);const gx=p[0]+(on?21*s:0),gy=p[1]-(on?21*c:21);if(v>.02){const e=on?c:1,h=on?s:0,X=p[0]+58*h-30*e,Y=p[1]-58*e-30*h;o+=vA(X,Y,X+v*34*e,Y+v*34*h,F2C,6)};
@@ -158,7 +158,7 @@ const n2=v=>+v.toFixed(2);
 const M={d:12,D:12,v:false,t:0,key:''},Y0=80,S=8.4,X=220,yd=d=>Y0+d*S;
 lay('kwp1',rh('kwph',170,130));let q=0;dragOn('kwp1','kwph',p=>{M.d=clamp((p.y-q-Y0)/S,6,26);setv('kwpd',Math.round(M.d),1)},p=>q=p.y-yd(M.d));
 inp('kwpd',v=>{M.d=v});const vb=pick('kwpv',[['0','横に向ける'],['1','たてに向ける']],()=>+M.v,k=>{M.v=k==='1'});
-const step=dt=>{M.D=ease(M.D,M.d,dt,14);M.t=ease(M.t,M.v?1:0,dt,8);const k=[M.D.toFixed(2),M.t.toFixed(3),M.v].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.D=ease(M.D,M.d,dt,14);M.t=ease(M.t,M.v?1:0,dt,8);const k=[M.D.toFixed(2),M.D%1===0,M.t.toFixed(3),M.t%1===0,M.v].join();if(k===M.key)return;M.key=k;
  const y=yd(M.D),a=M.t*90,R=44,H=30;let o=cardM()+`<path d="M44 ${Y0}V434H396V${Y0}Z" fill="#c9e6f6"/><path d="M40 50V436H400V50" fill="none" stroke="#7d93a0" stroke-width="6"/>`+ln(43,Y0,397,Y0,'#4aa3df',3);
  for(let d=0;d<=40;d+=10)o+=ln(400,yd(d),410,yd(d),GY,2.5)+pt(416,yd(d)+5,d+'cm',GY,13,'start');
  const th=a*Math.PI/180,ux=Math.cos(th),uy=Math.sin(th);
@@ -182,7 +182,7 @@ const M={W:3,V:100,z:0,Z:0,h:60,w:3,vw:'f',key:''},SF=236,TOP=216,X=200,mx=()=>M
 lay('kbu1',rh('kbuh',150,250));let q=0;dragOn('kbu1','kbuh',p=>{M.z=clamp(p.y-q,0,mx());setv('kbuz',M.z/mx()*100,1)},p=>q=p.y-M.z);
 inp('kbuz',v=>{M.z=v/100*mx()});inp('kbuw',v=>{M.W=v});
 const vb=pick('kbuv',[['100','100cm³'],['200','200cm³']],()=>M.V,k=>{M.V=+k;M.z=Math.min(M.z,mx());setv('kbuz',M.z/mx()*100,1)}),wb=pick('kbus',[['f','力'],['p','水圧']],()=>M.vw,k=>{M.vw=k});
-const step=dt=>{M.Z=ease(M.Z,M.z,dt,16);M.h=ease(M.h,M.V/20*12,dt,10);M.w=ease(M.w,M.W,dt,10);const k=[M.Z.toFixed(1),M.h.toFixed(1),M.w.toFixed(3),M.V,M.W,M.vw].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.Z=ease(M.Z,M.z,dt,16);M.h=ease(M.h,M.V/20*12,dt,10);M.w=ease(M.w,M.W,dt,10);const k=[M.Z.toFixed(1),M.h.toFixed(1),M.w.toFixed(3),M.w%1===0,M.V,M.W,M.vw].join();if(k===M.key)return;M.key=k;
  const h=M.h,Fm=h/60,W=M.w,dr=Math.min(1,W/Fm)*h,want=TOP+M.Z,bot=W<Fm?Math.min(want,SF+dr):want,sub=clamp(bot-SF,0,h),F=sub/60,T=Math.max(0,W-F),flo=T<.004&&sub>0,top=bot-h,sy=Math.min(want-h,top+10)-(100-h*.5)+32;
  let o=cardM()+`<path d="M64 ${SF}V432H336V${SF}Z" fill="#c9e6f6"/>`;
  // ばねばかり
@@ -206,7 +206,7 @@ const bb=pick('kacb',Object.entries(PB).map(([k,n])=>[k,n]),()=>M.b,k=>{M.b=k;M.
 inp('kacf',v=>{M.f=v;M.sec=-1});$('kacgo').onclick=()=>{M.sec=M.sec<0?0:-1};
 const man=(x,m,dir,arm,c,n)=>{const s=SC(m),Y=338;return`<g transform="translate(${f1(x)} ${Y}) scale(${dir*s} ${s})"><path d="M-14 0L-6 -52L10 0" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 6H0M0 6H24" stroke="#7d8b94" stroke-width="5" stroke-linecap="round"/><rect x="-19" y="-116" width="${f1(28+(m-60)*.25)}" height="68" rx="13" fill="${c}" stroke="${INK}" stroke-width="3"/><path d="M-2 -98L${f1(18+arm*20)} -90L${f1(22+arm*28)} -92" fill="none" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round"/><circle cx="-4" cy="-137" r="20" fill="#ffd9b3" stroke="${INK}" stroke-width="3"/></g>`+pt(x-dir*4,Y-72,n,'#fff',22)};
 const step=dt=>{if(M.sec>=0)M.sec=Math.min(5,M.sec+dt*(M.sec<PT?.22:1)); // 押している間は、ゆっくり見せる
- const k=[M.b,M.who,M.f,M.sec.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const k=[M.b,M.who,M.f,M.sec.toFixed(3),M.sec%1===0].join();if(k===M.key)return;M.key=k;
  const wl=M.b==='wall',mb=wl?60:+M.b,t=M.sec,go=t>=0,pu=go&&t<PT,u=Math.max(0,t),J=M.f*62,xs=m=>{const a=J*60/m/PT;return u<PT?a*u*u/2:a*PT*PT/2+a*PT*(u-PT)*Math.exp(-.12*(u-PT))};
  const c0=310,g=34,xa=Math.max(44,c0-g-xs(60)),xb=wl?c0+g:Math.min(576,c0+g+xs(mb)),// 押している間は、手のひらどうし（またはかべ）がふれているように、うでの長さを決める
   arm=m=>clamp(((g+(u<PT?xs(m):J*60/m*PT/2)-5)/SC(m)-22)/28,0,2)*(t<PT+.4?1:Math.max(0,1-(t-PT-.4)*2));
@@ -230,7 +230,7 @@ const setP=v=>{M.pr=clamp(v,0,1);setv('kwkp',M.pr*100,1);if(M.pr>=.995)M.done[M.
 dragOn('kwk1','kwkh',p=>{const[a,b]=path(M.k),dx=b[0]-a[0],dy=b[1]-a[1];setP(((p.x-q[0]-a[0])*dx+(p.y-q[1]-a[1])*dy)/(dx*dx+dy*dy))},p=>{const[a,b]=path(M.k);q=[p.x-lerp(a[0],b[0],M.pr),p.y-lerp(a[1],b[1],M.pr)]});
 inp('kwkp',v=>{M.pr=v/100;if(v>=99.5)M.done[M.k]=1});
 const load=(x,y,r=0)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(r)})"><rect x="-32" y="-52" width="64" height="52" rx="5" fill="#d9a86c" stroke="${INK}" stroke-width="3"/>`+pt(0,-19,'40N',INK,18)+'</g>';
-const step=dt=>{M.P=ease(M.P,M.pr,dt,18);const k=[M.k,M.P.toFixed(4),Object.keys(M.done).join('')].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.P=ease(M.P,M.pr,dt,18);const k=[M.k,M.P.toFixed(4),M.P%1===0,Object.keys(M.done).join('')].join();if(k===M.key)return;M.key=k;
  const p=M.P,[nm,F,s]=TL[M.k],up=p*130,[A,B]=path(M.k),hx=lerp(A[0],B[0],p),hy=lerp(A[1],B[1],p);let o=cardM(),fx=0,fy=-1;
  const lift=(x,y0)=>ln(x,y0,x,y0-130,GY,2,'stroke-dasharray="5 5"')+ln(x-8,y0,x+8,y0,GY,2.5)+ln(x-8,y0-130,x+8,y0-130,GY,2.5)+tx(x-10,y0-60,'0.5m',GY,15,'end');
  if(M.k==='d'){o+=ln(150,404,450,404,'#a08a68',5)+lift(210,404)+load(300,402-up)+ln(300,350-up,hx,hy,INK,3)}
@@ -250,7 +250,7 @@ parts.work={get:()=>({tl:M.k,pr:M.pr}),start:d=>{if(d){M.k=d.tl;M.pr=d.pr}M.done
 {
 const M={W:[30,30],T:[2,4],sec:-1,key:''},Hm=2;
 [0,1].forEach(i=>{const n='ab'[i];inp('kpw'+n,v=>{M.W[i]=v;M.sec=-1});inp('kpt'+n,v=>{M.T[i]=v;M.sec=-1})});$('kpgo').onclick=()=>{M.sec=M.sec<0?0:-1};
-const step=dt=>{const mt=Math.max(...M.T);if(M.sec>=0&&M.sec<mt)M.sec=Math.min(mt,M.sec+dt);const k=[M.W,M.T,M.sec.toFixed(3)].join();if(k===M.key)return;M.key=k;
+const step=dt=>{const mt=Math.max(...M.T);if(M.sec>=0&&M.sec<mt)M.sec=Math.min(mt,M.sec+dt);const k=[M.W,M.T,M.sec.toFixed(3),M.sec%1===0].join();if(k===M.key)return;M.key=k;
  let o=cardM()+ln(20,400,600,400,'#a08a68',6);const pw=i=>M.W[i]*Hm/M.T[i];
  [0,1].forEach(i=>{const x=165+i*290,p=clamp(M.sec/M.T[i],0,1),y=396-p*220,w=40+M.W[i]*.7,c=i?GR:BL;
   o+=`<path d="M${x-90} 400V74H${x+70}" fill="none" stroke="#7d8b94" stroke-width="12"/>`+rc(x-40,54,80,40,c)+pt(x,80,'AB'[i],'#fff',22)+`<circle cx="${x}" cy="104" r="12" fill="#e3ebef" stroke="${INK}" stroke-width="3"/>`+ln(x,116,x,y-w*.8,INK,3)+rc(x-w/2,y-w*.8,w,w*.8,'#d9a86c')+pt(x,y-w*.4+6,M.W[i]+'N',INK,17)+ln(x+82,396,x+82,176,GY,2,'stroke-dasharray="5 5"')+tx(x+92,290,'2m',GY,15,'start');
@@ -272,7 +272,7 @@ inp('kmhs',v=>{M.h=v;redo()});const mb=pick('kmhm',[[20,'20g'],[40,'40g'],[60,'6
 $('kmhgo').onclick=()=>{if(M.st==='set'){M.st='run';M.x=xh(M.h);M.v=0}else redo()};$('kmhc').onclick=()=>{M.pts=[];M.key='';redo()};
 const step=dt=>{M.H=ease(M.H,M.h,dt,14);const R=RR[M.m],dd=D(M.h,M.m)*CM;
  if(M.st==='run'){for(let i=0;i<4;i++){const h=dt/4;if(M.x<200){M.v+=G*.6*h;M.x+=M.v*h*.74}else if(M.x<BX-R)M.x+=M.v*h;else{const v0=Math.sqrt(2*G*M.h*4.5)*.9;if(!M.v0){M.v0=v0;M.v=v0}M.v-=v0*v0/2/dd*h;if(M.v<=2||M.b>=dd){M.b=dd;M.st='end';M.v=0;const q=[M.h,M.m];if(!M.pts.some(p=>p[0]===q[0]&&p[1]===q[1]))M.pts.push(q);break}M.b=Math.min(dd,M.b+M.v*h);M.x=BX-R+M.b}}}else M.v0=0;
- const k=[M.H.toFixed(2),M.m,M.ax,M.st,M.x.toFixed(1),M.b.toFixed(1),M.pts.length].join();if(k===M.key)return;M.key=k;
+ const k=[M.H.toFixed(2),M.H%1===0,M.m,M.ax,M.st,M.x.toFixed(1),M.b.toFixed(1),M.pts.length].join();if(k===M.key)return;M.key=k;
  const x=M.st==='set'?xh(M.H):M.x,y=yx(x),nx=x<200?.67:0,ny=x<200?-.74:-1;let o=cardM()+`<path d="M30 ${yx(30)}L200 ${YB}H600V${YB+12}H196L20 ${yx(30)+10}Z" fill="#c9b79a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
  o+=ln(xh(M.H),yx(xh(M.H)),246,yx(xh(M.H)),GY,2,'stroke-dasharray="5 5"')+vA(238,YB,238,yx(xh(M.H)),GY,3)+tx(250,(YB+yx(xh(M.H)))/2+6,M.h+'cm',GY,16,'start');
  o+=rc(BX+M.b,YB-38,58,38,'#d9a86c')+pt(BX+M.b+29,YB-13,'木片',INK,14);if(M.b>1)o+=ln(BX,YB+24,BX+M.b,YB+24,RC,4)+ln(BX,YB+16,BX,YB+32,RC,3)+ln(BX+M.b,YB+16,BX+M.b,YB+32,RC,3)+tx(BX+M.b+10,YB+30,(M.b/CM).toFixed(1)+'cm',RC,17,'start');
@@ -331,7 +331,7 @@ const C={電気:'#e0a800',光:'#f2a01e',熱:'#cf2438',運動:'#e0782a',化学:'#
 const DV={bulb:['白熱電球','電気',[['光',10,1],['熱',90]]],led:['LED電球','電気',[['光',30,1],['熱',70]]],motor:['モーター','電気',[['運動',80,1],['熱',17],['音',3]]],gen:['手回し発電機','運動',[['電気',70,1],['熱',27],['音',3]]],sun:['光電池','光',[['電気',20,1],['熱',80]]],gas:['ガスコンロ','化学',[['熱',93,1],['光',7]]]};
 const IC={bulb:`<circle r="34" cy="-8" fill="#fff6c9" stroke="${INK}" stroke-width="4"/><path d="M-12 6L-6 -14L0 4L6 -14L12 6" fill="none" stroke="${OR}" stroke-width="3"/><rect x="-14" y="24" width="28" height="22" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="3"/>`,led:`<path d="M-30 4A30 30 0 1 1 30 4Z" fill="#fffbe6" stroke="${INK}" stroke-width="4"/><path d="M-30 4L-16 28H16L30 4Z" fill="#e3ebef" stroke="${INK}" stroke-width="4"/><rect x="-13" y="28" width="26" height="18" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="3"/>`,motor:`<rect x="-36" y="-24" width="60" height="48" rx="8" fill="#9aa7b0" stroke="${INK}" stroke-width="4"/><path d="M24 0H42" stroke="${INK}" stroke-width="7"/><path d="M42 -30V30" stroke="${BL}" stroke-width="9" stroke-linecap="round"/>`,gen:`<rect x="-24" y="-30" width="48" height="60" rx="8" fill="#bcd9f0" stroke="${INK}" stroke-width="4"/><path d="M0 0L34 -18V-34" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle r="7" fill="${INK}"/>`,sun:`<path d="M-30 -26H42L30 28H-42Z" fill="#2a4f8f" stroke="${INK}" stroke-width="4"/><path d="M-6 -26L-18 28M18 -26L6 28M-36 1H36" stroke="#9cc3ee" stroke-width="2.5"/>`,gas:`<rect x="-40" y="14" width="80" height="24" rx="6" fill="#9aa7b0" stroke="${INK}" stroke-width="4"/>${[-22,0,22].map(x=>`<path d="M${x-9} 12Q${x-9} -4 ${x} -24Q${x+9} -4 ${x+9} 12Z" fill="#5aa9e6" stroke="#2f7fc4" stroke-width="2"/>`).join('')}`};
 const M={k:'bulb',on:false,T:0,g:0,key:''},kb=pick('ketk',Object.entries(DV).map(([k,v])=>[k,v[0]]),()=>M.k,k=>{M.k=k});$('ketgo').onclick=()=>{M.on=!M.on};
-const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,4);const k=[M.k,M.on,M.g.toFixed(3),M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;
+const step=dt=>{M.T+=dt;M.g=ease(M.g,M.on?1:0,dt,4);const k=[M.k,M.on,M.g.toFixed(3),M.g%1===0,M.g>.01&&!calm?Math.floor(M.T*40):0].join();if(k===M.key)return;M.key=k;
  const[nm,inn,out]=DV[M.k],H=170,cy=226;let o=cardM()+`<path d="M20 ${cy-H/2}H232V${cy+H/2}H20Z" fill="${C[inn]}" opacity="${(.22+.63*M.g).toFixed(2)}"/>`,acc=cy-H/2,oy=cy-H/2-26*(out.length-1);
  out.forEach(([n,p,ok],i)=>{const h=H*p/100,y1=acc,y2=oy,c=C[n];o+=`<path d="M348 ${f1(y1)}C420 ${f1(y1)} 420 ${f1(y2)} 490 ${f1(y2)}H498V${f1(y2+h)}H490C420 ${f1(y2+h)} 420 ${f1(y1+h)} 348 ${f1(y1+h)}Z" fill="${c}" opacity="${(.22+.63*M.g).toFixed(2)}"/>`;
   if(M.g>.05&&!calm)for(let j=0;j<Math.max(1,Math.round(p/12));j++){const u=(M.T*.5+j*.37)%1,yy=((j*.618+.3)%1);const x=348+u*150,t=clamp((x-348)/142,0,1),e=t*t*(3-2*t);o+=`<circle cx="${f1(x)}" cy="${f1(lerp(y1,y2,e)+h*yy)}" r="4" fill="#fff" opacity="${(M.g*.9).toFixed(2)}"/>`}
@@ -363,7 +363,7 @@ const step=dt=>{if(M.on)M.T+=dt;const kk=MT[M.mt][1];
   WX.forEach((i,j)=>{if(M.t[i]>.28||M.q[j])M.q[j]=calm?9:Math.min(9,M.q[j]+dt)})}
  if(M.md==='cnv')M.w=clamp(M.w+(M.on?dt*.07:-dt*.03),0,1);
  if(M.md==='rad')[0,1].forEach(i=>{M.P[i]+=((M.on?(i?.34:.92):0)-M.P[i])*Math.min(1,dt*.45)});
- const k=[M.md,M.mt,M.on,M.on&&!calm?Math.floor(M.T*40):0,M.t.reduce((a,b)=>a+b,0).toFixed(2),M.w.toFixed(3),M.q.map(v=>Math.min(v,4).toFixed(3)),M.P.map(v=>v.toFixed(3))].join();if(k===M.key)return;M.key=k;let o=cardM();
+ const k=[M.md,M.mt,M.on,M.on&&!calm?Math.floor(M.T*40):0,M.t.reduce((a,b)=>a+b,0).toFixed(2),M.w.toFixed(3),M.w%1===0,M.q.map(v=>Math.min(v,4).toFixed(3)),M.P.map(v=>v.toFixed(3))].join();if(k===M.key)return;M.key=k;let o=cardM();
  if(M.md==='con'){const x0=90,w=480/NB,y=150,H=54;o+=ln(60,402,590,402,'#c3d0d7',4)+ln(560,206,560,400,'#7d8b94',10)+ln(530,402,592,402,'#7d8b94',10);for(let i=0;i<NB;i++)o+=`<rect x="${f1(x0+i*w)}" y="${y}" width="${w+.6}" height="${H}" fill="${cMix(MT[M.mt][2],'#e2361c',clamp(M.t[i],0,1)*.9)}"/>`;o+=rc(x0,y,480,H,'none');
   for(let i=0;i<20;i++)for(let j=0;j<2;j++){const v=M.t[i*2],a=calm?0:v*6,X=x0+12+i*24+Math.sin(M.T*31+i*2.1+j)*a,Y=y+16+j*22+Math.cos(M.T*27+i*1.3+j*2)*a;o+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="6.5" fill="#fff" opacity=".85" stroke="${INK}" stroke-width="1.5"/>`}
   WX.forEach((i,j)=>{o+=wax(x0+i*w+6,M.q[j])});

@@ -90,7 +90,7 @@ parts.treediag={get:()=>({n:M.n,z:M.z,f:M.f,o:[...M.o]}),start:d=>{if(d){M.n=d.n
 const NM='ABCDE',CL=[RC,BC,GR,OR,PU],M={n:4,m:0,s:[0,1],q:0,key:''},g=glide(),who=(x,y,i,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${CL[i]}"/>`+tn(x,y,NM[i],'#fff',r*1.35);
 const kid=(i,j)=>j<i?j:j-1; // 相手 j が、i の枝の何番目か
 const step=dt=>{M.q=calm?M.m:clamp(M.q+(M.m?dt:-dt)/1.3,0,1);const n=M.n,L=rows(n,n-1,72,438,31),T={h:L.h};for(let i=0;i<n;i++){T['r'+i]=L.r(i);for(let j=0;j<n-1;j++)T[`y${i}_${j}`]=L.y(i,j)}
- const k=[g.step(T,dt),n,M.m,M.s,M.q.toFixed(3)].join();if(k===M.key)return;M.key=k;const V=g.V,q=sm(M.q),r=Math.min(12.5,V.h*.46),Y=(i,j)=>V[`y${i}_${kid(i,j)}`],[a,b]=M.s,W=2*r+24;
+ const k=[g.step(T,dt),n,M.m,M.s,M.q.toFixed(3),M.q%1===0].join();if(k===M.key)return;M.key=k;const V=g.V,q=sm(M.q),r=Math.min(12.5,V.h*.46),Y=(i,j)=>V[`y${i}_${kid(i,j)}`],[a,b]=M.s,W=2*r+24;
  let o=card(),top='';o+=tx(80,38,M.m?'1人目':'委員長',SB,17)+tx(240,38,M.m?'2人目':'副委員長',SB,17)+tx(400,38,'選んだ2人',SB,17);
  for(let i=0;i<n;i++){let rt='';for(let j=0;j<n;j++){if(i===j)continue;const y=Y(i,j),dup=i>j,on=i===a&&j===b||i===b&&j===a,fade=dup?1-q*.8:1;
    rt+=op(fade,ln(99,V['r'+i],240,y,on?OR:'#8fb0c2',on?4.5:2.5,dup&&M.m?'stroke-dasharray="3 7"':'')+who(240,y,j,r)+ln(240+r+6,y,400-W-8,y,LN,2));
@@ -115,7 +115,7 @@ const sack=(x,y,w,h)=>[`<path d="M${x-w*.36} ${y}C${x-w*.56} ${y+h*.3} ${x-w*.62
 const M={r:3,w:5,L:[],n:0,h:0,t:-1,p:0,key:''},g=glide(),X=v=>70+480*v,sx=i=>[92,136,180,224][i%4]+(Math.floor(i/4)%2?10:-6),sy=i=>250-Math.floor(i/4)*39,red=(i,r,t)=>Math.floor((i+1)*r/t)>Math.floor(i*r/t);
 const slot=i=>[352+(i%5)*52,92+Math.floor(i/5)*50];
 const step=dt=>{if(M.t>=0){M.t+=dt/.9;if(M.t>=1||calm){M.t=-1;const c=red(M.p,M.r,M.r+M.w);M.n++;if(c)M.h++;if(M.L.length>=10)M.L=[];M.L.push(c)}}
- const t=M.r+M.w,T={p:M.r/t};for(let i=0;i<16;i++)T['s'+i]=i<t?1:0;const k=[g.step(T,dt),M.r,M.w,M.n,M.t.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const t=M.r+M.w,T={p:M.r/t};for(let i=0;i<16;i++)T['s'+i]=i<t?1:0;const k=[g.step(T,dt),M.r,M.w,M.n,M.t.toFixed(3),M.t%1===0].join();if(k===M.key)return;M.key=k;
  const V=g.V,[S0,S1]=sack(160,54,230,224);const sh=M.t>=0&&M.t<.4?Math.sin(M.t*60)*3*(1-M.t/.4):0;let o=card()+`<g transform="rotate(${f2(sh)} 160 278)">`+S0,fly='';
  for(let i=0;i<16;i++){const s=V['s'+i];if(s<.05)continue;const c=i<t&&red(i,M.r,t);if(M.t>=0&&i===M.p){const e=slot(M.L.length>=10?0:M.L.length),u=sm(M.t),x0=sx(i),y0=sy(i),a=[160,-30],q=1-u;fly=ball(q*q*x0+2*q*u*a[0]+u*u*e[0],q*q*y0+2*q*u*a[1]+u*u*e[1],19,c);continue}o+=ball(sx(i),sy(i),19*s,c)}
  o+=S1+tx(160,98,'タップで取り出す',HT,16)+'</g>'+hot(40,40,240,242)+box(318,18,288,156,'#e3eff6')+tx(332,44,'取り出した玉の記録',SB,16,'start');for(let i=0;i<10;i++)o+=`<circle cx="${slot(i)[0]}" cy="${slot(i)[1]}" r="17" fill="none" stroke="${LN}" stroke-width="2" stroke-dasharray="3 5"/>`;M.L.forEach((c,i)=>o+=ball(...slot(i),19,c));
@@ -210,7 +210,7 @@ const M={w:2,l:3,v:0,gs:-1,n:0,A:0,B:0,p:null,t:-1,ord:[],left:0,rate:0,acc:0,ke
 const deal=()=>{const n=M.w+M.l;M.ord=[...Array(n).keys()].sort(()=>Math.random()-.5)},pick=()=>{const n=M.w+M.l,i=rnd(n);let j=rnd(n-1);if(j>=i)j++;return[i,j]};
 const rec=()=>{M.n++;if(M.ord[M.p[0]]<M.w)M.A++;if(M.ord[M.p[1]]<M.w)M.B++},add=()=>{deal();M.p=pick();rec();M.t=1};
 const step=dt=>{if(M.t>=0&&M.t<1){const w=M.p.length<2;M.t=calm?(w?.5:1):Math.min(w?.5:1,M.t+dt/1.8);if(M.t>=1)rec()}burst(M,dt,add);const n=M.w+M.l,N=n*(n-1),a=M.n?M.A/M.n:0,b=M.n?M.B/M.n:0,L=rows(n,n-1,82,438,32),T={a,b,h:L.h};
- for(let i=0;i<n;i++){T['r'+i]=L.r(i);for(let j=0;j<n-1;j++)T[`y${i}_${j}`]=L.y(i,j)}const k=[g.step(T,dt),M.w,M.l,M.v,M.n,M.t.toFixed(3),M.gs,M.p,M.left>0].join();if(k===M.key)return;M.key=k;const V=g.V;let o=card();
+ for(let i=0;i<n;i++){T['r'+i]=L.r(i);for(let j=0;j<n-1;j++)T[`y${i}_${j}`]=L.y(i,j)}const k=[g.step(T,dt),M.w,M.l,M.v,M.n,M.t.toFixed(3),M.t%1===0,M.gs,M.p,M.left>0].join();if(k===M.key)return;M.key=k;const V=g.V;let o=card();
  if(!M.v){
   // くじ。下の先が赤いものが当たり。箱に入っている間は見えない
   const wt=M.p&&M.p.length<2&&M.t>=0,u=q=>M.p&&M.p.length>q&&M.t>=0?sm(clamp(M.t*2-q,0,1)):0,gx=i=>200+(i-(n-1)/2)*46,pl=[108,292],st=(x,y,w)=>`<rect x="${f1(x-10)}" y="${f1(y)}" width="20" height="122" rx="5" fill="#f1e2bd" stroke="#a68a5b" stroke-width="2.5"/><rect x="${f1(x-10)}" y="${f1(y+90)}" width="20" height="32" rx="5" fill="${w?RC:'#fff'}" stroke="${w?'#8f1424':'#a68a5b'}" stroke-width="2.5"/>`;let out='',inn='';
@@ -241,7 +241,7 @@ const hand=(x,y,z,k,cl='#8fb8cf')=>`<g transform="translate(${f1(x)} ${f1(y)}) s
 const HN=['グー','チョキ','パー'],HC=[RC,GR,BC],WHO=['あなた','Aさん','Bさん','Cさん'],GN=['2人','3人','同じ'],M={n:2,gs:-1,v:0,C:[[0,0],[0,0],[0,0]],h:null,t:-1,left:0,rate:0,acc:0,key:''},g=glide();
 // 勝った手。あいこのときは -1（グーはチョキに、チョキはパーに、パーはグーに勝つ）
 const judge=H=>{const S=[...new Set(H)];return S.length===2?((S[0]+1)%3===S[1]?S[0]:S[1]):-1},cnt=()=>{const c=M.C[M.n-2];c[0]++;if(judge(M.h)<0)c[1]++},add=()=>{M.h=Array.from({length:M.n},()=>rnd(3));cnt()};
-const step=dt=>{if(M.t>=0){M.t+=dt/1.3;if(M.t>=1||calm){M.t=-1;cnt()}}burst(M,dt,add);const n=M.n,T={};M.C.forEach((c,i)=>T['b'+i]=c[0]?c[1]/c[0]:0);const k=[g.step(T,dt),n,M.v,M.C,M.h,M.t.toFixed(3),M.left>0,M.gs].join();if(k===M.key)return;M.key=k;const V=g.V,t=M.t,busy=t>=0||M.left>0;let o=card();
+const step=dt=>{if(M.t>=0){M.t+=dt/1.3;if(M.t>=1||calm){M.t=-1;cnt()}}burst(M,dt,add);const n=M.n,T={};M.C.forEach((c,i)=>T['b'+i]=c[0]?c[1]/c[0]:0);const k=[g.step(T,dt),n,M.v,M.C,M.h,M.t.toFixed(3),M.t%1===0,M.left>0,M.gs].join();if(k===M.key)return;M.key=k;const V=g.V,t=M.t,busy=t>=0||M.left>0;let o=card();
  const A=3**n,tie=3+(n===2?0:n===3?6:36);
  if(!M.v){
   const sk=t>=0&&t<.72,w=!busy&&M.h?judge(M.h):-2,x=i=>310+(i-(n-1)/2)*(n>3?142:160);
@@ -301,7 +301,7 @@ const at=(i,n=M.n,R=100)=>{const an=(n===4?135:90)*Math.PI/180+i*2*Math.PI/n;ret
 twoLayer('kkj1');
 // go：さいころが転がっている、w：進んだ数、k：0 振る前、1 進んでいる間、2 止まった
 const step=dt=>{TR.step(dt);if(TR.n!==M.tn){M.tn=TR.n;$('kkj1').children[1].innerHTML=TR.draw()}if(M.go){if(!TR.busy()){M.go=0;M.k=1;M.w=calm?M.a+M.b:0}}else if(M.k===1){M.w=Math.min(M.a+M.b,M.w+dt/.34);if(M.w>=M.a+M.b)M.k=2}
- const k=[M.n,M.s,M.a,M.b,M.go,M.w.toFixed(3),M.k].join();if(k===M.key)return;M.key=k;const n=M.n,F=Array(n).fill(0);for(const a of R6)for(const b of R6)F[(a+b)%n]++;
+ const k=[M.n,M.s,M.a,M.b,M.go,M.w.toFixed(3),M.w%1===0,M.k].join();if(k===M.key)return;M.key=k;const n=M.n,F=Array(n).fill(0);for(const a of R6)for(const b of R6)F[(a+b)%n]++;
  let o=card()+box(14,14,292,92,'#e3eff6')+(M.k?tx(158,68,`${M.a}＋${M.b}＝${M.a+M.b} 進む`,INK,20,'start'):tx(158,68,M.go?'……':'タップで振る',M.go?SB:HT,19,'start'))+hot(14,14,292,92);
  const P=Array.from({length:n},(_,i)=>at(i));o+=`<path d="M${P.map(p=>p.map(f1).join(' ')).join('L')}Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
  P.forEach((p,i)=>{const q=P[(i+1)%n],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],an=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;o+=`<path d="M-7 -9L9 0L-7 9Z" fill="${GY}" transform="translate(${f1(m[0])} ${f1(m[1])}) rotate(${f1(an)})"/>`});
@@ -349,7 +349,7 @@ const M={n:3,z:0,s:-1,e:-1,ph:0,f:-1,S:[0,0],W:[0,0],left:0,rate:0,acc:0,why:fal
 const deal=()=>{M.z=rnd(M.n);M.s=M.e=M.f=-1;M.ph=0},add=()=>{for(const i of[0,1]){M.S[i]++;const hit=rnd(M.n)===rnd(M.n);if(i?!hit:hit)M.W[i]++}};
 const gift=(x,y,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(2)})"><rect x="-26" y="-16" width="52" height="40" rx="3" fill="${RC}"/><rect x="-31" y="-28" width="62" height="15" rx="3" fill="#e2495b"/><rect x="-6" y="-28" width="12" height="52" fill="#ffd21f"/><path d="M0 -28C-26 -52 -30 -24 0 -28C26 -52 30 -24 0 -28Z" fill="none" stroke="#e0a800" stroke-width="6" stroke-linejoin="round"/></g>`;
 const step=dt=>{burst(M,dt,add);M.q=M.why?(calm?4:Math.min(4,M.q+dt*1.25)):0;const n=M.n,w=Math.min(150,576/n*.84),h=Math.min(196,w*1.75),pt=(620-32)/n,cx=i=>16+pt*(i+.5),T={};for(let i=0;i<n;i++)T['o'+i]=M.ph===2||M.ph===1&&i!==M.s&&i!==M.e?1:0;for(const i of[0,1])T['b'+i]=M.S[i]?M.W[i]/M.S[i]:0;
- const k=[g.step(T,dt),n,M.z,M.s,M.e,M.ph,M.f,M.S,M.W,M.left>0,M.why,M.q.toFixed(2)].join();if(k===M.key)return;M.key=k;const V=g.V,by=262;let o=card();
+ const k=[g.step(T,dt),n,M.z,M.s,M.e,M.ph,M.f,M.S,M.W,M.left>0,M.why,M.q.toFixed(2),M.q%1===0].join();if(k===M.key)return;M.key=k;const V=g.V,by=262;let o=card();
  if(M.why)o+=reason(n);else{o+=box(14,14,592,274,'#e3eff6')+ln(22,by,598,by,'#a9bcc7',5);
  o+=tx(310,44,M.ph===0?'ドアを1つタップしてね':M.ph===1?'残りは2枚。どちらを開ける？':M.f===M.z?'当たり！（タップでもう一度）':'はずれ…（タップでもう一度）',M.ph===2&&M.f===M.z?RC:INK,22);
  for(let i=0;i<n;i++){const x=cx(i),y=by-h,p=V['o'+i],me=i===(M.ph===2?M.f:M.s);

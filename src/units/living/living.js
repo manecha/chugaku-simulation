@@ -130,7 +130,7 @@ const cue=(x,y,r,t,ty)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke
 const step=dt=>{const e=calm?1:1-Math.exp(-dt*9),want=OB.indexOf(M.ob)*120,rd=((want-M.rot)%360+540)%360-180;if(Math.abs(rd)>.2)M.rot+=rd*e;else M.rot=want;
  const Y=SY();if(!M.d){const q=M.on?[150,Y-3]:[TX,TY];M.x+=(q[0]-M.x)*e;M.y+=(q[1]-M.y)*e;if(Math.abs(q[0]-M.x)+Math.abs(q[1]-M.y)<.2){M.x=q[0];M.y=q[1]}}
  M.cr=M.broke?(calm?1:ease(M.cr,1,dt,16)):0;
- const k=[M.broke,M.cr.toFixed(3),M.ey,M.ob,M.mi,M.p,M.on,M.f.join(''),M.bad,M.hit,M.rot.toFixed(1),f1(M.x),f1(M.y),M.d].join();if(k===M.key)return;M.key=k;
+ const k=[M.broke,M.cr.toFixed(3),M.cr%1===0,M.ey,M.ob,M.mi,M.p,M.on,M.f.join(''),M.bad,M.hit,M.rot.toFixed(1),f1(M.x),f1(M.y),M.d].join();if(k===M.key)return;M.key=k;
  M.f[0]=M.ob==='4'||M.f[4]?1:0;M.f[1]=lit()>.72?1:0;M.f[2]=M.on&&!M.broke?1:0;
  const L=lit(),mag=M.ey*M.ob,br=clamp(L*({4:1,10:.86,40:.62})[M.ob]*(M.ey==='15'?.9:1),0,1),bl=Math.min(9,Math.max(0,Math.abs(M.p-BEST)-tol())*({4:.28,10:.45,40:.7})[M.ob]),ra=-68+M.mi*.75,nx=M.f.indexOf(0);
  let o=card();
@@ -191,7 +191,7 @@ const step=dt=>{
  if(M.tx!==null){const mv=calm?1:1-Math.exp(-dt*4);M.ox+=(M.tx-M.ox)*mv;M.oy+=(M.ty-M.oy)*mv;M.dx=M.ox-M.sx;M.dy=M.oy-M.sy;
   if(Math.hypot(M.tx-M.ox,M.ty-M.oy)<.15){M.ox=M.tx;M.oy=M.ty;M.tx=null;if(M.q&&M.ans&&!M.ans.ok)M.wait=2.2}}
  if(M.wait>0){M.wait-=dt;if(M.wait<=0&&M.q){const a=AN[M.q.i];M.ox=-a[0]*M.q.d;M.oy=-a[1]*M.q.d;M.dx=M.dy=0;M.ans=null}}
- const k=[M.o,M.z,M.ox.toFixed(2),M.oy.toFixed(2),M.held,!!M.q,M.ans?.i,M.wait>0,M.tx===null].join();if(k===M.key)return;M.key=k;
+ const k=[M.o,M.z,M.ox.toFixed(2),M.ox%1===0,M.oy.toFixed(2),M.oy%1===0,M.held,!!M.q,M.ans?.i,M.wait>0,M.tx===null].join();if(k===M.key)return;M.key=k;
  const X=CX+M.ox,Y=CY+M.oy,K=VR/F(),cov=M.q&&!M.ans,mv=Math.hypot(M.dx,M.dy)>1.5,an=Math.atan2(M.dy,M.dx)*57.2958;
  let o=card()+tx(CX,38,'プレパラート（真上から）',INK,17)+tx(VX,38,'顕微鏡での見え方',INK,17);
  // ステージとプレパラート
@@ -374,7 +374,7 @@ $('lvdk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b
 $('lvdk').innerHTML=CL.map((c,i)=>`<button data-k="${i}">${c}</button>`).join('');
 $('lvdq').onclick=()=>{const l=M.q,r=n=>Math.floor(Math.random()*n);let k,n,c;do{k=r(2);n=NM[k][r(4)];c=r(3)}while(l&&(l.n===n||l.c===c));M.q={k,n,c,d:0};M.k=k;M.u=k;M.op=[0,1,2].map(i=>+(i===c));M.key=''};
 const step=dt=>{M.u=calm?M.k:ease(M.u,M.k,dt,7);const op=[0,1,2].map(i=>!M.q||M.q.d||M.q.c===i?1:0);M.op=M.op.map((v,i)=>calm?op[i]:ease(v,op[i],dt,6));
- const k=[M.u.toFixed(3),M.op.map(v=>v.toFixed(3)),M.q?.n,M.q?.d,M.q?.a,M.k].join();if(k===M.key)return;M.key=k;const hid=M.q&&!M.q.d;let o=card();
+ const k=[M.u.toFixed(3),M.u%1===0,M.op.map(v=>v.toFixed(3)),M.q?.n,M.q?.d,M.q?.a,M.k].join();if(k===M.key)return;M.key=k;const hid=M.q&&!M.q.d;let o=card();
  PX.forEach((x,i)=>{o+=tx(x+W/2,40,TT[i],INK,20)+`<rect x="${x}" y="54" width="${W}" height="318" rx="14" fill="${i===2?'#f5ead6':'#fff'}" stroke="#b9cbd5" stroke-width="2.5"/>`+(i===0?`<path d="M${x+1} 292H${x+W-1}V358a13 13 0 0 1 -13 13H${x+14}a13 13 0 0 1 -13 -13Z" fill="#f5ead6"/><path d="M${x} 292H${x+W}" stroke="#a98548" stroke-width="3"/>`:i===2?`<path d="M${x+1.5} 114V68a12 12 0 0 1 12 -12H${x+W-14}a12 12 0 0 1 12 12V114Z" fill="#fff"/><path d="M${x} 114H${x+W}" stroke="#a98548" stroke-width="3"/>`:'');
   o+=`<g opacity="${M.op[i].toFixed(2)}"><g transform="translate(${x} 48)"><g opacity="${(1-M.u).toFixed(2)}">${DR[0][i]}</g><g opacity="${M.u.toFixed(2)}">${DR[1][i]}</g></g>`+tx(x+W/2,360,AN[i][M.k],RC,i===1?17:19)+'</g>';
   if(M.op[i]<.98)o+=`<g opacity="${(1-M.op[i]).toFixed(2)}"><rect x="${x}" y="54" width="${W}" height="318" rx="14" fill="#dfe8ec"/>`+tx(x+W/2,232,'？',GY,56)+'</g>'});

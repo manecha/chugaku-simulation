@@ -60,7 +60,7 @@ const step=dt=>{if(M.f&&!M.f.on){M.f.o=calm?0:ease(M.f.o,0,dt,9);M.f.y-=dt*150;i
  const pos=[];let mv='';for(const j of[0,1]){const x=M.s[j*2],n=M.s[j*2+1],nb=Math.ceil(x),w=nb*B+Math.min(4,n)*U,l=CX[j]-w/2;
   for(let i=0;i<3;i++)pos.push([j,'x',i,l+(i+.5)*B,-25,i<nb]);for(let i=0;i<12;i++)pos.push([j,'n',i,l+nb*B+(i%4+.5)*U,-15-Math.floor(i/4)*U,i<n])}
  for(const q of pos){const id=q.slice(0,3).join(''),e=P[id]??=[q[3],q[4],+q[5]];if(calm){e[0]=q[3];e[1]=q[4];e[2]=+q[5]}else{if(q[5]&&e[2]<.05){e[0]=q[3];e[1]=q[4]}if(q[5]){e[0]=ease(e[0],q[3],dt,9);e[1]=ease(e[1],q[4],dt,9)}e[2]=ease(e[2],+q[5],dt,7)}q.push(e);mv+=e.map(v=>v.toFixed(2)).join()}
- const k=[M.an.toFixed(2),M.s,M.q,M.h.length,mv,M.f&&[M.f.x,M.f.y,M.f.o].map(v=>v.toFixed(2))].join();if(k===M.key)return;M.key=k;const w=won(),PY=[300+M.an,300-M.an];
+ const k=[M.an.toFixed(2),M.an%1===0,M.s,M.q,M.h.length,mv,M.f&&[M.f.x,M.f.y,M.f.o].map(v=>v.toFixed(2))].join();if(k===M.key)return;M.key=k;const w=won(),PY=[300+M.an,300-M.an];
  let o=card()+tx(280,56,ex(M.s[0],M.s[1]),w?GR:INK,34,'end')+tx(340,56,ex(M.s[2],M.s[3]),w?GR:INK,34,'start')+tx(310,56,D>0?'＞':D<0?'＜':'＝',D?OR:w?GR:INK,34).replace('x="310.0"','x="310"');
  o+=`<path d="M310 338L352 414H268Z" fill="#c4d2da"/>`+ln(230,416,390,416,GY,8)+ln(CX[0],PY[0]+46,CX[1],PY[1]+46,INK,9)+`<circle cx="310" cy="346" r="11" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
  for(const j of[0,1])o+=ln(CX[j],PY[j]+4,CX[j],PY[j]+46,INK,7)+ln(CX[j]-104,PY[j]+3,CX[j]+104,PY[j]+3,INK,8);
@@ -183,7 +183,7 @@ const mx=()=>M.p[M.ty][3]+(M.ty?3:6),sc=()=>{const[a,b,d]=M.p[M.ty],t=mx();retur
 const man=(x,y,c,n,z=.85)=>`<g transform="translate(${f1(x)} ${y}) scale(${z})">${LNF.man(0,0,c,n,M.run,M.t*.55)}</g>`;
 const road=(y)=>`<path d="M${X0-22} ${y+4}H${X0+W+22}" stroke="#c9d5db" stroke-width="12" stroke-linecap="round"/>`,tick=(x,y)=>ln(x,y-4,x,y+12,INK,3);
 const step=dt=>{const T=mx(),[a,b,d,r]=M.p[M.ty];if(M.run){const o=M.t;M.t+=dt*(calm?8:3.2);if(o<r&&M.t>=r){M.t=r;M.run=false}if(M.t>=T){M.t=T;M.run=false}M.x=Math.round(M.t)}else if(!hold)M.t=calm?M.x:ease(M.t,M.x,dt,12);
- const k=[M.ty,M.p[M.ty],M.x,M.t.toFixed(3),M.run,M.s].join();if(k===M.key)return;M.key=k;const t=M.t,x=M.x,S=sc(),eq=x===r&&Math.abs(t-r)<.02;let o=card()+tx(310,26,M.ty?`出発してから ${x}分後`:`兄が出発してから ${x}分後`,INK,21);
+ const k=[M.ty,M.p[M.ty],M.x,M.t.toFixed(3),M.t%1===0,M.run,M.s].join();if(k===M.key)return;M.key=k;const t=M.t,x=M.x,S=sc(),eq=x===r&&Math.abs(t-r)<.02;let o=card()+tx(310,26,M.ty?`出発してから ${x}分後`:`兄が出発してから ${x}分後`,INK,21);
  const seg=(u,v,y,c,op=1)=>v-u<.5?'':`<rect x="${f1(u)}" y="${y}" width="${f1(v-u)}" height="24" rx="3" fill="${c}" opacity="${op}"/>`,lb=(u,v,y,s,c)=>v-u>s.length*9?tx((u+v)/2,y,s,c,18):'';let hx,hy;
  if(!M.ty){const p=X0+a*(d+t)*S,p0=X0+a*d*S,q=X0+b*t*S;
   o+=road(122)+road(214)+tick(X0,214)+tx(X0,244,'家',INK,17)+man(p,122,LC,'弟')+man(q,214,HC,'兄');

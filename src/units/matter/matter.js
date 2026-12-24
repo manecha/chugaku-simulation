@@ -57,7 +57,7 @@ const step=dt=>{const T=top(),vr=dt>0?(M.rx-M.prx)/dt:0;M.prx=M.rx;M.E=M.E*Math.
  for(const p of M.P){if(Math.abs(p.x-M.rx)<46&&Math.abs(vr)>5){p.vx+=(vr-p.vx)*Math.min(1,dt*8);p.vy+=rnd(-1,1)*Math.abs(vr)*dt*6}
   p.vx+=(-p.vx*1.5+rnd(-1,1)*kick)*dt;p.vy+=(-p.vy*1.5+rnd(-1,1)*kick)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
   if(p.x<BX0+8){p.x=BX0+8;p.vx=Math.abs(p.vx)}if(p.x>BX1-8){p.x=BX1-8;p.vx=-Math.abs(p.vx)}if(p.y<T+8){p.y=T+8;p.vy=Math.abs(p.vy)}if(p.y>BB-8){p.y=BB-8;p.vy=-Math.abs(p.vy)}}
- const k=[M.w,M.m,M.ph,M.cx.toFixed(1),M.cy.toFixed(1),M.rx.toFixed(1),M.P.map(p=>p.x.toFixed(0)+p.y.toFixed(0)).join(),M.t.toFixed(2)].join();if(k===M.key)return;M.key=k;
+ const k=[M.w,M.m,M.ph,M.cx.toFixed(1),M.cy.toFixed(1),M.rx.toFixed(1),M.P.map(p=>p.x.toFixed(0)+p.y.toFixed(0)).join(),M.t.toFixed(2),M.t%1===0].join();if(k===M.key)return;M.key=k;
  let o=card()+`<rect x="${BX0}" y="${f1(T)}" width="${BX1-BX0}" height="${f1(BB-T)}" fill="#d6eef9"/>`;
  for(const p of M.P)o+=`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="6" fill="${OR}" stroke="#fff" stroke-width="1.5"/>`;
  if(M.ph<2){const left=M.ph===0?1:1-M.dis,cy=M.ph===0?M.cy:Math.min(BB-22,M.cy0+(BB-22-M.cy0)*Math.min(1,M.t/.6)**2),cx=M.cx,s=24*Math.cbrt(M.m/5)*Math.cbrt(left)+(left>0?4:0);if(left>.02)o+=`<rect x="${f1(cx-s/2)}" y="${f1(cy-s/2)}" width="${f1(s)}" height="${f1(s)}" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`+(M.ph===0?tx(cx,cy-34,'砂糖 '+M.m+'g',INK,16):'')}
@@ -87,7 +87,7 @@ $('pqk1').innerHTML='<g></g><rect id="pqkh" fill="transparent" class="grab"/>';
 dragOn('pqk1','pqkh',p=>{M.t=Math.round(Math.max(0,Math.min(80,(p.x-GX0)/(GX1-GX0)*80)));setv('pqkt',M.t,1);M.key=''});
 const box=(x,y,w,lines,col=INK)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${lines.length*18+10}" rx="8" fill="#fff" stroke="${col}" stroke-width="2"/>`+lines.map((l,i)=>tx(x+9,y+20+i*18,l,col,13,'start')).join('');
 const step=dt=>{M.T=ease(M.T,M.t,dt,7);M.Mm=ease(M.Mm,M.m,dt,7);if(Math.abs(M.T-M.t)<.05)M.T=M.t;if(Math.abs(M.Mm-M.m)<.05)M.Mm=M.m;
- const k=[M.s,M.T.toFixed(2),M.Mm.toFixed(2)].join();if(k===M.key)return;M.key=k;
+ const k=[M.s,M.T.toFixed(2),M.T%1===0,M.Mm.toFixed(2),M.Mm%1===0].join();if(k===M.key)return;M.key=k;
  const[nm,Y,c,cl]=SB[M.s],T=M.T,m=M.Mm,S=SOL(M.s,T),dis=Math.min(m,S),cr=Math.max(0,m-S);
  let o=card();
  for(let v=0;v<=YM;v+=20)o+=ln(GX0,gy(v),GX1,gy(v),'#dde7ec',1.2,'stroke-dasharray="4 4"')+tx(GX0-8,gy(v)+5,v,GY,12,'end');
@@ -195,7 +195,7 @@ $('pqhgo').onclick=()=>{if(M.t>=20)return;M.run=!M.run};$('pqhre').onclick=()=>{
 for(const q of[1,2])$('pqhq'+q).onclick=()=>{if(M.t>0)M.L.push({s:M.s,q:M.q,t:M.t});M.L=M.L.slice(-2);M.q=q;M.t=0;M.run=false;M.key=''};
 const path=(s,q,T)=>{let d='';for(let t=0;t<=T+1e-9;t+=.1)d+=`${d?'L':'M'}${f1(gx(t))} ${f1(gy(temp(s,q,t)))}`;return d};
 const step=dt=>{if(M.run){M.t=Math.min(20,M.t+dt*1.6);if(M.t>=20)M.run=false}
- const k=[M.s,M.q,M.t.toFixed(2),M.run,M.L.length].join();if(k===M.key)return;M.key=k;
+ const k=[M.s,M.q,M.t.toFixed(2),M.t%1===0,M.run,M.L.length].join();if(k===M.key)return;M.key=k;
  let o=card();for(let v=-20;v<=100;v+=20)o+=ln(GX0,gy(v),GX1,gy(v),v===0?'#b8c7cf':'#dde7ec',1.2)+tx(GX0-8,gy(v)+5,v,GY,12,'end');for(let t=0;t<=20;t+=4)o+=ln(gx(t),GY0,gx(t),GY1,'#dde7ec',1.2)+tx(gx(t),GY0+20,t,GY,12);
  o+=tx(GX0-4,GY1-16,'温度（℃）',GY,12,'start')+tx(GX1,GY0+38,'加熱した時間（分）',GY,12,'end');
  for(const r of M.L)o+=`<path d="${path(r.s,r.q,r.t)}" fill="none" stroke="#9aa7b0" stroke-width="3" stroke-dasharray="7 6"/>`+tx(gx(Math.min(r.t,19))-4,gy(temp(r.s,r.q,r.t))-10,SB[r.s][0]+(r.q>1?'・2倍':''),GY,12,'end');
@@ -223,7 +223,7 @@ const fill=i=>Math.max(0,Math.min(1,(M.t-TB[i][1])/2));
 $('pqrgo').onclick=()=>{if(M.t>=10)return;M.run=!M.run};$('pqrre').onclick=()=>{M.t=0;M.run=false;M.sel=-1;M.key=''};
 for(let i=0;i<3;i++)$('pqrt'+i).onclick=()=>{M.sel=i;M.key=''};
 const step=dt=>{if(M.run){M.t=Math.min(10,M.t+dt*.8);if(M.t>=10)M.run=false}
- const k=[M.t.toFixed(2),M.run,M.sel].join();if(k===M.key)return;M.key=k;
+ const k=[M.t.toFixed(2),M.t%1===0,M.run,M.sel].join();if(k===M.key)return;M.key=k;
  const T=temp(M.t),boil=M.t>3&&M.t<10,cur=TB.findIndex(b=>M.t>=b[1]&&M.t<b[2]);
  const LV=190+24*(fill(0)+fill(1)+fill(2))/3;let o=card();
  // フラスコ
@@ -608,7 +608,7 @@ const ey=v=>430-v*4;
 $('pqy1').innerHTML='<g></g>'+hit('pqyh',34);
 dragOn('pqy1','pqyh',p=>{M.e=Math.round(Math.max(0,Math.min(100,(430-p.y)/4)));setv('pqye',M.e,1)});
 const step=dt=>{M.E=ease(M.E,M.e,dt,10);
- const k=[M.V,M.E.toFixed(2),M.ch].join();if(k===M.key)return;M.key=k;
+ const k=[M.V,M.E.toFixed(2),M.E%1===0,M.ch].join();if(k===M.key)return;M.key=k;
  const e=ey(M.E),y0=y(M.V),ys=e+(y0-e)*(EX-W1)/(EX-CX),R=40+(380-ys)/30,ok=Math.abs(e-y0)<3;
  let o=card()+`<rect x="${W0+3}" y="${f1(y0-12)}" width="${W1-W0-6}" height="${f1(440-y0+12)}" fill="#cfe8f5"/><path d="M${W0+3} ${f1(y0-12)}Q${CX} ${f1(y0+12)} ${W1-3} ${f1(y0-12)}V${f1(y0-14)}H${W0+3}Z" fill="#f3f8fa"/>`;
  o+=`<path d="M${W0+3} ${f1(y0-12)}Q${CX} ${f1(y0+12)} ${W1-3} ${f1(y0-12)}" fill="none" stroke="#4aa3df" stroke-width="2.5"/>`;

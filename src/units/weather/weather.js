@@ -242,7 +242,7 @@ const can=()=>{const n=M.n,c=M.c,X=210,B=300,H=190,W=92;let o=card();
  o+=`<circle cx="424" cy="300" r="5" fill="#9fb0ba"/>`+tx(436,305,'空気',INK,13,'start')+`<circle cx="500" cy="300" r="5" fill="#fff" stroke="${RC}" stroke-width="2.2"/>`+tx(512,305,'水蒸気',INK,13,'start')+arrow(414,332,440,332,BL,5)+tx(448,337,'外から',BL,13,'start')+arrow(510,332,536,332,RC,5)+tx(544,337,'中から',RC,13,'start');
  return o+strip(n<2?'缶の外と中で、空気がおす力はつり合っている':n===2?'ふたをした直後は、中の水蒸気もおし返している':'中の気圧が下がり、大気圧でつぶれる',n<3?'「次へ」を押して、実験を進めよう':'水蒸気が水にもどると、中からおす力が小さくなる',382,20)};
 const step=dt=>{if(M.m==='can'){M.s+=dt;if(M.n===3)M.c=calm?1:Math.min(1,M.c+dt*.7)}
- const k=[G.step({h:M.h},dt),M.h,M.m,M.n,M.c.toFixed(2),M.m==='can'&&M.n===1?M.s.toFixed(2):''].join();if(k===M.key)return;M.key=k;
+ const k=[G.step({h:M.h},dt),M.h,M.m,M.n,M.c.toFixed(2),M.c%1===0,M.m==='can'&&M.n===1?M.s.toFixed(2):''].join();if(k===M.key)return;M.key=k;
  $('kti1').firstChild.innerHTML=M.m==='mt'?mt():can();const h=$('ktihh');if(M.m==='mt')at('ktihh',PX(G.V.h),Y(G.V.h)-15);else at('ktihh',-200,-200);
  sb();$('ktib').hidden=M.m!=='mt';$('ktin').hidden=M.m==='mt';$('ktiho').textContent=M.h.toLocaleString()+' m';$('ktigo').textContent=M.n===3?'最初から':'次へ';
  put('ktisay',M.m==='mt'?'空気にも重さがあります。上にある空気の重さによって生じる圧力を<b>大気圧（気圧）</b>といい、<b>あらゆる向き</b>からはたらきます。単位は<b>hPa（ヘクトパスカル）</b>で、1hPa＝100Paです。高い所ほど、上にある空気が少ないので、<b>気圧は低く</b>なります。':'ふだんは中からも同じ大きさでおし返しているので、缶はつぶれません。中の水蒸気が水にもどって中の気圧が下がると、<b>外からの大気圧</b>のほうが大きくなり、缶がつぶれます。')};
@@ -324,7 +324,7 @@ const BX=404,BW=104,B0=318,gy=v=>B0-v*7.3;
 const step=dt=>{
  if(M.path.length){let q=dt*520;while(q>0&&M.path.length){const[a,b]=M.path[0],D=Math.hypot(a-M.x,b-M.y);if(D<=q){M.x=a;M.y=b;M.path.shift();q-=D}else{M.x+=(a-M.x)*q/D;M.y+=(b-M.y)*q/D;q=0}}if(!M.path.length)M.in=over(M.x)}
  const min=3;if(M.in&&!M.path.length){const n=M.T-dt*1.6;if(!M.found&&n<=M.d){M.T=M.d;M.found=true;M.lock=true;goOut()}else M.T=Math.max(min,n);if(M.T<=min)goOut()}
- const k=[M.r,M.d,M.T.toFixed(2),M.x.toFixed(1),M.y.toFixed(1),M.found,M.in].join();if(k===M.key)return;M.key=k;
+ const k=[M.r,M.d,M.T.toFixed(2),M.T%1===0,M.x.toFixed(1),M.y.toFixed(1),M.found,M.in].join();if(k===M.key)return;M.key=k;
  const T=M.T,S=sat(T),w=SV[M.d],Sr=SV[M.r],wet=w-S>.04,hu=Math.round(w/Sr*100),fog=M.found?clamp(.45+(M.d-T)*.14,0,.9):0,cm=(CL+CR)/2,ty=t=>146-(t/35)*84;
  let o=card()+`<defs><linearGradient id="ktbg"><stop offset="0" stop-color="#6f808c"/><stop offset=".2" stop-color="#d3dde3"/><stop offset=".42" stop-color="#8b9ba7"/><stop offset=".78" stop-color="#b3c0c8"/><stop offset="1" stop-color="#667784"/></linearGradient><clipPath id="ktbc"><path d="M${CL} ${CT}V${CB}H${CR}V${CT}Q${cm} ${CT+28} ${CL} ${CT}Z"/></clipPath></defs>`;
  o+=`<path d="M${CR+2} 236L330 24V356L${CR+2} 252Z" fill="#cfe3ee" opacity=".55"/>`;
@@ -382,7 +382,7 @@ $('ktuop').onclick=e=>{const b=e.target.closest('button');if(!b||M.st)return;M.p
 $('ktunext').onclick=make;$('ktuhint').onclick=()=>{if(M.st)return;if(!M.hint)M.hint=true;else{M.st=1;M.pick=null}M.key=''};
 const COL=[0,2,1,3],B0=352,gy=v=>B0-v*6.6,BX=112,BW=100;
 const step=dt=>{const Q=M.q,go=M.st&&Q.K!=='hum';M.a=go?calm?1:Math.min(1,M.a+dt*.5):0;
- const k=[JSON.stringify(Q),M.st,M.pick,M.hint,M.a.toFixed(3),M.k,M.n].join();if(k===M.key)return;M.key=k;
+ const k=[JSON.stringify(Q),M.st,M.pick,M.hint,M.a.toFixed(3),M.a%1===0,M.k,M.n].join();if(k===M.key)return;M.key=k;
  const{K,T,d,t2,S,w,h}=Q,end=K==='dew'?d:K==='drop'?t2:T,e=sm(M.a,.1,1),tn=T+(end-T)*e,Sn=e>=1?SV[end]:e<=0?S:curve(tn),show=M.st||M.hint,hideW=K==='hum'&&Q.v&&!show||K==='dew'&&Q.v&&!M.st;let o=card();
  // 表
  const CW=47,X0=88,use=show?{[T]:BL}:{};if(show&&(K==='hum'&&Q.v||K==='dew'&&M.st))use[d]=RC;if(show&&K==='drop'){delete use[T];use[t2]=RC}
@@ -479,7 +479,7 @@ dragOn('ktd1','ktdh',p=>{M.p=M.to=clamp((p.x-gx0-HX0)/TR,0,1)},p=>{gx0=p.x-HX0-M
 const FL=`M${FX-24} 100V${FY-R+4}A${R} ${R} 0 1 0 ${FX+24} ${FY-R+4}V100Z`;
 const FP=[...Array(90)].map((_,i)=>{const a=i*2.39996,r=Math.sqrt((i+.5)/90)*(R-9);return[FX+Math.cos(a)*r,FY+Math.sin(a)*r,1.2+(i*7%4)*.5]});
 const step=dt=>{if(!M.drag)M.p=M.v==='s'?M.p+clamp(M.to-M.p,-dt/8,dt/8):calm?M.to:ease(M.p,M.to,dt,7);
- const k=[M.p.toFixed(3),M.w,M.s,M.v].join();if(k===M.key)return;M.key=k;
+ const k=[M.p.toFixed(3),M.p%1===0,M.w,M.s,M.v].join();if(k===M.key)return;M.key=k;
  const p=M.p,T=25-6*p,dw=M.w==='y'?23:5,under=T<=dw,full=under?clamp((dw-T)/2.6,.12,1):0,fog=full*(M.s==='y'?1:.1),wy=FY+58,ww=Math.sqrt(R*R-58*58);
  let o=card()+`<defs><clipPath id="ktdc"><path d="${FL}"/></clipPath></defs><rect x="28" y="34" width="306" height="318" rx="10" fill="#33444e"/>`+tx(181,372,'後ろに黒い紙を置くと、白いくもりが見やすい',GY,13);
  // フラスコの中
@@ -601,7 +601,7 @@ dragOn('ktl1','ktlh',p=>{M.l=M.to=clamp((M.g-p.y)/190,0,1)},p=>{M.g=p.y+M.l*190;
 const HT=Y0-Y1,ix=z=>XC+M.s*200*(1-2*z)*(1-.18*Math.sin(z*Math.PI)*0)+M.s*14*Math.sin(z*Math.PI*2);
 const DOT=[...Array(110)].map((_,i)=>[(i*.61803)%1,(i*.41421)%1]);
 const step=dt=>{if(!M.drag)M.l=calm?M.to:ease(M.l,M.to,dt,5);if(M.l>.12)M.s=Math.min(1,M.s+dt*.3*M.l*(1.15-M.s));
- if(M.s>.985)M.s=1;const k=[M.l.toFixed(3),M.s.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ if(M.s>.985)M.s=1;const k=[M.l.toFixed(3),M.l%1===0,M.s.toFixed(3),M.s%1===0].join();if(k===M.key)return;M.key=k;
  const s=M.s,P=[...Array(21)].map((_,i)=>[ix(i/20),Y0-i/20*HT]);let o=card();
  o+=`<rect x="${X0}" y="${Y1}" width="${X1-X0}" height="${HT}" fill="#fbd3b4"/><path d="M${X0} ${Y0}L${P.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}L${X0} ${Y1}Z" fill="#9fc8ee"/>`;
  // 空気の粒（それぞれの空気の中に、いつも同じ数だけ散らばる）
@@ -636,7 +636,7 @@ const LC=v=>24+v*14;
 dragOn('kts1','ktsa',p=>{const r=clamp((p.x-24-24)/14,1,5);G.hold('c',r);M.c=Math.round(r);setv('ktsc',M.c,1)},null,()=>G.free('c'));
 dragOn('kts1','ktsb',p=>{const r=clamp((596-p.x-24)/14,1,5);G.hold('w',r);M.w=Math.round(r);setv('ktsw',M.w,1)},null,()=>G.free('w'));
 const step=dt=>{const g=G.step({c:M.c,w:M.w},dt),df=M.c-M.w;M.d=calm?clamp(df,-2,2)/2:ease(M.d,clamp(df,-2,2)/2,dt,2.2);M.x=clamp(M.x+df*dt*11,XA,XB);
- const k=[g,M.x.toFixed(1),M.d.toFixed(3)].join();if(k===M.key)return;M.key=k;
+ const k=[g,M.x.toFixed(1),M.d.toFixed(3),M.d%1===0].join();if(k===M.key)return;M.key=k;
  const X=M.x,d=M.d,H=Y0-Y1,cd=clamp(d,0,1),wd=clamp(-d,0,1);
  // 前線面：寒冷前線は急、停滞前線と温暖前線はゆるやか
  const sf=x=>{const u=Math.max(0,X-x);return Y0-((1-cd)*u*(.42-.08*wd)+cd*Math.pow(u,.62)*9.5)};
@@ -817,7 +817,7 @@ dragOn('ktp1','ktph',p=>{M.x=clamp(M.m==='win'?(p.x-62)/496:(558-p.x)/496,0,1)},
 // 空気のかたまりがふくむ水蒸気（0〜1）
 const vap=x=>M.m==='win'?.12+.78*sm(x,130,312)-.72*sm(x,336,424):.95-.3*sm(520-x,60,140);
 const step=dt=>{if(M.run){M.x=Math.min(1,M.x+dt*.17);if(M.x>=1)M.run=false}
- const k=[M.m,M.x.toFixed(3),M.run].join();if(k===M.key)return;M.key=k;
+ const k=[M.m,M.x.toFixed(3),M.x%1===0,M.run].join();if(k===M.key)return;M.key=k;
  const w=M.m==='win',x=px(M.x),y=py(x),v=vap(x),rch=q=>w?x>=q:x<=q;let o=`<rect width="620" height="450" rx="18" fill="#f3f8fa"/><defs><clipPath id="ktpc"><path d="M0 18A18 18 0 0 1 18 0H602A18 18 0 0 1 620 18V372H0Z"/></clipPath></defs><g clip-path="url(#ktpc)"><rect width="620" height="372" fill="${w?'#dcebf4':'#cfeefb'}"/>`;
  // 風
  for(const q of[84,118]){o+=w?arrow(40,q,580,q,'#9cc4ea',9,.55):arrow(580,q,40,q,'#f3a57c',9,.55)}

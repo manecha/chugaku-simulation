@@ -48,7 +48,7 @@ const sp=(v,k=1)=>[CX+RS*k*(v[0]*VR[0]+v[1]*VR[1]),CY-RS*k*(v[0]*VU[0]+v[1]*VU[1
 const SE=[['春分・秋分',0,'#7be0c3'],['夏至',23.4,'#ffb35c'],['冬至',-23.4,'#9fc4ff']];
 const path=(de,f)=>{let d='',on=false;for(let H=-180;H<=180;H+=3){const v=dirv(H,de,f);if(v[2]<-.02){on=false;continue}d+=(on?'L':'M')+s2(sp(v));on=true}return d};
 const step=dt=>{if(M.play){M.t+=dt*1.6;if(M.t>20)M.t=4}M.sl=ease(M.sl,M.l,dt,5);
- const k=[M.sl.toFixed(2),M.t.toFixed(3),M.f].join();if(k===M.key)return;M.key=k;
+ const k=[M.sl.toFixed(2),M.sl%1===0,M.t.toFixed(3),M.t%1===0,M.f].join();if(k===M.key)return;M.key=k;
  const de=23.4*sinD(M.sl),f=M.f,L=dayLen(de,f),up=12-L/2,dn=12+L/2,ring=[];for(let d=0;d<360;d+=6)ring.push(s2(sp([sinD(d),cosD(d),0])));
  let o=`<path d="M${ring.join('L')}Z" fill="#2f5230"/><path d="M${s2(sp([sinD(90+va)*1,cosD(90+va),0]))}A${RS} ${RS} 0 0 1 ${s2(sp([-sinD(90+va),-cosD(90+va),0]))}" fill="#5c78b8" opacity=".28"/><path d="M${s2(sp([0,1,0]))}L${s2(sp([0,-1,0]))}M${s2(sp([1,0,0]))}L${s2(sp([-1,0,0]))}" stroke="#fff" stroke-width="1.5" opacity=".5"/>`;
  for(const[,d,c]of SE)o+=`<path d="${path(d,f)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 6" opacity=".75"/>`;
@@ -84,7 +84,7 @@ const M={l:90,sl:90,e:23.4,play:false,key:''},CX=260,CY=225,RX=185,RY=92,F=35;
 const LB=[['春分',0],['夏至',90],['秋分',180],['冬至',270]],pos=l=>[CX+RX*cosD(l+90),CY-RY*sinD(l+90)];
 const ball=(l,r,e,op=1)=>{const[x,y]=pos(l),th=l+90,c=sinD(th); // 手前・奥の位置で、明るい部分の見え方が変わる
  return`<g transform="translate(${x} ${y})" opacity="${op}"><path d="M${-sinD(e)*r*1.65} ${cosD(e)*r*1.65}L${sinD(e)*r*1.65} ${-cosD(e)*r*1.65}" stroke="#fff" stroke-width="3"/>${phase(r,-cosD(th)>=0?Math.acos(-c)/RAD:360-Math.acos(-c)/RAD,'#5fb6f2','#16233f')}<circle r="${r}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/><ellipse rx="${r}" ry="${r*.28}" transform="rotate(${e})" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/></g>`};
-const step=dt=>{if(M.play)M.l+=dt*28;M.sl=M.play?M.l:ease(M.sl,M.l,dt,5);const k=[M.sl.toFixed(2),M.e].join();if(k===M.key)return;M.key=k;
+const step=dt=>{if(M.play)M.l+=dt*28;M.sl=M.play?M.l:ease(M.sl,M.l,dt,5);const k=[M.sl.toFixed(2),M.sl%1===0,M.e].join();if(k===M.key)return;M.key=k;
  const de=Math.asin(sinD(M.e)*sinD(M.sl))/RAD,[ex,ey]=pos(M.sl),h=90-F+de,Ln=dayLen(de,F);
  let o=`<ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#7f93bd" stroke-width="2" stroke-dasharray="5 6"/>`;
  const gh=LB.map(([n,l])=>ball(l,17,M.e,Math.abs(near180(l-M.sl))<22?0:.45)+T(pos(l)[0]+(l===90?-4:l===270?4:0),pos(l)[1]+(l===0?-38:54),n)),eg=ball(M.sl,27,M.e);
@@ -179,7 +179,7 @@ const M={lun:false,s:-.2,ss:-.2,k:1.06,play:false,key:''};
 $('es').insertAdjacentHTML('beforeend','<circle id="emh" r="42" fill="transparent" class="grab"/>');$('ev').insertAdjacentHTML('beforeend','<circle id="evh" r="92" fill="transparent" class="grab"/>');
 const mvE=v=>{M.play=false;M.s=M.ss=clamp(v,-1,1);M.key=''};let g0=0;
 dragOn('es','emh',p=>mvE(M.lun?(215-p.y)/60:(p.y-215)/45));dragOn('ev','evh',p=>mvE((260-(p.x-g0))/(M.lun?430:440)),p=>g0=p.x-(260-M.ss*(M.lun?430:440)));
-const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss,M.s,dt,8);M.sk=ease(M.sk??M.k,M.k,dt,12);const k=[M.lun,M.ss.toFixed(4),M.k,M.sk.toFixed(4)].join();if(k===M.key)return;M.key=k;const s=M.ss,Y=215;let o='',g='',msg,now;
+const step=dt=>{if(M.play){M.s+=dt*.28;if(M.s>1)M.s=-1}M.ss=M.play?M.s:ease(M.ss,M.s,dt,8);M.sk=ease(M.sk??M.k,M.k,dt,12);const k=[M.lun,M.ss.toFixed(4),M.ss%1===0,M.k,M.sk.toFixed(4),M.sk%1===0].join();if(k===M.key)return;M.key=k;const s=M.ss,Y=215;let o='',g='',msg,now;
  if(!M.lun){ // 日食：太陽・月・地球
   const ex=440,mx=ex-78-(1.1-M.sk)*260,my=Y+s*45,r=13,SR=44,sx=66,tip=mx+(mx-sx)*r/(SR-r),er=34;
   const ln=(y0,y1,x)=>y0+(y1-y0)*(x-sx)/(mx-sx),X=520; // 太陽のふちと月のふちを結ぶ線

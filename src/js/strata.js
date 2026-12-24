@@ -150,7 +150,7 @@ const build=(p,c)=>{rs=7+p*13+c*101;const X=[];if(!p){for(let i=0;i<24;i++)X.pus
  let ph=[];if(p){for(let i=0;i<8;i++){const cx=VX+30+rnd()*(VS-60),cy=VY+30+rnd()*(VS-60),r=20+rnd()*16,n=6,a0=rnd();const dark=rnd()<DK[c];ph.push({P:Array.from({length:n},(_,k)=>{const a=a0+k/n*Math.PI*2;return[cx+Math.cos(a)*r*(k%2?.8:1.15),cy+Math.sin(a)*r*(k%2?.85:1)]}),col:dark?(c===2?'#1d1a18':'#2e2a28'):(c===0?'#c9d3d8':'#f4f1ea'),dark,cx,cy})}}return{X,ph}};
 let D=build(0,0);
 $('yqe1').innerHTML='<defs><clipPath id="yqeV"><rect x="30" y="56" width="340" height="340" rx="12"/></clipPath></defs><g></g>';
-const step=dt=>{if(M.an>0&&M.an<1)M.an=Math.min(1,M.an+dt/(M.p?1.6:3.2));const k=[M.p,M.c,M.an.toFixed(3)].join();if(k===M.key)return;M.key=k;const an=M.an;
+const step=dt=>{if(M.an>0&&M.an<1)M.an=Math.min(1,M.an+dt/(M.p?1.6:3.2));const k=[M.p,M.c,M.an.toFixed(3),M.an%1===0].join();if(k===M.key)return;M.key=k;const an=M.an;
  let o=card('#eaf5fb')+`<rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="${an>0&&M.p?GB[M.c]:'#e85a2a'}"/>`;
  if(M.p&&an>0)o+=`<rect x="${VX}" y="${VY}" width="${VS}" height="${VS}" rx="12" fill="#e85a2a" opacity="${f1(Math.max(0,1-an*1.4))}"/>`;
  let q='';D.X.forEach(x=>{const f=clamp((an-x.t0)/(M.p?.35:.6),0,1)*x.max;if(f<=0)return;const[a,b]=x.s;q+=`<path d="M${x.P.map(([u,w])=>`${f1(a+(u-a)*f)} ${f1(b+(w-b)*f)}`).join('L')}Z" fill="${x.col}" stroke="#6b6460" stroke-width=".8"/>`});
@@ -316,7 +316,7 @@ const reset=()=>{Yl=Array.from({length:N},(_,i)=>{const x=i*5;return x<330?140+x
 const step=dt=>{M.U+=(M.uT-M.U)*Math.min(1,dt*3);
  if(M.on&&Math.abs(M.uT-M.U)<1){acc+=dt;// 波が、海面の高さの陸地を少しずつけずって平らにする
   const sl=SEA+M.U;let c=-1;for(let i=N-1;i>=0;i--){if(Yl[i]<sl-1){c=i;break}}if(c>=0){let w=0;for(let i=c+1;i<N&&Math.abs(Yl[i]-sl)<2;i++)w++;const need=.06+w*.004;if(acc>need){acc=0;Yl[c]=sl;shells=shells.filter(([x,y])=>Yl[Math.floor(x/5)]<=y+1);if(Math.random()<.3)shells.push([c*5+2,sl])}}}
- const k=[M.on,M.U.toFixed(2),Yl.join()].join();if(k===M.key)return;M.key=k;const U=M.U;
+ const k=[M.on,M.U.toFixed(2),M.U%1===0,Yl.join()].join();if(k===M.key)return;M.key=k;const U=M.U;
  let o=card('#eaf5fb');let d=`M0 450`;for(let i=0;i<N;i++)d+=`L${i*5} ${f1(Yl[i]-U)}`;o+=`<path d="${d}L620 ${f1(Yl[N-1]-U)}L620 450Z" fill="#a8977f" stroke="#5f8a3a" stroke-width="4" stroke-linejoin="round"/>`;
  o+=`<rect x="0" y="${SEA}" width="620" height="150" fill="#7cc4e8" opacity=".55"/>`+ln(0,SEA,620,SEA,'#3b8fc0',2.5)+tx(604,SEA-10,'海面','#3b6f8f',14,'end');
  for(const[x,y]of shells)o+=`<path d="M${x-5} ${f1(y-U)}q5 -9 10 0Z" fill="#f2e2c8" stroke="#8a6a4a" stroke-width="1.2"/>`;
@@ -343,7 +343,7 @@ $('yqj1').innerHTML='<g></g>';
 const step=dt=>{if(M.on){M.t+=dt;if(M.q<0)M.s=Math.min(1,M.s+dt/7);acc+=dt;if(acc>.3&&hyp.length<180){acc=0;if(Math.random()<.7){const u=20+Math.random()*330,[x,y]=top(u);hyp.push([x+(Math.random()-.5)*10,y+4+Math.random()*12])}else hyp.push([60+Math.random()*320,SY+6+Math.random()*28])}
   if(M.s>=1&&M.q<0){M.q=0;M.eq++;const[x,y]=top(40);hyp.push([x,y+6])}}
  if(M.q>=0){M.q+=dt;M.s=M.q<.2?1-M.q/.2:0;if(M.q>3)M.q=-1}
- const k=[M.on,M.s.toFixed(3),M.q.toFixed(2),hyp.length,M.on?(M.t*30|0):0].join();if(k===M.key)return;M.key=k;
+ const k=[M.on,M.s.toFixed(3),M.s%1===0,M.q.toFixed(2),M.q%1===0,hyp.length,M.on?(M.t*30|0):0].join();if(k===M.key)return;M.key=k;
  const sh=M.q>=0&&M.q<.9?Math.sin(M.q*55)*5*(1-M.q/.9):0,tip=M.s*16;
  let o=card('#f4ecdf')+`<g transform="translate(${f1(sh)} 0)">`+`<rect x="0" y="${SY}" width="620" height="300" fill="#e9c9a3" opacity=".55"/>`;
  for(let km=0;km<=200;km+=50)o+=ln(0,SY+km*1.25,14,SY+km*1.25,'#8a7a6a',1.5)+`<text x="18" y="${f1(SY+km*1.25+4)}" style="fill:#8a7a6a;font-size:11px;font-weight:700">${km}km</text>`;
