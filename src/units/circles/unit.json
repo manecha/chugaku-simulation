@@ -1,0 +1,17 @@
+{
+ "id": "circles",
+ "subject": "数学",
+ "name": "円",
+ "grade": "中3",
+ "field": "図形",
+ "start": "inscribed",
+ "status": "公開",
+ "sheet": [
+  "円周角の定理",
+  "円周角の定理の逆",
+  "円の利用（接線・相似の証明）"
+ ],
+ "prefix": "cq",
+ "page": "circles.html",
+ "script": "circles.js"
+}
