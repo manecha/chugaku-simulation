@@ -1,0 +1,111 @@
+<!-- 数学：平方根（中3） -->
+<!-- √{12}・@a・[1/2]・^{3} は、roots.js が根号・文字・分数・指数の形に書きかえる -->
+<main data-view="roots" class="math unit" hidden>
+<style>
+.rt2,.rt3,.rt4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.rt4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rt2 button,.rt3 button,.rt4 button{padding-inline:4px}
+.rtq{font-weight:900;margin-bottom:6px}
+.rteq{font-size:clamp(20px,2.3vw,25px);font-weight:900;line-height:1.75;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px;overflow-wrap:anywhere}.rteq>span{white-space:nowrap}.rteq small{font-size:16px;font-weight:700}
+.rtr{display:inline-block;position:relative;padding-left:.56em;line-height:1.12;white-space:nowrap;margin-inline:.05em}.rtr>svg{position:absolute;left:0;top:0;width:.58em;height:100%;overflow:visible}.rtr>svg path{fill:none;stroke:currentColor;stroke-width:.095em;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.rtr>span{display:block;border-top:.095em solid currentColor;padding:.05em .1em 0 .06em}
+.rt0{margin-right:.12em}.rt0>span{width:.42em}
+.rteq .rtr{margin-block:.12em}
+.rt6{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}.rt6 button{padding-inline:2px}
+.rtx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.rtf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.rtf>span{display:block;padding:0 .25em}.rtf>span+span{border-top:2px solid currentColor}
+[data-view=roots] sup{font-size:.62em;line-height:0;vertical-align:.62em}
+.rtst{display:grid}.rtst>span{grid-area:1/1}.rth{visibility:hidden}
+.rtred{color:#cf2438}.rtblu{color:#1f6fd0}.rtgrn{color:#1f7a44}.rtorg{color:#c85a00}.rtvio{color:#7433c9}
+[data-view=roots] .tabs{gap:14px}
+</style>
+<div class="head"><h1>平方根</h1><div class="tabs"><div class="grp"><span>平方根の意味</span><div><a href="#sqroot">平方根とは</a><a href="#plusminus">平方根は2つ</a><a href="#rootsize">大小</a><a href="#intpart">整数部分と小数部分</a></div></div><div class="grp"><span>数の種類と値</span><div><a href="#roottwo">√2の値</a><a href="#rational">有理数と無理数</a><a href="#approx">近似値と誤差</a></div></div><div class="grp"><span>根号をふくむ式</span><div><a href="#rootinside">√の中を簡単に</a><a href="#rootadd">たし算</a></div></div><div class="grp"><span>利用</span><div><a href="#rootint">√が自然数になる数</a><a href="#doublearea">面積を2倍にするには</a><a href="#paper">コピー用紙の√2</a></div></div></div></div>
+
+<section data-tab="sqroot"><h2 data-reset="sqroot">面積が2の正方形の1辺を、√{2} と書く</h2><p>赤い○を、方眼の点から点へ動かしてみよう。ななめの正方形も作れます。</p>
+<div class="lab"><svg id="rta1" viewBox="0 0 620 450" role="img" aria-label="方眼の点の上に作った正方形と、その面積"></svg>
+<div class="ctl"><p class="rteq wide" id="rtaeq"></p>
+<div class="wide"><p class="rtq">正方形の面積をえらぶ</p><div class="rt4" id="rtab"></div></div>
+<button id="rtas" class="main wide"></button>
+<p class="say wide" id="rtasay"></p></div></div></section>
+
+<section data-tab="plusminus" hidden><h2 data-reset="plusminus">正の数の平方根は、正と負の2つある</h2><p id="rtbp"></p>
+<div class="lab"><svg id="rtb1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の数と、その数を1辺とする正方形"></svg>
+<div class="ctl"><p class="rteq wide" id="rtbeq"></p>
+<div class="wide"><p class="rtq">2乗していくつになる数？</p><div class="rt3" id="rtbb"></div></div>
+<div class="wide"><label for="rtbx">ためす数 <output id="rtbxo"></output></label><input type="range" id="rtbx" min="-4.5" max="4.5" step="0.01" value="1"></div>
+<p class="say wide" id="rtbsay"></p></div></div></section>
+
+<section data-tab="rootsize" hidden><h2 data-reset="rootsize">面積が大きい正方形ほど、1辺も長い</h2><p id="rtcp"></p>
+<div class="lab"><svg id="rtc1" viewBox="0 0 620 450" role="img" aria-label="数直線の上に立てた2つの正方形"></svg>
+<div class="ctl"><div class="rt2 wide" id="rtcb"></div>
+<p class="rteq wide" id="rtceq"></p>
+<div class="rt2 wide" id="rtcr0" style="column-gap:20px"><div><label for="rtca">Aの面積 <output id="rtcao"></output></label><input type="range" id="rtca" min="1" max="20" step="1" value="7"></div><div><label for="rtcc">Bの面積 <output id="rtcco"></output></label><input type="range" id="rtcc" min="1" max="20" step="1" value="9"></div></div>
+<div class="rt2 wide" id="rtcr1" style="column-gap:20px"><div><label for="rtcm">左の数 <output id="rtcmo"></output></label><input type="range" id="rtcm" min="0" max="3" step="1" value="2"></div><div><label for="rtcn">右の数 <output id="rtcno"></output></label><input type="range" id="rtcn" min="1" max="4" step="1" value="3"></div></div>
+<p class="say wide" id="rtcsay"></p></div></div></section>
+
+<section data-tab="intpart" hidden><h2 data-reset="intpart">小数部分は、もとの数から整数部分をひいた残り</h2><p id="rtkp"></p>
+<div class="lab"><svg id="rtk1" viewBox="0 0 620 450" role="img" aria-label="長さが√の棒から、長さ1の棒を切り取っていく図"></svg>
+<div class="ctl"><p class="rteq wide" id="rtkeq"></p>
+<button id="rtkgo" class="main wide"></button>
+<div class="wide"><label for="rtka">棒の長さ <output id="rtkao"></output></label><input type="range" id="rtka" min="2" max="24" step="1" value="7"></div>
+<p class="say wide" id="rtksay"></p></div></div></section>
+
+<section data-tab="roottwo" hidden><h2 data-reset="roottwo">2乗した数の大小で、√の値をしぼりこむ</h2><p id="rtdp"></p>
+<div class="lab"><svg id="rtd1" viewBox="0 0 620 450" role="img" aria-label="数直線を10倍ずつ拡大して、√の値がある区間をさがす図"></svg>
+<div class="ctl"><div class="rt3 wide" id="rtdb"></div>
+<p class="rteq wide" id="rtdeq"></p>
+<div class="wide"><label for="rtdi">わくの場所</label><input type="range" id="rtdi" min="0" max="9" step="1" value="0"></div>
+<button id="rtdgo" class="main wide"></button>
+<p class="say wide" id="rtdsay"></p></div></div></section>
+
+<section data-tab="rational" hidden><h2 data-reset="rational">分数で表せる数と、表せない数がある</h2><p id="rtep"></p>
+<div class="lab"><svg id="rte1" viewBox="0 0 620 450" role="img" aria-label="わり算のあまりがたどる道すじ、または数のなかま分け"></svg>
+<div class="ctl"><div class="rt2 wide" id="rteb"></div>
+<p class="rteq wide" id="rteeq"></p>
+<button id="rtego" class="main wide"></button>
+<div class="rt2 wide" id="rter0" style="column-gap:20px"><div><label for="rtea">わられる数 <output id="rteao"></output></label><input type="range" id="rtea" min="1" max="12" step="1" value="3"></div><div><label for="rtec">わる数 <output id="rteco"></output></label><input type="range" id="rtec" min="2" max="13" step="1" value="7"></div></div>
+<p class="say wide" id="rtesay"></p></div></div></section>
+
+<section data-tab="approx" hidden><h2 data-reset="approx">測った値には、真の値とのずれがある</h2><p>○を左右に動かして、鉛筆の長さを変えよう。拡大図の○なら、細かく動かせます。</p>
+<div class="lab"><svg id="rtf1" viewBox="0 0 620 450" role="img" aria-label="ものさしで測った鉛筆の長さと、その先を拡大した図"></svg>
+<div class="ctl"><p class="rteq wide" id="rtfeq"></p>
+<div class="wide"><p class="rtq">ものさしをえらぶ</p><div class="rt2" id="rtfu"></div></div>
+<div class="wide"><label for="rtfl">鉛筆の長さ <output id="rtflo"></output></label><input type="range" id="rtfl" min="5" max="13.6" step="0.01" value="12.37"></div>
+<p class="say wide" id="rtfsay"></p></div></div></section>
+
+<section data-tab="rootinside" hidden><h2 data-reset="rootinside">√の中の「2乗」は、√の外に出せる</h2><p>赤い○を左へ動かして、正方形を同じ大きさに切り分けよう。1つ分の面積が整数になる分け方をさがします。</p>
+<div class="lab"><svg id="rtg1" viewBox="0 0 620 450" role="img" aria-label="正方形を、同じ大きさの小さい正方形に切り分けた図"></svg>
+<div class="ctl"><p class="rteq wide" id="rtgeq"></p>
+<div class="wide"><p class="rtq">大きい正方形の面積をえらぶ</p><div class="rt3" id="rtgb"></div></div>
+<div class="wide"><label for="rtgk">1辺を何等分する？ <output id="rtgko"></output></label><input type="range" id="rtgk" min="1" max="6" step="1" value="1"></div>
+<p class="say wide" id="rtgsay"></p></div></div></section>
+
+<section data-tab="rootadd" hidden><h2 data-reset="rootadd">√{2} ＋ √{3} は、√{5} にならない</h2><p>2本の棒をつないで長さをくらべます。上の○を左右に動かして、棒の長さを変えてみよう。</p>
+<div class="lab"><svg id="rth1" viewBox="0 0 620 450" role="img" aria-label="長さが√の棒をつないで、長さをくらべる図"></svg>
+<div class="ctl"><p class="rteq wide" id="rtheq"></p>
+<button id="rthgo" class="main wide"></button>
+<div class="rt2 wide" style="column-gap:20px"><div><label for="rtha">左の棒 <output id="rthao"></output></label><input type="range" id="rtha" min="0" max="6" step="1" value="0"></div><div><label for="rthb">右の棒 <output id="rthbo"></output></label><input type="range" id="rthb" min="0" max="6" step="1" value="1"></div></div>
+<p class="say wide" id="rthsay"></p></div></div></section>
+
+<section data-tab="rootint" hidden><h2 data-reset="rootint">素因数が全部ペアになると、√がはずれる</h2><p id="rtip"></p>
+<div class="lab"><svg id="rti1" viewBox="0 0 620 450" role="img" aria-label="素因数のカードを、同じ数どうしでペアにした図"></svg>
+<div class="ctl"><div class="rt2 wide" id="rtib"></div>
+<p class="rteq wide" id="rtieq"></p>
+<div class="wide"><p class="rtq" id="rtiq"></p><div class="rt4" id="rtic"></div></div>
+<div class="wide"><p class="rtq">もとの数をえらぶ</p><div class="rt6" id="rtin"></div></div>
+<p class="say wide" id="rtisay"></p></div></div></section>
+
+<section data-tab="doublearea" hidden><h2 data-reset="doublearea">半径を2倍にすると、面積は4倍になる</h2><p id="rtmp"></p>
+<div class="lab"><svg id="rtm1" viewBox="0 0 620 450" role="img" aria-label="ピザの半径を変えて、面積をくらべる図"></svg>
+<div class="ctl"><div class="rt2 wide" id="rtmb"></div>
+<p class="rteq wide" id="rtmeq"></p>
+<div class="wide" id="rtmr0"><p class="rtq">面積を何倍にする？</p><div class="rt3" id="rtmt"></div></div>
+<div class="rt2 wide" id="rtmr1" style="column-gap:20px"><div><label for="rtma">Aの半径 <output id="rtmao"></output></label><input type="range" id="rtma" min="2" max="4" step="1" value="2"></div><div><label for="rtmc">Bの半径 <output id="rtmco"></output></label><input type="range" id="rtmc" min="2" max="4" step="1" value="3"></div></div>
+<div class="wide"><label for="rtmk"><span id="rtmkl"></span> <output id="rtmko"></output></label><input type="range" id="rtmk" min="0" max="1" step="0.001" value="0"></div>
+<p class="say wide" id="rtmsay"></p></div></div></section>
+
+<section data-tab="paper" hidden><h2 data-reset="paper">半分にしても同じ形になる紙は、1：√{2}</h2><p>ボタンを押してから、紙の下の○を上下に動かそう。半分にした紙が、元の紙とぴったり重なる形をさがします。</p>
+<div class="lab"><svg id="rtj1" viewBox="0 0 620 450" role="img" aria-label="紙を半分に切り、回して拡大し、元の形とくらべる図"></svg>
+<div class="ctl"><p class="rteq wide" id="rtjeq"></p>
+<button id="rtjgo" class="main wide"></button>
+<div class="wide"><label for="rtjr">短い辺を1としたときの、長い辺 <output id="rtjro"></output></label><input type="range" id="rtjr" min="1" max="1.8" step="0.01" value="1.2"></div>
+<p class="say wide" id="rtjsay"></p></div></div></section>
+</main>
