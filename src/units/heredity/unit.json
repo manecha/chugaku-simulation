@@ -3,6 +3,7 @@
  "subject": "理科",
  "name": "生命の連続性",
  "grade": "中3",
+ "order": 1,
  "field": "生物",
  "start": "rootgrow",
  "status": "公開",

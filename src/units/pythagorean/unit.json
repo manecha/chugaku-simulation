@@ -3,6 +3,7 @@
  "subject": "数学",
  "name": "三平方の定理",
  "grade": "中3",
+ "order": 3,
  "field": "図形",
  "start": "threesq",
  "status": "公開",

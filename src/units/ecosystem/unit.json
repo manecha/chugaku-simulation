@@ -3,6 +3,7 @@
  "subject": "理科",
  "name": "自然と人間",
  "grade": "中3",
+ "order": 2,
  "field": "生物",
  "start": "foodweb",
  "status": "公開",

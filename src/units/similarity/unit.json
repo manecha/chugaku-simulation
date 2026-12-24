@@ -3,6 +3,7 @@
  "subject": "数学",
  "name": "相似",
  "grade": "中3",
+ "order": 1,
  "field": "図形",
  "start": "scaleup",
  "status": "公開",
