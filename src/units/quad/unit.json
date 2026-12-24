@@ -1,0 +1,17 @@
+{
+ "id": "quad",
+ "subject": "数学",
+ "name": "三角形と四角形",
+ "grade": "中2",
+ "field": "図形",
+ "start": "isofold",
+ "status": "公開",
+ "sheet": [
+  "二等辺三角形・直角三角形",
+  "平行四辺形と特別な四角形",
+  "平行線と面積（等積変形）"
+ ],
+ "prefix": "qd",
+ "page": "quad.html",
+ "script": "quad.js"
+}
