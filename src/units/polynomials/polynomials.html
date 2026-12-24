@@ -1,0 +1,75 @@
+<!-- 数学：式の計算（中2） -->
+<main data-view="polynomials" class="math unit" hidden>
+<style>
+.tk2,.tk3,.tk4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.tk3{grid-template-columns:repeat(3,minmax(0,1fr))}.tk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tk2 button,.tk3 button,.tk4 button{padding-inline:4px}.tkb{column-gap:20px}
+.tkx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.tkeq{font-size:clamp(19px,2.2vw,24px);font-weight:900;line-height:1.65;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.tkeq span{white-space:nowrap}.tkeq .tkx{color:#c85a00}
+.tkf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .12em}.tkf>span{display:block;padding:0 .25em}.tkf>span+span{border-top:2.5px solid currentColor}
+.tkst{display:grid}.tkst>span{grid-area:1/1}.tkh{visibility:hidden}
+</style>
+<div class="head"><h1>式の計算</h1><div class="tabs"><div class="grp"><span>式の計算</span><div><a href="#sameterm">同類項</a><a href="#monomial">単項式の乗除</a></div></div><div class="grp"><span>文字式の利用</span><div><a href="#oddeven">偶数と奇数</a><a href="#consec">連続する整数</a><a href="#twodigit">2けたの数</a><a href="#calendar">カレンダー</a><a href="#lanes">円周の差</a><a href="#cylvol">円柱の体積</a></div></div></div></div>
+
+<section data-tab="sameterm"><h2 data-reset="sameterm">まとめられるのは、文字の部分が同じ項だけ</h2><p>ボタンで項をまとめたら、バーで文字の長さを変えてみよう。いっしょに変わるのは、どれとどれかな。</p>
+<div class="lab"><svg id="tka1" viewBox="0 0 620 450" role="img" aria-label="項を棒や正方形で表し、同じ種類どうしをまとめる図"></svg>
+<div class="ctl"><div class="tk2 wide" id="tkab"></div>
+<p class="tkeq wide" id="tkaeq"></p>
+<div class="tk2 wide"><button id="tkago" class="main"></button><button id="tkare">別の式にする</button></div>
+<div class="tk2 tkb wide"><div><label for="tkax"><i class="tkx">x</i> の長さ</label><input type="range" id="tkax" min="40" max="80" step="0.5" value="70"></div><div id="tkayb"><label for="tkay"><i class="tkx">y</i> の長さ</label><input type="range" id="tkay" min="40" max="80" step="0.5" value="48"></div></div>
+<p class="say wide" id="tkasay"></p></div></div></section>
+
+<section data-tab="monomial" hidden><h2 data-reset="monomial">係数どうし、文字どうしを計算する</h2><p id="tkcp"></p>
+<div class="lab"><svg id="tkc1" viewBox="0 0 620 450" role="img" aria-label="単項式のかけ算とわり算を、長方形の面積で表した図"></svg>
+<div class="ctl"><div class="tk3 wide" id="tkcb"></div>
+<p class="tkeq wide" id="tkceq"></p>
+<button id="tkcgo" class="main wide"></button>
+<div class="tk2 tkb wide"><div><label for="tkcm">たての係数 <output id="tkcmo"></output></label><input type="range" id="tkcm" min="1" max="4" step="1" value="2"></div><div id="tkcnb"><label for="tkcn">よこの係数 <output id="tkcno"></output></label><input type="range" id="tkcn" min="1" max="5" step="1" value="3"></div></div>
+<div class="tk2 tkb wide"><div><label for="tkcu"><i class="tkx">a</i> の長さ</label><input type="range" id="tkcu" min="44" max="86" step="0.5" value="76"></div><div id="tkcvb"><label for="tkcv"><i class="tkx">b</i> の長さ</label><input type="range" id="tkcv" min="44" max="110" step="0.5" value="100"></div></div>
+<p class="say wide" id="tkcsay"></p></div></div></section>
+
+<section data-tab="oddeven" hidden><h2 data-reset="oddeven">奇数と奇数をたすと、いつも偶数になる？</h2><p>2つの数を、2個ずつペアにして並べました。右の数の○を左へ動かして、合体させてみよう。</p>
+<div class="lab"><svg id="tkd1" viewBox="0 0 620 450" role="img" aria-label="2列に並べた玉で、2つの数の和を表した図"></svg>
+<div class="ctl"><p class="tkeq wide" id="tkdeq"></p>
+<div class="tk2 wide"><button id="tkdgo" class="main"></button><button id="tkdl">文字で表す</button></div>
+<div class="tk2 tkb wide"><div><label for="tkda">左の数 <output id="tkdao"></output></label><input type="range" id="tkda" min="2" max="12" step="1" value="7"></div><div><label for="tkdb">右の数 <output id="tkdbo"></output></label><input type="range" id="tkdb" min="2" max="12" step="1" value="5"></div></div>
+<p class="say wide" id="tkdsay"></p></div></div></section>
+
+<section data-tab="consec" hidden><h2 data-reset="consec">連続する整数の和には、どんなきまりがある？</h2><p>連続する整数を、ブロックの高さで表しました。平らにならすと、和の求め方が見えてきます。</p>
+<div class="lab"><svg id="tke1" viewBox="0 0 620 450" role="img" aria-label="連続する整数を階段の形のブロックで表した図"></svg>
+<div class="ctl"><div class="tk3 wide" id="tkeb"></div>
+<p class="tkeq wide" id="tkeeq"></p>
+<div class="tk2 wide"><button id="tkego" class="main"></button><button id="tkel">文字で表す</button></div>
+<div class="wide"><label for="tken">いちばん小さい数 <output id="tkeno"></output></label><input type="range" id="tken" min="1" max="6" step="1" value="3"></div>
+<p class="say wide" id="tkesay"></p></div></div></section>
+
+<section data-tab="twodigit" hidden><h2 data-reset="twodigit">十の位と一の位を入れかえた数と、くらべる</h2><p>長い棒が 10、小さい四角が 1 です。入れかえた数との和や差は、どんな数になるかな。</p>
+<div class="lab"><svg id="tkf1" viewBox="0 0 620 450" role="img" aria-label="2けたの数と、位を入れかえた数を、10の棒と1の四角で表した図"></svg>
+<div class="ctl"><div class="tk2 wide"><button id="tkfA">和を調べる</button><button id="tkfB">差を調べる</button></div>
+<p class="tkeq wide" id="tkfeq"></p>
+<div class="tk2 wide"><button id="tkfgo" class="main"></button><button id="tkfl">文字で表す</button></div>
+<div class="tk2 tkb wide"><div><label for="tkfa">十の位 <output id="tkfao"></output></label><input type="range" id="tkfa" min="1" max="9" step="1" value="5"></div><div><label for="tkfb">一の位 <output id="tkfbo"></output></label><input type="range" id="tkfb" min="1" max="9" step="1" value="2"></div></div>
+<p class="say wide" id="tkfsay"></p></div></div></section>
+
+<section data-tab="calendar" hidden><h2 data-reset="calendar">カレンダーの枠の中の和を、すぐに求める</h2><p>枠を指で動かして、中の数の和を調べよう。真ん中の数と、どんな関係があるかな。</p>
+<div class="lab"><svg id="tkg1" viewBox="0 0 620 450" role="img" aria-label="カレンダーの上で枠を動かす図"></svg>
+<div class="ctl"><div class="tk4 wide" id="tkgb"></div>
+<p class="tkeq wide" id="tkgeq"></p>
+<div class="tk2 wide"><button id="tkgs" class="main"></button><button id="tkgl"></button></div>
+<div class="wide"><label for="tkgw">1日の曜日 <output id="tkgwo"></output></label><input type="range" id="tkgw" min="0" max="6" step="1" value="2"></div>
+<p class="say wide" id="tkgsay"></p></div></div></section>
+
+<section data-tab="lanes" hidden><h2 data-reset="lanes">外側を走ると、1周で何m長くなる？</h2><p>2人が同じ速さで、内側の線と外側の線にそって走ります。カーブの半径を大きくすると、差はどうなるか予想しよう。</p>
+<div class="lab"><svg id="tki1" viewBox="0 0 620 450" role="img" aria-label="トラックの内側と外側を走る2人と、1周の長さをくらべる帯"></svg>
+<div class="ctl"><button id="tkigo" class="main wide"></button>
+<div class="tk2 tkb wide"><div><label for="tkir">内側の半径 <output id="tkiro"></output></label><input type="range" id="tkir" min="2" max="8" step="1" value="4"></div><div><label for="tkih">道の幅 <output id="tkiho"></output></label><input type="range" id="tkih" min="2" max="4" step="1" value="2"></div></div>
+<p class="tkeq wide" id="tkieq"></p>
+<button id="tkil" class="wide">文字で表す</button>
+<p class="say wide" id="tkisay"></p></div></div></section>
+
+<section data-tab="cylvol" hidden><h2 data-reset="cylvol">半径を2倍、高さを半分にすると、体積は？</h2><p>もとの円柱に水を入れて、大きさを変えた円柱に注ぎます。何杯分でいっぱいになるか、予想しよう。</p>
+<div class="lab"><svg id="tkk1" viewBox="0 0 620 450" role="img" aria-label="もとの円柱の水を、大きさを変えた円柱に注ぐ図"></svg>
+<div class="ctl"><div class="tk2 tkb wide"><div><label for="tkkr">半径 <output id="tkkro"></output></label><input type="range" id="tkkr" min="0" max="3" step="1" value="2"></div><div><label for="tkkh">高さ <output id="tkkho"></output></label><input type="range" id="tkkh" min="0" max="4" step="1" value="1"></div></div>
+<button id="tkkgo" class="main wide"></button>
+<p class="tkeq wide" id="tkkeq"></p>
+<p class="say wide" id="tkksay"></p></div></div></section>
+</main>

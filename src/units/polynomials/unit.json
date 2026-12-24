@@ -1,0 +1,17 @@
+{
+ "id": "polynomials",
+ "subject": "数学",
+ "name": "式の計算",
+ "grade": "中2",
+ "field": "数と式",
+ "start": "sameterm",
+ "status": "公開",
+ "sheet": [
+  "多項式の加法・減法",
+  "単項式の乗法・除法",
+  "文字式による説明"
+ ],
+ "prefix": "tk",
+ "page": "polynomials.html",
+ "script": "polynomials.js"
+}
