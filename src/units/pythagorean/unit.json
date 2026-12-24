@@ -1,0 +1,18 @@
+{
+ "id": "pythagorean",
+ "subject": "数学",
+ "name": "三平方の定理",
+ "grade": "中3",
+ "field": "図形",
+ "start": "threesq",
+ "status": "公開",
+ "sheet": [
+  "三平方の定理とその証明",
+  "特別な直角三角形",
+  "平面図形への利用",
+  "空間図形への利用"
+ ],
+ "prefix": "py",
+ "page": "pythagorean.html",
+ "script": "pythagorean.js"
+}
