@@ -1,0 +1,15 @@
+{
+ "id": "boxplot",
+ "subject": "数学",
+ "name": "データの比較",
+ "grade": "中2",
+ "field": "データの活用",
+ "start": "quartile",
+ "status": "公開",
+ "sheet": [
+  "四分位数と箱ひげ図"
+ ],
+ "prefix": "bx",
+ "page": "boxplot.html",
+ "script": "boxplot.js"
+}
