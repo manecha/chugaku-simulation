@@ -1,0 +1,116 @@
+<!-- 数学：平行と合同（中2） -->
+<main data-view="congruence" class="math unit" hidden>
+<style>
+.gk1,.gk2,.gk3,.gk4{display:grid;gap:10px}.gk2{grid-template-columns:repeat(2,minmax(0,1fr))}.gk3{grid-template-columns:repeat(3,minmax(0,1fr))}.gk4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gk1{gap:8px}.gk1 button{text-align:left;min-height:46px;padding-block:6px}.gk2 button,.gk3 button,.gk4 button{padding-inline:4px}
+.gk3 div,.gk4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.gk3 div b,.gk4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.gk4 div b{font-size:20px}.gk3 b small,.gk4 b small{font-size:14px}.gk3 div b.gkt{font-size:18px;line-height:1.8}
+.gkr{color:light-dark(#cf2438,#ff8d98)}.gkb{color:light-dark(#1f6fd0,#86bbff)}.gkg{color:light-dark(#1f8a4c,#7fd6a0)}.gko{color:light-dark(#c85a00,#ff9a3d)}.gkp{color:light-dark(#7433c9,#c39bff)}
+.gkst{display:grid}.gkst>span{grid-area:1/1}.gkh{visibility:hidden}
+.gkq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.gkq span{white-space:nowrap}.gkq .gkst>span{white-space:normal}.gkq small{font-size:15px}
+.gkq .gkr{color:#cf2438}.gkq .gkb{color:#1f6fd0}.gkq .gkg{color:#1f8a4c}.gkq .gko{color:#c85a00}.gkq .gkp{color:#7433c9}.gkq s{opacity:.45}.gkq.s{font-size:clamp(17px,1.8vw,20px)}
+.gkf div.on{background:var(--c)}.gkf div{font-size:15px;line-height:1.4;display:grid;align-content:center;min-height:74px}
+.gkw{background:var(--soft);border-radius:14px;padding:10px 16px;font-size:17px;font-weight:700;line-height:1.75}.gkw p{padding-left:1.6em;text-indent:-1.6em}.gkw p.n{padding-left:0;text-indent:0}.gkw span{white-space:nowrap}.gkw u{display:inline-block;max-width:100%;height:1.5em;overflow:hidden;vertical-align:middle;text-indent:0;text-decoration:none;border-radius:8px;border:2px dashed var(--line);padding:0 .6em;color:transparent}.gkw u.on{border:2.5px solid #e0782a}.gkw i{font-style:normal;font-size:15px;color:var(--sub)}.gkw b{color:light-dark(#1f6fd0,#86bbff)}
+</style>
+<div class="head"><h1>平行と合同</h1><div class="tabs"><div class="grp"><span>平行線と角</span><div><a href="#anglename">対頂角・同位角・錯角</a><a href="#parangle">平行線と角</a><a href="#zigzag">折れ線の角</a><a href="#foldtape">折った紙テープ</a></div></div><div class="grp"><span>多角形の角</span><div><a href="#trisum">三角形の角</a><a href="#bisectang">角の二等分線</a><a href="#polyin">内角の和</a><a href="#polyout">外角の和</a><a href="#starangle">星形などの角</a></div></div><div class="grp"><span>合同な図形</span><div><a href="#congcond">三角形の合同条件</a></div></div><div class="grp"><span>証明</span><div><a href="#assume">仮定と結論</a><a href="#proofcard">証明の組み立て</a></div></div></div></div>
+
+<section data-tab="anglename"><h2 data-reset="anglename">角の名前は、位置で決まる</h2><p>8つの角から、1つ選んでタップしよう。直線の○を動かすと、かたむきが変わります。</p>
+<div class="lab"><svg id="gka1" viewBox="0 0 620 450" role="img" aria-label="2直線ℓ、mに直線nが交わってできる8つの角"></svg>
+<div class="ctl"><div class="gk3 wide" id="gkak"><button data-k="0">対頂角</button><button data-k="1">同位角</button><button data-k="2">錯角</button></div>
+<div class="gk3 wide" id="gkacell"></div>
+<p class="say wide" id="gkasay"></p>
+<p class="gkq wide" id="gkaq"></p>
+<div class="gk2 wide"><button id="gkago" class="main"></button><button id="gkaend">問題をやめる</button></div>
+<div class="wide"><label for="gkan">直線nのかたむき <output id="gkano"></output></label><input type="range" id="gkan" min="50" max="130" step="5" value="65"></div></div></div></section>
+
+<section data-tab="parangle" hidden><h2 data-reset="parangle">平行なときだけ、同位角と錯角は等しい</h2><p>直線mの○を指で動かして、かたむきを変えよう。「重ねる」で、2つの角をくらべられます。</p>
+<div class="lab"><svg id="gkb1" viewBox="0 0 620 450" role="img" aria-label="直線mをかたむけて、同位角や錯角を重ねてくらべる図"></svg>
+<div class="ctl"><div class="gk2 wide" id="gkbk"><button data-k="0">同位角</button><button data-k="1">錯角</button></div>
+<button id="gkbgo" class="main wide"></button>
+<div class="gk3 wide" id="gkbcell"></div>
+<div class="gk2 wide" style="column-gap:20px"><div><label for="gkbm">直線m <output id="gkbmo"></output></label><input type="range" id="gkbm" min="-15" max="15" step="1" value="12"></div><div><label for="gkbn">直線n <output id="gkbno"></output></label><input type="range" id="gkbn" min="50" max="130" step="5" value="65"></div></div>
+<p class="say wide" id="gkbsay"></p></div></div></section>
+
+<section data-tab="zigzag" hidden><h2 data-reset="zigzag">折れた点を通る平行線を引く</h2><p>ℓ // m です。折れた点の○を指で動かすと、角の大きさが変わります。∠x を求めよう。</p>
+<div class="lab"><svg id="gkc1" viewBox="0 0 620 450" role="img" aria-label="平行な2直線の間の折れ線と、折れた点を通る補助線"></svg>
+<div class="ctl"><div class="gk2 wide" id="gkck"><button data-k="1">折れた点が1つ</button><button data-k="2">折れた点が2つ</button></div>
+<p class="gkq wide" id="gkcq"></p>
+<div class="gk2 wide"><button id="gkcgo" class="main"></button><button id="gkcbk">1つもどす</button></div>
+<p class="say wide" id="gkcsay"></p></div></div></section>
+
+<section data-tab="foldtape" hidden><h2 data-reset="foldtape">折った角と、錯角に注目する</h2><p>「折る」のバーを動かすと、紙テープが折れます。上の○を動かすと、折り目の角度が変わります。</p>
+<div class="lab"><svg id="gkd1" viewBox="0 0 620 450" role="img" aria-label="紙テープを折り目で折り返した図"></svg>
+<div class="ctl"><p class="gkq wide" id="gkdq"></p>
+<div class="wide"><label for="gkdv">折る</label><input type="range" id="gkdv" min="0" max="180" step="1" value="0"><div class="ends"><span>開いている</span><span>折った</span></div></div>
+<button id="gkdgo" class="main wide"></button>
+<div class="wide"><label for="gkdf">折り目と辺の角 <output id="gkdfo"></output></label><input type="range" id="gkdf" min="35" max="72" step="1" value="62"></div>
+<p class="say wide" id="gkdsay"></p></div></div></section>
+
+<section data-tab="trisum" hidden><h2 data-reset="trisum">3つの角を、1か所に集める</h2><p>頂点A、B、Cを指で動かして、いろいろな三角形で試そう。</p>
+<div class="lab"><svg id="gke1" viewBox="0 0 620 450" role="img" aria-label="三角形の角Aと角Bを、頂点Cに集める図"></svg>
+<div class="ctl"><div class="gk2 wide" id="gkek"><button data-k="0">内角の和</button><button data-k="1">外角</button></div>
+<div class="gk3 wide" id="gkecell"></div>
+<p class="gkq wide" id="gkeq"></p>
+<button id="gkego" class="main wide"></button>
+<div class="wide"><label for="gkep">角を動かす</label><input type="range" id="gkep" min="0" max="200" step="1" value="0"></div>
+<p class="say wide" id="gkesay"></p></div></div></section>
+
+<section data-tab="bisectang" hidden><h2 data-reset="bisectang">二等分線がつくる角は、∠Aだけで決まる</h2><p>点Aを指で動かして、いろいろな三角形で試そう。∠Aと∠Bは、バーでも変えられます。</p>
+<div class="lab"><svg id="gkl1" viewBox="0 0 620 450" role="img" aria-label="三角形の角の二等分線が交わってできる角"></svg>
+<div class="ctl"><div class="gk2 wide" id="gklk"><button data-k="0">内角と内角</button><button data-k="1">内角と外角</button></div>
+<p class="gkq wide" id="gklq"></p>
+<div class="gk2 wide"><button id="gklgo" class="main"></button><button id="gklbk">1つもどす</button></div>
+<div class="gk2 wide" style="column-gap:20px"><div><label for="gkla">∠A <output id="gklao"></output></label><input type="range" id="gkla" min="36" max="96" step="2" value="60"></div><div><label for="gklb">∠B <output id="gklbo"></output></label><input type="range" id="gklb" min="30" max="114" step="2" value="70"></div></div>
+<p class="say wide" id="gklsay"></p></div></div></section>
+
+<section data-tab="polyin" hidden><h2 data-reset="polyin">三角形に分ければ、内角の和が分かる</h2><p>角の数を変えて、三角形がいくつできるか調べよう。頂点も指で動かせます。</p>
+<div class="lab"><svg id="gkf1" viewBox="0 0 620 450" role="img" aria-label="多角形を三角形に分けた図"></svg>
+<div class="ctl"><div class="wide"><label for="gkfn">角の数 <output id="gkfno"></output></label><input type="range" id="gkfn" min="3" max="10" step="1" value="5"></div>
+<div class="gk2 wide" id="gkfk"><button data-k="0">1つの頂点から分ける</button><button data-k="1">中の点から分ける</button></div>
+<div class="gk3 wide" id="gkfcell"></div>
+<p class="gkq wide" id="gkfq"></p>
+<div class="gk2 wide"><button id="gkfgo" class="main"></button><button id="gkfre"></button></div>
+<p class="say wide" id="gkfsay"></p></div></div></section>
+
+<section data-tab="polyout" hidden><h2 data-reset="polyout">多角形を縮めると、外角が1点に集まる</h2><p>「縮める」のバーを、指でゆっくり右へ動かしてみよう。頂点も指で動かせます。</p>
+<div class="lab"><svg id="gkg1" viewBox="0 0 620 450" role="img" aria-label="多角形を縮めて、外角を1点に集める図"></svg>
+<div class="ctl"><div class="wide"><label for="gkgs">縮める</label><input type="range" id="gkgs" min="0" max="100" step="1" value="0"><div class="ends"><span>もとの大きさ</span><span>点になるまで</span></div></div>
+<button id="gkggo" class="main wide"></button>
+<div class="wide"><label for="gkgn">角の数 <output id="gkgno"></output></label><input type="range" id="gkgn" min="3" max="8" step="1" value="5"></div>
+<p class="gkq s wide" id="gkgq"></p>
+<button id="gkgre" class="wide"></button>
+<p class="say wide" id="gkgsay"></p></div></div></section>
+
+<section data-tab="starangle" hidden><h2 data-reset="starangle">外角の性質を使って、はなれた角を集める</h2><p>○を指で動かして、形を変えても成り立つか試そう。</p>
+<div class="lab"><svg id="gkh1" viewBox="0 0 620 450" role="img" aria-label="星形やブーメラン形、ちょうちょ形の角を、外角の性質で集める図"></svg>
+<div class="ctl"><div class="gk3 wide" id="gkhk"><button data-k="0">星形</button><button data-k="1">ブーメラン形</button><button data-k="2">ちょうちょ形</button></div>
+<p class="gkq wide" id="gkhq"></p>
+<div class="gk2 wide"><button id="gkhgo" class="main"></button><button id="gkhbk">1つもどす</button></div>
+<p class="say wide" id="gkhsay"></p></div></div></section>
+
+<section data-tab="congcond" hidden><h2 data-reset="congcond">どの3つを決めれば、三角形は1つに決まる？</h2><p>△ABCから、等しくする辺や角を3つ選ぼう。△DEFが動かなくなれば、1つに決まったということです。</p>
+<div class="lab"><svg id="gki1" viewBox="0 0 620 450" role="img" aria-label="三角形ABCと、選んだ辺や角だけを等しくした三角形DEF"></svg>
+<div class="ctl"><div class="gk3 wide" id="gkik"><button data-k="2">辺AB</button><button data-k="0">辺BC</button><button data-k="1">辺CA</button><button data-k="3">∠A</button><button data-k="4">∠B</button><button data-k="5">∠C</button></div>
+<p class="gkq wide" id="gkiq"></p>
+<div class="gk2 wide"><button id="gkigo" class="main"></button><button id="gkire">選び直す</button></div>
+<div class="wide gkst"><div style="grid-area:1/1" id="gkixb"><label for="gkix">△DEFの形を動かす <output id="gkixo"></output></label><input type="range" id="gkix" min="0" max="100" step="1" value="80"></div><button style="grid-area:1/1;align-self:center;visibility:hidden" id="gkial" class="main">もう1つの形にする</button></div>
+<p class="say wide" id="gkisay"></p>
+<div class="wide"><p style="font-weight:700;margin-bottom:6px">見つけた合同条件</p><div class="gk3 gkf" id="gkif"></div></div></div></div></section>
+
+<section data-tab="assume" hidden><h2 data-reset="assume">仮定を守れば、結論はいつも成り立つ</h2><p>A、B、C、Dの○を指で動かそう。次に、仮定を1つはずして動かしてみよう。</p>
+<div class="lab"><svg id="gkj1" viewBox="0 0 620 450" role="img" aria-label="線分ADとBCが点Oで交わる図"></svg>
+<div class="ctl"><p class="gkq wide" id="gkjq"></p>
+<div class="gk2 wide"><button id="gkja"></button><button id="gkjb"></button></div>
+<div class="gk4 wide" id="gkjcell"></div>
+<p class="gkq wide" id="gkjr"></p>
+<p class="say wide" id="gkjsay"></p></div></div></section>
+
+<section data-tab="proofcard" hidden><h2 data-reset="proofcard">仮定から結論まで、理由をつなぐ</h2><p>あてはまるものを選んで、証明を完成させよう。分かったことは、図に印がつきます。</p>
+<div class="lab"><div class="fig"><svg id="gkk1" viewBox="0 0 620 450" role="img" aria-label="証明する図形。等しいと分かった辺や角に印がつく"></svg>
+<div style="margin-top:14px"><label for="gkku">図の形を変える</label><input type="range" id="gkku" min="0" max="100" step="1" value="50"></div></div>
+<div class="ctl"><div class="gk3 wide" id="gkkt"><button data-q="0">証明1</button><button data-q="1">証明2</button><button data-q="2">証明3</button></div>
+<p class="gkq s wide" id="gkkq"></p>
+<div class="gkw wide" id="gkkw"></div>
+<div class="wide"><p style="font-weight:900;margin-bottom:8px" id="gkka"></p><div class="gk1" id="gkko"></div></div>
+<p class="say wide" id="gkksay" aria-live="polite"></p>
+<div class="gk2 wide"><button id="gkkov"></button><button id="gkkre">はじめから</button></div></div></div></section>
+</main>
