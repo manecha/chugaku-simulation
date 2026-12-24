@@ -1,0 +1,15 @@
+{
+ "id": "sampling",
+ "subject": "数学",
+ "name": "標本調査",
+ "grade": "中3",
+ "field": "データの活用",
+ "start": "samplepick",
+ "status": "公開",
+ "sheet": [
+  "標本調査と母集団の推定"
+ ],
+ "prefix": "hy",
+ "page": "sampling.html",
+ "script": "sampling.js"
+}

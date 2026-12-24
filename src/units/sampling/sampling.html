@@ -1,0 +1,52 @@
+<!-- 数学：標本調査（中3） -->
+<main data-view="sampling" class="math unit" hidden>
+<style>
+.hy2,.hy3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hy3{grid-template-columns:repeat(3,minmax(0,1fr))}.hy2 button,.hy3 button{padding-inline:4px}
+.hyk{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.hyk span{white-space:nowrap}.hyk b{color:#c85a00}.hyk small{font-size:15px;display:block}.hyk .r{color:#cf2438}
+.hyf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 4px}.hyf i{font-style:normal;padding:0 5px}.hyf i:first-child{border-bottom:2.5px solid currentColor}
+.hys{display:grid}.hys>span{grid-area:1/1}.hyh{visibility:hidden}
+.hyo{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="head"><h1>標本調査</h1><div class="tabs"><div class="grp"><span>標本調査のしくみ</span><div><a href="#samplepick">標本の選び方</a><a href="#samplesize">標本の大きさ</a></div></div><div class="grp"><span>全体を推定する</span><div><a href="#bagballs">袋の玉</a><a href="#fishpond">池の魚</a><a href="#dictwords">辞典の見出し語</a></div></div></div></div>
+
+<section data-tab="samplepick"><h2 data-reset="samplepick">選び方がかたよると、平均もずれる</h2><p>全校300人の1日の読書時間を、20人だけ調べて知りたい。だれを調べればいいかな？</p>
+<div class="lab"><svg id="hya1" viewBox="0 0 620 450" role="img" aria-label="全校300人の中から選んだ20人と、その平均を表す数直線"></svg>
+<div class="ctl"><div class="hy2 wide"><button id="hyam0"><i class="hyo" style="background:#7433c9"></i>図書室で20人</button><button id="hyam1"><i class="hyo" style="background:#1f8a4c"></i>運動部で20人</button><button id="hyam2"><i class="hyo" style="background:#1f6fd0"></i>くじ引きで20人</button><button id="hyam3"><i class="hyo" style="background:#e0782a"></i>自分でタップ</button></div>
+<p class="hyk wide" id="hyak"></p>
+<button id="hyago" class="main wide"></button>
+<button id="hyaall" class="wide"></button>
+<p class="say wide" id="hyasay"></p><p class="say wide" id="hyasay2" hidden>全員を調べることを<b>全数調査</b>、一部を調べて全体のようすを推定することを<b>標本調査</b>といいます。色のこい人ほど、読書時間が長い人です。図書室だけ、こい色が集まっていますね。</p><p class="say wide" id="hyasay3" hidden><b>全数調査の例</b>：国勢調査（日本に住む人全員を調べる）、学校の健康診断<br><b>標本調査の例</b>：缶詰の品質検査（全部開けると、売る物がなくなる）、テレビの視聴率（全部の家を調べるのは、手間とお金がかかりすぎる）</p></div></div></section>
+
+<section data-tab="samplesize" hidden><h2 data-reset="samplesize">標本が大きいほど、本当の平均に近づきやすい</h2><p>同じ300人から、くじ引きで選んで平均を出します。何回もくり返すと、平均はどれくらい散らばるかな？</p>
+<div class="lab"><svg id="hyb1" viewBox="0 0 620 450" role="img" aria-label="標本の大きさごとに、標本の平均を点で積み重ねた図"></svg>
+<div class="ctl"><div class="wide"><label for="hybn">標本の大きさ <output id="hybno"></output></label><input type="range" id="hybn" min="0" max="4" step="1" value="0"><div class="ends"><span>少ない</span><span>多い</span></div></div>
+<div class="hy3 wide"><button id="hybg0" class="main">1回選ぶ</button><button id="hybg1" class="main">10回</button><button id="hybg2" class="main">50回</button></div>
+<button id="hyball" class="wide">5つの大きさを、50回ずつ選ぶ</button>
+<p class="hyk wide" id="hybk"></p>
+<button id="hybbox" class="wide"></button>
+<p class="say wide" id="hybsay"></p></div></div></section>
+
+<section data-tab="bagballs" hidden><h2 data-reset="bagballs">標本の割合から、全体の数を推定する</h2><p>袋の中に、赤玉と白玉が合わせて400個あります。袋をタップして一部を取り出し、赤玉の数を予想しよう。</p>
+<div class="lab"><svg id="hyc1" viewBox="0 0 620 450" role="img" aria-label="袋から取り出した玉と、赤玉の割合を表す帯"></svg>
+<div class="ctl"><div class="wide"><label for="hycn">取り出す数 <output id="hycno"></output></label><input type="range" id="hycn" min="10" max="50" step="10" value="40"></div>
+<button id="hycgo" class="main wide"></button>
+<p class="hyk wide" id="hyck"></p>
+<div class="hy2 wide"><button id="hycop"></button><button id="hycnew">別の袋にする</button></div>
+<p class="say wide" id="hycsay"></p></div></div></section>
+
+<section data-tab="fishpond" hidden><h2 data-reset="fishpond">印をつけてもどすと、池の魚のおよその数が分かる</h2><p>多すぎて数えきれない魚。つかまえて印をつけ、池にもどしてから、もう一度つかまえてみよう。</p>
+<div class="lab"><svg id="hyd1" viewBox="0 0 620 450" role="img" aria-label="池で泳ぐ魚と、つかまえた魚"></svg>
+<div class="ctl"><button id="hydgo" class="main wide"></button>
+<div class="wide"><label for="hydm">印をつける数 <output id="hydmo"></output></label><input type="range" id="hydm" min="20" max="80" step="10" value="50"></div>
+<div class="wide"><label for="hydn">2回目につかまえる数 <output id="hydno"></output></label><input type="range" id="hydn" min="20" max="80" step="10" value="60"></div>
+<p class="hyk wide" id="hydk"></p>
+<div class="hy2 wide"><button id="hydop"></button><button id="hydnew">別の池にする</button></div>
+<p class="say wide" id="hydsay"></p></div></div></section>
+
+<section data-tab="dictwords" hidden><h2 data-reset="dictwords">選んだページの平均から、全部の語数を推定する</h2><p>900ページの英和辞典に、見出し語はいくつあるかな？　乱数さいでページを選び、そのページだけ数えよう。</p>
+<div class="lab"><svg id="hye1" viewBox="0 0 620 450" role="img" aria-label="乱数で選んで開いた辞典のページと、ページごとの見出し語の数"></svg>
+<div class="ctl"><div class="hy2 wide"><button id="hyeg0" class="main">1ページ選ぶ</button><button id="hyeg1" class="main">10ページ選ぶ</button></div>
+<p class="hyk wide" id="hyek"></p>
+<div class="hy2 wide"><button id="hyeop"></button><button id="hyere">選び直す</button></div>
+<p class="say wide" id="hyesay"></p></div></div></section>
+</main>
