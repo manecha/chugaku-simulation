@@ -1,0 +1,63 @@
+<!-- 数学：データの比較（中2） -->
+<main data-view="boxplot" class="math unit" hidden>
+<style>
+.bx2,.bx3,.bx4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.bx3{grid-template-columns:repeat(3,minmax(0,1fr))}.bx3 button,.bx2 button{padding-inline:4px}
+.bx4 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:16px;font-weight:700;line-height:1.4}.bx4 b{display:block;font-size:25px;line-height:1.35}
+.bxq{font-size:19px;font-weight:900;line-height:1.5;background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 18px}.bxq b{color:#c85a00}.bxq small{display:block;font-size:15px;color:#55697a}
+.bx1st{color:light-dark(#1f8a4c,#74d69c)}.bxme{color:light-dark(#1f6fd0,#86bbff)}.bx3rd{color:light-dark(#7433c9,#c3a0ff)}.bxr{color:light-dark(#cf2438,#ff8d98)}
+.bx3 button.ok{opacity:1;background:light-dark(#d5efdf,#1f5236);border-color:#1f8a4c}.bx3 button.ng{opacity:.55;text-decoration:line-through}
+#bxep:disabled{opacity:.4}.bxs{display:grid}.bxs>span{grid-area:1/1}.bxh{visibility:hidden}
+</style>
+<div class="head"><h1>データの比較</h1><div class="tabs"><div class="grp"><span>箱ひげ図のしくみ</span><div><a href="#quartile">四分位数</a><a href="#boxmake">箱ひげ図のつくり</a><a href="#iqr">範囲と四分位範囲</a></div></div><div class="grp"><span>箱ひげ図を読む</span><div><a href="#boxcount">箱の長さと人数</a><a href="#boxhist">ヒストグラムと箱ひげ図</a><a href="#boxcompare">くらべる</a><a href="#boxread">読み取れること</a></div></div></div></div>
+
+<section data-tab="quartile"><h2 data-reset="quartile">半分に分けて、それぞれの真ん中を見る</h2><p>ボタンを押して、データを4つに分ける3つの値を見つけよう。人数も変えてみよう。</p>
+<div class="lab"><svg id="bxa1" viewBox="0 0 620 450" role="img" aria-label="小さい順に並べた点数のカードを、前半と後半に分けるようす"></svg>
+<div class="ctl"><button id="bxago" class="main wide"></button>
+<div class="wide"><label for="bxan">人数 <output id="bxano"></output></label><input type="range" id="bxan" min="7" max="12" step="1" value="8"></div>
+<button id="bxard" class="wide">別のデータにする</button>
+<p class="say wide" id="bxasay"></p></div></div></section>
+
+<section data-tab="boxmake" hidden><h2 data-reset="boxmake">5つの値から、箱とひげができる</h2><p>点を左右に動かすと、下の箱ひげ図が変わります。慣れたら、お手本と同じ図を作ってみよう。</p>
+<div class="lab"><svg id="bxb1" viewBox="0 0 620 450" role="img" aria-label="11人の点数を表す点と、その真下にかいた箱ひげ図"></svg>
+<div class="ctl"><div class="bx2 wide"><button id="bxbm0">動かして調べる</button><button id="bxbm1">同じ図を作る</button></div>
+<div class="wide"><label for="bxbv">オレンジの人の点数 <output id="bxbvo"></output></label><input type="range" id="bxbv" min="0" max="10" step="1" value="10"></div>
+<button id="bxbgo" class="main wide"></button>
+<p class="say wide" id="bxbsay"></p></div></div></section>
+
+<section data-tab="iqr" hidden><h2 data-reset="iqr">1人だけ離れても、四分位範囲は変わりにくい</h2><p>オレンジの人の冊数を増やすと、2つの矢印の長さはどうなるかな？</p>
+<div class="lab"><svg id="bxc1" viewBox="0 0 620 450" role="img" aria-label="11人の読んだ本の冊数と箱ひげ図。範囲と四分位範囲を矢印で示す"></svg>
+<div class="ctl"><div class="bx4 wide" id="bxccell"></div>
+<div class="wide"><label for="bxcv">オレンジの人の冊数 <output id="bxcvo"></output></label><input type="range" id="bxcv" min="0" max="20" step="1" value="10"></div>
+<button id="bxcgo" class="main wide"></button>
+<p class="say wide" id="bxcsay"></p></div></div></section>
+
+<section data-tab="boxcount" hidden><h2 data-reset="boxcount">箱が長くても、人数が多いわけではない</h2><p>4つの区間で、人数がいちばん多いのはどこかな？　予想してから、中の人を見てみよう。箱とひげの長さも変えられます。</p>
+<div class="lab"><svg id="bxd1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間の箱ひげ図。4つの区間に入る人を点で表す"></svg>
+<div class="ctl"><button id="bxdgo" class="main wide"></button>
+<div class="bx3 wide"><button id="bxdp0">左に集める</button><button id="bxdp1">中央に集める</button><button id="bxdp2">右に集める</button></div>
+<p class="say wide" id="bxdsay"></p></div></div></section>
+
+<section data-tab="boxhist" hidden><h2 data-reset="boxhist">山が動くと、箱も動く</h2><p>山を左右に動かしたり、広げたりして、下の箱ひげ図とくらべよう。</p>
+<div class="lab"><svg id="bxe1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間のヒストグラムと箱ひげ図"></svg>
+<div class="ctl"><div class="bx2 wide"><button id="bxem0">動かして調べる</button><button id="bxem1">問題をとく</button></div>
+<div class="wide" id="bxea"><label for="bxep">山の位置 <output id="bxepo"></output></label><input type="range" id="bxep" min="8" max="42" step="1" value="14"><div class="ends"><span>左</span><span>右</span></div></div>
+<div class="wide" id="bxeb"><label for="bxes">山の広がり <output id="bxeso"></output></label><input type="range" id="bxes" min="5" max="10" step="1" value="9"><div class="ends"><span>せまい</span><span>広い</span></div></div>
+<button id="bxe2" class="wide"></button>
+<p class="bxq wide" id="bxeq"></p>
+<div class="bx3 wide" id="bxec"><button id="bxec0">ア</button><button id="bxec1">イ</button><button id="bxec2">ウ</button></div>
+<p class="say wide" id="bxesay"></p><button id="bxenx" class="main wide">次の問題</button></div></div></section>
+
+<section data-tab="boxcompare" hidden><h2 data-reset="boxcompare">線を動かして、3つのクラスをくらべる</h2><p>オレンジの線を左右に動かすと、その点数以上の人が何人くらいいるか分かります。</p>
+<div class="lab"><svg id="bxf1" viewBox="0 0 620 450" role="img" aria-label="3つのクラスのテストの点数の箱ひげ図と、左右に動かせる線"></svg>
+<div class="ctl"><p class="bxq wide" id="bxfq"></p>
+<div class="bx3 wide"><button id="bxfc0">A組</button><button id="bxfc1">B組</button><button id="bxfc2">C組</button></div>
+<div class="wide"><label for="bxft">線の位置 <output id="bxfto"></output></label><input type="range" id="bxft" min="0" max="100" step="5" value="30"></div>
+<p class="say wide" id="bxfsay"></p><button id="bxfnx" class="main wide">次の問題</button></div></div></section>
+
+<section data-tab="boxread" hidden><h2 data-reset="boxread">同じ箱ひげ図でも、中のデータはちがう</h2><p>箱ひげ図から、必ずいえることはどれかな？　中のデータを何度も入れかえて確かめよう。</p>
+<div class="lab"><svg id="bxg1" viewBox="0 0 620 450" role="img" aria-label="20人のテストの点数の箱ひげ図と、入れかわる中のデータ"></svg>
+<div class="ctl"><p class="bxq wide" id="bxgq"></p>
+<button id="bxggo" class="main wide"></button>
+<div class="bx3 wide"><button id="bxgc0">正しい</button><button id="bxgc1">正しくない</button><button id="bxgc2">分からない</button></div>
+<p class="say wide" id="bxgsay"></p><button id="bxgnx" class="wide">次の問題</button></div></div></section>
+</main>
