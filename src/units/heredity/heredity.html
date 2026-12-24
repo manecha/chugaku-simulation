@@ -1,0 +1,104 @@
+<!-- 理科：生命の連続性（中3） -->
+<main data-view="heredity" class="sci unit" hidden>
+<style>.hr1,.hr2,.hr3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hr1{grid-template-columns:1fr}.hr3{grid-template-columns:repeat(3,minmax(0,1fr))}.hr1 button,.hr2 button,.hr3 button{padding:9px 6px}
+.hrc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.hrc.hrt{grid-template-columns:repeat(3,minmax(0,1fr))}.hrc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.hrc b{display:block;font-size:20px}</style>
+<div class="head"><h1>生命の連続性</h1><div class="tabs">
+<div class="grp"><span>細胞分裂と成長</span><div><a href="#rootgrow">根の成長</a><a href="#mitosis">体細胞分裂</a><a href="#rootslide">分裂の観察</a></div></div>
+<div class="grp"><span>生物のふえ方</span><div><a href="#asexual">無性生殖と有性生殖</a><a href="#meiosis">減数分裂と受精</a><a href="#polltube">花粉管と受精</a><a href="#frogdev">カエルの発生</a></div></div>
+<div class="grp"><span>遺伝</span><div><a href="#mendel">親・子・孫</a><a href="#punnett">遺伝子の組み合わせ</a><a href="#ratio31">3：1を確かめる</a><a href="#testpea">親の遺伝子を当てる</a><a href="#selfing">自家受粉をくり返す</a></div></div>
+<div class="grp"><span>進化</span><div><a href="#homolog">前あしの骨</a><a href="#evolution">進化の年表</a></div></div>
+</div></div>
+
+<section data-tab="rootgrow"><h2 data-reset="rootgrow">根は、先端の近くがよくのびる</h2><p>ソラマメの根に、2mmごとに印をつけました。バーで時間を進めて、のびる所をさがそう。虫めがねも上下に動かせます。</p>
+<div class="lab"><svg id="hra1" viewBox="0 0 620 450" role="img" aria-label="印をつけた根がのびるようすと、虫めがねで見た細胞"></svg>
+<div class="ctl"><div class="wide"><label for="hrat">時間 <output id="hrato"></output></label><input type="range" id="hrat" min="0" max="48" step="0.5" value="0"></div>
+<div class="wide"><p><b>虫めがねで見る所</b></p><div class="hr3" id="hrap"></div></div>
+<div class="hrc wide" id="hrac"></div><p class="say wide" id="hrasay"></p></div></div></section>
+
+<section data-tab="mitosis" hidden><h2 data-reset="mitosis">染色体は、複製されてから2等分される</h2><p id="hrbp">バーを動かして、1つの細胞が2つになるまでの染色体の動きを見よう。</p>
+<div class="lab"><svg id="hrb1" viewBox="0 0 620 450" role="img" aria-label="体細胞分裂のようす"></svg>
+<div class="ctl"><div class="wide" id="hrbv"><div class="hr2" id="hrbk"></div>
+<div style="margin-top:14px"><label for="hrbt">分裂の進みぐあい</label><input type="range" id="hrbt" min="0" max="100" step="0.5" value="0"></div>
+<div class="hr1" style="margin-top:8px"><button id="hrbgo" class="main">分裂を進める</button></div></div>
+<div class="hr1 wide"><button id="hrbq">並べかえに挑戦</button><button id="hrbok" class="main" hidden>答え合わせ</button></div>
+<div class="hrc wide" id="hrbc"></div><p class="say wide" id="hrbsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="rootslide" hidden><h2 data-reset="rootslide">3つの操作で、分裂中の細胞が見えるようになる</h2><p>タマネギの根を顕微鏡で観察します。操作を<b>する／しない</b>で切りかえて、見え方のちがいを比べよう。</p>
+<div class="lab"><svg id="hrc1" viewBox="0 0 620 450" role="img" aria-label="根の細胞を観察する操作と、顕微鏡での見え方"></svg>
+<div class="ctl"><div class="wide"><p><b>操作（押すと、する／しないが切りかわる）</b></p><div class="hr1" id="hrcs"></div></div>
+<div class="wide"><p><b>観察する所</b></p><div class="hr2" id="hrcp"></div></div>
+<p class="say wide" id="hrcsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="asexual" hidden><h2 data-reset="asexual">無性生殖の子は、親とまったく同じ遺伝子をもつ</h2><p>ジャガイモを2つの方法でふやして、子の遺伝子と、いもの形や色を比べよう。</p>
+<div class="lab"><svg id="hrd1" viewBox="0 0 620 450" role="img" aria-label="ジャガイモの親と子の、いもと遺伝子"></svg>
+<div class="ctl"><div class="wide"><p><b>ふやし方</b></p><div class="hr2" id="hrdk"></div></div>
+<div class="hr2 wide"><button id="hrdgo" class="main">子をつくる</button><button id="hrdil">病気をはやらせる</button></div>
+<div class="hrc wide" id="hrdc"></div><p class="say wide" id="hrdsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="meiosis" hidden><h2 data-reset="meiosis">減数分裂で半分になり、受精でもとの数にもどる</h2><p>染色体の数を決めて、親から子へ、どう受けつがれるか追いかけよう。</p>
+<div class="lab"><svg id="hre1" viewBox="0 0 620 450" role="img" aria-label="減数分裂と受精での、染色体の受けわたし"></svg>
+<div class="ctl"><div class="wide"><label for="hren">体の細胞の染色体の数 <output id="hreno"></output></label><input type="range" id="hren" min="2" max="8" step="2" value="4"></div>
+<div class="wide"><p><b>生殖細胞のつくり方</b></p><div class="hr2" id="hrem"></div></div>
+<div class="wide"><label for="hret">進みぐあい</label><input type="range" id="hret" min="0" max="100" step="0.5" value="0"></div>
+<div class="hr1 wide"><button id="hrego" class="main">生殖細胞をつくって受精</button></div>
+<div class="hrc hrt wide" id="hrec"></div><p class="say wide" id="hresay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="polltube" hidden><h2 data-reset="polltube">花粉管が、精細胞を胚珠まで運ぶ</h2><p>柱頭についた花粉から、花粉管がのびます。<b>赤い丸を指で引いて</b>、胚珠までのばそう。</p>
+<div class="lab"><svg id="hrf1" viewBox="0 0 620 450" role="img" aria-label="花粉管がのびて受精するようす"></svg>
+<div class="ctl"><div class="hr1 wide"><button id="hrfgo" class="main">花粉管をのばす</button></div>
+<div class="wide"><label for="hrft">受精してからの時間 <output id="hrfto"></output></label><input type="range" id="hrft" min="0" max="100" step="0.5" value="0"></div>
+<div class="hrc hrt wide" id="hrfc"></div><p class="say wide" id="hrfsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="frogdev" hidden><h2 data-reset="frogdev">受精卵は、分裂をくり返して体をつくる</h2><p>バーで時間を進めよう。はじめのころの胚は、指で左右に回して見られます。</p>
+<div class="lab"><svg id="hrg1" viewBox="0 0 620 450" role="img" aria-label="カエルの受精卵がおたまじゃくしになるまで"></svg>
+<div class="ctl"><div class="wide"><label for="hrgt">時間 <output id="hrgto"></output></label><input type="range" id="hrgt" min="0" max="100" step="0.5" value="0"></div>
+<div class="hr1 wide"><button id="hrggo" class="main">時間を進める</button></div>
+<div class="hrc wide" id="hrgc"></div><p class="say wide" id="hrgsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="mendel" hidden><h2 data-reset="mendel">子にかくれた形質が、孫でまた現れる</h2><p>ちがう形質の純系どうしをかけ合わせます。子や孫がどうなるか、予想してから進めよう。</p>
+<div class="lab"><svg id="hrh1" viewBox="0 0 620 450" role="img" aria-label="エンドウの親・子・孫の形質"></svg>
+<div class="ctl"><div class="wide"><p><b>調べる形質</b></p><div class="hr3" id="hrhk"></div></div>
+<div class="wide" id="hrhp"><p><b id="hrhpt"></b></p><div class="hr3" id="hrhg"></div></div>
+<div class="hr2 wide"><button id="hrhgo" class="main">子をつくる</button><button id="hrhv">遺伝子を見る</button></div>
+<div class="hrc wide" id="hrhc"></div><p class="say wide" id="hrhsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="punnett" hidden><h2 data-reset="punnett">対の遺伝子は、分かれて別々の生殖細胞に入る</h2><p>両親の遺伝子を選び、生殖細胞の丸を<b>表の中へ指で引っぱって</b>、子の組み合わせをつくろう。</p>
+<div class="lab"><svg id="hri1" viewBox="0 0 620 450" role="img" aria-label="遺伝子の組み合わせの表"></svg>
+<div class="ctl"><div class="wide"><p><b>親1（上）の遺伝子</b></p><div class="hr3" id="hria"></div></div>
+<div class="wide"><p><b>親2（左）の遺伝子</b></p><div class="hr3" id="hrib"></div></div>
+<div class="hr1 wide"><button id="hrigo" class="main">表を全部うめる</button></div>
+<div class="hrc wide" id="hric"></div><p class="say wide" id="hrisay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="ratio31" hidden><h2 data-reset="ratio31">子の数が多いほど、3：1に近づく</h2><p>Aa と Aa の親から、子を1個ずつつくります。はじめは少なく、だんだんふやして、丸の割合を見よう。</p>
+<div class="lab"><svg id="hrj1" viewBox="0 0 620 450" role="img" aria-label="子の数と、丸い種子の割合のグラフ"></svg>
+<div class="ctl"><div class="hr3 wide"><button id="hrj1b" class="main">＋1個</button><button id="hrj10" class="main">＋10個</button><button id="hrj100" class="main">＋100個</button></div>
+<div class="hr1 wide"><button id="hrjre">0個からもう一度（前の線は残す）</button></div>
+<div class="hrc hrt wide" id="hrjc"></div><p class="say wide" id="hrjsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="testpea" hidden><h2 data-reset="testpea">子の比から、親の遺伝子がわかる</h2><p>この<b>？</b>の丸い種子は、AA か Aa のどちらかです。相手を選んでかけ合わせ、正体を見破ろう。</p>
+<div class="lab"><svg id="hrk1" viewBox="0 0 620 450" role="img" aria-label="正体のわからない丸い種子と、かけ合わせてできた子"></svg>
+<div class="ctl"><div class="wide"><p><b>かけ合わせる相手</b></p><div class="hr3" id="hrkp"></div></div>
+<div class="hr1 wide"><button id="hrkgo" class="main">かけ合わせて子を8個つくる</button></div>
+<div class="wide"><p><b>？ の遺伝子は…</b></p><div class="hr2" id="hrka"></div></div>
+<div class="hr1 wide"><button id="hrknx" hidden>次の種子に挑戦</button></div>
+<div class="hrc wide" id="hrkc"></div><p class="say wide" id="hrksay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="selfing" hidden><h2 data-reset="selfing">自家受粉をくり返すと、純系に近づく</h2><p>孫の種子をまいて自家受粉させ、次の代をつくります。<b>まく種子</b>を選んで、遺伝子の割合の変化を見よう（どの種子からも、同じ数の子ができるとします）。</p>
+<div class="lab"><svg id="hrn1" viewBox="0 0 620 450" role="img" aria-label="自家受粉をくり返したときの、遺伝子の割合の変化"></svg>
+<div class="ctl"><div class="wide"><p><b>次にまく種子</b></p><div class="hr2" id="hrns"></div></div>
+<div class="hr2 wide"><button id="hrngo" class="main">まいて次の代へ</button><button id="hrnbk">1代もどす</button></div>
+<div class="hrc wide" id="hrnc"></div><p class="say wide" id="hrnsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="homolog" hidden><h2 data-reset="homolog">形やはたらきがちがっても、もとは同じつくり</h2><p>バーを動かして、ヒトのうでの骨と、ほかの動物の前あしの骨を対応させよう。同じ色が、同じ部分の骨です。</p>
+<div class="lab"><svg id="hrl1" viewBox="0 0 620 450" role="img" aria-label="ヒトのうでと、ほかの動物の前あしの骨"></svg>
+<div class="ctl"><div class="wide"><p><b>比べる動物</b></p><div class="hr3" id="hrlk"></div></div>
+<div class="wide"><label for="hrlt">骨の形を変える</label><input type="range" id="hrlt" min="0" max="100" step="0.5" value="0"><div class="ends"><span>ヒトの形</span><span id="hrle"></span></div></div>
+<div class="wide"><p><b>注目する骨（図の骨も押せます）</b></p><div class="hr2" id="hrlb"></div></div>
+<div class="hrc wide" id="hrlc"></div><p class="say wide" id="hrlsay" aria-live="polite"></p></div></div></section>
+
+<section data-tab="evolution" hidden><h2 data-reset="evolution">脊椎動物は、水中から陸上へ広がった</h2><p id="hrmp"></p>
+<div class="lab"><svg id="hrm1" viewBox="0 0 620 450" role="img" aria-label="脊椎動物が現れた順番と、始祖鳥"></svg>
+<div class="ctl"><div class="hr2 wide" id="hrmk"></div>
+<div class="wide" id="hrmv"><label for="hrmt">時代 <output id="hrmto"></output></label><input type="range" id="hrmt" min="0" max="550" step="1" value="0"><div class="hr1" style="margin-top:8px"><button id="hrmgo" class="main">時代を進める</button></div></div>
+<div class="hrc wide" id="hrmc"></div><p class="say wide" id="hrmsay" aria-live="polite"></p></div></div></section>
+</main>
