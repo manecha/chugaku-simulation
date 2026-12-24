@@ -1,0 +1,16 @@
+{
+ "id": "probability",
+ "subject": "数学",
+ "name": "確率",
+ "grade": "中2",
+ "field": "データの活用",
+ "start": "treediag",
+ "status": "公開",
+ "sheet": [
+  "場合の数と樹形図",
+  "確率の求め方"
+ ],
+ "prefix": "kk",
+ "page": "probability.html",
+ "script": "probability.js"
+}
