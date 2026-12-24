@@ -1,0 +1,18 @@
+{
+ "id": "congruence",
+ "subject": "数学",
+ "name": "平行と合同",
+ "grade": "中2",
+ "field": "図形",
+ "start": "anglename",
+ "status": "公開",
+ "sheet": [
+  "対頂角・同位角・錯角",
+  "三角形・多角形の角",
+  "三角形の合同条件",
+  "証明の進め方"
+ ],
+ "prefix": "gk",
+ "page": "congruence.html",
+ "script": "congruence.js"
+}
