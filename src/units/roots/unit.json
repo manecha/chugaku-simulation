@@ -1,0 +1,18 @@
+{
+ "id": "roots",
+ "subject": "数学",
+ "name": "平方根",
+ "grade": "中3",
+ "order": 2,
+ "field": "数と式",
+ "start": "sqroot",
+ "status": "公開",
+ "sheet": [
+  "平方根の意味と大小",
+  "有理数と無理数",
+  "根号をふくむ式の計算"
+ ],
+ "prefix": "rt",
+ "page": "roots.html",
+ "script": "roots.js"
+}
