@@ -21,7 +21,7 @@ const wrap=(now,v,per)=>now+((v-now)%per+per*1.5)%per-per/2; // 近いほうへ�
 const inp=(id,fn,live)=>{const e=$(id),st=+e.step||1,mn=+e.min,mx=+e.max,hold=()=>e.held=true,off=n=>e.addEventListener(n,()=>end(),{passive:true});
  e.addEventListener('pointerdown',hold);e.addEventListener('touchstart',hold,{passive:true});let end=()=>e.held=false;off('touchend');off('touchcancel');off('change');e.addEventListener('pointerup',v=>{if(v.pointerType==='mouse')end()});
  if((mx-mn)/st>60){e.oninput=()=>fn(+e.value);return}
- const sn=v=>+clamp(mn+Math.round((v-mn)/st)*st,mn,mx).toFixed(6);let last=null,raf=0;e.step=st/100;e.dataset.st=st;
+ const sn=v=>+clamp(mn+Math.round((v-mn)/st)*st,+e.min,+e.max).toFixed(6);let last=null,raf=0;e.step=st/100;e.dataset.st=st;
  e.oninput=()=>{cancelAnimationFrame(raf);const v=sn(+e.value),a=e.held;if(a)live?.(+e.value);if(a&&v===last)return;last=v;fn(v)};
  end=()=>{if(!e.held)return;live?.(null);last=null;cancelAnimationFrame(raf);const to=sn(+e.value),go=()=>{const v=+e.value,d=to-v;if(Math.abs(d)<st*.03||calm){e.value=to;e.held=false}else{e.value=v+d*.3;raf=requestAnimationFrame(go)}};go()};
  e.addEventListener('pointerdown',()=>cancelAnimationFrame(raf));
