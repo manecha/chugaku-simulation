@@ -27,6 +27,12 @@ s = rd(os.path.join(S, 'index.src'))
 PARTS = {'MOTOR': 'motor', 'STRATA': 'strata', 'FORCE1': 'force1', 'LIGHT': 'light', 'LINE': 'line', 'SU': 'squse',
          'SQ': 'square', 'USES': 'uses', 'MOTION': 'motion', 'CIRCUIT': 'circuit', 'CHEM': 'chem'}
 for k, f in PARTS.items(): s = s.replace(f'@@{k}@@', rd(os.path.join(S, 'parts', f + '.html')))
+LK = json.load(open(os.path.join(S, 'links.json'), encoding='utf-8'))  # X・YouTube・ご意見フォームのアドレス
+XI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M19.5 4L4.5 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+YI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6V15.4L15.8 12Z" fill="var(--bg)"/></svg>'
+s = s.replace('@@INFO@@', rd(os.path.join(S, 'parts', 'info.html')))
+s = s.replace('@@FORM@@', f'<p><a class="big" href="{H.escape(LK["form"])}" target="_blank" rel="noopener">ご意見フォームを開く</a></p>' if LK['form'] else '<p><span class="big off">ご意見フォーム（準備中）</span></p>')
+for k, v in (('X', LK['x']), ('YT', LK['youtube']), ('XI', XI), ('YI', YI)): s = s.replace(f'@@{k}@@', v)
 s = s.replace('@@UNITS@@', ''.join(u['_html'].strip() + '\n' for u in NEW))
 s = s.replace('@@UNITJS@@', ''.join(f'<script src="{os.path.basename(u["_js"])}"></script>' for u in NEW))
 
@@ -88,6 +94,7 @@ for u in U:
         ov += f'<a href="#{p["tab"]}"><img src="thumbs/{p["tab"]}.webp" alt="" loading="lazy" width="400" height="260"><b>{p["name"]}</b>{sy}</a>'
     m = re.sub(r'<h1>(.*?)</h1>', lambda x: f'<div class="top"><h1>{x[1]}</h1><small>{u["grade"]}・{u["field"]}</small><a class="tolist" href="#list-{u["id"]}">{GRID}一覧</a></div>', m, count=1, flags=re.S)
     k = m.index('<section'); s = s[:i] + m[:k] + f'<section class="ov" hidden>{ov}</div></section>\n' + m[k:] + s[j:]
+s = s.replace('@@NS@@', f'{sum(bool(u["pages"]) for u in U)}単元').replace('@@N@@', str(sum(len(u['pages']) for u in U)))
 s = s.replace('@@COUNT@@', f'{sum(bool(u["pages"]) for u in U)}単元・{sum(len(u["pages"]) for u in U)}のシミュレーターがあります。')
 
 for f in glob.glob(os.path.join(S, 'js', '*.js')) + [u['_js'] for u in NEW] + [os.path.join(S, 'style.css'), os.path.join(S, 'icon.png')]:
@@ -129,10 +136,11 @@ for u in U:
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{u["name"]}のシミュレーション', 'description': desc, 'url': url, 'inLanguage': 'ja', 'isAccessibleForFree': True, 'learningResourceType': 'シミュレーション', 'educationalLevel': '中学校' + u['grade'][1:] + '年', 'about': f'{u["subject"]} {u["name"]}', 'isPartOf': {'@type': 'WebSite', 'name': '中学シミュレーション教室', 'url': B0}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '中学シミュレーション教室', 'item': B0}, {'@type': 'ListItem', 'position': 2, 'name': u['name'], 'item': url}]}]
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, flags=re.S)
-    nav = s[s.index('<nav'):s.index('</nav>') + 6].replace('href="#home"', 'href="../"').replace(' hidden', '')
+    nav = s[s.index('<nav'):s.index('</nav>') + 6].replace('href="#home"', 'href="../"').replace(' hidden>', '>')
+    foot = s[s.index('<footer>'):s.index('</footer>') + 9].replace('href="#home"', 'href="../"')
     js = ''.join(m[0] for m in re.finditer(r'<script src="([\w-]+)\.js\?v=\w+"></script>', s) if (njs.get(m[1]) == u['id'] or m[1] in LIB if u['id'] in nid else m[1] not in njs))
     body = own.replace(' hidden>', '>', 1); body = re.sub(r'<style>.*?</style>', '', body, flags=re.S)
-    page = h + STY + '</head><body>\n' + nav + '\n' + body + '\n' + js + s[s.index('<script>boot();'):].replace('register("sw.js")', 'register("../sw.js")')
+    page = h + STY + '</head><body>\n' + nav + '\n' + body + '\n' + foot + js + s[s.index('<script>boot();'):].replace('register("sw.js")', 'register("../sw.js")')
     page = re.sub(r'(src|href)="((?:[\w-]+\.(?:js|css)(?:\?v=\w+)?)|icon\.png|manifest\.json)"', r'\1="../\2"', page).replace('src="thumbs/', 'src="../thumbs/')
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True); open(os.path.join(ROOT, slug, 'index.html'), 'w', encoding='utf-8').write(page)
 today = datetime.date.today().isoformat()

@@ -22,6 +22,9 @@ function show(){
  $('back').hidden=v==='home';key=v==='home'?v:li?h:undefined;scrollTo(0,key===undefined?0:pos[key]||0);tally(v,t&&h);
 }
 addEventListener('hashchange',show);
+// 右上のメニュー
+{const b=$('Mb'),p=$('Mp'),set=v=>{p.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};
+ b.onclick=()=>set(!p.classList.contains('open'));addEventListener('click',e=>{if(!b.contains(e.target))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus()}})}
 // トップ画面の単元のボタンは、単元ごとのページへのリンク。ふつうに押したときは、単元の一覧（#list-〇〇）へ、ページを読みこみ直さずに切りかえる
 addEventListener('click',e=>{const a=e.target.closest?.('a[data-go]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.hash=a.dataset.go});
 
@@ -33,9 +36,9 @@ function tally(v,h){
  const p='/'+(h||(v==='home'?'':v));if(p===sent)return;const r=sent===undefined?document.referrer:'';sent=p;const o=!h&&v!=='home'&&document.querySelector(`[data-view="${v}"] h1`);
  if(location.hostname!=='chugaku-sim.com'||navigator.webdriver||off())return;
  try{const a=h&&document.querySelector(`.tabs a[href="#${h}"]`),n=h&&a?.closest('main')?.querySelector('h1');
-  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:o?`${o.textContent}：一覧`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
+  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:o?o.closest('.info')?o.textContent:`${o.textContent}：一覧`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
 }
-// トップ画面の説明文を続けて25回タップすると、その端末を数えない（もう一度25回で、数える）。生徒がうっかり切りかえないよう、多めにしてある
+// 「アクセス数の記録」のページのいちばん下の文を続けて25回タップすると、その端末を数えない（もう一度25回で、数える）。生徒がうっかり切りかえないよう、多めにしてある
 {const e=$('tally');let n=0,z=0;const say=()=>e.textContent=off()?'この端末は、アクセス数に入れていません':'アクセス数を、個人を特定しない形で記録しています';
  if(e){say();e.onclick=()=>{const t=Date.now();n=t-z<900?n+1:1;z=t;if(n<25)return;n=0;try{off()?localStorage.removeItem('nocount'):localStorage.setItem('nocount','1')}catch{}say()}}}
 

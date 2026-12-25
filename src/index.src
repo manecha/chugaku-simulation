@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<nav><a href="#home" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="#home" id="back" hidden>単元をえらぶ</a></nav>
+<nav><a href="#home" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><div class="nr"><a href="#home" id="back" hidden>単元<span>をえらぶ</span></a><button id="Mb" aria-expanded="false" aria-controls="Mp" aria-label="メニュー"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 2H18M2 8H18M2 14H18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>メニュー</span></button></div>
+<div id="Mp"><a href="#home">単元をえらぶ</a><a href="#about">この教材について</a><a href="#howto">使い方</a><a href="#contact">ご意見・お問い合わせ</a><a href="#privacy">アクセス数の記録</a><hr><a class="sns" href="@@X@@" target="_blank" rel="noopener">@@XI@@X</a><a class="sns" href="@@YT@@" target="_blank" rel="noopener">@@YI@@YouTube</a></div></nav>
 
 <!-- トップページ -->
 <main data-view="home">
 <style>
-#tally{margin:0;padding:12px 16px;text-align:center;font-size:12px;background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .home{display:grid;--h1:light-dark(#ff9d7a,#e0744d);--h2:light-dark(#ffd65c,#d9a920);--h3:light-dark(#8fcf8a,#4f9a55)}
 @media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 200px)}.home.one{grid-template-columns:1fr}}
 .home>div{background:var(--c);padding:clamp(18px,3vw,36px) clamp(20px,3.2vw,40px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:12px}
@@ -72,7 +72,7 @@
 <path id="Hstrk" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 228H396" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
 <g id="Hsb" pointer-events="none"><circle r="11.5" fill="var(--n)" stroke="var(--ink)" stroke-width="3"/><path d="M-10 0A13 13 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="3"/></g><circle id="Hsbh" class="hit" data-h="1" r="26"/></svg>
 @@HOME:理科@@</div>
-</div><p id="tally"></p></main>
+</div></main>
 
 @@LIGHT@@@@FORCE1@@@@STRATA@@@@LINE@@@@USES@@@@SQ@@@@SU@@<!-- 理科：電流と磁界 -->
 <main data-view="em" class="sci unit" hidden>
@@ -299,5 +299,5 @@
 <div class="ctl"><button id="yqjgo" class="go wide">時間を進める</button><button id="yqjs" class="wide">震源の記録を消す</button><div class="yqc wide" id="yqjcell" style="display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))"></div><p class="say wide" id="yqjsay"></p></div></div></section>
 </main>
 
-@@MOTION@@@@CIRCUIT@@@@CHEM@@@@UNITS@@<script src="common.js"></script><script src="fields.js"></script><script src="force.js"></script><script src="induction.js"></script><script src="motor.js"></script><script src="stars.js"></script><script src="space.js"></script><script src="angle.js"></script><script src="quake.js"></script><script src="chem.js"></script><script src="circuit.js"></script><script src="motion.js"></script><script src="linear.js"></script><script src="apply.js"></script><script src="square.js"></script><script src="square2.js"></script><script src="light.js"></script><script src="force1.js"></script><script src="strata.js"></script><script src="home.js"></script>@@UNITJS@@<script>boot()</script>
+@@MOTION@@@@CIRCUIT@@@@CHEM@@@@UNITS@@@@INFO@@<script src="common.js"></script><script src="fields.js"></script><script src="force.js"></script><script src="induction.js"></script><script src="motor.js"></script><script src="stars.js"></script><script src="space.js"></script><script src="angle.js"></script><script src="quake.js"></script><script src="chem.js"></script><script src="circuit.js"></script><script src="motion.js"></script><script src="linear.js"></script><script src="apply.js"></script><script src="square.js"></script><script src="square2.js"></script><script src="light.js"></script><script src="force1.js"></script><script src="strata.js"></script><script src="home.js"></script>@@UNITJS@@<script>boot()</script>
 </body></html>
