@@ -1,0 +1,18 @@
+{
+ "id": "simul",
+ "subject": "数学",
+ "name": "連立方程式",
+ "grade": "中2",
+ "order": 10,
+ "field": "数と式",
+ "start": "simtry",
+ "status": "公開",
+ "sheet": [
+  "加減法・代入法",
+  "利用：食塩水",
+  "利用：速さ・割合・個数"
+ ],
+ "prefix": "rz",
+ "page": "simul.html",
+ "script": "simul.js"
+}
