@@ -1,7 +1,7 @@
 <!-- 数学：関数 y = ax² の利用 -->
 <main data-view="squse" class="math unit lin" hidden>
 <style>.j3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.j4{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.j5w{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.j4 button,.j5w button{padding:8px 4px}</style>
-<div class="head"><h1>関数 y = ax² の利用</h1><div class="tabs"><div class="grp"><span>図形</span><div><a href="#sqline">放物線と直線</a><a href="#overlap">重なる図形</a><a href="#twomove">動く2点</a><a href="#insquare">放物線と正方形</a></div></div><div class="grp"><span>速さ</span><div><a href="#buschase">バスと自転車</a></div></div></div></div>
+<div class="head"><h1>関数 y = ax² の利用</h1><div class="tabs"><div class="grp"><span>図形</span><div><a href="#sqline">放物線と直線</a><a href="#overlap">重なる図形</a><a href="#twomove">動く2点</a><a href="#insquare">放物線と正方形</a></div></div><div class="grp"><span>速さ</span><div><a href="#buschase">バスと自転車</a></div></div><div class="grp"><span>いろいろな関数</span><div><a href="#stepfare">階段の形のグラフ</a><a href="#stepcomp">どちらが安い？</a></div></div></div></div>
 
 <section data-tab="sqline"><h2 data-reset="sqline">2点A・Bから、直線と面積を求める</h2><p>赤い○（A・B）を、指で放物線にそって動かしてみよう。（たての1目盛りは2）</p>
 <div class="lab"><svg id="ke1" viewBox="0 0 620 450" role="img" aria-label="放物線と直線と三角形"></svg>
@@ -20,6 +20,18 @@
 <section data-tab="buschase" hidden><h2 data-reset="buschase">追いつくのは、2つのグラフの交点</h2><p>バスは止まった所から、だんだん速くなります。</p>
 <div class="duo"><svg id="zqd1" viewBox="0 0 520 430" role="img" aria-label="バスと自転車"></svg><svg id="zqd2" viewBox="0 0 520 430" role="img" aria-label="時間と道のりのグラフ"></svg></div>
 <div class="pan"><button id="zqdgo" class="main wide">出発する</button><p class="say wide" id="zqdsay"></p><p class="jeqn lb wide" id="zqdeq"></p><div class="wide"><label for="zqdt">時間を動かす <output id="zqdto"></output></label><input type="range" id="zqdt" min="0" max="100" step="0.5" value="0"></div><div><label for="zqdv">自転車の速さ <output id="zqdvo"></output></label><input type="range" id="zqdv" min="3" max="6" step="1" value="5"></div><div><p><b>バスの式の <i class="v">a</i></b></p><div class="j2"><button id="zqda0"><span class="fr"><i>1</i><i>4</i></span></button><button id="zqda1"><span class="fr"><i>1</i><i>2</i></span></button></div></div></div></section>
+
+<section data-tab="stepfare" hidden><h2 data-reset="stepfare">階段のように変わる関数もある</h2><p id="zqep"></p>
+<div class="lab"><svg id="zqe1" viewBox="0 0 620 450" role="img" aria-label="料金が階段のように変わるグラフ"></svg>
+<div class="ctl"><div class="j3 wide"><button id="zqek0">駐車場</button><button id="zqek1">荷物</button><button id="zqek2">タクシー</button></div>
+<div class="wide"><label for="zqex"><span id="zqexl"></span> <output id="zqexo"></output></label><input type="range" id="zqex" min="0" max="50" step="1" value="0"></div>
+<p class="lst wide" id="zqeeq" style="text-align:center;font-weight:900"></p><p class="say wide" id="zqesay"></p></div></div></section>
+
+<section data-tab="stepcomp" hidden><h2 data-reset="stepcomp">どちらが安いかは、グラフの上下で分かる</h2><p id="zqfp"></p>
+<div class="lab"><svg id="zqf1" viewBox="0 0 620 450" role="img" aria-label="2つの料金のグラフ"></svg>
+<div class="ctl"><div class="j2 wide"><button id="zqfk0">駐車場</button><button id="zqfk1">荷物</button></div>
+<div class="wide"><label for="zqfx"><span id="zqfxl"></span> <output id="zqfxo"></output></label><input type="range" id="zqfx" min="0" max="60" step="1" value="0"></div>
+<p class="lst wide" id="zqfeq" style="text-align:center;font-weight:900"></p><p class="say wide" id="zqfsay"></p></div></div></section>
 
 </main>
 

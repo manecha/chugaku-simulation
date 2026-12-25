@@ -130,4 +130,60 @@ const z=()=>{M.m=0;M.play=false;M.key=''};AV.forEach((v,i)=>$('zqda'+i).onclick=
 animate($('zqd1'),step);
 parts.buschase={get:()=>({k:M.a,v:M.v,m:M.play?0:M.m}),start:d=>{if(d){M.a=d.k;M.v=d.v;M.m=d.m}M.play=false;g.clear();M.key='';setv('zqdv',M.v,1);setv('zqdt',M.m/end()*100,1);step(0)}};
 }
+/* ---- 5・6. 階段の形のグラフ ---- */
+{
+const AC='#1f6fd0',BC='#e0782a',RE='#cf2438',GR='#1f8a4c',SB='#55697a',V='<i class="v">x</i>',VY='<i class="v">y</i>',X0=84,W=500,Y0=404,HG=224;
+const tx=(x,y,s,c=INK,z=18,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${s}</text>`;
+const bg='<rect width="620" height="450" rx="18" fill="#f3f8fa"/>',ln=(a,b,c,d,k,w=3,e='')=>`<path d="M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}" stroke="${k}" stroke-width="${w}" stroke-linecap="round" ${e}/>`,dh='stroke-dasharray="3 8"';
+const hm=h=>{const m=Math.round(h*60),a=Math.floor(m/60),b=m%60;return(a?a+'時間':'')+(b||!a?b+'分':'')},num=v=>''+ +v.toFixed(2);
+// L：[ここまで（ふくむ）, 料金] の並び
+const every=(x0,y0,d,e,end)=>{const L=[[x0,y0]];while(L.at(-1)[0]<end-1e-9)L.push([+(L.at(-1)[0]+d).toFixed(3),L.at(-1)[1]+e]);return L},find=(L,x)=>L.findIndex(s=>x<=s[0]+1e-9),fee=(L,x)=>L[find(L,x)][1];
+const axes=(xm,xs,ym,ys,xn)=>{const X=v=>X0+v/xm*W,Y=v=>Y0-v/ym*HG;let o='';for(let v=xs;v<=xm+1e-9;v+=xs)o+=ln(X(v),Y0,X(v),Y0-HG,'#dbe5ea',2)+tx(X(v),Y0+21,num(v),SB,15);for(let v=ys;v<=ym;v+=ys)o+=ln(X0,Y(v),X0+W,Y(v),'#dbe5ea',2)+tx(X0-8,Y(v)+5,v,SB,14,'end');o+=ln(X0,Y0,X0+W+10,Y0,INK,3)+ln(X0,Y0,X0,Y0-HG-10,INK,3)+tx(X0-10,Y0+18,'0',SB,15)+tx(X0-8,Y0-HG-16,'y（円）',INK,15)+tx(X0+W+10,Y0+41,xn,INK,15,'end');return{X,Y,o}};
+// t まで動かした分だけ、階段をかく。右はしは●（ふくむ）、左はしは○（ふくまない）
+const stairs=(F,L,t,c)=>{let o='',a=0;for(const[b,y]of L){if(a>=t-1e-9)break;const e=Math.min(b,t);o+=ln(F.X(a),F.Y(y),F.X(e),F.Y(y),c,6);o+=`<circle cx="${f1(F.X(a))}" cy="${f1(F.Y(y))}" r="6" fill="#fff" stroke="${c}" stroke-width="3"/>`;if(t>=b-1e-9)o+=`<circle cx="${f1(F.X(b))}" cy="${f1(F.Y(y))}" r="7" fill="${c}"/>`;a=b}return o};
+const car=(x,y,c,taxi)=>`<g transform="translate(${f1(x)} ${y})"><path d="M-46 -8V-24Q-46 -30 -38 -31L-26 -33L-14 -50Q-12 -53 -8 -53H16Q20 -53 23 -50L36 -33Q48 -31 48 -22V-8Z" fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-18 -33L-9 -47H2V-33ZM8 -33V-47H15L27 -33Z" fill="#d6ecf7" stroke="${INK}" stroke-width="2"/>${taxi?`<rect x="-9" y="-62" width="24" height="9" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>`:''}<circle cx="-26" cy="-8" r="9" fill="${INK}"/><circle cx="28" cy="-8" r="9" fill="${INK}"/><circle cx="-26" cy="-8" r="3.5" fill="#dfe7eb"/><circle cx="28" cy="-8" r="3.5" fill="#dfe7eb"/></g>`;
+const parcel=(x,y,s)=>`<g transform="translate(${f1(x)} ${y}) scale(${s.toFixed(3)})"><rect x="-34" y="-50" width="68" height="50" rx="3" fill="#d9a866" stroke="${INK}" stroke-width="3"/><rect x="-8" y="-50" width="16" height="50" fill="#f0d9a8"/><path d="M-34 -34H34" stroke="#b9853f" stroke-width="2"/></g>`;
+const tag=(x,y,s,c,n)=>`<rect x="${x-74}" y="${y-28}" width="148" height="${n?66:46}" rx="12" fill="#fff" stroke="${c}" stroke-width="4"/>`+(n?tx(x,y-5,n,c,16)+tx(x,y+26,s,INK,26):tx(x,y+6,s,INK,28));
+{
+const K=[{L:every(1,300,.5,100,5),m:5,u:.1,xs:1,ym:1200,ys:200,n:'x（時間）',l:'止めた時間',f:hm,p:`最初の1時間までは300円、そのあとは30分ごとに100円の駐車場です。${V}時間止めたときの料金を${VY}円とします。`},
+{L:[[2,600],[5,800],[10,1100],[15,1500],[20,1900]],m:20,u:.5,xs:5,ym:2000,ys:500,n:'x（kg）',l:'荷物の重さ',f:v=>num(v)+'kg',p:`荷物の送料は、重さの区切りごとに決まっています。重さが${V}kgのときの送料を${VY}円とします。`},
+{L:every(1,500,.25,100,3),m:3,u:.05,xs:.5,ym:1400,ys:200,n:'x（km）',l:'走った道のり',f:v=>num(v)+'km',p:`1kmまでは500円、そのあとは250mごとに100円ずつ上がるタクシーです。${V}km走ったときの料金を${VY}円とします。`}];
+const M={k:0,x:1,far:1,key:''},g=glide();$('zqe1').innerHTML='<g></g>'+hitC('zqeh',34);
+const step=dt=>{const gk=g.step({x:M.x},dt),v=Math.max(g.V.x,.001);M.far=Math.max(M.far,g.V.x);const k=[gk,M.k,M.x,M.far.toFixed(3)].join();if(k===M.key)return;M.key=k;const q=K[M.k],x=+(M.x*q.u).toFixed(3),t=v*q.u,i=find(q.L,Math.min(t,q.m)),y=q.L[i][1],a=i?q.L[i-1][0]:0,b=q.L[i][0],F=axes(q.m,q.xs,q.ym,q.ys,q.n);let o=bg;
+ // 上の絵
+ if(M.k===0)o+=`<path d="M30 118H330" stroke="#c9d5db" stroke-width="8" stroke-linecap="round"/><path d="M52 118V52" stroke="${SB}" stroke-width="6"/><rect x="30" y="16" width="44" height="44" rx="8" fill="${AC}"/><text x="52" y="49" text-anchor="middle" style="fill:#fff;font-size:32px;font-weight:900">P</text>`+car(150,116,'#e8685a')+`<circle cx="276" cy="62" r="34" fill="#fff" stroke="${INK}" stroke-width="4"/>`+[0,90,180,270].map(d=>`<path d="M276 34V40" stroke="${INK}" stroke-width="3" transform="rotate(${d} 276 62)"/>`).join('')+`<path d="M276 62V46" stroke="${INK}" stroke-width="5" stroke-linecap="round" transform="rotate(${f1(t*30)} 276 62)"/><path d="M276 62V37" stroke="${RE}" stroke-width="3" stroke-linecap="round" transform="rotate(${f1(t*360)} 276 62)"/>`;
+ else if(M.k===1)o+=`<path d="M110 100H250L262 122H98Z" fill="#c4d2da" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="100" y="92" width="160" height="9" rx="4" fill="#fff" stroke="${INK}" stroke-width="3"/>`+parcel(180,91,.62+.85*Math.cbrt(t/q.m))+tx(300,116,q.f(x),INK,20,'start');
+ else o+=`<path d="M20 118H400" stroke="#c9d5db" stroke-width="8" stroke-linecap="round"/>`+car(74+t/q.m*270,116,'#ffd21f',1);
+ o+=tag(506,66,y+'円',GR)+F.o;
+ // いまの段。x の範囲を色で示す
+ o+=`<rect x="${f1(F.X(a))}" y="${Y0-HG}" width="${f1(F.X(b)-F.X(a))}" height="${HG}" fill="#ffd21f" opacity=".22"/>`+ln(F.X(t),Y0,F.X(t),F.Y(y),RE,3,dh)+ln(X0,F.Y(y),F.X(a),F.Y(y),RE,3,dh)+stairs(F,q.L,Math.min(M.far*q.u,q.m),AC)+`<circle cx="${f1(F.X(t))}" cy="${f1(F.Y(y))}" r="11" fill="${RE}" stroke="#fff" stroke-width="3"/>`;
+ $('zqe1').firstChild.innerHTML=o;setC('zqeh',F.X(t),F.Y(y));$('zqexo').textContent=q.f(x);$('zqexl').textContent=q.l;[0,1,2].forEach(j=>press($('zqek'+j),j===M.k));put('zqep',q.p);
+ put('zqeeq',`<span>${num(a)} ＜ ${V} ≦ ${num(b)} のとき　${VY} ＝ ${y}</span>`);
+ put('zqesay',M.far*q.u<q.m-1e-6?`赤い点を右へ動かすと、グラフがのびていきます。料金が変わる所で、${V} はどちらの段に入るかな？ <b>●はその点をふくみ、○はふくみません</b>。`:`${V} を1つ決めると ${VY} も1つに決まるので、${VY} は ${V} の<b>関数</b>です。でも、${VY} を決めても ${V} は1つに決まりません。${y}円になる ${V} は、${num(a)} より大きく ${num(b)} 以下の全部です。`)};
+const lim=()=>{$('zqex').min=1;$('zqex').max=Math.round(K[M.k].m/K[M.k].u);setv('zqex',M.x,1)};inp('zqex',v=>M.x=v,g.live('x'));
+dragOn('zqe1','zqeh',p=>{const n=+$('zqex').max,v=clamp((p.x-X0)/W*n,1,n);g.hold('x',v);M.x=Math.round(v);setv('zqex',v,1)},null,()=>{g.free('x');setv('zqex',M.x,1)});
+[0,1,2].forEach(i=>$('zqek'+i).onclick=()=>{if(i===M.k)return;M.k=i;M.x=M.far=1;g.clear();M.key='';lim()});animate($('zqe1'),step);
+parts.stepfare={get:()=>({ki:M.k,val:M.x,far:Math.round(M.far)}),start:d=>{if(d){M.k=d.ki;M.x=d.val;M.far=d.far}g.clear();M.key='';lim();step(0)}};
+}
+{
+// B は階段か直線（LB＝[1あたり, はじめ]）。cut：安いほうが変わる所
+const K=[{A:every(.5,100,.5,100,6),B:[[3,500],[4,650],[5,800],[6,950]],m:6,u:.1,xs:1,ym:1200,ys:200,n:'x（時間）',l:'止める時間',f:hm,na:'A駐車場',nb:'B駐車場',p:'A駐車場は30分ごとに100円。B駐車場は3時間まで500円で、そのあとは1時間ごとに150円。どちらに止める？',r:['0 ＜ x ≦ 2 では A','2 ＜ x ≦ 2.5 では 同じ','2.5 ＜ x では B']},
+{A:[[2,500],[5,800],[10,1000],[15,1400],[20,1600]],LB:[100,200],m:20,u:.5,xs:5,ym:2400,ys:400,n:'x（kg）',l:'荷物の重さ',f:v=>num(v)+'kg',na:'A社',nb:'B社',p:'A社は重さの区切りごとの送料。B社は200円に、1kgにつき100円をたした送料。どちらで送る？',r:['0 ＜ x ＜ 8、10 ＜ x ＜ 12 では B','x ＝ 8、12 では 同じ','8 ＜ x ≦ 10、12 ＜ x では A']}];
+const M={k:0,x:1,far:1,key:''},g=glide(),yb=(q,x)=>q.LB?q.LB[0]*x+q.LB[1]:fee(q.B,x);$('zqf1').innerHTML='<g></g>'+hitC('zqfh',34);
+const step=dt=>{const gk=g.step({x:M.x},dt);M.far=Math.max(M.far,g.V.x);const k=[gk,M.k,M.x,M.far.toFixed(3)].join();if(k===M.key)return;M.key=k;const q=K[M.k],x=+(M.x*q.u).toFixed(3),t=clamp(g.V.x*q.u,.001,q.m),far=Math.min(M.far*q.u,q.m),a=fee(q.A,x),b=yb(q,x),F=axes(q.m,q.xs,q.ym,q.ys,q.n),ya=fee(q.A,t),y2=yb(q,t),end=far>=q.m-1e-6;let o=bg;
+ const c=a<b?0:a>b?1:2;o+=tag(200,52,Math.round(a)+'円',c===0?AC:'#b9cbd5',q.na).replace(`fill:${'#b9cbd5'}`,`fill:${AC}`)+tag(440,52,Math.round(b)+'円',c===1?BC:'#b9cbd5',q.nb).replace(`fill:${'#b9cbd5'}`,`fill:${BC}`);
+ o+=c===2?tx(320,64,'同じ',GR,22):`<rect x="${c?524:62}" y="42" width="54" height="34" rx="17" fill="${GR}"/><text x="${c?551:89}" y="66" text-anchor="middle" style="fill:#fff;font-size:18px;font-weight:900">安い</text>`;o+=F.o;
+ // 安いほうの色を、横軸にそってぬる
+ const n=q.m/q.u/2*4;for(let i=0,s=0,pc=-1;i<=n;i++){const u=(i+.5)*q.m/n,da2=i<n&&u<=far+1e-9?Math.sign(fee(q.A,u)-yb(q,u)):9;if(da2!==pc){if(pc!==-1&&pc!==9)o+=`<rect x="${f1(F.X(s))}" y="${Y0-HG}" width="${f1(F.X(i*q.m/n)-F.X(s))}" height="${HG}" fill="${pc<0?AC:pc>0?BC:GR}" opacity=".16"/>`;s=i*q.m/n;pc=da2}}
+ if(q.LB)o+=ln(F.X(0),F.Y(q.LB[1]),F.X(far),F.Y(yb(q,far)),BC,6)+`<circle cx="${F.X(0)}" cy="${f1(F.Y(q.LB[1]))}" r="6" fill="#fff" stroke="${BC}" stroke-width="3"/>`;else o+=stairs(F,q.B,far,BC);o+=stairs(F,q.A,far,AC);
+ o+=ln(F.X(t),Y0,F.X(t),Math.min(F.Y(ya),F.Y(y2)),RE,3,dh)+`<circle cx="${f1(F.X(t))}" cy="${f1(F.Y(y2))}" r="10" fill="${BC}" stroke="#fff" stroke-width="3"/><circle cx="${f1(F.X(t))}" cy="${f1(F.Y(ya))}" r="10" fill="${AC}" stroke="#fff" stroke-width="3"/>`+(ya===y2?`<circle cx="${f1(F.X(t))}" cy="${f1(F.Y(ya))}" r="10" fill="${GR}" stroke="#fff" stroke-width="3"/>`:'');
+ $('zqf1').firstChild.innerHTML=o;setC('zqfh',F.X(t),F.Y((ya+y2)/2));$('zqfxo').textContent=q.f(x);$('zqfxl').textContent=q.l;[0,1].forEach(j=>press($('zqfk'+j),j===M.k));put('zqfp',q.p);
+ put('zqfeq',end?q.r.map(s=>`<span>${s.replace(/x/g,V)}</span>`).join(''):q.r.map((_,i)=>`<span>${i===1?'安いのは？':'　'}</span>`).join(''));
+ put('zqfsay',end?`グラフが<b>下にあるほうが安い</b>ので、上下が入れかわる所を調べれば分かります。${q.LB?'B社の直線が階段と交わる所は、<b>100x＋200</b> が 1000 や 1400 になる重さです。'.replace('x',V):'料金が同じ所もあります。'}`:'点を右のはしまで動かそう。安いほうの色が、グラフにぬられていきます。')};
+const lim=()=>{$('zqfx').min=1;$('zqfx').max=Math.round(K[M.k].m/K[M.k].u);setv('zqfx',M.x,1)};inp('zqfx',v=>M.x=v,g.live('x'));
+dragOn('zqf1','zqfh',p=>{const n=+$('zqfx').max,v=clamp((p.x-X0)/W*n,1,n);g.hold('x',v);M.x=Math.round(v);setv('zqfx',v,1)},null,()=>{g.free('x');setv('zqfx',M.x,1)});
+[0,1].forEach(i=>$('zqfk'+i).onclick=()=>{if(i===M.k)return;M.k=i;M.x=M.far=1;g.clear();M.key='';lim()});animate($('zqf1'),step);
+parts.stepcomp={get:()=>({ki:M.k,val:M.x,far:Math.round(M.far)}),start:d=>{if(d){M.k=d.ki;M.x=d.val;M.far=d.far}g.clear();M.key='';lim();step(0)}};
+}
+}
 }
