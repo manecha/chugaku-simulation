@@ -38,7 +38,7 @@ const M={up:0,fire:false,heat:0,ly:0,lt:null,v:'app',bad:'',b:0,t:0,an:0,px:90,p
 const LQ=284,TIP=318;                       // 石灰水の液面と、ガラス管の先（試験管を動かしていないとき）
 const inn=()=>LQ+M.ly<TIP-2,done=()=>M.heat>=1&&!M.fire&&!M.bad;
 const home=()=>Object.assign(M,{fire:false,heat:0,ly:0,lt:null,v:'app',bad:'',b:0,px:90,py:120,pa:false,wet:0,dx:310,dy:70,da:0,c0:0,c1:0,key:''});
-const sup=btns('kgam',[[0,'少し下げる'],[1,'少し上げる']],()=>M.up,k=>{home();M.up=+k});
+const sup=btns('kgam',[[0,'少し下げる'],[1,'少し上げる']],()=>M.up,k=>{const ly=M.ly,lt=M.lt;if(M.bad||M.heat>0)home();M.ly=ly;M.lt=lt;M.up=+k;M.key=''}); // 口の向きを変えても、ガラス管はそのまま
 const sv=btns('kgav',[['app','装置'],['liq','液体<small>試験管の口</small>'],['sol','固体<small>残った物</small>']],()=>M.v,k=>{M.v=k;M.key='';if(k==='liq'){M.px=90;M.py=120;M.wet=0;M.pa=false}if(k==='sol'){M.dx=310;M.dy=70;M.c0=M.c1=0;M.da=0}});
 $('kgago').onclick=()=>{if(M.bad)return;if(M.fire){M.fire=false;if(inn()&&M.heat>.12){M.bad='back';M.b=0}}else M.fire=true;M.key=''};
 $('kgapp').onclick=()=>{M.lt=inn()?78:0;M.key=''};
@@ -57,9 +57,9 @@ const app=()=>{
  const cl=sm(.2,.75,M.cl||0),y=M.ly,suck=M.bad==='back'?sm(0,.7,M.b):0;
  o+=liqV(470,LQ+y+suck*24,343+y,26,mix('#cfe7f3','#e6ebed',cl));
  if(cl>.1)for(let i=0;i<16;i++)o+=`<circle cx="${450+(i*37)%40}" cy="${f1(294+y+suck*20+(i*23)%(42-suck*18))}" r="2.6" fill="#a9b5bc" opacity="${f1(cl)}"/>`;
- const mp=R(326,170),pd=`M${f1(mp[0])} ${f1(mp[1])}H470V${TIP}`;
+ const mp=R(326,170),HY=172,pd=`M${f1(mp[0])} ${f1(mp[1])}C${f1(mp[0]+18)} ${f1(mp[1]+18*Math.tan(a))} 356 ${HY} 378 ${HY}H470V${TIP}`; // 栓の先は曲がる管。右の部分は動かない
  o+=pipe(pd);
- if(suck>0)o+=`<path d="M470 ${TIP}V${f1(mp[1])}H${f1(mp[0])}" pathLength="100" stroke-dasharray="${f1(suck*100)} 200" fill="none" stroke="#8fcbe8" stroke-width="5"/>`;
+ if(suck>0)o+=`<path d="M470 ${TIP}V${HY}H378L${f1(mp[0])} ${f1(mp[1])}" pathLength="100" stroke-dasharray="${f1(suck*100)} 200" fill="none" stroke="#8fcbe8" stroke-width="5"/>`;
  if(gas&&inn())for(let i=0;i<4;i++){const p=(M.t*1.4+i*.25)%1;o+=`<circle cx="${470+(i%2?9:-9)}" cy="${f1(TIP-p*(TIP-LQ-y))}" r="5" fill="#fff" stroke="${GY}" stroke-width="2"/>`}
  if(gas&&!inn())for(let i=0;i<3;i++){const p=(M.t*.9+i/3)%1;o+=`<circle cx="${f1(470+Math.sin(p*6+i)*8)}" cy="${f1(TIP+4+p*20)}" r="4" fill="#fff" stroke="${GY}" stroke-width="2" opacity="${f1(1-p)}"/>`}
  o+=tubeV(470,240+y,345+y,27)+`<path d="M432 ${f1(256+y)}l8 -9M432 ${f1(256+y)}l-8 -9M432 ${f1(236+y)}v20" stroke="${OR}" stroke-width="3.5" fill="none" stroke-linecap="round" ${M.ly>40?`transform="rotate(180 432 ${f1(246+y)})"`:''}/>`;
@@ -72,7 +72,7 @@ const app=()=>{
  o+=`<path d="M304 143H85A27 27 0 0 0 85 197H304" fill="none" stroke="${INK}" stroke-width="3.5"/><rect x="300" y="139" width="26" height="62" rx="4" fill="#c9a37a" stroke="${INK}" stroke-width="2.5"/><rect x="250" y="135" width="24" height="70" rx="5" fill="none" stroke="#8a98a1" stroke-width="6"/>`;
  if(M.bad&&(M.bad==='up'||M.b>=.8))o+=crack(92,182);
  o+='</g>';
- if(gas)o+=[0,1,2].map(i=>flow([R(82+i*22,186-(i===1?10:0)),R(94+i*20,163),R(294,163),R(328,170),[470,mp[1]],[470,TIP]],9,M.t+i*1.7,'#5f7885')).join('')+tx(...R(190,133),'気体','#5f7885',15);
+ if(gas)o+=[0,1,2].map(i=>flow([R(82+i*22,186-(i===1?10:0)),R(94+i*20,163),R(294,163),R(328,170),[378,HY],[470,HY],[470,TIP]],9,M.t+i*1.7,'#5f7885')).join('')+tx(...R(190,133),'気体','#5f7885',15);
  o+=tx(130,112,h<1?'炭酸水素ナトリウム':'白い固体が残った',INK,16);
  if(n>3&&!M.bad&&!M.up){const q=R(272,197);o+=tx(q[0]+12,q[1]+34,'液体がついた',BL,15,'start')}
  if(M.bad)o+=`<rect x="40" y="20" width="540" height="52" rx="14" fill="#fde8eb" stroke="${RC}" stroke-width="2.5"/>`+`<text x="310" y="53" text-anchor="middle" style="fill:${RC};font-size:19px;font-weight:900">${M.bad==='up'?'液体が熱い所へ流れて、試験管が割れた！':M.b<.8?'石灰水が逆流している！':'石灰水が逆流して、試験管が割れた！'}</text>`;
@@ -231,18 +231,66 @@ const full=g=>{const k=parent(g.a.map(v=>v.s));return k&&ML[k][1].length===g.a.l
 const PAL=['H','O','C','N','Cl'],PX=i=>90+i*110,PY=384,N=18;
 const SL={Cu:['銅',['Cu'],'Cu'],Ag:['銀',['Ag'],'Ag'],Fe:['鉄',['Fe'],'Fe'],C:['炭素',['C'],'C'],NaCl:['塩化ナトリウム',['Na','Cl'],'NaCl'],CuO:['酸化銅',['Cu','O'],'CuO'],Ag2O:['酸化銀',['Ag','O','Ag'],'Ag2O'],Mg:['マグネシウム',['Mg'],'Mg']};
 const M={v:'mol',G:[],d:null,last:null,done:{},no:0,s:'NaCl',n:1,key:''};
+
+/* 発展：原子の「手」の数（H 1、O 2、N 3、C 4、Cl 1）だけ、ほかの原子とつなげる */
+const VL={H:1,O:2,N:3,C:4,Cl:1},NA=22;
+// [名前, 示し方, H以外の原子, 手のつなぎ方 [i,j,本数], 説明]。Hは、あまった手の数だけ自動でつく
+const AD=[['メタノール','CH3OH','CO',[[0,1,1]],'アルコールランプの燃料。飲むと毒です'],['エタノール','C2H5OH','CCO',[[0,1,1],[1,2,1]],'お酒や消毒液にふくまれるアルコール'],['ジメチルエーテル','CH3OCH3','COC',[[0,1,1],[1,2,1]],'エタノールと原子の数は同じなのに、つながり方がちがう別の物質'],['エタン','C2H6','CC',[[0,1,1]],'天然ガスにふくまれる'],['エチレン','C2H4','CC',[[0,1,2]],'ポリエチレンの原料。2本の手でつながる（二重結合）'],['アセチレン','C2H2','CC',[[0,1,3]],'燃えると高温になり、溶接に使う。3本の手でつながる（三重結合）'],['プロパン','C3H8','CCC',[[0,1,1],[1,2,1]],'ガスボンベの燃料'],['ホルムアルデヒド','HCHO','CO',[[0,1,2]],'水にとかしたものがホルマリン'],['酢酸','CH3COOH','CCOO',[[0,1,1],[1,2,2],[1,3,1]],'食酢のすっぱい成分'],['アセトン','CH3COCH3','CCCO',[[0,1,1],[1,2,1],[1,3,2]],'マニキュアを落とす液の成分'],['過酸化水素','H2O2','OO',[[0,1,1]],'うすい水溶液がオキシドール'],['尿素','CO(NH2)2','CNNO',[[0,1,1],[0,2,1],[0,3,2]],'肝臓でつくられ、尿で出される。肥料にも使う'],['クロロホルム','CHCl3','CClClCl',[[0,1,1],[0,2,1],[0,3,1]],'物をとかす液体。昔は麻酔に使われた'],['ベンゼン','C6H6','CCCCCC',[[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1]],'炭素が輪になった分子。多くの薬品やプラスチックの原料']];
+const el=t=>t.match(/Cl|[HCON]/g),fillH=(E,B)=>{const S=[...E],L=B.map(b=>[...b]),u=S.map(()=>0);L.forEach(([i,j,n])=>{u[i]+=n;u[j]+=n});E.forEach((e,i)=>{for(let k=u[i];k<VL[e];k++){L.push([i,S.length,1]);S.push('H')}});return[S,L]};
+// つながり方の目印（同じ形の分子なら同じ文字になる）
+const sig=(S,L)=>{let c=S.slice();for(let r=0;r<6;r++){const q=c.map((v,i)=>v+'('+L.filter(b=>b[0]===i||b[1]===i).map(b=>b[2]+c[b[0]===i?b[1]:b[0]]).sort().join()+')'),u=[...new Set(q)].sort();if(r<5)c=q.map((v,i)=>S[i]+u.indexOf(v));else return S.slice().sort().join('')+'|'+q.map((v,i)=>v).sort().join()}};
+const LIB={};for(const v of AD){const[S,L]=fillH(el(v[2]),v[3]);LIB[sig(S,L)]=v}
+for(const[n,f,e,b]of[['水素','H2','HH',[[0,1,1]]],['酸素','O2','OO',[[0,1,2]]],['窒素','N2','NN',[[0,1,3]]],['塩素','Cl2','ClCl',[[0,1,1]]],['水','H2O','O',[]],['二酸化炭素','CO2','COO',[[0,1,2],[0,2,2]]],['アンモニア','NH3','N',[]],['メタン','CH4','C',[]],['塩化水素','HCl','ClH',[[0,1,1]]]]){const[S,L]=fillH(el(e),b);LIB[sig(S,L)]=[n,f,e,b,'中学で習う分子です']}
+const Z={A:[],B:[],d:-1,sel:null,done:{},msg:'',ms:0},used=i=>Z.B.reduce((n,b)=>n+(b[0]===i||b[1]===i?b[2]:0),0),left=i=>VL[Z.A[i].s]-used(i);
+const comp=i=>{const q=[i],h=new Set(q);while(q.length){const a=q.pop();for(const b of Z.B)for(const[p,r]of[[b[0],b[1]],[b[1],b[0]]])if(p===a&&!h.has(r)){h.add(r);q.push(r)}}return[...h]};
+const info=i=>{const I=comp(i),m=new Map(I.map((v,k)=>[v,k])),S=I.map(v=>Z.A[v].s),L=Z.B.filter(b=>m.has(b[0])).map(b=>[m.get(b[0]),m.get(b[1]),b[2]]),full=I.length>1&&I.every(v=>left(v)===0);return{I,S,full,lib:full?LIB[sig(S,L)]:null}};
+const say=t=>{Z.msg=t;Z.ms=3.2;M.key=''};
+const zap=i=>{Z.A.splice(i,1);Z.B=Z.B.filter(b=>b[0]!==i&&b[1]!==i).map(b=>[b[0]-(b[0]>i),b[1]-(b[1]>i),b[2]])};
+const zadd=(s,x,y,fx,fy)=>{Z.A.push({s,x:fx??x,y:fy??y,vx:0,vy:0,gx:0,gy:-1,hx:x,hy:y});return Z.A.length-1};
+const zdemo=n=>{const v=AD[n],[S,L]=fillH(el(v[2]),v[3]),ring=n===13;Z.A=[];Z.B=L.map(b=>[...b]);const P=S.map(()=>null);
+ if(ring)S.forEach((s,i)=>{const p=i<6?i:L.find(b=>b[1]===i)[0],t=p*Math.PI/3,r=i<6?72:132;P[i]=[310+r*Math.cos(t),170+r*Math.sin(t)]});
+ else{let c=0;S.forEach((s,i)=>{const h=k=>L.filter(b=>(b[0]===k||b[1]===k)&&S[b[0]===k?b[1]:b[0]]!=='H').length;if(s!=='H'&&h(i)>h(c))c=i});P[c]=[310,170];const q=[[c,Math.PI*.92]];
+  while(q.length){const[i,back]=q.shift(),nb=L.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]),kid=nb.filter(k=>!P[k]).sort((x,y)=>(S[x]==='H')-(S[y]==='H')),m=i===c?kid.length:kid.length+1,st=S[i]==='O'&&m===2?1.85:2*Math.PI/m;
+   kid.forEach((k,j)=>{const t=i===c?back+j*st:back+(j+1)*st*(q.length%2?-1:1),r=S[k]==='H'?52:68;P[k]=[P[i][0]+r*Math.cos(t),P[i][1]+r*Math.sin(t)];q.push([k,t+Math.PI])})}}
+ S.forEach((s,i)=>zadd(s,...P[i]));for(let k=0;k<900;k++)relax(.012);const X=Z.A.map(a=>a.x),Y=Z.A.map(a=>a.y),dx=310-(Math.min(...X)+Math.max(...X))/2,dy=178-(Math.min(...Y)+Math.max(...Y))/2;Z.A.forEach(a=>{a.x+=dx;a.y+=dy});Z.d=-1;Z.sel=0;Z.ms=0;M.key=''};
+const zr=s=>AT[s][3]*.78;
+// 結合の長さを保ち、原子どうしが重ならないように動かす。酸素に2つの原子がつくときは、折れ線の形にする
+const relax=dt=>{const A=Z.A,F=A.map(()=>[0,0]),ad=(i,x,y)=>{F[i][0]+=x;F[i][1]+=y},bd=new Set(Z.B.map(b=>b[0]*99+b[1]));
+ for(const[i,j,n]of Z.B){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(zr(a.s)+zr(b.s)+(n>1?17:13)))*9;ad(i,dx/d*f,dy/d*f);ad(j,-dx/d*f,-dy/d*f)}
+ for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){if(bd.has(i*99+j)||bd.has(j*99+i))continue;const a=A[i],b=A[j],dx=b.x-a.x||.1,dy=b.y-a.y||.1,d=Math.hypot(dx,dy),R=zr(a.s)+zr(b.s)+46;if(d<R){const f=(R-d)*4.2;ad(i,-dx/d*f,-dy/d*f);ad(j,dx/d*f,dy/d*f)}}
+ for(let i=0;i<A.length;i++){const nb=Z.B.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]);if(A[i].s==='O'&&nb.length===2){const[p,q]=nb.map(k=>A[k]),mx=(p.x+q.x)/2-A[i].x,my=(p.y+q.y)/2-A[i].y,m=Math.hypot(mx,my);let ux=m>4?mx/m:-(q.y-p.y),uy=m>4?my/m:q.x-p.x;const l=Math.hypot(ux,uy)||1;const f=Math.max(0,34-m)*6;for(const k of nb)ad(k,ux/l*f,uy/l*f);ad(i,-ux/l*f*2,-uy/l*f*2)}
+  if(A[i].s!=='O'&&nb.length===2&&Z.B.some(b=>(b[0]===i||b[1]===i)&&b[2]===3)||A[i].s==='C'&&nb.length===2&&left(i)===0){const[p,q]=nb.map(k=>A[k]),x=((p.x+q.x)/2-A[i].x)*9,y=((p.y+q.y)/2-A[i].y)*9;ad(i,x,y);for(const k of nb)ad(k,-x/2,-y/2)}
+  if(A[i].y>292)ad(i,0,(292-A[i].y)*9);if(A[i].y<34)ad(i,0,(34-A[i].y)*9);if(A[i].x<34)ad(i,(34-A[i].x)*9,0);if(A[i].x>586)ad(i,(586-A[i].x)*9,0)}
+ let mv=0;A.forEach((a,i)=>{if(i===Z.d)return;const x=clamp(F[i][0],-620,620)*dt,y=clamp(F[i][1],-620,620)*dt;if(Math.hypot(x,y)>.02){a.x+=x;a.y+=y;mv+=Math.abs(x)+Math.abs(y)}});return mv};
+const zdrop=()=>{const i=Z.d;Z.d=-1;M.key='';if(i<0)return;const a=Z.A[i];if(a.y>318){if(!a.mv&&a.nw){a.y=170+((Z.A.length*37)%80)-40;a.x=clamp(a.x,80,540)}else{zap(i);Z.sel=null;return}}a.nw=0;
+ let L=Z.A.map((b,j)=>[Math.hypot(b.x-a.x,b.y-a.y)-zr(b.s)-zr(a.s),j]).filter(([d,j])=>j!==i&&d<30&&!Z.B.some(b=>b[0]===i&&b[1]===j||b[1]===i&&b[0]===j)).sort((p,q)=>p[0]-q[0]);if(!L.length)return;
+ const ok=L.find(([,j])=>left(j)>0);if(left(i)>0&&ok){Z.B.push([i,ok[1],1]);Z.sel=i}else{const j=L[0][1],k=left(i)>0?j:i;say(`${AT[Z.A[k].s][0]}原子の手は${VL[Z.A[k].s]}本。もう全部つながっています`)}};
+const zbond=k=>{const b=Z.B[k];if(!b)return;Z.sel=b[0];if(b[2]<3&&left(b[0])>0&&left(b[1])>0)b[2]++;else if(b[2]>1)b[2]=1;else say('手があまっていないので、2本でつなげません');M.key=''};
+const zinf=()=>{const i=Z.sel;return i!=null&&Z.A[i]?info(i):null};
+const adv=()=>{let o=card()+`<rect x="24" y="330" width="572" height="106" rx="16" fill="#fff" stroke="#c8d6de" stroke-width="2.5"/>`;
+ PAL.forEach((s,i)=>o+=atom(s,PX(i),PY-10,.85)+tx(PX(i),PY+40,`手は${VL[s]}本`,INK,14));
+ if(!Z.A.length)o+=tx(310,150,'下の箱から、原子を引っぱり出そう',OR,19)+tx(310,182,'近づけて放すと、手がつながります',GY,15)+tx(310,206,'つないだ線をタップすると、2本・3本になります',GY,15);
+ const f=zinf();if(f&&f.lib){const X=f.I.map(i=>Z.A[i].x),Y=f.I.map(i=>Z.A[i].y);o+=`<rect x="${f1(Math.min(...X)-38)}" y="${f1(Math.min(...Y)-38)}" width="${f1(Math.max(...X)-Math.min(...X)+76)}" height="${f1(Math.max(...Y)-Math.min(...Y)+76)}" rx="34" fill="#dff0b4" opacity=".75"/>`}
+ for(const[i,j,n]of Z.B){const a=Z.A[i],b=Z.A[j],d=Math.hypot(b.x-a.x,b.y-a.y)||1,u=-(b.y-a.y)/d,v=(b.x-a.x)/d;for(let k=0;k<n;k++){const q=(k-(n-1)/2)*9;o+=ln(a.x+u*q,a.y+v*q,b.x+u*q,b.y+v*q,INK,4.5)}}
+ // あまっている手
+ Z.A.forEach((a,i)=>{const m=left(i);if(!m)return;const used_=Z.B.filter(b=>b[0]===i||b[1]===i).map(b=>{const c=Z.A[b[0]===i?b[1]:b[0]];return Math.atan2(c.y-a.y,c.x-a.x)});const pick=[];for(let k=0;k<m;k++){let best=0,bd=-1;for(let q=0;q<24;q++){const t=-Math.PI/2+q*Math.PI/12,d=Math.min(9,...[...used_,...pick].map(z=>Math.abs(Math.atan2(Math.sin(t-z),Math.cos(t-z)))));if(d>bd+.01){bd=d;best=t}}pick.push(best)}
+  for(const t of pick){const r=zr(a.s);o+=ln(a.x+Math.cos(t)*r,a.y+Math.sin(t)*r,a.x+Math.cos(t)*(r+13),a.y+Math.sin(t)*(r+13),OR,5)+`<circle cx="${f1(a.x+Math.cos(t)*(r+15))}" cy="${f1(a.y+Math.sin(t)*(r+15))}" r="4" fill="${OR}"/>`}});
+ Z.A.forEach(a=>o+=atom(a.s,a.x,a.y,.78));
+ if(Z.ms>0)o+=pill(310,40,Z.msg,RC,15);else if(f&&f.lib)o+=pill(310,40,f.lib[0]+' ができた！',GR,18);
+ return o};
+
 // 1つの集まりの中で、それぞれの原子が入る場所を決める
 const place=g=>{const k=parent(g.a.map(v=>v.s)),S=ML[k][1].map(v=>[...v]),one=g.a.length===1;g.miss=[];for(const v of g.a){const i=S.findIndex(q=>q[0]===v.s);const q=S.splice(i,1)[0];v.ox=one?0:q[1];v.oy=one?0:q[2]}if(!one)g.miss=S};
 const add=(syms,x,y,fx,fy)=>{const g={x,y,a:syms.map((s,i)=>({s,x:fx?fx(s):x,y:fy??y,ox:0,oy:0}))};place(g);M.G.push(g);return g};
 const total=()=>M.G.reduce((n,g)=>n+g.a.length,0);
 const free=()=>{for(const[x,y]of[[310,160],[130,86],[490,86],[130,224],[490,224],[310,226],[310,80]])if(M.G.every(g=>Math.hypot(g.x-x,g.y-y)>115))return[x,y];return null};
-const sv=btns('kgmv',[['mol','分子を作る'],['sol','分子をつくらない物質']],()=>M.v,k=>{M.v=k;M.key=''});
+const sv=btns('kgmv',[['mol','分子を作る'],['sol','分子をつくらない物質'],['adv','発展：高校の分子']],()=>M.v,k=>{M.v=k;M.key=''});
 const demo=k=>{let p=free();if(!p||total()+ML[k][1].length>N){M.G=[];p=[310,170]}const g=add(ML[k][1].map(v=>v[0]),p[0],p[1],s=>PX(PAL.indexOf(s)),PY);M.last=g;M.key=''};
 const sl=btns('kgml',KY.map(k=>[k,`${fh(k)}<small>${ML[k][0]}</small>`]),()=>M.last&&M.G.includes(M.last)?full(M.last):'',demo);
 const ss=btns('kgms',Object.entries(SL).map(([k,v])=>[k,v[0]]),()=>M.s,k=>{M.s=k;M.key=''});
-$('kgmre').onclick=()=>{M.G=[];M.last=null;M.no=0;M.key=''};
+$('kgmre').onclick=()=>{Z.A=[];Z.B=[];Z.sel=null;Z.ms=0;M.G=[];M.last=null;M.no=0;M.key=''};
 inp('kgmn',v=>{M.n=v});
-const V=$('kgm1');V.innerHTML='<g></g>'+PAL.map((s,i)=>hit('kgmp'+i,42)).join('')+Array.from({length:N},(_,i)=>hit('kgmq'+i,0)).join('');
+const V=$('kgm1');V.innerHTML='<g></g>'+PAL.map((s,i)=>hit('kgmp'+i,42)).join('')+Array.from({length:N},(_,i)=>hit('kgmq'+i,0)).join('')+Array.from({length:NA+4},(_,i)=>hit('kgmx'+i,0)).join('')+Array.from({length:NA},(_,i)=>hit('kgmw'+i,0)).join('');
 PAL.forEach((s,i)=>at('kgmp'+i,PX(i),PY));
 const grab=(g,p)=>{M.d=g;M.last=g;M.no=0;g.gx=g.x-p.x;g.gy=g.y-p.y;M.G.splice(M.G.indexOf(g),1);M.G.push(g)};
 const move=p=>{const g=M.d;if(!g)return;g.x=clamp(p.x+g.gx,40,580);g.y=clamp(p.y+g.gy,40,PY);g.mv=1};
@@ -251,7 +299,14 @@ const drop=()=>{const g=M.d;M.d=null;if(!g)return;
  if(!g.mv&&g.nw){const p=free();if(p){g.x=p[0];g.y=p[1]}}
  g.nw=0;if(g.y>318){M.G=M.G.filter(h=>h!==g);if(M.last===g)M.last=null;return}
  const h=near(g);if(h){const s=[...h.a,...g.a].map(v=>v.s);if(parent(s)){h.a.push(...g.a);M.G=M.G.filter(q=>q!==g);place(h);M.last=h;h.y=Math.min(h.y,290)}else{M.no=1;const a=Math.atan2(g.y-h.y,g.x-h.x);g.x=clamp(h.x+Math.cos(a)*150,60,560);g.y=clamp(h.y+Math.sin(a)*150,50,290)}}};
-PAL.forEach((s,i)=>dragOn('kgm1','kgmp'+i,move,p=>{if(M.v!=='mol'||total()>=N)return;const g=add([s],PX(i),PY);g.nw=1;g.mv=0;grab(g,p)},drop));
+const zmove=p=>{const a=Z.A[Z.d];if(!a)return;a.x=clamp(p.x+a.gx,30,590);a.y=clamp(p.y+a.gy,30,PY);a.mv=1;M.key='';
+ // さっと引くと、手がはなれる
+ Z.B=Z.B.filter(b=>{if(b[0]!==Z.d&&b[1]!==Z.d)return true;const c=Z.A[b[0]===Z.d?b[1]:b[0]];return Math.hypot(c.x-a.x,c.y-a.y)<150})};
+const zgrab=(i,p)=>{const a=Z.A[i];Z.d=i;Z.sel=i;a.gx=a.x-p.x;a.gy=a.y-p.y;a.mv=0;Z.ms=0};
+for(let i=0;i<NA;i++)dragOn('kgm1','kgmw'+i,zmove,p=>{if(Z.A[i])zgrab(i,p)},zdrop);
+for(let i=0;i<NA+4;i++)dragOn('kgm1','kgmx'+i,()=>{},()=>zbond(i));
+const sa=btns('kgma',AD.map((v,i)=>[i,`${v[0]}<small>${fh(v[1])}</small>`]),()=>{const f=zinf();return f&&f.lib?String(AD.indexOf(f.lib)):''},k=>zdemo(+k));
+PAL.forEach((s,i)=>dragOn('kgm1','kgmp'+i,p=>M.v==='adv'?zmove(p):move(p),p=>{if(M.v==='adv'){if(Z.A.length>=NA){say('作業台がいっぱいです');return}const n=zadd(s,PX(i),PY);Z.A[n].nw=1;zgrab(n,p);return}if(M.v!=='mol'||total()>=N)return;const g=add([s],PX(i),PY);g.nw=1;g.mv=0;grab(g,p)},()=>M.v==='adv'?zdrop():drop()));
 for(let i=0;i<N;i++)dragOn('kgm1','kgmq'+i,move,p=>{let n=i;for(const g of M.G){if(n<g.a.length){g.mv=0;grab(g,p);return}n-=g.a.length}},drop);
 const mol=()=>{let o=card()+`<rect x="24" y="330" width="572" height="106" rx="16" fill="#fff" stroke="#c8d6de" stroke-width="2.5"/>`;
  PAL.forEach((s,i)=>o+=atom(s,PX(i),PY-6,.95)+tx(PX(i),PY+42,AT[s][0],INK,14));
@@ -263,13 +318,17 @@ const mol=()=>{let o=card()+`<rect x="24" y="330" width="572" height="106" rx="1
 const sol=()=>{const S=SL[M.s],u=S[1].length,C=6;let o=card(),L='';for(let r=0;r<4;r++)for(let c=0;c<C;c++){const i=Math.floor(c/u)+r*(C/u),sh=u===2&&r%2?1:0,s=S[1][(c+sh)%u],on=i<M.n,x=130+c*72,y=80+r*74;L+=(on?`<circle cx="${x}" cy="${y}" r="35" fill="none" stroke="${RC}" stroke-width="5"/>`:'')+atom(s,x,y,1,on?1:.45)}
  o+=L;const k=cnt(S[1]);return o+tx(310,400,Object.entries(k).map(([s,n])=>`${s} が ${n*M.n}個`).join('　')+(u>1?`　→　${Object.keys(k).join('：')} ＝ ${Object.values(k).join('：')}`:''),RC,19)+tx(310,430,'赤い丸をつけた原子を数えている',GY,14)};
 const step=dt=>{let mv=0;for(const g of M.G)for(const v of g.a){const X=g.x+v.ox,Y=g.y+v.oy,s=g===M.d?40:9;v.x=calm?X:ease(v.x,X,dt,s);v.y=calm?Y:ease(v.y,Y,dt,s)}
- const k=[M.v,M.s,M.n,M.no,!!M.d,M.G.map(g=>f1(g.x)+g.a.map(v=>v.s+f1(v.x)+f1(v.y)).join()).join('|')].join();if(k===M.key)return;M.key=k;
- const mo=M.v==='mol';V.firstChild.innerHTML=mo?mol():sol();
- let i=0;if(mo)for(const g of M.G)for(const v of g.a)at('kgmq'+i++,g.x+v.ox,g.y+v.oy,AT[v.s][3]+8);for(;i<N;i++)$('kgmq'+i).setAttribute('r',0);PAL.forEach((s,j)=>$('kgmp'+j).setAttribute('r',mo?42:0));
+ let zk='';if(M.v==='adv'){const m=relax(Math.min(.03,dt)*.7)+relax(Math.min(.03,dt)*.7);if(Z.ms>0){Z.ms-=dt;if(Z.ms<=0)M.key=''}zk=m>.05||Z.d>=0?Z.A.map(a=>f1(a.x)+f1(a.y)).join():M.zk||'';M.zk=zk;zk+=Z.A.length+'/'+Z.B.join()+Z.sel+(Z.ms>0)}
+ const k=[zk,M.v,M.s,M.n,M.no,!!M.d,M.G.map(g=>f1(g.x)+g.a.map(v=>v.s+f1(v.x)+f1(v.y)).join()).join('|')].join();if(k===M.key)return;M.key=k;
+ const mo=M.v==='mol',av=M.v==='adv';V.firstChild.innerHTML=mo?mol():av?adv():sol();
+ let i=0;if(mo)for(const g of M.G)for(const v of g.a)at('kgmq'+i++,g.x+v.ox,g.y+v.oy,AT[v.s][3]+8);for(;i<N;i++)$('kgmq'+i).setAttribute('r',0);PAL.forEach((s,j)=>$('kgmp'+j).setAttribute('r',mo||av?42:0));
+ for(let j=0;j<NA;j++){const a=av&&Z.A[j];if(a)at('kgmw'+j,a.x,a.y,zr(a.s)+4);else $('kgmw'+j).setAttribute('r',0)}for(let j=0;j<NA+4;j++){const b=av&&Z.B[j];if(b)at('kgmx'+j,(Z.A[b[0]].x+Z.A[b[1]].x)/2,(Z.A[b[0]].y+Z.A[b[1]].y)/2,17);else $('kgmx'+j).setAttribute('r',0)}
  for(const g of M.G){const f=full(g);if(f&&g!==M.d)M.done[f]=1}
- sv();sl();ss();$('kgml').querySelectorAll('button').forEach(b=>b.classList.toggle('done',!!M.done[b.dataset.k]));
- $('kgmaw').hidden=$('kgmre').hidden=!mo;$('kgmbw').hidden=mo;$('kgmno').textContent=M.n+(SL[M.s][1].length>1?'組':'個');
- put('kgmlead',mo?'箱から原子を<b>指で引っぱり出し</b>、近づけて分子を作ろう。いらないものは、箱へ戻せます。':'金属や塩化ナトリウムは、原子が<b>たくさん規則正しく並んで</b>できています。バーを動かして、原子の数の比を調べよう。');
+ sv();sl();ss();sa();$('kgmdw').hidden=!av;$('kgml').querySelectorAll('button').forEach(b=>b.classList.toggle('done',!!M.done[b.dataset.k]));
+ $('kgmaw').hidden=!mo;$('kgmre').hidden=!mo&&!av;$('kgmbw').hidden=mo||av;$('kgmno').textContent=M.n+(SL[M.s][1].length>1?'組':'個');
+ put('kgmlead',av?'原子には、決まった数の<b>手</b>（オレンジの棒）があります。手が全部つながると、分子の完成です。高校で習う分子も作ってみよう。':mo?'箱から原子を<b>指で引っぱり出し</b>、近づけて分子を作ろう。いらないものは、箱へ戻せます。':'金属や塩化ナトリウムは、原子が<b>たくさん規則正しく並んで</b>できています。バーを動かして、原子の数の比を調べよう。');
+ if(av){const f=zinf(),l=f&&f.lib;if(l)Z.done[l[1]]=1;$('kgma').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('done',!!Z.done[AD[i][1]]));cellsV('kgmcell',[['化学式（示性式）',l?fh(l[1]):'—'],['あまっている手',f?f.I.reduce((n,i)=>n+left(i),0)+' 本':'—']]);
+  put('kgmsay',l?`<b>${l[0]}</b>：${l[4]}。`:f&&f.full?'手は全部つながっています。この分子の名前は、このシミュレーターには入っていません。':'手の数は、<b>水素1・塩素1・酸素2・窒素3・炭素4</b>。線をタップすると2本、3本とつなげます（二重結合・三重結合）。いらない原子は、さっと引いてはなし、箱へ戻そう。');return}
  if(mo){const g=M.last&&M.G.includes(M.last)?M.last:null,f=g?full(g):'',nk=f?Object.keys(MC[f]).length:0;
   cellsV('kgmcell',[['化学式',f?fh(f):'—'],['種類',f?(nk>1?'化合物':'単体'):'—']]);
   put('kgmsay',M.no?'その組み合わせの分子は、この一覧にはありません。ほかの原子で試そう。':f?`<b>${ML[f][0]}</b>の分子は、${Object.entries(MC[f]).map(([s,n])=>`${AT[s][0]}原子<b>${n}個</b>`).join('と')}でできています。だから化学式は <b>${fh(f)}</b>。右下の小さい数字は<b>原子の数</b>で、1は書きません。`+(nk>1?'2種類以上の元素でできた物質を<b>化合物</b>といいます。':'1種類の元素でできた物質を<b>単体</b>といいます。'):g&&g.a.length>1?'まだ途中です。<b>点線の丸</b>の所に、その原子を持ってこよう。':'<b>原子</b>は、化学変化でそれ以上分けられない、最も小さい粒です。原子がいくつか結びつき、物質の性質を示す最小の粒になったものを<b>分子</b>といいます。')}
@@ -277,7 +336,7 @@ const step=dt=>{let mv=0;for(const g of M.G)for(const v of g.a){const X=g.x+v.ox
   put('kgmsay',n>1?`${S[0]}は、${Object.keys(k).map(s=>AT[s][0]).join('と')}の原子が、いつも <b>${Object.values(k).join('：')}</b> の数の割合で並んでいます。分子というまとまりはないので、<b>いちばん簡単な数の比</b>を使って <b>${fh(S[2])}</b> と表します。`:`${S[0]}は、${AT[S[2]][0]}原子だけがたくさん集まってできています。分子というまとまりはないので、原子1個で代表させて <b>${S[2]}</b> と表します。`)}
 };
 animate(V,step);
-parts.molecule={get:()=>({v:M.v,s:M.s,n:M.n}),start:d=>{if(d){M.v=d.v;M.s=d.s;M.n=d.n}M.G=[];M.d=M.last=null;M.done={};M.no=0;M.key='';setv('kgmn',M.n,1);step(0)}};
+parts.molecule={get:()=>({v:M.v,s:M.s,n:M.n}),start:d=>{if(d){M.v=d.v;M.s=d.s;M.n=d.n}M.G=[];Z.A=[];Z.B=[];Z.d=-1;Z.sel=null;Z.ms=0;Z.done={};M.d=M.last=null;M.done={};M.no=0;M.key='';setv('kgmn',M.n,1);step(0)}};
 }
 
 const card2=()=>`<rect width="520" height="430" rx="18" fill="#f3f8fa"/>`;

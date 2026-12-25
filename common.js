@@ -60,12 +60,20 @@ const goto=id=>scrollTo(0,$(id).getBoundingClientRect().top+scrollY-64);
 const parts={};
 // リセット：開いたときの状態（init）に戻す
 function reset(k){const p=parts[k];p.start(structuredClone(p.init));if(k==='wire')reset('wire2')}
+// 部品の置き場所をそろえる。図が変わる切りかえ（class="modes"）は図の上へ、始めるボタン（class="go"）はパネルの一番上へ動かし、線で区切る
+function arrange(){
+ const box=(e,c)=>{const p=e.parentElement;if(p===c||!p.matches('.wide,.row,div'))return;const t=e.previousElementSibling;if(t?.matches('p')&&p.children.length===2)t.remove();e.remove();if(!p.children.length)p.remove()};
+ all('[data-tab]').forEach(S=>{const fig=S.querySelector('.lab,.duo'),c=S.querySelector('.ctl,.pan');if(!fig||!c)return;const row=document.createElement('div');row.className='gorow';
+  S.querySelectorAll('.modes').forEach(m=>{m.querySelectorAll('.go').forEach(b=>row.append(b));if(m.closest('.lab,.pan')){box(m,c);fig.before(m)}});
+  c.querySelectorAll('.go:not(.stay)').forEach(b=>{const p=b.parentElement;if(p===row||p.parentElement===row||/[①-⑤]/.test(b.closest('.wide')?.querySelector('p')?.textContent||''))return; // ①②③と順に進むページは動かさない
+   if(p===c||!p.id&&!p.hidden&&[...p.children].some(x=>!x.matches('button')||x.matches('[aria-pressed]:not(.go)')))row.append(b);else row.append(p)});
+  if(!row.children.length)return;[...c.children].forEach(b=>{if(b.matches('button')&&/はじめから|最初から/.test(b.textContent))row.append(b)});c.prepend(row)})}
 function boot(){
  if(SOLO)for(const k in parts)if(!document.querySelector(`[data-tab="${k}"]`)&&!(k==='wire2'&&document.querySelector('[data-tab="wire"]')))delete parts[k];
  const hot=window.claude?.hot;
  hot?.snapshot?.(()=>Object.fromEntries(Object.entries(parts).map(([k,p])=>[k,p.get()])));
  for(const p of Object.values(parts)){p.init=structuredClone(p.get());delete p.init.c} // c（方位磁石）は各単元の最初の配置を使う
  all('[data-reset]').forEach(h=>{const b=document.createElement('button');b.textContent='リセット';b.className='reset';b.onclick=()=>reset(h.dataset.reset);h.after(b);const w=document.createElement('div');w.className='ttl';h.before(w);w.append(h,b)});
- const go=d=>{for(const[k,p]of Object.entries(parts))p.start(d?.[k]);show()};
+ const go=d=>{for(const[k,p]of Object.entries(parts))p.start(d?.[k]);arrange();show()};
  hot?.ready?hot.ready(go):go(hot?.data);
 }

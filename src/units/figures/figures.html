@@ -16,14 +16,14 @@
 
 <section data-tab="shift"><h2 data-reset="shift">平行移動は、同じ向きに同じ長さだけずらす</h2><p>オレンジの三角形を、指で動かしてみよう。</p>
 <div class="lab"><svg id="hza1" viewBox="0 0 620 450" role="img" aria-label="方眼の上で三角形を平行移動し、対応する点を矢印で結んだ図"></svg>
-<div class="ctl"><button id="hzago" class="main wide">もう一度ずらす</button>
+<div class="ctl"><button id="hzago" class="go wide">もう一度ずらす</button>
 <div class="hz3 wide" id="hzacell"></div>
 <div class="hz2 wide" style="column-gap:20px"><div><label for="hzax">横 <output id="hzaxo"></output></label><input type="range" id="hzax" min="0" max="12" step="1" value="9"></div><div><label for="hzay">たて <output id="hzayo"></output></label><input type="range" id="hzay" min="-3" max="3" step="1" value="-3"></div></div>
 <p class="say wide" id="hzasay"></p></div></div></section>
 
 <section data-tab="rotate" hidden><h2 data-reset="rotate">回転移動は、1つの点を中心に回す</h2><p>オレンジの三角形を、指で回してみよう。回転の中心Oも動かせます。</p>
 <div class="lab"><svg id="hzb1" viewBox="0 0 620 450" role="img" aria-label="点Oを中心に三角形を回転移動した図"></svg>
-<div class="ctl"><button id="hzbgo" class="main wide">もう一度回す</button>
+<div class="ctl"><button id="hzbgo" class="go wide">もう一度回す</button>
 <div class="wide"><p style="font-weight:700;margin-bottom:6px">調べる点</p><div class="hz4" id="hzbs"></div></div>
 <div class="hz3 wide" id="hzbcell"></div>
 <div class="wide"><label for="hzbr">回す角 <output id="hzbro"></output></label><input type="range" id="hzbr" min="-180" max="180" step="15" value="90"><div class="ends"><span>時計回り</span><span>反時計回り</span></div></div>
@@ -31,7 +31,7 @@
 
 <section data-tab="mirror" hidden><h2 data-reset="mirror">対称移動は、直線を折り目にして折り返す</h2><p>対称の軸ℓを、指で動かしてみよう。まん中の●でずらし、両はしの○でかたむけます。</p>
 <div class="lab"><svg id="hzc1" viewBox="0 0 620 450" role="img" aria-label="直線ℓを対称の軸として三角形を折り返した図"></svg>
-<div class="ctl"><button id="hzcgo" class="main wide">もう一度折り返す</button>
+<div class="ctl"><button id="hzcgo" class="go wide">もう一度折り返す</button>
 <div class="wide"><p style="font-weight:700;margin-bottom:6px">調べる点</p><div class="hz4" id="hzcs"></div></div>
 <div class="hz3 wide" id="hzccell"></div>
 <div class="hz2 wide" style="column-gap:20px"><div><label for="hzct">軸のかたむき <output id="hzcto"></output></label><input type="range" id="hzct" min="0" max="180" step="5" value="75"></div><div><label for="hzcf">折る角度 <output id="hzcfo"></output></label><input type="range" id="hzcf" min="0" max="180" step="5" value="180"></div></div>
@@ -47,7 +47,7 @@
 <section data-tab="perpbis" hidden><h2 data-reset="perpbis">垂直二等分線は、2点から等しい距離にある</h2><p>鉛筆の先の○を、点線にそって指で動かしてかこう。ボタンでもかけます。</p>
 <div class="lab"><svg id="hze1" viewBox="0 0 620 450" role="img" aria-label="線分ABの垂直二等分線の作図"></svg>
 <div class="ctl"><p class="hzq wide" id="hzeq"></p>
-<div class="hz2 wide"><button id="hzego" class="main"></button><button id="hzebk">1手もどす</button></div>
+<div class="hz2 wide"><button id="hzego" class="go"></button><button id="hzebk">1手もどす</button></div>
 <div class="wide"><label for="hzer">コンパスの開き <output id="hzero"></output></label><input type="range" id="hzer" min="3" max="7" step="0.5" value="5.5"></div>
 <div class="hz3 wide" id="hzecell"></div>
 <p class="say wide" id="hzesay"></p></div></div></section>
@@ -55,7 +55,7 @@
 <section data-tab="anglebis" hidden><h2 data-reset="anglebis">角の二等分線は、2辺から等しい距離にある</h2><p>鉛筆の先の○を、点線にそって指で動かしてかこう。ボタンでもかけます。</p>
 <div class="lab"><svg id="hzf1" viewBox="0 0 620 450" role="img" aria-label="角XOYの二等分線の作図"></svg>
 <div class="ctl"><p class="hzq wide" id="hzfq"></p>
-<div class="hz2 wide"><button id="hzfgo" class="main"></button><button id="hzfbk">1手もどす</button></div>
+<div class="hz2 wide"><button id="hzfgo" class="go"></button><button id="hzfbk">1手もどす</button></div>
 <div class="wide"><label for="hzfa">角の大きさ <output id="hzfao"></output></label><input type="range" id="hzfa" min="30" max="180" step="10" value="80"></div>
 <div class="hzc wide" id="hzfcell"></div>
 <p class="say wide" id="hzfsay"></p></div></div></section>
@@ -64,14 +64,14 @@
 <div class="lab"><svg id="hzg1" viewBox="0 0 620 450" role="img" aria-label="点Pを通り、直線ℓに垂直な直線の作図"></svg>
 <div class="ctl"><div class="hz2 wide" id="hzgk"><button data-d="140">Pがℓの外にある</button><button data-d="0">Pがℓの上にある</button></div>
 <p class="hzq wide" id="hzgq"></p>
-<div class="hz2 wide"><button id="hzggo" class="main"></button><button id="hzgbk">1手もどす</button></div>
+<div class="hz2 wide"><button id="hzggo" class="go"></button><button id="hzgbk">1手もどす</button></div>
 <div class="hz3 wide" id="hzgcell"></div>
 <p class="say wide" id="hzgsay"></p></div></div></section>
 
 <section data-tab="tangent" hidden><h2 data-reset="tangent">接線は、接点を通る半径に垂直</h2><p>直線ℓを、指で上下に動かして、円に近づけたり遠ざけたりしよう。</p>
 <div class="lab"><svg id="hzh1" viewBox="0 0 620 450" role="img" aria-label="円Oと直線ℓ"></svg>
 <div class="ctl"><div class="hz3 wide" id="hzhcell"></div>
-<button id="hzhgo" class="main wide">ちょうど接するようにする</button>
+<button id="hzhgo" class="go wide">ちょうど接するようにする</button>
 <div class="wide"><label for="hzhd">Oからℓまでの距離 <output id="hzhdo"></output></label><input type="range" id="hzhd" min="0" max="6" step="0.5" value="2.5"></div><div class="wide"><label for="hzhr">円の半径 <output id="hzhro"></output></label><input type="range" id="hzhr" min="2" max="4.5" step="0.5" value="4"></div>
 <p class="say wide" id="hzhsay"></p></div></div></section>
 
@@ -80,27 +80,27 @@
 <div class="ctl"><p class="hzq wide" id="hziq"></p>
 <div class="hz3 wide" id="hzik"><button data-k="p">垂直二等分線</button><button data-k="a">角の二等分線</button><button data-k="v">垂線</button></div>
 <p class="say wide" id="hzisay"></p>
-<div class="hz2 wide"><button id="hzigo"></button><button id="hzinx">次の問題</button></div></div></div></section>
+<div class="hz2 wide"><button class="go" id="hzigo"></button><button id="hzinx">次の問題</button></div></div></div></section>
 
 <section data-tab="shortest" hidden><h2 data-reset="shortest">折り返すと、最短の道すじが見える</h2><p>点Aから直線ℓを通って、点Bへ行きます。点Pを指で動かして、AP＋PBがいちばん短くなる所をさがそう。</p>
 <div class="lab"><svg id="hzl1" viewBox="0 0 620 450" role="img" aria-label="点Aから直線ℓ上の点Pを通って点Bへ行く道すじ"></svg>
 <div class="ctl"><div class="hz3 wide" id="hzlcell"></div>
 <p class="hzq wide" id="hzlq"></p>
-<button id="hzlgo" class="main wide">Bをℓで折り返す</button><button id="hzlbt" class="wide">Pを最短の場所へ動かす</button>
+<button id="hzlgo" class="go wide">Bをℓで折り返す</button><button id="hzlbt" class="wide">Pを最短の場所へ動かす</button>
 <p class="say wide" id="hzlsay"></p></div></div></section>
 
 <section data-tab="sector" hidden><h2 data-reset="sector">おうぎ形は、円の何分のいくつかで考える</h2><p>おうぎ形のはしの○を、指で回してみよう。</p>
 <div class="lab"><svg id="hzj1" viewBox="0 0 620 450" role="img" aria-label="中心角と半径を変えられるおうぎ形"></svg>
-<div class="ctl"><div class="hz2 wide"><button id="hzjgo" class="main">円になるまで並べる</button><button id="hzjm">まわりの長さ</button></div>
+<div class="ctl"><div class="hz2 wide"><button id="hzjgo" class="go">円になるまで並べる</button><button id="hzjm">まわりの長さ</button></div>
 <div class="hzw wide" id="hzjw"></div>
 <div class="hz2 wide" style="column-gap:20px"><div><label for="hzja">中心角 <output id="hzjao"></output></label><input type="range" id="hzja" min="10" max="360" step="5" value="90"></div><div><label for="hzjr">半径 <output id="hzjro"></output></label><input type="range" id="hzjr" min="2" max="6" step="1" value="6"></div></div>
 <p class="say wide" id="hzjsay"></p></div></div></section>
 
 <section data-tab="angleof" hidden><h2 data-reset="angleof">中心角は、円全体とくらべて求める</h2><p>おうぎ形のはしの○を指で動かすと、問題が変わります。中心角を予想してから、くらべてみよう。</p>
 <div class="lab"><svg id="hzm1" viewBox="0 0 620 450" role="img" aria-label="弧の長さや面積から中心角を求めるおうぎ形"></svg>
-<div class="ctl"><div class="hz2 wide" id="hzmk"><button data-k="0">弧の長さから</button><button data-k="1">面積から</button></div>
+<div class="ctl"><div class="hz2 wide modes" id="hzmk"><button data-k="0">弧の長さから</button><button data-k="1">面積から</button></div>
 <p class="hzq wide" id="hzmq"></p>
-<button id="hzmgo" class="main wide"></button>
+<button id="hzmgo" class="go wide"></button>
 <div class="hzw wide" id="hzmw"></div>
 <div class="hz2 wide" style="column-gap:20px"><div><label for="hzmr">半径 <output id="hzmro"></output></label><input type="range" id="hzmr" min="2" max="6" step="1" value="6"></div><div><label for="hzmv"><span id="hzmvn"></span> <output id="hzmvo"></output></label><input type="range" id="hzmv" min="1" max="11" step="0.01" value="4"></div></div>
 <p class="say wide" id="hzmsay"></p></div></div></section>
@@ -108,7 +108,7 @@
 <section data-tab="leaf" hidden><h2 data-reset="leaf">おうぎ形2つから、正方形をひく</h2><p>「動かす」のバーを、指でゆっくり右へ動かしてみよう。</p>
 <div class="lab"><svg id="hzk1" viewBox="0 0 620 450" role="img" aria-label="正方形の中でおうぎ形2つを重ね、重なった部分を取り出す図"></svg>
 <div class="ctl"><div class="wide"><label for="hzkp">動かす</label><input type="range" id="hzkp" min="0" max="200" step="1" value="0"><div class="ends"><span>はなれている</span><span>重ねる</span><span>取り出す</span></div></div>
-<div class="hz2 wide" style="column-gap:20px;align-items:center"><button id="hzkgo" class="main">はじめから動かす</button><div><label for="hzka">正方形の1辺 <output id="hzkao"></output></label><input type="range" id="hzka" min="4" max="10" step="2" value="10"></div></div>
+<div class="hz2 wide" style="column-gap:20px;align-items:center"><button id="hzkgo" class="go">はじめから動かす</button><div><label for="hzka">正方形の1辺 <output id="hzkao"></output></label><input type="range" id="hzka" min="4" max="10" step="2" value="10"></div></div>
 <div class="hzw wide" id="hzkw"></div>
 <p class="say wide" id="hzksay"></p></div></div></section>
 </main>

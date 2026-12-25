@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="二次方程式のシミュレーション（中3数学）｜中学シミュレーション教室"><meta property="og:description" content="中3数学「二次方程式」を、図を指で動かしながら学べる無料のシミュレーター。積が0、xでわると？、(x＋m)²＝n、正方形を作る、道はば、箱を作る、石の三角形、直線上の点、動く点、ボールの全10ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/quadratic-equations/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "二次方程式のシミュレーション", "description": "中3数学「二次方程式」を、図を指で動かしながら学べる無料のシミュレーター。積が0、xでわると？、(x＋m)²＝n、正方形を作る、道はば、箱を作る、石の三角形、直線上の点、動く点、ボールの全10ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/quadratic-equations/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校3年", "about": "数学 二次方程式", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "二次方程式", "item": "https://chugaku-sim.com/quadratic-equations/"}]}]</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="stylesheet" href="../style.css?v=aea90bff">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
@@ -105,7 +105,7 @@
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
 .kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
-#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style><style>
 .cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
@@ -333,14 +333,14 @@
 <div class="lab"><svg id="njd1" viewBox="0 0 620 450" role="img" aria-label="面積 x² の正方形と、面積 x の棒を並べた図"></svg>
 <div class="ctl"><div class="wide"><p class="njq">方程式をえらぶ</p><div class="nj4" id="njdb"></div></div>
 <div class="wide"><label for="njdk">下へ移す棒の数 <output id="njdko"></output></label><input type="range" id="njdk" min="0" max="6" step="1" value="0"></div>
-<button id="njdgo" class="main wide"></button>
+<button id="njdgo" class="go wide"></button>
 <p class="say wide" id="njdsay"></p>
 <p class="njeq wide" id="njdeq"></p></div></div></section>
 
 <section data-tab="crossroad" hidden><h2 data-reset="crossroad">道を端に寄せると、畑は1つの長方形</h2><p id="njfp"></p>
 <div class="lab"><svg id="njf1" viewBox="0 0 620 450" role="img" aria-label="長方形の土地に作った、同じ幅の縦と横の道"></svg>
 <div class="ctl"><div class="wide"><p class="njq">土地をえらぶ（縦×横）</p><div class="nj3" id="njfb"></div></div>
-<button id="njfgo" class="main wide"></button>
+<button id="njfgo" class="go wide"></button>
 <div class="wide"><label for="njfx">道はば @x <output id="njfxo"></output></label><input type="range" id="njfx" min="0" max="8" step="0.5" value="4"></div>
 <p class="say wide" id="njfsay"></p>
 <button id="njfs" class="wide"></button>
@@ -357,7 +357,7 @@
 <section data-tab="stones" hidden><h2 data-reset="stones">さかさにして合わせると、長方形になる</h2><p id="njep"></p>
 <div class="lab"><svg id="nje1" viewBox="0 0 620 450" role="img" aria-label="1段目に1個、2段目に2個と、三角形に並べた石"></svg>
 <div class="ctl"><div class="wide"><p class="njq">石の数</p><div class="nj4" id="njeb"></div></div>
-<button id="njego" class="main wide"></button>
+<button id="njego" class="go wide"></button>
 <div class="wide"><label for="njex">段の数 @x <output id="njexo"></output></label><input type="range" id="njex" min="1" max="12" step="1" value="4"></div>
 <p class="say wide" id="njesay"></p>
 <button id="njes" class="wide"></button>
@@ -374,7 +374,7 @@
 <section data-tab="movept" hidden><h2 data-reset="movept">同じ面積になる時間が、2回ある</h2><p id="njhp"></p>
 <div class="lab"><svg id="njh1" viewBox="0 0 620 450" role="img" aria-label="正方形の辺の上を動く点PとQ、三角形PBQの面積"></svg>
 <div class="ctl"><div class="wide"><p class="njq">めざす面積</p><div class="nj4" id="njhb"></div></div>
-<button id="njhgo" class="main wide"></button>
+<button id="njhgo" class="go wide"></button>
 <div class="wide"><label for="njhx">出発してからの時間 @x <output id="njhxo"></output></label><input type="range" id="njhx" min="0" max="8" step="0.1" value="0"></div>
 <p class="say wide" id="njhsay"></p>
 <button id="njhs" class="wide"></button>
@@ -383,11 +383,11 @@
 <section data-tab="throwup" hidden><h2 data-reset="throwup">上りと下りで、同じ高さを2回通る</h2><p id="njip"></p>
 <div class="lab"><svg id="nji1" viewBox="0 0 620 450" role="img" aria-label="真上に打ち上げたボールと、高さの目もり"></svg>
 <div class="ctl"><div class="wide"><p class="njq">調べる高さ</p><div class="nj4" id="njib"></div></div>
-<button id="njigo" class="main wide"></button>
+<button id="njigo" class="go wide"></button>
 <div class="wide"><label for="njix">打ち上げてからの時間 @x <output id="njixo"></output></label><input type="range" id="njix" min="0" max="4" step="0.05" value="0"></div>
 <p class="say wide" id="njisay"></p>
 <button id="njis" class="wide"></button>
 <p class="njeq wide" id="njieq"></p></div></div></section>
 </main>
-<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../quadratic.js?v=16a1c948"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=0c7d40fe"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=51cbecac"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=23ea6f1f"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=133bdee1"></script><script src="../motion.js?v=0f31cf3d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../quadratic.js?v=16a1c948"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

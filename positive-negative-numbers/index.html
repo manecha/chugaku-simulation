@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="正負の数のシミュレーション（中1数学）｜中学シミュレーション教室"><meta property="og:description" content="中1数学「正負の数」を、図を指で動かしながら学べる無料のシミュレーター。符号と絶対値、数の大小、加法、減法、項、乗法、積の符号、累乗、仮平均、素数、素因数分解の全11ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/positive-negative-numbers/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "正負の数のシミュレーション", "description": "中1数学「正負の数」を、図を指で動かしながら学べる無料のシミュレーター。符号と絶対値、数の大小、加法、減法、項、乗法、積の符号、累乗、仮平均、素数、素因数分解の全11ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/positive-negative-numbers/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校1年", "about": "数学 正負の数", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "正負の数", "item": "https://chugaku-sim.com/positive-negative-numbers/"}]}]</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="stylesheet" href="../style.css?v=aea90bff">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
@@ -105,7 +105,7 @@
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
 .kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
-#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style><style>
 .cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
@@ -314,7 +314,7 @@
 <div class="lab"><svg id="nga1" viewBox="0 0 620 450" role="img" aria-label="数直線の上の点と、0からの距離"></svg>
 <div class="ctl"><div class="ng3 wide" id="ngacell"></div>
 <div class="wide"><label for="ngav">数 <output id="ngavo"></output></label><input type="range" id="ngav" min="-6" max="6" step="0.5" value="-4"></div>
-<button id="ngam" class="main wide"></button>
+<button id="ngam" class="go wide"></button>
 <p class="say wide" id="ngasay"></p></div></div></section>
 
 <section data-tab="compare" hidden><h2 data-reset="compare">右にある数ほど大きい</h2><p>AとBの○を、指で左右に動かしてくらべよう。</p>
@@ -331,20 +331,20 @@
 <section data-tab="minus" hidden><h2 data-reset="minus">「ひく」は、矢印を反転させること</h2><p>正の数は右向き、負の数は左向きの矢印です。「ひく」のボタンを押してみよう。</p>
 <div class="lab"><svg id="ngd1" viewBox="0 0 620 450" role="img" aria-label="数直線の上で、ひく数の矢印が反転するようす"></svg>
 <div class="ctl"><p class="ngeq wide" id="ngdeq"></p>
-<button id="ngdgo" class="main wide"></button>
+<button id="ngdgo" class="go wide"></button>
 <div><label for="ngda">ひかれる数 <output id="ngdao"></output></label><input type="range" id="ngda" min="-5" max="5" step="1" value="3"></div><div><label for="ngdb">ひく数 <output id="ngdbo"></output></label><input type="range" id="ngdb" min="-5" max="5" step="1" value="-4"></div>
 <p class="say wide" id="ngdsay"></p></div></div></section>
 
 <section data-tab="terms" hidden><h2 data-reset="terms">正の項と負の項に分けて、まとめる</h2><p>ボタンを押して、1つずつ進めよう。</p>
 <div class="lab"><svg id="nge1" viewBox="0 0 620 450" role="img" aria-label="式の項を、赤と青のブロックで表した図"></svg>
 <div class="ctl"><p class="ngeq wide" id="ngeeq"></p>
-<button id="ngego" class="main wide"></button><button id="ngerd" class="wide">別の式にする</button>
+<button id="ngego" class="go wide"></button><button id="ngerd" class="wide">別の式にする</button>
 <p class="say wide" id="ngesay"></p></div></div></section>
 
 <section data-tab="times" hidden><h2 data-reset="times">負の数をかけると、向きが反転する</h2><p>先に「−」をのぞいてかけ算をして、最後に矢印をひっくり返そう。</p>
 <div class="lab"><svg id="ngf1" viewBox="0 0 620 450" role="img" aria-label="矢印を何つ分かつなげて、−の記号で反転させるようす"></svg>
 <div class="ctl"><p class="ngeq wide" id="ngfeq"></p>
-<button id="ngfgo" class="main wide"></button>
+<button id="ngfgo" class="go wide"></button>
 <div class="ng2 wide" id="ngfq"></div>
 <div class="ng2 wide" style="column-gap:20px"><div><label for="ngfu">かけられる数 <output id="ngfuo"></output></label><input type="range" id="ngfu" min="-4" max="4" step="1" value="-2"></div><div><label for="ngfn">かける数 <output id="ngfno"></output></label><input type="range" id="ngfn" min="-3" max="3" step="1" value="-3"></div></div>
 <p class="say wide" id="ngfsay"></p></div></div></section>
@@ -364,12 +364,12 @@
 <section data-tab="kmean" hidden><h2 data-reset="kmean">仮平均を使うと、平均が楽に求められる</h2><p>5回の小テストの平均を求めます。オレンジの線と、点数の○を、上下に動かしてみよう。</p>
 <div class="lab"><svg id="ngj1" viewBox="0 0 620 450" role="img" aria-label="5回の点数と、仮平均との差を表した図"></svg>
 <div class="ctl"><p class="ngeq s wide" id="ngjeq"></p>
-<div class="wide"><label for="ngjk">仮平均 <output id="ngjko"></output></label><input type="range" id="ngjk" min="55" max="95" step="5" value="70"></div><button id="ngjs" class="main wide"></button>
+<div class="wide"><label for="ngjk">仮平均 <output id="ngjko"></output></label><input type="range" id="ngjk" min="55" max="95" step="5" value="70"></div><button id="ngjs" class="go wide"></button>
 <p class="say wide" id="ngjsay"></p></div></div></section>
 
 <section data-tab="prime" hidden><h2 data-reset="prime">約数が2個だけの数が、素数</h2><p>50までの数から、素数でない数を順に消していこう。</p>
 <div class="lab"><svg id="ngk1" viewBox="0 0 620 450" role="img" aria-label="1から50までの数の表"></svg>
-<div class="ctl"><button id="ngkgo" class="main wide"></button>
+<div class="ctl"><button id="ngkgo" class="go wide"></button>
 <p class="ngeq s wide" id="ngkdv"></p>
 <p class="say wide" id="ngksay"></p></div></div></section>
 
@@ -379,5 +379,5 @@
 <div class="wide"><p style="font-weight:700;margin-bottom:6px">割る素数をえらぶ</p><div class="ng4" id="nglb"></div></div><button id="nglre" class="wide">割る前に戻す</button><div class="wide"><label for="ngln">分解する数 <output id="nglno"></output></label><input type="range" id="ngln" min="4" max="100" step="1" value="60"></div>
 <p class="say wide" id="nglsay"></p><div id="nglhi" class="nghi wide" hidden></div></div></div></section>
 </main>
-<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../signed.js?v=621094d6"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=0c7d40fe"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=51cbecac"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=23ea6f1f"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=133bdee1"></script><script src="../motion.js?v=0f31cf3d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../signed.js?v=621094d6"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

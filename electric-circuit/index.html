@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="電流と回路のシミュレーション（中2理科）｜中学シミュレーション教室"><meta property="og:description" content="中2理科「電流と回路」を、図を指で動かしながら学べる無料のシミュレーター。豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱、こすってためるなど全16ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/electric-circuit/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "電流と回路のシミュレーション", "description": "中2理科「電流と回路」を、図を指で動かしながら学べる無料のシミュレーター。豆電球、電池、電圧とは、オームの法則、直列と並列、電流計・電圧計、比例のグラフ、合成抵抗、電力と発熱、こすってためるなど全16ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/electric-circuit/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校2年", "about": "理科 電流と回路", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "電流と回路", "item": "https://chugaku-sim.com/electric-circuit/"}]}]</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="stylesheet" href="../style.css?v=aea90bff">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
@@ -105,7 +105,7 @@
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
 .kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
-#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style><style>
 .cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
@@ -321,7 +321,7 @@
 
 <section data-tab="volt" hidden><h2 data-reset="volt">電圧は、電流を流そうとするはたらき</h2><p>電池の数を変えて、水の高さと、豆電球の明るさを見くらべよう。</p>
 <div class="duo"><svg id="zv1" viewBox="0 0 520 430" role="img" aria-label="ポンプと水車で表した電圧"></svg><svg id="zv2" viewBox="0 0 520 430" role="img" aria-label="電池と豆電球の回路"></svg></div>
-<div class="pan"><div><label for="zvn">直列につないだ電池 <output id="zvno"></output></label><input type="range" id="zvn" min="1" max="4" step="1" value="2"></div><button id="zvs" class="main">スイッチを切る</button>
+<div class="pan"><div><label for="zvn">直列につないだ電池 <output id="zvno"></output></label><input type="range" id="zvn" min="1" max="4" step="1" value="2"></div><button id="zvs" class="go">スイッチを切る</button>
 <p class="say wide" id="zvsay"></p><div class="four wide"><div>ポンプ<b>電池</b></div><div>水の高さの差<b>電圧</b></div><div>水の流れ<b>電流</b></div><div>水車<b>豆電球</b></div></div></div></section>
 
 <section data-tab="easyohm" hidden><h2 data-reset="easyohm">電圧・抵抗・電流の関係を見つけよう</h2><p>求めたいものを選んで、残りの2つを自由に変えてみよう。図のバーも指で動かせます。</p>
@@ -340,7 +340,7 @@
 
 <section data-tab="meters" hidden><h2 data-reset="meters">電流計と電圧計の使い方</h2><p>−端子をつなぎかえると、針のふれ方と目盛りの読み方が変わります。</p>
 <div class="duo"><svg id="zm1" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計の目盛りと端子"></svg><svg id="zm2" viewBox="0 0 520 430" role="img" aria-label="電流計や電圧計のつなぎ方"></svg></div>
-<div class="pan"><div class="two wide"><button id="zma">電流計</button><button id="zmv">電圧計</button></div><div><p><b>−端子</b></p><div class="three"><button id="zmr0"></button><button id="zmr1"></button><button id="zmr2"></button></div></div><div><p><b>つなぎ方</b></p><div class="two"><button id="zmok">正しい</button><button id="zmng">まちがい</button></div></div>
+<div class="pan"><div class="two wide modes"><button id="zma">電流計</button><button id="zmv">電圧計</button></div><div><p><b>−端子</b></p><div class="three"><button id="zmr0"></button><button id="zmr1"></button><button id="zmr2"></button></div></div><div><p><b>つなぎ方</b></p><div class="two"><button id="zmok">正しい</button><button id="zmng">まちがい</button></div></div>
 <div class="wide"><label for="zms">はかるものの大きさ <output id="zmso"></output></label><input type="range" id="zms" min="0" max="100" step="0.1" value="40"></div><button id="zmask" class="main wide">読み取り問題を出す</button>
 <p class="say wide" id="zmsay"></p></div></section>
 
@@ -348,19 +348,19 @@
 <div class="duo"><svg id="zo1" viewBox="0 0 520 430" role="img" aria-label="電熱線に電圧をかける回路"></svg><svg id="zo2" viewBox="0 0 520 430" role="img" aria-label="電圧と電流のグラフ"></svg></div>
 <div class="pan"><div class="four wide" id="zocell"></div><div><label for="zov">電圧 <output id="zovo"></output></label><input type="range" id="zov" min="0" max="10" step="0.5" value="6"></div><div><label for="zor">抵抗 <output id="zoro"></output></label><input type="range" id="zor" min="10" max="50" step="5" value="20"></div>
 <div class="three"><button id="zob0">10Ω</button><button id="zob1">20Ω</button><button id="zob2">40Ω</button></div><div class="two"><button id="zokeep">この線を残す</button><button id="zoclr">残した線を消す</button></div>
-<p class="say wide" id="zosay"></p><p class="wide">3つの形で使えます：<b>電圧 ＝ 抵抗 × 電流</b>、<b>電流 ＝ 電圧 ÷ 抵抗</b>、<b>抵抗 ＝ 電圧 ÷ 電流</b>。計算するときは、<b>mAをAに直して</b>から（1000mA ＝ 1A）。</p></div></section>
+<p class="say wide" id="zosay"></p><p class="wide">3つの形で使えます：<b>電圧 ＝ 抵抗 × 電流（V＝RI）</b>、<b>電流 ＝ 電圧 ÷ 抵抗（I＝V/R）</b>、<b>抵抗 ＝ 電圧 ÷ 電流（R＝V/I）</b>。計算するときは、<b>mAをAに直して</b>から（1000mA ＝ 1A）。</p></div></section>
 
 <section data-tab="combine" hidden><h2 data-reset="combine">合成抵抗と、計算の順番</h2><p>「計算を始める」をおすと、1つずつ計算が進み、分かった値が回路図に書きこまれます。</p>
 <div class="duo"><svg id="zc1" viewBox="0 0 520 430" role="img" aria-label="抵抗をつないだ回路図"></svg><svg id="zc2" viewBox="0 0 520 430" role="img" aria-label="計算の手順"></svg></div>
-<div class="pan"><div class="three wide"><button id="zct_ser">直列</button><button id="zct_par">並列</button><button id="zct_mix">組み合わせ</button></div><div class="two wide"><button id="zcnext" class="main">計算を始める</button><button id="zcall">全部見る</button></div>
+<div class="pan"><div class="three wide modes"><button id="zct_ser">直列</button><button id="zct_par">並列</button><button id="zct_mix">組み合わせ</button></div><div class="two wide"><button id="zcnext" class="go">計算を始める</button><button id="zcall">全部見る</button></div>
 <p class="say wide" id="zcsay"></p><div><label for="zcv">電源の電圧 <output id="zcvo"></output></label><input type="range" id="zcv" min="1" max="12" step="1" value="6"></div><div><label for="zcr1">R1 <output id="zcr1o"></output></label><input type="range" id="zcr1" min="5" max="60" step="5" value="10"></div>
 <div><label for="zcr2">R2 <output id="zcr2o"></output></label><input type="range" id="zcr2" min="5" max="60" step="5" value="20"></div><div><label for="zcr3">R3 <output id="zcr3o"></output></label><input type="range" id="zcr3" min="5" max="60" step="5" value="20"></div></div></section>
 
-<section data-tab="power" hidden><h2 data-reset="power">電力が大きいほど、早くあたたまる</h2><p>電熱線と電圧を選んで、水の温度の上がり方をくらべよう。</p>
+<section data-tab="power" hidden><h2 data-reset="power">電力が大きいほど、早くあたたまる</h2><p>電力のちがう3本の電熱線に、同時に電流を流します。水の温度の上がり方をくらべよう。</p>
 <div class="duo"><svg id="zp1" viewBox="0 0 520 430" role="img" aria-label="電熱線で水をあたためる実験"></svg><svg id="zp2" viewBox="0 0 520 430" role="img" aria-label="時間と上昇温度のグラフ"></svg></div>
-<div class="pan"><button id="zpgo" class="main wide">電流を流す</button><div class="four wide" id="zpcell"></div><div><p><b>電熱線</b></p><div class="three"><button id="zpw0">6V−3W</button><button id="zpw1">6V−6W</button><button id="zpw2">6V−9W</button></div></div><div><p><b>水の量</b></p><div class="two"><button id="zpg0">100g</button><button id="zpg1">200g</button></div></div>
+<div class="pan"><button id="zpgo" class="go wide">電流を流す</button><div class="four wide" id="zpcell" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div><p><b>水の量</b></p><div class="two"><button id="zpg0">100g</button><button id="zpg1">200g</button></div></div>
 <div><label for="zpv">電源の電圧 <output id="zpvo"></output></label><input type="range" id="zpv" min="3" max="12" step="3" value="6"></div><div><label for="zpt">電流を流した時間 <output id="zpto"></output></label><input type="range" id="zpt" min="0" max="300" step="1" value="0"></div>
-<div class="two wide"><button id="zpkeep">この線を残してくらべる</button><button id="zpclr">残した線を消す</button></div><p class="say wide" id="zpsay"></p>
+<p class="say wide" id="zpsay"></p>
 <p class="wide">上昇温度は、<b>電力にも時間にも比例</b>します。水の量が2倍になると、上昇温度は半分です。電気の使用量は<b>電力量</b>といい、同じ式（電力 × 時間）で求めます。1Wで1時間使うと1Wh ＝ 3600Jです。</p><p class="wide" style="font-size:15px">水1gを1℃上げる熱量を4.2Jとし、熱がにげないものとして計算しています。実際の実験では、上昇温度は少し小さくなります。時間は約25倍の速さで進みます。</p></div></section>
 
 <section data-tab="rub" hidden><h2 data-reset="rub">こすると、電子が移って静電気がたまる</h2><p>布を指で左右に動かして、棒をこすろう。−の電気はどちらへ動くかな？</p>
@@ -373,24 +373,24 @@
 
 <section data-tab="spark" hidden><h2 data-reset="spark">たまった電気が、一気に流れるのが放電</h2><p>電気をためて、何が起こるか見よう。右の球は指で動かせます。</p>
 <div class="lab"><svg id="esp1" viewBox="0 0 620 450" role="img" aria-label="2つの金属球の間の放電"></svg>
-<div class="ctl"><button id="espgo" class="main wide">電気をためる</button><p class="say wide" id="espsay"></p></div></div></section>
+<div class="ctl"><button id="espgo" class="go wide">電気をためる</button><p class="say wide" id="espsay"></p></div></div></section>
 
 <section data-tab="electron" hidden><h2 data-reset="electron">電流の正体は、電子の流れ</h2><p>スイッチを入れて、導線の中の電子がどちらへ動くか見よう。</p>
 <div class="lab"><svg id="ese1" viewBox="0 0 620 450" role="img" aria-label="導線の中の電子の動き"></svg>
-<div class="ctl"><button id="esegs" class="main wide">スイッチを入れる</button><div class="wide"><label for="esev">電池の数 <output id="esevo"></output></label><input type="range" id="esev" min="1" max="3" step="1" value="2"></div><p class="say wide" id="esesay"></p></div></div></section>
+<div class="ctl"><button id="esegs" class="go wide">スイッチを入れる</button><div class="wide"><label for="esev">電池の数 <output id="esevo"></output></label><input type="range" id="esev" min="1" max="3" step="1" value="2"></div><p class="say wide" id="esesay"></p></div></div></section>
 
 <section data-tab="cathode" hidden><h2 data-reset="cathode">陰極線は、−極から出る電子の流れ</h2><p>大きな電圧をかけて、陰極線の性質を調べよう。</p>
 <div class="lab"><svg id="est1" viewBox="0 0 620 450" role="img" aria-label="クルックス管と陰極線"></svg>
-<div class="ctl"><button id="estgo" class="main wide">大きな電圧をかける</button><div class="wide"><p><b>クルックス管</b></p><div class="two" id="esttb"></div></div><div class="wide" id="estA"><p><b>電極板につなぐ電源</b></p><div class="three" id="estpl"></div></div><div class="wide" id="estB"><p><b>電極</b></p><div class="two" id="estrv"></div></div><p class="say wide" id="estsay"></p></div></div></section>
+<div class="ctl"><button id="estgo" class="go wide">大きな電圧をかける</button><div class="wide"><p><b>クルックス管</b></p><div class="two modes" id="esttb"></div></div><div class="wide" id="estA"><p><b>電極板につなぐ電源</b></p><div class="three" id="estpl"></div></div><div class="wide" id="estB"><p><b>電極</b></p><div class="two" id="estrv"></div></div><p class="say wide" id="estsay"></p></div></div></section>
 
 <section data-tab="cathmag" hidden><h2 data-reset="cathmag">陰極線は、磁石でも曲がる</h2><p>磁石を指で動かして、管に近づけよう。図のほかの場所を動かすと、見る向きが変わります。</p>
 <div class="lab"><svg id="esm1" viewBox="0 0 620 450" role="img" aria-label="陰極線と磁石の立体図"></svg>
-<div class="ctl"><button id="esmgo" class="main wide">電圧を切る</button><div class="wide"><p><b>管に向ける極</b></p><div class="two" id="esmn"></div></div><div class="wide"><label for="esmd">磁石と管のきょり <output id="esmdo"></output></label><input type="range" id="esmd" min="80" max="200" step="1" value="80"></div><div class="wide"><p><b>見る向き</b></p><div class="two" id="esmv"></div></div><p class="say wide" id="esmsay"></p></div></div></section>
+<div class="ctl"><button id="esmgo" class="go wide">電圧を切る</button><div class="wide"><p><b>管に向ける極</b></p><div class="two" id="esmn"></div></div><div class="wide"><label for="esmd">磁石と管のきょり <output id="esmdo"></output></label><input type="range" id="esmd" min="80" max="200" step="1" value="80"></div><div class="wide"><p><b>見る向き</b></p><div class="two" id="esmv"></div></div><p class="say wide" id="esmsay"></p></div></div></section>
 
 <section data-tab="radiation" hidden><h2 data-reset="radiation">放射線は、種類によって通りぬける力がちがう</h2><p>放射線の種類を選んで出してみよう。どの板で止まるかな？板は、はずすこともできます。</p>
 <div class="lab"><svg id="esx1" viewBox="0 0 620 450" role="img" aria-label="放射線が板を通りぬけるようす"></svg>
-<div class="ctl"><button id="esxgo" class="main wide">放射線を出す</button><div class="wide"><p><b>放射線の種類</b></p><div class="three" id="esxr"></div></div><div class="wide"><p><b>置く板</b></p><div class="three" id="esxp"></div></div><p class="say wide" id="esxsay"></p></div></div></section>
+<div class="ctl"><button id="esxgo" class="go wide">放射線を出す</button><div class="wide"><p><b>放射線の種類</b></p><div class="three" id="esxr"></div></div><div class="wide"><p><b>置く板</b></p><div class="three" id="esxp"></div></div><p class="say wide" id="esxsay"></p></div></div></section>
 
 </main>
-<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../motor.js?v=765bfe16"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../angle.js?v=d05cbc44"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../apply.js?v=f7617cd4"></script><script src="../square.js?v=76dea949"></script><script src="../square2.js?v=4e2960b8"></script><script src="../light.js?v=b65176e4"></script><script src="../force1.js?v=3edce693"></script><script src="../strata.js?v=07201ff2"></script><script src="../home.js?v=7bafec3a"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=0c7d40fe"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=51cbecac"></script><script src="../induction.js?v=b16aebbc"></script><script src="../motor.js?v=765bfe16"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../angle.js?v=d05cbc44"></script><script src="../quake.js?v=23ea6f1f"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=133bdee1"></script><script src="../motion.js?v=0f31cf3d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../apply.js?v=f7617cd4"></script><script src="../square.js?v=76dea949"></script><script src="../square2.js?v=4e2960b8"></script><script src="../light.js?v=6aa4f12f"></script><script src="../force1.js?v=3d33e12b"></script><script src="../strata.js?v=112ef797"></script><script src="../home.js?v=7bafec3a"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

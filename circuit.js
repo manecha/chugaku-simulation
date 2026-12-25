@@ -111,7 +111,8 @@ const step=dt=>{for(const k of NM)M.d[k]=ease(M.d[k],M[k],dt,9);const V=Math.min
  [p,q].forEach((j,n)=>{const[lo,hi]=lim(j),s=Q[j][4],ok=v=>v<=hi+1e-9&&v>=lo-1e-9&&Math.abs(v/s-Math.round(v/s))<1e-6;$('zeu'+n).textContent=Q[j][0]+'を2倍';$('zed'+n).textContent=Q[j][0]+'を半分';$('zeu'+n).disabled=!ok(M[j]*2);$('zed'+n).disabled=!ok(M[j]/2)});
  $('zesee').textContent=M.hide?'答えを見る':Q[a][0]+'をかくす';
  const ans=M.hide?'？':ab(M[a])+Q[a][1],T=j=>`<span style="color:${Q[j][2]}">`,b=(j,v)=>`${T(j)}<b>${v}</b></span>`;
- put('zeeq',{I:`${b('I','電流')} ＝ ${b('V','電圧')} ÷ ${b('R','抵抗')}<br>${b('I',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('R',r2(M.R)+'Ω')}`,V:`${b('V','電圧')} ＝ ${b('R','抵抗')} × ${b('I','電流')}<br>${b('V',ans)} ＝ ${b('R',r2(M.R)+'Ω')} × ${b('I',r2(M.I)+'A')}`,R:`${b('R','抵抗')} ＝ ${b('V','電圧')} ÷ ${b('I','電流')}<br>${b('R',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('I',r2(M.I)+'A')}`}[a]);
+ const fr=(u,d)=>`<span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.15"><span style="display:block;border-bottom:2.5px solid;padding:0 5px">${u}</span><span style="display:block">${d}</span></span>`,sy=j=>`<b><i style="color:${Q[j][2]};font-family:Georgia,serif">${j}</i></b>`;
+ put('zeeq',`<span style="font-size:1.25em">${{I:`${sy('I')} ＝ ${fr(sy('V'),sy('R'))}`,V:`${sy('V')} ＝ ${sy('R')}${sy('I')}`,R:`${sy('R')} ＝ ${fr(sy('V'),sy('I'))}`}[a]}</span><br>`+{I:`${b('I','電流')} ＝ ${b('V','電圧')} ÷ ${b('R','抵抗')}<br>${b('I',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('R',r2(M.R)+'Ω')}`,V:`${b('V','電圧')} ＝ ${b('R','抵抗')} × ${b('I','電流')}<br>${b('V',ans)} ＝ ${b('R',r2(M.R)+'Ω')} × ${b('I',r2(M.I)+'A')}`,R:`${b('R','抵抗')} ＝ ${b('V','電圧')} ÷ ${b('I','電流')}<br>${b('R',ans)} ＝ ${b('V',r2(M.V)+'V')} ÷ ${b('I',r2(M.I)+'A')}`}[a]);
  put('zesay',M.msg||(M.hide?`${Q[a][0]}は何${Q[a][1]}かな？　計算してから「答えを見る」をおそう。`:{I:'電圧を大きくすると、押し出すはたらきが強くなって、電流は<b>大きく</b>なります。抵抗を大きくすると、通りにくくなって、電流は<b>小さく</b>なります。',V:'同じ電流を流すとき、抵抗が大きいほど、大きな電圧が必要です。',R:'同じ電圧をかけたとき、電流が小さいほど、抵抗は大きいといえます。'}[a]+'これが<b>オームの法則</b>です。'))};
 animate($('ze1'),step);
 parts.easyohm={get:()=>({V:M.V,R:M.R,I:M.I,ask:M.ask,hide:M.hide}),start:d=>{if(d)Object.assign(M,{V:d.V,R:d.R,I:d.I??d.V/d.R,ask:d.ask,hide:!!d.hide});M.old=null;M.msg='';M.d={V:M.V,R:M.R,I:M.I};M.key='';sync();step(0)}};
@@ -192,22 +193,22 @@ parts.meters={get:()=>({k:M.k,r:M.r,s:M.s,bad:M.bad,ask:M.ask}),start:d=>{if(d){
 
 /* ---- 7. オームの法則 ---- */
 {
-const COL=['#7a48c9','#12806f','#b3005e'],M={V:6,R:20,keep:[],ph:0,key:''},gx=v=>70+v/10*420,gy=i=>356-i*280;
+const COL=['#7a48c9','#12806f','#b3005e'],M={V:6,R:20,keep:[],ph:0,key:''},g_=glide(),gx=v=>70+v/10*420,gy=i=>356-i*280;
 $('zo2').innerHTML='<g id="zog"></g><rect width="520" height="430" fill="transparent"/>';
-const step=dt=>{const I=M.V/M.R;M.ph+=I*170*dt;const P=[[242,340],[70,340],[70,130],[450,130],[450,340],[278,340]],th=14+150/M.R;
+const step=dt=>{const gk=g_.step({V:M.V,R:M.R},dt),I=M.V/M.R,vV=g_.V.V,vR=g_.V.R,vI=vV/vR;M.ph+=vI*170*dt;const P=[[242,340],[70,340],[70,130],[450,130],[450,340],[278,340]],th=14+150/M.R;
  $('zo1').innerHTML=card('電圧を変えて、電流をはかる')+wr(...P)+wr([206,130],[206,214],[394,214],[394,130])+flowI(P,M.ph)+resi(300,130,M.R+'Ω','#ffe9d2',100)+metG(130,130,'A')+pill(130,92,r2(I)+'A',CI,86)+metG(300,214,'V')+pill(300,252,M.V+'V',CV,86)+batt(260,340)+dkT(260,392,`電源 ${M.V}V`,18)+dkT(300,92,'電熱線',16);
- const k=[M.V,M.R,M.keep].join();if(k===M.key)return;M.key=k;
+ const k=[gk,M.V,M.R,M.keep].join();if(k===M.key)return;M.key=k;
  let g=card('電圧と電流のグラフ','#fff')+`<rect x="1" y="1" width="518" height="428" rx="18" fill="none" stroke="#b9cbd5" stroke-width="2"/>`;for(let v=0;v<=10;v++)g+=`<path d="M${gx(v)} 356V76" stroke="#e3ebef" stroke-width="1.5"/>`+(v%2?'':dkT(gx(v),378,v,15));for(let i=0;i<=10;i++)g+=`<path d="M70 ${gy(i/10)}H490" stroke="#e3ebef" stroke-width="1.5"/>`+(i%2?'':dkT(60,gy(i/10)+5,(i/10).toFixed(1),15,'end'));
  g+=`<path d="M70 70V356H494" fill="none" stroke="${INK}" stroke-width="3"/>`+dkT(490,408,'電圧（V）',16,'end')+dkT(70,58,'電流（A）',16);
- const line=(R,c,w,lb)=>{g+=`<path d="M70 356L${gx(10)} ${gy(10/R)}" stroke="${c}" stroke-width="${w}"/>`+`<text x="${gx(lb)}" y="${gy(lb/R)-12}" text-anchor="middle" style="fill:${c};font-size:17px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px">${R}Ω</text>`};
- M.keep.forEach((R,i)=>line(R,COL[i],4,7.4+i*.7));line(M.R,CI,6,9.4);g+=`<path d="M${gx(M.V)} 356V${gy(I)}H70" fill="none" stroke="${CV}" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${gx(M.V)}" cy="${gy(I)}" r="10" fill="#ffd21f" stroke="${INK}" stroke-width="3.5"/>`;$('zog').innerHTML=g;
+ const line=(R,c,w,lb)=>{g+=`<path d="M70 356L${gx(10)} ${gy(10/R)}" stroke="${c}" stroke-width="${w}"/>`+`<text x="${gx(lb)}" y="${gy(lb/R)-12}" text-anchor="middle" style="fill:${c};font-size:17px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px">${Math.round(R)}Ω</text>`};
+ M.keep.forEach((R,i)=>line(R,COL[i],4,7.4+i*.7));line(vR,CI,6,9.4);g+=`<path d="M${gx(vV)} 356V${gy(vI)}H70" fill="none" stroke="${CV}" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${gx(vV)}" cy="${gy(vI)}" r="10" fill="#ffd21f" stroke="${INK}" stroke-width="3.5"/>`;$('zog').innerHTML=g;
  $('zovo').textContent=M.V+' V';$('zoro').textContent=M.R+' Ω';setv('zov',M.V);setv('zor',M.R);[10,20,40].forEach((v,i)=>press($('zob'+i),v===M.R));$('zokeep').disabled=M.keep.includes(M.R)||M.keep.length>2;$('zoclr').disabled=!M.keep.length;
  cells('zocell',[['電圧',M.V+'V'],['電流',ab(I)+'A'],['電流（mA）',(Math.abs(I*1000-Math.round(I*1000))>1e-6?'約':'')+Math.round(I*1000)+'mA'],['抵抗',M.R+'Ω']]);
  put('zosay',M.V?`電流 ＝ 電圧 ÷ 抵抗 ＝ <b>${M.V} ÷ ${M.R} ＝ ${ab(I)}A</b>。電圧を2倍、3倍にすると、電流も2倍、3倍になります（<b>オームの法則</b>）。${M.keep.length?'抵抗が<b>大きい</b>ほど、グラフの傾きは<b>小さく</b>なります。':''}`:'電圧が0Vのとき、電流は流れません。グラフは<b>原点を通る直線</b>（比例）です。')};
-inp('zov',v=>M.V=v);inp('zor',v=>M.R=v);[10,20,40].forEach((v,i)=>$('zob'+i).onclick=()=>M.R=v);$('zokeep').onclick=()=>M.keep.push(M.R);$('zoclr').onclick=()=>M.keep=[];
-{let on=false;const v=$('zo2'),mv=e=>M.V=clamp(Math.round((svgPt(v,e).x-70)/420*20)/2,0,10);v.style.touchAction='pan-y';v.style.cursor='ew-resize';v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);mv(e)});v.addEventListener('pointermove',e=>{if(on)mv(e)});const up=()=>on=false;v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up)}
+inp('zov',v=>M.V=v,g_.live('V'));inp('zor',v=>M.R=v,g_.live('R'));[10,20,40].forEach((v,i)=>$('zob'+i).onclick=()=>M.R=v);$('zokeep').onclick=()=>M.keep.push(M.R);$('zoclr').onclick=()=>M.keep=[];
+{let on=false;const v=$('zo2'),mv=e=>{const q=clamp((svgPt(v,e).x-70)/42,0,10);g_.hold('V',q);M.V=Math.round(q*2)/2};v.style.touchAction='pan-y';v.style.cursor='ew-resize';v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);mv(e)});v.addEventListener('pointermove',e=>{if(on)mv(e)});const up=()=>{on=false;g_.free('V')};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up)}
 animate($('zo1'),step);
-parts.ohm={get:()=>({V:M.V,R:M.R,keep:[...M.keep]}),start:d=>{if(d){M.V=d.V;M.R=d.R;M.keep=d.keep}M.key='';setv('zov',M.V,1);setv('zor',M.R,1);step(0)}};
+parts.ohm={get:()=>({V:M.V,R:M.R,keep:[...M.keep]}),start:d=>{if(d){M.V=d.V;M.R=d.R;M.keep=d.keep}g_.clear();M.key='';setv('zov',M.V,1);setv('zor',M.R,1);step(0)}};
 }
 
 /* ---- 8. 合成抵抗と計算の順番 ---- */
@@ -224,7 +225,7 @@ const step=dt=>{const s=solve(),S=steps(),n=M.n,ty=M.ty,done=S.slice(0,n).map(x=
  let o=card('回路図')+dkT(504,28,'わかったことが書きこまれる',14,'end');const hl=(on,x,y,w,h)=>on?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#fff0b8" stroke="#f0a400" stroke-width="3"/>`:'';
  const lab=(x,y,i,yi,yu)=>resi(x,y,`R${i+1} ${M.R[i]}Ω`,'#ffe9d2',100)+((ty==='mix'?i?has('J'):has('I'):has('I'))?pill(x,yi,`I${i+1}＝${r2(s.I[i])}A`,CI,118):'')+(has('U')?pill(x,yu,`V${i+1}＝${r2(s.U[i])}V`,CV,118):'');
  if(ty==='ser'){const P=[[242,340],[60,340],[60,160],[460,160],[460,340],[278,340]];o+=hl(now==='R',92,130,336,60)+wr(...P)+flowI(P,M.pt)+lab(165,160,0,208,112)+lab(355,160,1,208,112)}
- else if(ty==='par'){const L=[[242,340],[60,340],[60,190]],R=[[460,190],[460,340],[278,340]],A=[[60,190],[60,110],[460,110],[460,190]],B=[[60,190],[60,235],[460,235],[460,190]];o+=hl(now==='T',190,76,140,196)+wr(...L)+wr(...R)+wr(...A)+wr(...B)+flowI(L,M.pt)+flowI(R,M.pt)+flowI(A,M.ph[0])+flowI(B,M.ph[1])+lab(260,110,0,156,66)+lab(260,235,1,281,191).replace(/$/,'')}
+ else if(ty==='par'){const L=[[242,340],[60,340],[60,235]],R=[[460,235],[460,340],[278,340]],A=[[60,235],[60,110],[460,110],[460,235]],B=[[60,235],[460,235]];o+=hl(now==='T',190,76,140,196)+wr(...L)+wr(...R)+wr(...A)+wr(...B)+flowI(L,M.pt)+flowI(R,M.pt)+flowI(A,M.ph[0])+flowI(B,M.ph[1])+`<circle cx="60" cy="235" r="7" fill="${INK}"/><circle cx="460" cy="235" r="7" fill="${INK}"/>`+lab(260,110,0,156,66)+lab(260,235,1,281,191).replace(/$/,'')}
  else{const L=[[242,340],[40,340],[40,180],[220,180]],R=[[468,180],[490,180],[490,340],[278,340]],A=[[220,180],[220,118],[468,118],[468,180]],B=[[220,180],[220,242],[468,242],[468,180]];o+=hl(now==='r',208,66,272,236)+hl(now==='R',56,66,424,236)+wr(...L)+wr(...R)+wr(...A)+wr(...B)+flowI(L,M.pt)+flowI(R,M.pt)+flowI(A,M.ph[1])+flowI(B,M.ph[2])+`<circle cx="220" cy="180" r="7" fill="${INK}"/><circle cx="468" cy="180" r="7" fill="${INK}"/>`+lab(125,180,0,226,134)+lab(344,118,1,160,76)+lab(344,242,2,284,200)}
  o+=batt(260,340)+pill(260,388,`電源 ${M.V}V`,CV,120)+((ty==='ser'?has('R'):ty==='par'?has('T'):has('R'))?`<rect x="336" y="372" width="168" height="36" rx="18" fill="#fff6dc" stroke="#f0a400" stroke-width="3"/>`+dkT(420,396,`合成抵抗 ${ab(s.R)}Ω`,16):'')+((ty==='par'?has('T'):has('I'))?pill(96,390,`I＝${r2(s.T)}A`,CI,120):'');$('zc1').innerHTML=o;
  const k=[ty,M.V,M.R,n].join();if(k===M.key)return;M.key=k;let g=card('計算の順番'),y=46;const hh=S.length>3?72:108;
@@ -237,27 +238,31 @@ animate($('zc1'),step);
 parts.combine={get:()=>({ty:M.ty,V:M.V,R:[...M.R],num:M.n}),start:d=>{if(d){M.ty=d.ty;M.V=d.V;M.R=d.R;M.n=d.num}M.key='';setv('zcv',M.V,1);[1,2,3].forEach(i=>setv('zcr'+i,M.R[i-1],1));step(0)}};
 }
 
-/* ---- 9. 電力と発熱 ---- */
+/* ---- 9. 電力と発熱（3本の電熱線を同時に使ってくらべる） ---- */
 {
-const TM=300,COL=['#7a48c9','#12806f','#1f5fc4'],M={P:6,V:6,g:100,t:0,play:false,keep:[],bub:0,key:'',gk:''},pw=()=>M.P*(M.V/6)**2,rise=(t,p=pw(),g=M.g)=>p*t/4.2/g;
-const step=dt=>{if(M.play){M.t+=dt*25;if(M.t>=TM){M.t=TM;M.play=false}}const p=pw(),I=p/M.V,q=p*M.t,d=rise(M.t);M.bub+=dt*(M.play?p/9:0);M.ph=(M.ph||0)+(M.play?I*dt*70:0);
- const lv=M.g===100?240:190;let o=card('電熱線で水をあたためる')+`<path d="M96 ${lv}V376Q96 396 116 396H324Q344 396 344 376V${lv}Z" fill="#cfe8f5"/><path d="M92 160V380Q92 400 112 400H328Q348 400 348 380V160" fill="none" stroke="#8aa0ac" stroke-width="5" stroke-linecap="round"/>`;
- const W1=[[186,62],[150,62],[150,330]],W2=[[290,330],[290,62],[254,62]];let coil='M150 330';for(let i=0;i<8;i++)coil+=`q8.75 -26 17.5 0`;o+=wr(...W1)+wr(...W2)+`<path d="${coil}" fill="none" stroke="${cMix('#7d8b94','#ff5a1f',M.play?clamp(p/16,.25,1):0)}" stroke-width="7" stroke-linecap="round"/>`+(M.play?flowI(W1,M.ph)+flowI(W2,M.ph):'');
- if(M.play)for(let i=0;i<Math.min(9,Math.ceil(p/2));i++){const u=(M.bub+i*.37)%1;o+=`<path d="M${166+i*13} ${316-u*(316-lv-20)}q6 -8 0 -16t0 -16" fill="none" stroke="#ff7a3d" stroke-width="3" opacity="${(1-u)*.8}"/>`}
- o+=`<rect x="186" y="38" width="68" height="48" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>`+dkT(220,58,'電源',15)+dkT(220,78,M.V+'V',17)+dkT(220,384,`水 ${M.g}g`,17)+dkT(220,356,`6V−${M.P}W の電熱線`,15);
- const ty=350-clamp(d/35,0,1)*230;o+=`<rect x="408" y="92" width="22" height="278" rx="11" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="419" cy="376" r="18" fill="#cf2438" stroke="${INK}" stroke-width="3"/><path d="M419 370V${ty}" stroke="#cf2438" stroke-width="10"/>`;for(let i=0;i<=35;i+=5)o+=`<path d="M432 ${350-i/35*230}h8" stroke="${INK}" stroke-width="2"/>`+dkT(446,355-i/35*230,20+i,14,'start');o+=dkT(419,78,'水温（℃）',15)+pill(462,406,(20+d).toFixed(1)+'℃','#cf2438',84)+dkT(220,122,`${Math.floor(M.t/60)}分${String(Math.floor(M.t%60)).padStart(2,'0')}秒`,24,'middle','font-weight:900');$('zp1').innerHTML=o;
- const ky=[M.P,M.V,M.g,M.t.toFixed(1),M.play,M.keep.length].join();if(ky===M.key)return;M.key=ky;
- const mx=Math.max(5,...M.keep.map(c=>rise(TM,c.p,c.g)),rise(TM)),top=[5,10,15,20,30,40,60].find(v=>v>=mx-1e-9)||80,gx=t=>66+t/TM*420,gy=v=>350-v/top*270;let g=card('時間と、水の上昇温度','#fff')+`<rect x="1" y="1" width="518" height="428" rx="18" fill="none" stroke="#b9cbd5" stroke-width="2"/>`;
- for(let i=0;i<=5;i++)g+=`<path d="M${gx(i*60)} 350V80M66 ${gy(top*i/5)}H486" stroke="#e3ebef" stroke-width="1.5"/>`+dkT(gx(i*60),372,i,15)+dkT(56,gy(top*i/5)+5,r2(top*i/5),15,'end');g+=`<path d="M66 74V350H490" fill="none" stroke="${INK}" stroke-width="3"/>`+dkT(488,402,'時間（分）',16,'end')+dkT(66,60,'上昇温度（℃）',16,'start');
- const tag=(x,y,s,c)=>`<text x="${x}" y="${y}" text-anchor="end" style="fill:${c};font-size:15px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px">${s}</text>`;
- M.keep.forEach((c,i)=>{g+=`<path d="M66 350L${gx(TM)} ${gy(rise(TM,c.p,c.g))}" stroke="${COL[i]}" stroke-width="4"/>`+tag(gx(TM)-4,gy(rise(TM,c.p,c.g))-9,`${r2(c.p)}W・${c.g}g`,COL[i])});g+=`<path d="M66 350L${gx(TM)} ${gy(rise(TM))}" stroke="${CI}" stroke-width="2.5" stroke-dasharray="4 7" opacity=".55"/><path d="M66 350L${gx(M.t)} ${gy(d)}" stroke="${CI}" stroke-width="6" stroke-linecap="round"/><circle cx="${gx(M.t)}" cy="${gy(d)}" r="9" fill="#ffd21f" stroke="${INK}" stroke-width="3"/>`;$('zp2').innerHTML=g;
- setv('zpt',M.t,M.play);$('zpto').textContent=`${Math.floor(M.t/60)}分${String(Math.floor(M.t%60)).padStart(2,'0')}秒`;$('zpvo').textContent=M.V+' V';$('zpgo').textContent=M.t>=TM?'もう一度はじめから':M.play?'止める':'電流を流す';[3,6,9].forEach((v,i)=>press($('zpw'+i),v===M.P));press($('zpg0'),M.g===100);press($('zpg1'),M.g===200);$('zpkeep').disabled=M.keep.length>2||M.keep.some(c=>c.p===p&&c.g===M.g);$('zpclr').disabled=!M.keep.length;
- cells('zpcell',[['電流',ab(I)+'A'],['電力',ab(p)+'W'],['発生した熱量',ab(p*Math.floor(M.t))+'J'],['上昇温度',d.toFixed(1)+'℃']]);
- put('zpsay',`電力 ＝ 電圧 × 電流 ＝ ${M.V} × ${r2(I)} ＝ <b>${ab(p)}W</b>。熱量 ＝ 電力 × 時間（秒） ＝ ${r2(p)} × ${Math.floor(M.t)} ＝ <b>${ab(p*Math.floor(M.t))}J</b>。${M.V!==6?`電圧が6Vの${r2(M.V/6)}倍になると電流も${r2(M.V/6)}倍になるので、電力は<b>${r2((M.V/6)**2)}倍</b>です。`:'「6V−'+M.P+'W」は、6Vの電圧をかけると'+M.P+'Wの電力を使う、という意味です。'}`)};
-const reset0=()=>{M.t=0;M.play=false;M.key='';setv('zpt',0,1)};[3,6,9].forEach((v,i)=>$('zpw'+i).onclick=()=>{M.P=v;reset0()});$('zpg0').onclick=()=>{M.g=100;reset0()};$('zpg1').onclick=()=>{M.g=200;reset0()};
-$('zpgo').onclick=()=>{if(M.t>=TM)M.t=0;M.play=!M.play;M.key=''};inp('zpt',v=>{M.play=false;M.t=v});inp('zpv',v=>{M.V=v;reset0()});$('zpkeep').onclick=()=>M.keep.push({p:pw(),g:M.g});$('zpclr').onclick=()=>M.keep=[];
+const TM=300,COL=['#7a48c9','#12806f','#d1480a'],W0=[3,6,9],M={V:6,g:100,t:0,play:false,bub:0,key:'',gk:''},gl=glide(),pw=i=>W0[i]*(M.V/6)**2,rise=(t,p,g=M.g)=>p*t/4.2/g;
+const ms=t=>`${Math.floor(t/60)}分${String(Math.floor(t%60)).padStart(2,'0')}秒`;
+const step=dt=>{if(M.play){M.t+=dt*25;if(M.t>=TM){M.t=TM;M.play=false}}M.bub+=dt*(M.play?1:0);
+ const lv=M.g===100?300:262;let o=card('3本の電熱線で、同時にあたためる')+dkT(504,28,ms(M.t),20,'end','font-weight:900');
+ for(const i of[0,1,2]){const x=22+i*166,c=COL[i],p=pw(i),I=p/M.V,d=rise(M.t,p),hot=M.play?clamp(p/20,.2,1):0;
+  o+=`<path d="M${x+6} ${lv}V372Q${x+6} 384 ${x+18} 384H${x+92}Q${x+104} 384 ${x+104} 372V${lv}Z" fill="${cMix('#cfe8f5','#ffd9c4',clamp(d/40,0,1))}"/><path d="M${x+3} 236V374Q${x+3} 388 ${x+17} 388H${x+93}Q${x+107} 388 ${x+107} 374V236" fill="none" stroke="#8aa0ac" stroke-width="4.5" stroke-linecap="round"/>`;
+  let coil=`M${x+25} 358`;for(let k=0;k<6;k++)coil+='q5 -20 10 0';o+=wr([x+36,130],[x+25,130],[x+25,358])+wr([x+74,130],[x+85,130],[x+85,358])+`<path d="${coil}" fill="none" stroke="${cMix('#7d8b94','#ff5a1f',hot)}" stroke-width="6" stroke-linecap="round"/>`;
+  if(M.play){for(let k=0;k<Math.min(7,Math.ceil(p/2.5));k++){const u=(M.bub*(.4+p/12)+k*.37)%1;o+=`<path d="M${x+32+k*8} ${344-u*(344-lv-10)}q5 -7 0 -14t0 -14" fill="none" stroke="#ff7a3d" stroke-width="2.5" opacity="${((1-u)*.8).toFixed(2)}"/>`}}
+  o+=`<rect x="${x+22}" y="112" width="66" height="36" rx="9" fill="#fff" stroke="${INK}" stroke-width="3"/>`+dkT(x+55,136,M.V+'V',18)+`<rect x="${x+2}" y="50" width="150" height="48" rx="12" fill="${c}"/><text x="${x+77}" y="70" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">6V−${W0[i]}W の電熱線</text><text x="${x+77}" y="90" text-anchor="middle" style="fill:#fff;font-size:17px;font-weight:900">電力 ${r2(p)}W</text>`+dkT(x+55,408,`水 ${M.g}g`,14);
+  const tt=gl.V.top||10,ty=360-clamp(d/tt/1.1,0,1)*200;o+=`<rect x="${x+122}" y="148" width="16" height="222" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x+130}" cy="372" r="13" fill="#cf2438" stroke="${INK}" stroke-width="2.5"/><path d="M${x+130} 368V${ty.toFixed(1)}" stroke="#cf2438" stroke-width="7"/>`;for(let t=0;t<=5;t++)o+=`<path d="M${x+139} ${360-t/5.5*200}h5" stroke="${INK}" stroke-width="2"/>`;
+  o+=`<text x="${x+130}" y="408" text-anchor="middle" style="fill:#cf2438;font-size:16px;font-weight:900">${(20+d).toFixed(1)}℃</text>`}
+ $('zp1').innerHTML=o;
+ const tp=[5,10,15,20,30,40,60,90].find(v=>v>=rise(TM,pw(2))-1e-9)||90,gk=gl.step({top:tp},dt),ky=[gk,M.V,M.g,M.t.toFixed(1),M.play].join();if(ky===M.key)return;M.key=ky;
+ const top=gl.V.top,gx=t=>66+t/TM*400,gy=v=>350-v/top*270;let g=card('時間と、水の上昇温度','#fff')+`<rect x="1" y="1" width="518" height="428" rx="18" fill="none" stroke="#b9cbd5" stroke-width="2"/>`;
+ for(let i=0;i<=5;i++)g+=`<path d="M${gx(i*60)} 350V80M66 ${gy(top*i/5)}H466" stroke="#e3ebef" stroke-width="1.5"/>`+dkT(gx(i*60),372,i,15)+dkT(56,gy(top*i/5)+5,r2(Math.round(tp*i/5*10)/10),15,'end');g+=`<path d="M66 74V350H472" fill="none" stroke="${INK}" stroke-width="3"/>`+dkT(470,402,'時間（分）',16,'end')+dkT(66,60,'上昇温度（℃）',16,'start');
+ [0,1,2].forEach(i=>{const p=pw(i),x=gx(M.t),y=gy(rise(M.t,p));g+=`<path d="M66 350L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${COL[i]}" stroke-width="5" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${COL[i]}" stroke="#fff" stroke-width="2"/>`+(M.t>40?`<text x="${(x+11).toFixed(1)}" y="${(y+5).toFixed(1)}" style="fill:${COL[i]};font-size:15px;font-weight:900">${r2(p)}W</text>`:'')});$('zp2').innerHTML=g;
+ setv('zpt',M.t,M.play);$('zpto').textContent=ms(M.t);$('zpvo').textContent=M.V+' V';$('zpgo').textContent=M.t>=TM?'もう一度はじめから':M.play?'止める':'電流を流す';press($('zpg0'),M.g===100);press($('zpg1'),M.g===200);
+ cells('zpcell',[0,1,2].map(i=>[`<span style="color:${COL[i]};font-weight:900">6V−${W0[i]}W</span>`,`${r2(pw(i))}W → ＋${rise(M.t,pw(i)).toFixed(1)}℃`]));
+ const s=Math.floor(M.t);put('zpsay',M.t<1?'同じ時間あたためたとき、どの水がいちばん熱くなるかな？ 予想してから、電流を流そう。':`同じ時間なら、電力が2倍、3倍になると、上昇温度も<b>2倍、3倍</b>になります。熱量（J）＝ 電力（W）× 時間（秒）：<b style="color:${COL[1]}">${r2(pw(1))} × ${s} ＝ ${ab(pw(1)*s)}J</b>。`+(M.V!==6?`電圧が6Vの${r2(M.V/6)}倍になると、電流も${r2(M.V/6)}倍になるので、電力は<b>${r2((M.V/6)**2)}倍</b>です。`:''))};
+const reset0=()=>{M.t=0;M.play=false;M.key='';setv('zpt',0,1)};$('zpg0').onclick=()=>{M.g=100;reset0()};$('zpg1').onclick=()=>{M.g=200;reset0()};
+$('zpgo').onclick=()=>{if(M.t>=TM)M.t=0;M.play=!M.play;M.key=''};inp('zpt',v=>{M.play=false;M.t=v});inp('zpv',v=>{M.V=v;reset0()});
 animate($('zp1'),step);
-parts.power={get:()=>({P:M.P,V:M.V,g:M.g,sec:M.play?0:M.t,keep:M.keep.map(c=>({...c}))}),start:d=>{if(d){M.P=d.P;M.V=d.V;M.g=d.g;M.t=d.sec;M.keep=d.keep}M.play=false;M.key='';setv('zpv',M.V,1);setv('zpt',M.t,1);step(0)}};
+parts.power={get:()=>({V:M.V,g:M.g,sec:M.play?0:M.t}),start:d=>{if(d){M.V=d.V;M.g=d.g;M.t=d.sec}M.play=false;gl.clear();M.key='';setv('zpv',M.V,1);setv('zpt',M.t,1);step(0)}};
 }
 
 /* ==== 静電気と電流（10〜15） ==== */

@@ -152,7 +152,7 @@ const step=dt=>{const gk=g.step({a:an(M.I[0]),b:an(M.I[1]),p:an(M.I[2])},dt),k=[
  for(let i=0;i<M.n;i++)o+=dot(pol(O,R,an(i)),INK,5);
  o+=lab(P,78,pa,pa+(b-a)/2,n*one+'°',RE,25)+dot(O,GY,4)+knob(A,OR)+knob(B,OR)+knob(P,RE)+nm(O,R,a,'A')+nm(O,R,b,'B')+nm(O,R,p,'P',RE);
  $('cqd1').firstChild.innerHTML=o;at('cqdh0',A);at('cqdh1',B);at('cqdh2',P);picked('cqdn',M.n);
- cells('cqdcell',[['弧AB',n+'<small>つ分</small>','cqo'],['1つ分の円周角',one+'°'],['∠APB',n*one+'°','cqr']]);put('cqdq',`${one}° × ${n} ＝ ${sp('cqr',n*one+'°')}`);
+ cells('cqdcell',[['弧AB',n+`<small>${n<10?'つ':'個'}分</small>`,'cqo'],['1つ分の円周角',one+'°'],['∠APB',n*one+'°','cqr']]);put('cqdq',`${one}° × ${n} ＝ ${sp('cqr',n*one+'°')}`);
  $('cqdup').disabled=n>=M.n-2;$('cqddn').disabled=n<=1;
  stk('cqdsay',[`円周全体の中心角は360°なので、円周角で考えると<b>180°分</b>です。${M.n}等分した弧1つ分の円周角は、180°÷${M.n}＝<b>${one}°</b>です。`,`弧が<b>${n}倍</b>になると、円周角も<b>${n}倍</b>です。等しい弧に対する円周角は等しいので、小さい角はどれも<b>${one}°</b>です。`],n>1?1:0)};
 pick('cqdn',k=>{M.n=k;M.I=[...D0[k]]});const len=d=>{const I=M.I,k=clamp(I[1]-I[0]+d,1,M.n-2);I[1]=I[0]+k;if(I[2]<=I[1]){if(d>0&&I[2]+1<=I[0]+M.n-1)I[2]=I[1]+1;else{I[0]--;I[1]--}}};$('cqdup').onclick=()=>len(1);$('cqddn').onclick=()=>len(-1);
@@ -223,7 +223,7 @@ const step=dt=>{M.v=walk(M.v,M.s,dt,1);const T={};M.I.forEach((v,i)=>T['p'+i]=an
  for(let i=0;i<M.n;i++)o+=dot(pol(O,R,an(i)),INK,5);
  o+=dot(Z,INK,5);[A,B,C,D].forEach((p,i)=>o+=knob(p)+nm(O,R,V[i],'ABCD'[i]));
  $('cqk1').firstChild.innerHTML=o;[A,B,C,D].forEach((p,i)=>at('cqkh'+i,p));picked('cqkn',M.n);
- cells('cqkcell',[['弧AB',k1+'<small>つ分</small>','cqg'],['弧CD',k2+'<small>つ分</small>','cqp'],['1つ分の円周角',s>1?one+'°':'？']]);
+ cells('cqkcell',[['弧AB',k1+`<small>${k1<10?'つ':'個'}分</small>`,'cqg'],['弧CD',k2+`<small>${k2<10?'つ':'個'}分</small>`,'cqp'],['1つ分の円周角',s>1?one+'°':'？']]);
  stk('cqkq',['∠<i>x</i> は何度？',`∠<i>x</i>＝${sp('cqg','∠ACB')}＋${sp('cqp','∠DBC')}`,`${sp('cqg',`${one}°×${k1}＝${a}°`)}、${sp('cqp',`${one}°×${k2}＝${b}°`)}`,`∠<i>x</i>＝${sp('cqg',a+'°')}＋${sp('cqp',b+'°')}＝${sp('cqo',a+b+'°')}`],s);
  stk('cqksay',[`円周を${M.n}等分した点です。∠<i>x</i> は、頂点が<b>円周上にない</b>ので、円周角ではありません。どこに線をひけば、円周角がつくれるかな？`,'<b>BとCを結ぶ</b>と、三角形ができます。∠<i>x</i> はその三角形の<b>外角</b>なので、はなれた2つの内角の和と等しいです。',`2つの内角は、どちらも<b>円周角</b>です。弧1つ分の円周角は180°÷${M.n}＝<b>${one}°</b>なので、弧の数から分かります。`,'2つの角を集めると、∠<i>x</i> になります。<b>弧ABと弧CDに対する円周角の和</b>です。点を動かして、ほかの場所でも確かめよう。'],s);
  $('cqkgo').textContent=['線をひく','弧の数から求める','2つの角を集める','はじめから'][s];$('cqkbk').disabled=!s};

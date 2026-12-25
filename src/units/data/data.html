@@ -20,27 +20,27 @@
 <div class="lab"><svg id="dta1" viewBox="0 0 620 450" role="img" aria-label="20人の通学時間を表す点と、5分ごとに区切った階級"></svg>
 <div class="ctl"><div class="wide" id="dtatb"></div>
 <div class="wide"><label for="dtav">オレンジの人の通学時間 <output id="dtavo"></output></label><input type="range" id="dtav" min="5" max="29" step="1" value="12"></div>
-<button id="dtago" class="main wide"></button>
+<button id="dtago" class="go wide"></button>
 <p class="say wide" id="dtasay"></p></div></div></section>
 
 <section data-tab="histogram" hidden><h2 data-reset="histogram">階級の幅を変えると、形の印象が変わる</h2><p>同じ40人のデータです。バーを動かして、階級の幅を変えてみよう。</p>
 <div class="lab"><svg id="dtb1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間のヒストグラム"></svg>
 <div class="ctl"><div class="wide"><label for="dtbw">階級の幅 <output id="dtbwo"></output></label><input type="range" id="dtbw" min="0" max="4" step="1" value="2"><div class="ends"><span>せまい</span><span>広い</span></div></div>
 <p class="dtk wide" id="dtbk"></p>
-<button id="dtbl" class="main wide"></button>
+<button id="dtbl" class="go wide"></button>
 <p class="say wide" id="dtbsay"></p><p class="say wide" id="dtbsay2" hidden><b>度数折れ線</b>は、柱の上の辺の真ん中を順に結んだ線です。左右の端には、度数が0の階級があると考えて結びます。</p></div></div></section>
 
 <section data-tab="averages" hidden><h2 data-reset="averages">1人だけ離れていると、平均値は大きく動く</h2><p>9人の小テスト（10点満点）です。点を左右に動かして、3つの値の動き方をくらべよう。</p>
 <div class="lab"><svg id="dtc1" viewBox="0 0 620 450" role="img" aria-label="9人の点数を表す点と、平均値・中央値・最頻値の位置"></svg>
 <div class="ctl"><div class="dt4 wide" id="dtccell"></div>
 <div class="wide"><label for="dtcv">オレンジの人の点数 <output id="dtcvo"></output></label><input type="range" id="dtcv" min="0" max="10" step="1" value="10"></div>
-<button id="dtcgo" class="main wide"></button>
+<button id="dtcgo" class="go wide"></button>
 <p class="say wide" id="dtcsay"></p></div></div></section>
 
 <section data-tab="median" hidden><h2 data-reset="median">中央値は、並べかえてから真ん中を見る</h2><p>カードを指で動かして、小さい順に並べよう。ボタンでも並べられます。</p>
 <div class="lab"><svg id="dtd1" viewBox="0 0 620 450" role="img" aria-label="点数を書いたカードを並べかえ、両端から消していくようす"></svg>
 <div class="ctl"><div class="wide"><label for="dtdn">人数 <output id="dtdno"></output></label><input type="range" id="dtdn" min="3" max="11" step="1" value="7"></div>
-<button id="dtdgo" class="main wide"></button><button id="dtdrd" class="wide">別のデータにする</button>
+<button id="dtdgo" class="go wide"></button><button id="dtdrd" class="wide">別のデータにする</button>
 <p class="say wide" id="dtdsay"></p></div></div></section>
 
 <section data-tab="classmean" hidden><h2 data-reset="classmean">度数分布表では、階級の真ん中の値を使う</h2><p>柱の上の○を指で上下に動かすと、度数が変わります。</p>
@@ -51,7 +51,7 @@
 
 <section data-tab="whichavg" hidden><h2 data-reset="whichavg">知りたいことに合わせて、代表値を選ぶ</h2><p>それぞれの場面で、どの代表値を使えばよいか選んでみよう。合わないものも、ためしてみよう。</p>
 <div class="lab"><svg id="dti1" viewBox="0 0 620 450" role="img" aria-label="場面ごとのデータと、選んだ代表値の位置"></svg>
-<div class="ctl"><div class="dt3 wide"><button id="dtis0">くつ屋</button><button id="dtis1">テスト</button><button id="dtis2">読書</button></div>
+<div class="ctl"><div class="dt3 wide modes"><button id="dtis0">くつ屋</button><button id="dtis1">テスト</button><button id="dtis2">読書</button></div>
 <p class="dtk q wide" id="dtiq"></p>
 <div class="dt3 wide"><button id="dtic0">平均値</button><button id="dtic1">中央値</button><button id="dtic2">最頻値</button></div>
 <p class="say wide" id="dtisay"></p></div></div></section>
@@ -66,14 +66,14 @@
 <section data-tab="cumfreq" hidden><h2 data-reset="cumfreq">小さい階級から順に、度数を積み上げる</h2><p>オレンジの線を左右に動かして、「○分未満の人」が何人いるか調べよう。</p>
 <div class="lab"><svg id="dtg1" viewBox="0 0 620 450" role="img" aria-label="40人の通学時間の度数を順に積み上げたグラフ"></svg>
 <div class="ctl"><p class="dtk wide" id="dtgk"></p><div class="wide" id="dtgtb"></div>
-<button id="dtggo" class="main wide"></button>
+<button id="dtggo" class="go wide"></button>
 <p class="say wide" id="dtgsay"></p></div></div></section>
 
 <section data-tab="toss" hidden><h2 data-reset="toss">たくさん投げると、割合が落ち着いてくる</h2><p>どれくらいの割合になるか予想してから、投げてみよう。</p>
 <div class="lab"><svg id="dth1" viewBox="0 0 620 450" role="img" aria-label="投げた結果と、投げた回数ごとの相対度数のグラフ"></svg>
 <div class="ctl"><div class="dt3 wide"><button id="dthi0">画びょう</button><button id="dthi1">コイン</button><button id="dthi2">さいころ</button></div>
 <p class="dtk wide" id="dthk"></p>
-<div class="dt5 wide"><button id="dthn0" class="main">1回</button><button id="dthn1" class="main">10回</button><button id="dthn2" class="main">100回</button><button id="dthn3" class="main">1000回</button></div>
+<div class="dt5 wide"><button id="dthn0" class="go">1回</button><button id="dthn1" class="go">10回</button><button id="dthn2" class="go">100回</button><button id="dthn3" class="go">1000回</button></div>
 <button id="dthre" class="wide">最初から投げ直す</button>
 <p class="say wide" id="dthsay"></p></div></div></section>
 </main>

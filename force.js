@@ -25,9 +25,9 @@ const draw=()=>{const x=H*Math.sin(M.t),y=H-H*Math.cos(M.t),i=M.i,up=M.pole>0,f=
  const c=v=>`var(--${v?'n':'s'})`,D=.7;
  const A=[0,H,-ZW],a=[x,y,-ZW],e=[x,y,ZW],E=[0,H,ZW],on=Math.abs(i)>.05;
  const q=(u,v,n)=>!on?'':i>0?flow(u,v,n,M.ph):flow(v,u,n,M.ph);
- // 奥にあるものから順に重ねる：奥の導線 → 下の極 → 磁石の背 → 磁界 → 棒 → 上の極 → 力 → 手前の導線 → 支え
+ // 奥にあるものから順に重ねる：奥の導線 → 磁石の背 → 下の極 → 磁界 → 棒 → 上の極 → 力 → 手前の導線 → 支え
  let o=line([A,a],'var(--a)',5)+q(A,a,2);
- o+=box(-.75,1.25,-1.05,-.5,-D,D,c(!up),up?'S':'N')+box(1.25,1.75,-1.05,1.05,-D,D,'#7c8894');
+ o+=box(1.25,1.75,-1.05,1.05,-D,D,'#7c8894')+box(-.75,1.25,-1.05,-.5,-D,D,c(!up),up?'S':'N');
  for(const xx of[-.45,.35,1])o+=arrow(up?[xx,.42,0]:[xx,-.42,0],up?[xx,-.42,0]:[xx,.42,0],GREEN,3);
  // 棒は1本の線で描く（ふち・本体・つや）
  o+=line([a,e],'#5d6a74',17)+line([a,e],'#b9c4cc',12)+line([a,e],'#eef3f6',3)+q(a,e,3);

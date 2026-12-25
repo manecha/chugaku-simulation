@@ -255,7 +255,7 @@ const step=dt=>{M.D=ease(M.D,M.live??M.d,dt,M.live==null?10:30);M.fl=Math.max(0,
  if(M.k!=='no'){const w=M.k==='thin'?9:24;o+=rc(PLX-4,S[1]-68,w,FL-S[1]+68,'#717d86',INK,3,2)+tx(PLX+w/2,S[1]-78,'鉛の板',INK,14)}
  o+=man(x,M.fl);
  for(let d=1;d<=5;d++)o+=ln(px(d),FL+14,px(d),FL+24,INK,2.5)+tx(px(d),FL+42,d+'m',INK,14);o+=ln(S[0],FL+14,px(5),FL+14,INK,2.5)+tx(S[0],FL+42,'0',INK,14);
- const v=M.dose;o+=rc(20,14,580,52,'#fff',INK,2.5,12)+pt(36,47,'受けた量',INK,16,'start')+pt(172,49,v<10?v.toFixed(1):Math.round(v),RC,24,'end')+pt(590,46,`${M.el.toFixed(0)} / ${M.t} 分`,INK,16,'end')+rc(190,30,310,20,'#e6edf1',INK,2,10)+(M.el>0?`<rect x="191" y="31" width="${f1(308*M.el/M.t)}" height="18" rx="9" fill="${OR}"/>`:'')+tx(310,FL+84,'受けた量は、1m・1分・板なしを100とした、およその例','#55697a',13);
+ const v=M.dose;o+=rc(20,14,580,52,'#fff',INK,2.5,12)+pt(36,47,'受けた量',INK,16,'start')+pt(172,49,v<10?v.toFixed(1):Math.round(v),RC,24,'end')+pt(590,46,`${M.el.toFixed(0)} / ${M.t} 分`,INK,16,'end')+ln(196,24,196,56,'#c8d6de',2)+pt(214,47,'時間',INK,16,'start')+rc(262,30,230,20,'#e6edf1',INK,2,10)+(M.el>0?`<rect x="263" y="31" width="${f1(228*M.el/M.t)}" height="18" rx="9" fill="${OR}"/>`:'')+tx(310,FL+84,'受けた量は、1m・1分・板なしを100とした、およその例','#55697a',13);
  $('gjr1').firstChild.innerHTML=o;at('gjrh',x,264);kb();logG();$('gjrdo').textContent=M.d+' m';$('gjrto').textContent=M.t+' 分';$('gjrgo').textContent=M.run?'止める':'はかる';
  const r=M.R,a=r.at(-1),b=r.at(-2);let s='';
  if(a&&b){const c=[a.d!==b.d&&'距離',a.t!==b.t&&'時間',a.k!==b.k&&'板'].filter(Boolean);if(c.length===1)s=c[0]==='距離'?`距離を${b.d}mから${a.d}mにすると、受けた量は<b>${a.v<b.v?'減り':'増え'}ました</b>。放射線は四方八方へ広がるので、遠いほど体に当たる量が少なくなります。<br>`:c[0]==='時間'?`時間を${b.t}分から${a.t}分にすると、受けた量も<b>同じ割合で${a.t<b.t?'減り':'増え'}ました</b>。<br>`:'板を変えると、板で止められる放射線の量が変わります。<br>';else if(c.length>1)s='2つ以上を一度に変えると、どれのはたらきか分かりません。<b>1つだけ変えて</b>くらべてみよう。<br>'}
@@ -270,33 +270,35 @@ const PL={PP:['ポリプロピレン',.90,'食品の容器・ペットボトル�
 const LQ=[['水',1.00,'#c3e5f7'],['こい食塩水',1.20,'#cfe3e6'],['エタノール水溶液',.91,'#e2ecf8']],BX=[[26,196],[225,395],[424,594]],TOP=92,SF=128,BT=296,TY=386,W=46,H=28,L=['A','B','C','D'];
 const M={A:[],P:[],R:[],an:[,,,],chk:false,z:null,key:''};
 const home=i=>[118+i*128,TY];
-const fresh=(keep)=>{if(!keep){let a;do{a=[...NM].sort(()=>Math.random()-.5)}while(a.join()===M.A.join());M.A=a}M.P=L.map((_,i)=>({x:home(i)[0],y:TY,v:0,b:-1,held:false}));M.R=L.map(()=>[null,null,null]);M.an=[null,null,null,null];M.chk=false;M.key=''};
+const fresh=(keep)=>{if(!keep){let a;do{a=[...NM].sort(()=>Math.random()-.5)}while(a.join()===M.A.join());M.A=a}M.P=L.map((_,i)=>({x:home(i)[0],y:TY,v:0,b:-1,in:-1,held:false}));M.R=L.map(()=>[null,null,null]);M.an=[null,null,null,null];M.chk=false;M.key=''};
 $('gjs1').innerHTML='<g></g>'+L.map((_,i)=>hit('gjsh'+i,34)).join('');
 const inB=x=>BX.findIndex(b=>x>b[0]&&x<b[1]);
-L.forEach((_,i)=>dragOn('gjs1','gjsh'+i,p=>{const q=M.P[i];let x=clamp(p.x,W/2+6,614-W/2),y=clamp(p.y,30,TY);const b=inB(x),was=q.y>TOP&&q.y<BT+4?inB(q.x):-2;
- if(was>=0){x=clamp(x,BX[was][0]+W/2+5,BX[was][1]-W/2-5);y=Math.min(y,BT-H/2-3);if(p.y<TOP){x=clamp(p.x,W/2+6,614-W/2)}}
- else if(y>TOP-16&&y<BT+30&&q.y<=TOP){if(b<0)y=TOP-16;else x=clamp(x,BX[b][0]+W/2+5,BX[b][1]-W/2-5)}
- else if(q.y>BT&&y<BT+34&&y>TOP-16)y=p.y<BT-60?TOP-16:BT+34;
- q.x=x;q.y=y},()=>{M.P[i].held=true;M.P[i].b=-1;M.z=i},()=>{const q=M.P[i];q.held=false;q.v=0;q.b=q.y<BT?inB(q.x):-1}));
+// 破片は、水そうの上の口からだけ中に入る。横や下から動かすときは、水そうの手前を通る（q.in：入っている水そう）
+L.forEach((_,i)=>dragOn('gjs1','gjsh'+i,p=>{const q=M.P[i];let x=clamp(p.x,W/2+6,614-W/2),y=clamp(p.y,30,TY);
+ if(q.in>=0){if(y<TOP-10)q.in=-1;else{const b=BX[q.in];x=clamp(x,b[0]+W/2+5,b[1]-W/2-5);y=Math.min(y,BT-H/2-3)}}
+ else if(q.y<=TOP-8&&y>TOP-8){const b=inB(x);if(b>=0){q.in=b;x=clamp(x,BX[b][0]+W/2+5,BX[b][1]-W/2-5);y=Math.min(y,BT-H/2-3)}}
+ q.x=x;q.y=y},()=>{const q=M.P[i];q.in=q.b>=0?q.b:-1;q.held=true;q.b=-1;M.z=i},()=>{const q=M.P[i];q.held=false;q.v=0;q.b=q.in>=0?q.in:q.y<=TOP-8?inB(q.x):-1;q.in=q.b}));
 const ans=()=>{$('gjsa').innerHTML=L.map((l,i)=>`<div class="gja"><b>${l}</b>${NM.map(n=>`<button data-i="${i}" data-n="${n}" aria-label="${l}は${n}">${n}</button>`).join('')}</div>`).join('')};ans();
 $('gjsa').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,n=b.dataset.n;if(M.chk)M.chk=false;M.an.forEach((v,j)=>{if(v===n)M.an[j]=null});M.an[i]=n;M.key=''};
 $('gjsok').onclick=()=>{M.chk=true;M.key=''};$('gjsnew').onclick=()=>fresh();
 put('gjsd',`<table class="gjt"><tr>${NM.map(n=>`<th>${n}</th>`).join('')}</tr><tr>${NM.map(n=>`<td>${PL[n][1].toFixed(2)}</td>`).join('')}</tr></table><p style="font-size:14px;text-align:center">プラスチックの密度（g/cm³）</p>`);
 const step=dt=>{
- M.P.forEach((q,i)=>{if(q.held)return;if(q.b<0){const[hx]=home(i);if(q.y<BT+34&&Math.abs(q.x-hx)>2&&q.y>TOP-16&&inB(q.x)<0){q.y=ease(q.y,TOP-20,dt,16)}q.x=ease(q.x,hx,dt,8);q.y=ease(q.y,TY,dt,8);return}
+ M.P.forEach((q,i)=>{if(q.held)return;if(q.b<0){const[hx]=home(i);q.x=ease(q.x,hx,dt,8);q.y=ease(q.y,TY,dt,8);return}
   const b=BX[q.b],dn=PL[M.A[i]][1],r=LQ[q.b][1],fl=dn<r,ys=SF+H*(dn/r-.5),yb=BT-H/2-3;
   const n=4,h=dt/n;for(let s=0;s<n;s++){if(q.y<SF-H/2)q.v+=1500*h;else{const to=fl?ys:yb,vt=fl?clamp((ys-q.y)*4,-(70+500*(r-dn)),160):60+260*(dn-r);q.v+=(vt-q.v)*Math.min(1,h*7)}q.y+=q.v*h;if(q.y>yb){q.y=yb;q.v=0}}
   // 重ならないように、横へよける
   M.P.forEach((p,j)=>{if(j===i||p.b!==q.b||p.held||Math.abs(p.y-q.y)>H)return;const d=q.x-p.x||(i-j)*.1;if(Math.abs(d)<W+3)q.x+=Math.sign(d)*Math.min(60*dt,(W+3-Math.abs(d))/2)});
   q.x=clamp(q.x,b[0]+W/2+5,b[1]-W/2-5);
   if(M.R[i][q.b]===null&&(fl?Math.abs(q.y-ys)<1.5&&Math.abs(q.v)<12:q.y>=yb-.1)){M.R[i][q.b]=fl?1:0;M.key=''}});
- const k=[M.P.map(q=>[q.x.toFixed(2),q.y.toFixed(2),q.v===0,q.held,q.b]).join(),M.an.join(),M.chk].join();if(k===M.key)return;M.key=k;
+ const k=[M.P.map(q=>[q.x.toFixed(2),q.y.toFixed(2),q.v===0,q.held,q.b,q.in]).join(),M.an.join(),M.chk].join();if(k===M.key)return;M.key=k;
  let o=card();
  LQ.forEach(([n,d,c],j)=>{const[a,b]=BX[j];o+=`<path d="M${a+3} ${SF}H${b-3}V${BT-10}Q${b-3} ${BT} ${b-13} ${BT}H${a+13}Q${a+3} ${BT} ${a+3} ${BT-10}Z" fill="${c}"/>`+ln(a+3,SF,b-3,SF,'#5a8fb0',2.5)+tx((a+b)/2,46,n,INK,n.length>6?16:18)+tx((a+b)/2,70,d.toFixed(2)+' g/cm³',BL,15)});
  o+=`<rect x="40" y="346" width="540" height="82" rx="14" fill="#e6dcc6" stroke="${INK}" stroke-width="3"/>`;
  const ord=[0,1,2,3];if(M.z!=null)ord.push(ord.splice(M.z,1)[0]);
- for(const i of ord){const q=M.P[i];o+=`<g transform="translate(${f1(q.x)} ${f1(q.y)})"><path d="M-23 -11L-15 -14L20 -13L23 10L6 14L-21 12Z" fill="#fdfefe" fill-opacity=".92" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-15 -8L8 -8" stroke="#c9d7de" stroke-width="3" stroke-linecap="round"/>${pt(0,7,L[i],INK,18)}</g>`}
+ const chip=(i,k=1)=>{const q=M.P[i];return`<g transform="translate(${f1(q.x)} ${f1(q.y)}) scale(${k})">${k>1?'<path d="M-20 -6L25 -7L27 16L9 20L-18 18Z" fill="#233b47" opacity=".22"/>':''}<path d="M-23 -11L-15 -14L20 -13L23 10L6 14L-21 12Z" fill="#fdfefe" fill-opacity=".92" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-15 -8L8 -8" stroke="#c9d7de" stroke-width="3" stroke-linecap="round"/>${pt(0,7,L[i],INK,18)}</g>`};
+ for(const i of ord)if(M.P[i].in>=0)o+=chip(i);
  BX.forEach(([a,b],j)=>{const c=LQ[j][2];o+=`<rect x="${a+3}" y="${SF}" width="${b-a-6}" height="${BT-SF}" fill="${c}" opacity=".28"/><path d="M${a-5} ${TOP-4}Q${a} ${TOP-2} ${a} ${TOP+8}V${BT-10}Q${a} ${BT+3} ${a+13} ${BT+3}H${b-13}Q${b} ${BT+3} ${b} ${BT-10}V${TOP-4}" fill="none" stroke="#7d93a0" stroke-width="5" stroke-linecap="round"/>`});
+ for(const i of ord)if(M.P[i].in<0)o+=chip(i,M.P[i].held?1.12:1);
  $('gjs1').firstChild.innerHTML=o;M.P.forEach((q,i)=>at('gjsh'+i,q.x,q.y));
  const sy=v=>v===null?'<span style="opacity:.45">？</span>':v?`<b style="color:var(--s)">浮く</b>`:`<b style="color:var(--n)">沈む</b>`;
  put('gjst',`<table class="gjt"><tr><th style="width:15%"></th><th>水</th><th>こい食塩水</th><th>エタノール<br>水溶液</th></tr>${L.map((l,i)=>`<tr><th>${l}</th>${M.R[i].map(v=>`<td>${sy(v)}</td>`).join('')}</tr>`).join('')}</table>`);
@@ -319,9 +321,9 @@ const init=()=>{const L=NM.flatMap(n=>Array(NUM).fill(n)).sort(()=>Math.random()
 const gx=i=>310+(i-(M.G.length-1)/2)*151;
 const spot=p=>{const L=M.P.filter(q=>q.g===p.g),i=L.indexOf(p),c=L.length>6?4:3,rows=Math.ceil(L.length/c),row=Math.floor(i/c),inr=Math.min(c,L.length-row*c);return[p.g.x+p.g.dx+(i%c-(inr-1)/2)*(PW+2),TY+p.g.dy+(row-(rows-1)/2)*(PH+5)]};
 const pour=i=>{const g=M.G[i];if(!g||M.op)return;const r=LQ[M.k][1],L=M.P.filter(p=>p.g===g),fl=L.filter(p=>PL[p.n][0]<r),sk=L.filter(p=>PL[p.n][0]>=r);M.n++;
- const put2=(A,f)=>A.forEach((p,j)=>{const c=j%PER,rw=Math.floor(j/PER),inr=Math.min(PER,A.length-rw*PER);p.tx=310+(c-(inr-1)/2)*(PW+1.5);p.ty=f?SF+PH*(PL[p.n][0]/r-.5)+rw*(PH+2):BT-PH/2-4-rw*(PH+2);p.my=rnd(140,178);p.st=0;p.v=50+380*Math.abs(PL[p.n][0]-r)});
+ const put2=(A,f)=>A.forEach((p,j)=>{const c=j%PER,rw=Math.floor(j/PER),inr=Math.min(PER,A.length-rw*PER);p.tx=310+(c-(inr-1)/2)*(PW+1.5);p.ty=f?SF+PH*(PL[p.n][0]/r-.5)+rw*(PH+2):BT-PH/2-4-rw*(PH+2);p.my=rnd(140,178);p.st=0;p.fr=0;p.v=50+380*Math.abs(PL[p.n][0]-r)});
  put2(fl,true);put2(sk,false);M.op={g,fl,sk,k:M.k,t:0,hold:0}};
-const finish=()=>{const{g,fl,sk,k}=M.op,i=M.G.indexOf(g),nm=A=>NM.filter(n=>A.some(p=>p.n===n));g.dx=g.dy=0;
+const finish=()=>{const{g,fl,sk,k}=M.op;fl.concat(sk).forEach(p=>p.fr=1);const i=M.G.indexOf(g),nm=A=>NM.filter(n=>A.some(p=>p.n===n));g.dx=g.dy=0;
  if(fl.length&&sk.length){const a={t:nm(fl),kid:null},b={t:nm(sk),kid:null};g.o.kid=[a,b];g.o.k=k;const A={o:a,x:g.x-20,dx:0,dy:0},B={o:b,x:g.x+20,dx:0,dy:0};fl.forEach(p=>p.g=A);sk.forEach(p=>p.g=B);M.G.splice(i,1,A,B);M.msg='ok'}else M.msg=g.o.t.length<2?'one':fl.length?'fl':'sk';
  M.last=g.o.t;M.lk=k;M.op=null};
 $('gjmre').onclick=init;
@@ -337,12 +339,13 @@ const step=dt=>{const op=M.op;let still=true;
  if(op){op.t+=dt;op.g.dx=ease(op.g.dx,0,dt,8);op.g.dy=ease(op.g.dy,0,dt,8);let all=true;
   for(const p of op.fl.concat(op.sk)){
    if(p.st===0){// 水そうの上へ運んでから、落とす
-    p.x=ease(p.x,p.tx,dt,9);p.y=ease(p.y,TT-22,dt,9);if(Math.abs(p.x-p.tx)<2&&Math.abs(p.y-TT+22)<2){p.x=p.tx;p.st=1}}
+    p.y=ease(p.y,TT-22,dt,9);if(p.y<TT+30||Math.abs(p.x-310)<TW)p.x=ease(p.x,p.tx,dt,9);if(Math.abs(p.x-p.tx)<2&&Math.abs(p.y-TT+22)<2){p.x=p.tx;p.st=1}}
    else if(p.st===1){p.y+=Math.min(p.my-p.y,(p.y<SF?420:Math.max(60,(p.my-p.y)*5))*dt);if(p.my-p.y<1)p.st=2}
    else if(p.st===2){const d=p.ty-p.y,m=Math.min(p.v,Math.abs(d)*7+4)*dt;if(Math.abs(d)<=m+.05){p.y=p.ty;p.st=3}else p.y+=Math.sign(d)*m}
    if(p.st<3)all=false}
   if(all)op.hold+=dt;if(op.hold>.9)finish()}
- for(const p of M.P){if(M.op&&p.g===M.op.g)continue;const[x,y]=spot(p),h=M.held>=0&&M.G[M.held]===p.g;p.x=h?x:ease(p.x,x,dt,11);p.y=h?y:ease(p.y,y,dt,11);if(p.x!==x||p.y!==y)still=false}
+ for(const p of M.P){if(M.op&&p.g===M.op.g)continue;const[x,y]=spot(p),h=M.held>=0&&M.G[M.held]===p.g;if(h)p.fr=0;
+  if(p.fr===1&&!calm){p.y=ease(p.y,TT-24,dt,9);still=false;if(p.y<TT-20)p.fr=2;continue}if(p.fr===2&&Math.abs(p.y-y)<3)p.fr=0;p.x=h?x:ease(p.x,x,dt,11);p.y=h?y:ease(p.y,y,dt,11);if(p.x!==x||p.y!==y)still=false}
  const k=[M.k,!!M.op,M.n,M.G.length,M.held,still,M.G.map(g=>[g.x.toFixed(2),g.dx.toFixed(2),g.dy.toFixed(2),g.dx===0&&g.dy===0]).join(),M.G.every((g,i)=>g.x===gx(i)),M.P.map(p=>[p.x.toFixed(2),p.y.toFixed(2),M.op?p.st:0]).join()].join();if(k===M.key)return;M.key=k;
  const lq=LQ[M.op?M.op.k:M.k],done=M.G.length===4;
  let o=card()+`<path d="M${TX[0]+3} ${SF}H${TX[1]-3}V${BT-10}Q${TX[1]-3} ${BT} ${TX[1]-13} ${BT}H${TX[0]+13}Q${TX[0]+3} ${BT} ${TX[0]+3} ${BT-10}Z" fill="${lq[2]}"/>`+ln(TX[0]+3,SF,TX[1]-3,SF,'#5a8fb0',2.5);
@@ -351,9 +354,10 @@ const step=dt=>{const op=M.op;let still=true;
  const pc=p=>`<g transform="translate(${f1(p.x)} ${f1(p.y)})"><path d="M-15 -8L-9 -11L14 -10L16 7L5 11L-14 9Z" fill="${PL[p.n][1]}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>${pt(0,5,p.n,INK,12.5)}</g>`;
  let front='';
  for(const i of ord){const g=M.G[i],x=g.x+g.dx,y=TY+g.dy,one=g.o.t.length===1;let s=rc(x-TW/2,y-48,TW,96,one?'#eef8e2':'#e6dcc6',one?GR:INK,3.2,12);
-  if(!(M.op&&M.op.g===g))s+=M.P.filter(p=>p.g===g).map(pc).join('');s+=tx(x,y+72,one?g.o.t[0]+' だけ':'まざっている',one?GR:'#55697a',15);if(i===M.held)front=s;else o+=s}
- if(M.op)o+=M.P.filter(p=>p.g===M.op.g).map(pc).join('');
- o+=`<rect x="${TX[0]+3}" y="${SF}" width="${TX[1]-TX[0]-6}" height="${BT-SF}" fill="${lq[2]}" opacity=".22"/><path d="M${TX[0]} ${TT}V${BT-10}Q${TX[0]} ${BT+3} ${TX[0]+13} ${BT+3}H${TX[1]-13}Q${TX[1]} ${BT+3} ${TX[1]} ${BT-10}V${TT}" fill="none" stroke="#7d93a0" stroke-width="5" stroke-linecap="round"/>`+front;
+  if(!(M.op&&M.op.g===g))s+=M.P.filter(p=>p.g===g&&!p.fr).map(pc).join('');s+=tx(x,y+72,one?g.o.t[0]+' だけ':'まざっている',one?GR:'#55697a',15);if(i===M.held)front=s;else o+=s}
+ if(M.op)o+=M.P.filter(p=>p.g===M.op.g&&p.st>0).map(pc).join('');
+ o+=M.P.filter(p=>p.fr===1).map(pc).join('');
+ o+=`<rect x="${TX[0]+3}" y="${SF}" width="${TX[1]-TX[0]-6}" height="${BT-SF}" fill="${lq[2]}" opacity=".22"/><path d="M${TX[0]} ${TT}V${BT-10}Q${TX[0]} ${BT+3} ${TX[0]+13} ${BT+3}H${TX[1]-13}Q${TX[1]} ${BT+3} ${TX[1]} ${BT-10}V${TT}" fill="none" stroke="#7d93a0" stroke-width="5" stroke-linecap="round"/>`+(M.op?M.P.filter(p=>p.g===M.op.g&&!p.st).map(pc).join(''):'')+M.P.filter(p=>p.fr===2&&!(M.op&&p.g===M.op.g)).map(pc).join('')+front;
  if(done&&!M.op)o+=tx(310,278,M.n===3?'3回で成功！':M.n+'回で成功！',GR,22);
  $('gjm1').firstChild.innerHTML=o;for(let i=0;i<4;i++){const g=M.G[i];if(g&&!M.op)at('gjmh'+i,g.x+g.dx,TY+g.dy);else at('gjmh'+i,-200,-200)}
  kb();$('gjmk').querySelectorAll('button').forEach(b=>b.disabled=!!M.op);
@@ -404,7 +408,7 @@ const step=dt=>{M.ph=(M.ph+dt*.4)%1;let k;
   TR.forEach(([x,y,w,hh],j)=>{o+=rc(x,y,w,hh,wc,INK,3.5,18);if(M.wet)for(let i=0;i<3;i++)o+=`<path d="M${x+40+i*165} ${y+hh-18}q14 -7 28 0t28 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`;
    if(h>.35&&!calm)for(let i=0;i<5;i++){const u=(M.ph+i*.21)%1;o+=`<path d="M${x+215+i*56} ${f1(y+16-u*22)}q-7 -8 0 -16t0 -14" fill="none" stroke="#b9c7cf" stroke-width="4" stroke-linecap="round" opacity="${(Math.sin(u*Math.PI)*h).toFixed(2)}"/>`}});
   o+=ln(CX-SG*(N-1)/2,131,CX+SG*(N-1)/2,131,'#aebbc3',2.5,'stroke-dasharray="4 8"')+ln(CX-SG*(N-1)/2,327,CX+SG*(N-1)/2,327,'#aebbc3',2.5,'stroke-dasharray="4 8"');
-  o+=wireS(M.U,0,'#e8c25a')+wireS(M.L,196,'#a9b5bd');
+  o+=wireS(M.U,0,'#e6eef2')+wireS(M.L,196,'#86939b');
   o+=tx(44,40,'形状記憶合金',INK,18,'start')+tx(44,240,'ふつうの針金（鉄）',INK,18,'start')+tx(576,40,M.wet?Math.round(M.T)+'℃':'',h>.5?RC:BL,18,'end');
   o+=tx(310,428,'点線は、もとの形（まっすぐ）。上を曲げると、下も同じ形に曲がります','#55697a',13);
   put('gjnp','上の針金を指でぐにゃぐにゃに曲げて、お湯をかけてみよう。ふつうの針金とくらべると、どうなるかな？');

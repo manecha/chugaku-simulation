@@ -30,14 +30,14 @@
 <div class="sj2 wide" id="sjbs"><button data-k="1">Oの同じ側</button><button data-k="-1">Oの反対側</button></div>
 <div class="sjw wide" id="sjbw" style="--g:1.4fr 1.6fr 1fr"></div>
 <div class="wide"><label for="sjbk">Oからの距離 <output id="sjbko"></output></label><input type="range" id="sjbk" min="0.5" max="2.5" step="0.5" value="2"></div>
-<button id="sjbgo" class="main wide">はじめから、かいてみる</button>
+<button id="sjbgo" class="go wide">はじめから、かいてみる</button>
 <p class="say wide" id="sjbsay"></p></div></div></section>
 
 <section data-tab="simcond" hidden><h2 data-reset="simcond">何を決めれば、三角形の形は1つに決まる？</h2><p>条件を選び、DとFの○を引っぱって、△DEFの形をくずせるか試そう。</p>
 <div class="lab"><svg id="sjc1" viewBox="0 0 620 450" role="img" aria-label="三角形ABCと、選んだ条件に合う三角形DEF"></svg>
 <div class="ctl"><div class="sj3 wide" id="sjcm"><button data-k="0">3組の<br>辺の比</button><button data-k="1">2組の辺の比<br>と間の角</button><button data-k="2">2組の角</button><button data-k="3">1組の角<br>だけ</button><button data-k="4">2組の辺の比<br>だけ</button><button data-k="5">2組の辺の比<br>と別の角</button></div>
 <div class="sj3 sjc wide" id="sjca"></div><div class="sj3 sjc wide" id="sjcb"></div>
-<button id="sjcgo" class="main wide"></button>
+<button id="sjcgo" class="go wide"></button>
 <p class="say wide" id="sjcsay"></p></div></div></section>
 
 <section data-tab="simfind" hidden><h2 data-reset="simfind">取り出して向きをそろえると、対応する辺が見える</h2><p>図を選んで、相似な三角形の組を予想しよう。対応する頂点の順に注意！</p>
@@ -50,14 +50,14 @@
 
 <section data-tab="triratio" hidden><h2 data-reset="triratio">平行な線をひくと、三角形の辺は同じ比に分かれる</h2><p id="sjelead"></p>
 <div class="lab"><svg id="sje1" viewBox="0 0 620 450" role="img" aria-label="三角形ABCと、BCに平行な直線DE"></svg>
-<div class="ctl"><div class="sj3 wide" id="sjem"><button data-k="0">三角形<br>どうしの比</button><button data-k="1">上と下に<br>分けた比</button><button data-k="2">平行に<br>なるのは？</button></div>
+<div class="ctl"><div class="sj3 wide modes" id="sjem"><button data-k="0">三角形<br>どうしの比</button><button data-k="1">上と下に<br>分けた比</button><button data-k="2">平行に<br>なるのは？</button></div>
 <div class="sjw wide" id="sjew" style="--g:1.2fr 1.6fr 1.2fr"></div>
 <div class="wide"><label for="sjen"><span id="sjenn"></span></label><input type="range" id="sjen" min="-7" max="8" step="1" value="6"><div class="ends" id="sjeends"></div></div>
 <p class="say wide" id="sjesay"></p></div></div></section>
 
 <section data-tab="threepar" hidden><h2 data-reset="threepar">3本の平行線は、どんな直線も同じ比に分ける</h2><p>まん中の直線 q や、2本の直線の下の○を、指で動かしてみよう。</p>
 <div class="lab"><svg id="sjg1" viewBox="0 0 620 450" role="img" aria-label="3本の平行線p、q、rと、それに交わる2本の直線"></svg>
-<div class="ctl"><button id="sjggo" class="main wide"></button>
+<div class="ctl"><button id="sjggo" class="go wide"></button>
 <div class="sjw wide" id="sjgw" style="--g:1.2fr 1.6fr 1.2fr"></div>
 <div class="wide"><label for="sjgn">直線 q の高さ</label><input type="range" id="sjgn" min="2" max="8" step="1" value="4"><div class="ends"><span>p に近い</span><span>r に近い</span></div></div>
 <div class="wide"><label for="sjgs">直線 m を平行にずらす</label><input type="range" id="sjgs" min="0" max="100" step="1" value="0"></div>
@@ -65,9 +65,9 @@
 
 <section data-tab="midjoin" hidden><h2 data-reset="midjoin">中点を結ぶと、平行で、長さは半分になる</h2><p>頂点の○を、指で自由に動かしてみよう。</p>
 <div class="lab"><svg id="sjh1" viewBox="0 0 620 450" role="img" aria-label="辺の中点を結んだ図"></svg>
-<div class="ctl"><div class="sj2 wide" id="sjhm"><button data-k="0">三角形の2辺の中点</button><button data-k="1">四角形の4辺の中点</button></div>
+<div class="ctl"><div class="sj2 wide modes" id="sjhm"><button data-k="0">三角形の2辺の中点</button><button data-k="1">四角形の4辺の中点</button></div>
 <div class="sj3 sjc wide" id="sjhc"></div>
-<button id="sjhgo" class="main wide"></button>
+<button id="sjhgo" class="go wide"></button>
 <div class="wide" id="sjhx"><p class="sjt">中の四角形PQRSを、この形にできるかな？</p><div class="sj3 sjc" id="sjhf"></div></div>
 <p class="say wide" id="sjhsay"></p></div></div></section>
 
@@ -75,13 +75,13 @@
 <div class="lab"><svg id="sji1" viewBox="0 0 620 450" role="img" aria-label="三角形ABCと、角Aの二等分線AD"></svg>
 <div class="ctl"><div class="sjw wide" id="sjiw" style="--g:1.2fr 1.6fr 1.2fr"></div>
 <div class="sj2 wide" style="column-gap:20px"><div><label for="sjib">AB <output id="sjibo"></output></label><input type="range" id="sjib" min="5" max="10" step="1" value="9"></div><div><label for="sjic">AC <output id="sjico"></output></label><input type="range" id="sjic" min="3" max="9" step="1" value="6"></div></div>
-<div class="sj2 wide"><button id="sjigo" class="main"></button><button id="sjibk">1つもどす</button></div>
+<div class="sj2 wide"><button id="sjigo" class="go"></button><button id="sjibk">1つもどす</button></div>
 <p class="say wide" id="sjisay"></p></div></div></section>
 
 <section data-tab="pararatio" hidden><h2 data-reset="pararatio">砂時計の形を2つ見つけて、対角線の比を求める</h2><p>平行四辺形ABCDで、BP：PQ：QD を求めよう。EとFの○は、指で動かせます。</p>
 <div class="lab"><svg id="sjj1" viewBox="0 0 620 450" role="img" aria-label="平行四辺形ABCDの対角線BDを、2本の線分が分ける図"></svg>
 <div class="ctl"><p class="sjq wide" id="sjjq"></p>
-<div class="sj2 wide"><button id="sjjgo" class="main"></button><button id="sjjbk">1つもどす</button></div>
+<div class="sj2 wide"><button id="sjjgo" class="go"></button><button id="sjjbk">1つもどす</button></div>
 <div class="sjw wide" id="sjjw" style="--g:1.3fr 2fr"></div>
 <div class="sj2 wide" style="column-gap:20px"><div><label for="sjje">BE：EC <output id="sjjeo"></output></label><input type="range" id="sjje" min="0" max="4" step="1" value="2"></div><div><label for="sjjf">DF：FC <output id="sjjfo"></output></label><input type="range" id="sjjf" min="0" max="4" step="1" value="2"></div></div>
 <p class="say wide" id="sjjsay"></p></div></div></section>
@@ -90,40 +90,40 @@
 <div class="lab"><svg id="sjp1" viewBox="0 0 620 450" role="img" aria-label="2本の柱のてっぺんと根もとをロープで結び、交点から地面までの高さを見る図"></svg>
 <div class="ctl"><div class="sj3 sjc wide" id="sjpc"></div>
 <div class="sj3 wide" style="column-gap:20px"><div><label for="sjpp">AB <output id="sjppo"></output></label><input type="range" id="sjpp" min="2" max="12" step="1" value="6"></div><div><label for="sjpr">DC <output id="sjpro"></output></label><input type="range" id="sjpr" min="2" max="12" step="1" value="12"></div><div><label for="sjpd">柱の間 <output id="sjpwo"></output></label><input type="range" id="sjpd" min="6" max="17" step="1" value="9"></div></div>
-<div class="sj2 wide"><button id="sjpgo" class="main"></button><button id="sjpbk">1つもどす</button></div>
+<div class="sj2 wide"><button id="sjpgo" class="go"></button><button id="sjpbk">1つもどす</button></div>
 <div class="sjw wide" id="sjpw" style="--g:1fr 1fr"></div>
 <p class="say wide" id="sjpsay"></p></div></div></section>
 
 <section data-tab="arearatio" hidden><h2 data-reset="arearatio">長さが2倍になると、面積は何倍になる？</h2><p id="sjklead"></p>
 <div class="lab"><svg id="sjk1" viewBox="0 0 620 450" role="img" aria-label="相似な2つの図形に、同じ形のタイルをしきつめた図"></svg>
-<div class="ctl"><div class="sj3 wide" id="sjkm"><button data-k="0">三角形</button><button data-k="1">平行四辺形</button><button data-k="2">台形と<br>対角線</button></div>
+<div class="ctl"><div class="sj3 wide modes" id="sjkm"><button data-k="0">三角形</button><button data-k="1">平行四辺形</button><button data-k="2">台形と<br>対角線</button></div>
 <div class="sj2 wide" style="column-gap:20px"><div><label for="sjka"><span id="sjkan"></span> <output id="sjkao"></output></label><input type="range" id="sjka" min="1" max="3" step="1" value="1"></div><div><label for="sjkb"><span id="sjkbn"></span> <output id="sjkbo"></output></label><input type="range" id="sjkb" min="1" max="6" step="1" value="2"></div></div>
-<button id="sjkgo" class="main wide"></button><div class="sj2 wide" id="sjkp"><button data-k="1">相似な組を見る</button><button data-k="2">高さが同じ組を見る</button></div>
+<button id="sjkgo" class="go wide"></button><div class="sj2 wide" id="sjkp"><button data-k="1">相似な組を見る</button><button data-k="2">高さが同じ組を見る</button></div>
 <div class="sj2 sjc wide" id="sjkc"></div>
 <p class="say wide" id="sjksay"></p></div></div></section>
 
 <section data-tab="volratio" hidden><h2 data-reset="volratio">長さが2倍になると、体積は何倍になる？</h2><p id="sjllead"></p>
 <div class="lab"><svg id="sjl1" viewBox="0 0 620 450" role="img" aria-label="相似な立体の体積をくらべる図"></svg>
-<div class="ctl"><div class="sj3 wide" id="sjlm"><button data-k="0">立方体<br>を積む</button><button data-k="1">円錐の<br>容器に水</button><button data-k="2">円錐を<br>切る</button></div>
+<div class="ctl"><div class="sj3 wide modes" id="sjlm"><button data-k="0">立方体<br>を積む</button><button data-k="1">円錐の<br>容器に水</button><button data-k="2">円錐を<br>切る</button></div>
 <div class="sj2 wide" id="sjls" style="column-gap:20px"><div><label for="sjla">左の1辺 <output id="sjlao"></output></label><input type="range" id="sjla" min="1" max="3" step="1" value="1"></div><div><label for="sjlb">右の1辺 <output id="sjlbo"></output></label><input type="range" id="sjlb" min="1" max="4" step="1" value="2"></div></div>
 <div class="wide" id="sjlh1"><label for="sjlh">はじめに入れる水の深さ <output id="sjlho"></output></label><input type="range" id="sjlh" min="2" max="12" step="1" value="6"></div>
 <div class="wide" id="sjlcb" hidden style="display:grid;gap:14px"><div><p class="sjt">体積を調べる立体</p><div class="sj3" id="sjlpk"></div></div>
 <div class="sj2" style="column-gap:20px"><div><label for="sjln">分ける数 <output id="sjlno"></output></label><input type="range" id="sjln" min="2" max="4" step="1" value="3"></div><div><label for="sjlz">切りはなす</label><input type="range" id="sjlz" min="0" max="100" step="1" value="0"></div></div></div>
-<div class="sj2 wide" id="sjlgb"><button id="sjlgo" class="main"></button><button id="sjlre">はじめから</button></div>
+<div class="sj2 wide" id="sjlgb"><button id="sjlgo" class="go"></button><button id="sjlre">はじめから</button></div>
 <div class="sj3 sjc wide" id="sjlc"></div>
 <p class="say wide" id="sjlsay"></p></div></div></section>
 
 <section data-tab="shadow" hidden><h2 data-reset="shadow">同じ時刻の影をくらべると、木の高さが分かる</h2><p id="sjnlead"></p>
 <div class="lab"><svg id="sjn1" viewBox="0 0 620 450" role="img" aria-label="太陽の光でできる、棒の影と木の影"></svg>
-<div class="ctl"><div class="sj2 wide" id="sjnm"><button data-k="0">影が地面だけ</button><button data-k="1">影が壁にかかる</button></div>
+<div class="ctl"><div class="sj2 wide modes" id="sjnm"><button data-k="0">影が地面だけ</button><button data-k="1">影が壁にかかる</button></div>
 <div class="sjw wide" id="sjnw" style="--g:1fr 1fr 1fr"></div>
 <div class="sj2 wide" style="column-gap:20px"><div><label for="sjns">太陽の高さ</label><input type="range" id="sjns" min="0" max="3" step="1" value="1"><div class="ends"><span>低い</span><span>高い</span></div></div><div id="sjnd1"><label for="sjnd">壁までの距離 <output id="sjndo"></output></label><input type="range" id="sjnd" min="2" max="7" step="1" value="4"></div></div>
-<div class="sj2 wide"><button id="sjngo" class="main"></button><button id="sjnre">別の木にする</button></div>
+<div class="sj2 wide"><button id="sjngo" class="go"></button><button id="sjnre">別の木にする</button></div>
 <p class="say wide" id="sjnsay"></p></div></div></section>
 
 <section data-tab="foldtri" hidden><h2 data-reset="foldtri">正三角形を折ると、両わきに相似な三角形ができる</h2><p>点Dの場所を指で決めてから、頂点AがDに重なるように折ってみよう。</p>
 <div class="lab"><svg id="sjq1" viewBox="0 0 620 450" role="img" aria-label="正三角形ABCの紙を、頂点Aが辺BCの上の点Dに重なるように折る図"></svg>
-<div class="ctl"><div class="sj2 wide"><button id="sjqgo" class="main"></button><button id="sjqbk"></button></div>
+<div class="ctl"><div class="sj2 wide"><button id="sjqgo" class="go"></button><button id="sjqbk"></button></div>
 <div class="sj2 wide" style="column-gap:20px"><div><label for="sjqt">BD <output id="sjqto"></output></label><input type="range" id="sjqt" min="0" max="4" step="1" value="1"></div><div><label for="sjqf">折る</label><input type="range" id="sjqf" min="0" max="180" step="1" value="0"></div></div>
 <div class="sjw wide" id="sjqw" style="--g:.9fr 1fr 1fr 1fr"></div>
 <p class="say wide" id="sjqsay"></p></div></div></section>

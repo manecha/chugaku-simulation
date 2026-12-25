@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="電流と磁界のシミュレーション（中2理科）｜中学シミュレーション教室"><meta property="og:description" content="中2理科「電流と磁界」を、図を指で動かしながら学べる無料のシミュレーター。磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流の全9ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/electromagnetism/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "電流と磁界のシミュレーション", "description": "中2理科「電流と磁界」を、図を指で動かしながら学べる無料のシミュレーター。磁石、導線、コイル、力の向き、電気ブランコ、モーター、電磁誘導、発電機、直流と交流の全9ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/electromagnetism/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校2年", "about": "理科 電流と磁界", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "電流と磁界", "item": "https://chugaku-sim.com/electromagnetism/"}]}]</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="stylesheet" href="../style.css?v=aea90bff">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
@@ -105,7 +105,7 @@
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
 .kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
-#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style><style>
 .cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
@@ -317,7 +317,7 @@
 <p class="say">磁力線は<b>N極から出てS極に入ります</b>。方位磁石のN極が指す向きが、その場所の<b>磁界の向き</b>です。磁力線の間がせまいところほど、磁界は強くなります。</p></div></div></section>
 
 <section data-tab="wire" hidden><h2 data-reset="wire">導線のまわりの磁力線</h2><p>導線のまわりに、円の形の磁界ができます。方位磁石は指で動かせます。</p>
-<div class="row seg" role="group" aria-label="実験をえらぶ"><button id="wm1">立てた導線</button><button id="wm2">方位磁石と平行な導線</button></div>
+<div class="row seg modes" role="group" aria-label="実験をえらぶ"><button id="wm1">立てた導線</button><button id="wm2">方位磁石と平行な導線</button></div>
 <div class="lab" id="wlab1"><svg id="ws" viewBox="0 0 640 430" role="img" aria-label="まっすぐな導線と磁力線と方位磁石"></svg>
 <div class="ctl"><div><label for="wi">電流 <output id="wio"></output></label><input type="range" id="wi" min="-3" max="3" step="0.5" value="2"><div class="ends"><span>下向き</span><span>0</span><span>上向き</span></div></div>
 <div class="two"><button id="wflip" class="main">電流を逆にする</button><button id="wv">真上から見る</button></div><div class="two wide" id="wt"></div>
@@ -336,7 +336,7 @@
 
 <section data-tab="swing" hidden><h2 data-reset="swing">磁界の中で電流が受ける力</h2><p>U字形磁石の間につるした金属の棒に、電流を流す実験です。スイッチを入れたり切ったりしてみよう。</p>
 <div class="lab"><svg id="ss" viewBox="0 0 560 450" role="img" aria-label="U字形磁石の間でゆれる金属の棒"></svg>
-<div class="ctl"><button id="son" class="main wide"></button><div class="two wide"><button id="sdir">電流を逆にする</button><button id="spole">N極とS極を入れかえる</button></div>
+<div class="ctl"><button id="son" class="go wide"></button><div class="two wide"><button id="sdir">電流を逆にする</button><button id="spole">N極とS極を入れかえる</button></div>
 <div><label for="si">電流の大きさ <output id="sio"></output></label><input type="range" id="si" min="0.5" max="3" step="0.5" value="2"></div>
 <div><label for="sb">磁石の強さ <output id="sbo"></output></label><input type="range" id="sb" min="1" max="3" step="0.5" value="2"></div>
 <p class="say" id="ssay" aria-live="polite"></p><p class="wide">電流を<b>大きく</b>したり、磁石を<b>強く</b>したりすると、受ける力は大きくなります。</p></div></div></section>
@@ -349,7 +349,7 @@
 
 <section data-tab="induction" hidden><h2 data-reset="induction">磁石を動かすと、コイルに電流が流れる</h2><p>磁石を指で左右に動かして、コイルに出し入れしてみよう。流れる電流を<b>誘導電流</b>といいます。</p>
 <div class="lab"><svg id="is" viewBox="0 0 640 430" role="img" aria-label="棒磁石とコイルと検流計"></svg>
-<div class="ctl"><div class="two wide"><button id="islow" class="main">ゆっくり出し入れ</button><button id="ifast" class="main">速く出し入れ</button><button id="iflip">N極とS極を入れかえる</button><button id="iline"></button></div>
+<div class="ctl"><div class="two wide"><button id="islow" class="go">ゆっくり出し入れ</button><button id="ifast" class="go">速く出し入れ</button><button id="iflip">N極とS極を入れかえる</button><button id="iline"></button></div>
 <div><label for="in">巻数 <output id="ino"></output></label><input type="range" id="in" min="4" max="14" step="1" value="8"></div>
 <div><label for="ist">磁石の強さ <output id="isto"></output></label><input type="range" id="ist" min="1" max="3" step="0.5" value="2"></div>
 <p class="say" id="isay" style="min-height:88px"></p><p class="wide">磁石を<b>速く</b>動かす、<b>強い磁石</b>にする、<b>巻数を増やす</b>と、誘導電流は大きくなります。黄色い印は、いちばん大きくふれたところです。</p></div></div></section>
@@ -363,7 +363,7 @@
 
 <section data-tab="acdc" hidden><h2 data-reset="acdc">直流と交流のちがい</h2><p>発光ダイオードは、決まった向きに電流が流れたときだけ光ります。2つを逆向きにつないで比べよう。</p>
 <div class="lab"><svg id="as" viewBox="0 0 640 460" role="img" aria-label="発光ダイオードの回路と電流のグラフ"></svg>
-<div class="ctl"><div class="two wide"><button id="adc">直流</button><button id="aac">交流</button></div><button id="arev">電池を逆につなぐ</button>
+<div class="ctl"><div class="two wide modes"><button id="adc">直流</button><button id="aac">交流</button></div><button id="arev">電池を逆につなぐ</button>
 <div><label for="af">交流の周波数 <output id="afo"></output></label><input type="range" id="af" min="0.5" max="3" step="0.5" value="1"></div>
 <p class="say" id="asay"></p><p class="wide"><b>周波数</b>は、1秒間にくり返す回数で、単位はヘルツ（Hz）です。家庭のコンセントは東日本で50Hz、西日本で60Hzの交流です。ここでは見えるように、ずっとゆっくりにしています。</p></div></div></section>
 
@@ -373,7 +373,7 @@
 <div class="lab">
 <svg id="ms" viewBox="0 0 520 440" role="img" aria-label="磁石の間で回るコイル、整流子、ブラシ、電池"></svg>
 <div class="ctl">
-<div class="row wide"><button class="main" id="play"></button><button id="view"></button></div>
+<div class="row wide"><button class="go" id="play"></button><button id="view"></button></div>
 <div class="row wide" role="group" aria-label="整流子"><button data-c="1">整流子あり</button><button data-c="0">整流子なし</button></div>
 <div><label for="th">コイルの角度（止めて動かす） <output id="tho"></output></label><input type="range" id="th" min="0" max="359" step="1" value="30"></div>
 <div><label for="i2">電流 <output id="i2o"></output></label><input type="range" id="i2" min="-3" max="3" step="0.5" value="1.5"><div class="ends"><span>逆向き</span><span>0</span><span>正の向き</span></div></div>
@@ -383,5 +383,5 @@
 </div></div>
 </section>
 </main>
-<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../motor.js?v=765bfe16"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../angle.js?v=d05cbc44"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../apply.js?v=f7617cd4"></script><script src="../square.js?v=76dea949"></script><script src="../square2.js?v=4e2960b8"></script><script src="../light.js?v=b65176e4"></script><script src="../force1.js?v=3edce693"></script><script src="../strata.js?v=07201ff2"></script><script src="../home.js?v=7bafec3a"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=0c7d40fe"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=51cbecac"></script><script src="../induction.js?v=b16aebbc"></script><script src="../motor.js?v=765bfe16"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../angle.js?v=d05cbc44"></script><script src="../quake.js?v=23ea6f1f"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=133bdee1"></script><script src="../motion.js?v=0f31cf3d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../apply.js?v=f7617cd4"></script><script src="../square.js?v=76dea949"></script><script src="../square2.js?v=4e2960b8"></script><script src="../light.js?v=6aa4f12f"></script><script src="../force1.js?v=3d33e12b"></script><script src="../strata.js?v=112ef797"></script><script src="../home.js?v=7bafec3a"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

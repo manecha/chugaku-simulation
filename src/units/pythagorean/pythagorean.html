@@ -24,22 +24,22 @@
 <div class="lab"><svg id="pya1" viewBox="0 0 620 450" role="img" aria-label="直角三角形と、3つの辺の上にかいた正方形"></svg>
 <div class="ctl"><div class="py3 pyc wide" id="pyacell"></div>
 <p class="pyeq wide" id="pyaeq"></p>
-<button id="pyas" class="main wide"></button>
+<button id="pyas" class="go wide"></button>
 <div class="py2 wide pysl"><div><label for="pyaa">青の辺 <i class="pyit">a</i> <output id="pyao"></output></label><input type="range" id="pyaa" min="2" max="5" step="1" value="4"></div><div><label for="pyab">緑の辺 <i class="pyit">b</i> <output id="pybo"></output></label><input type="range" id="pyab" min="2" max="5" step="1" value="3"></div></div>
 <p class="say wide" id="pyasay"></p></div></div></section>
 
 <section data-tab="pyproof" hidden><h2 data-reset="pyproof">三角形をすべらせても、すき間の面積は変わらない</h2><p>矢印のついた三角形を、指ですべらせてみよう。ボタンでも動きます。</p>
 <div class="lab"><svg id="pyb1" viewBox="0 0 620 450" role="img" aria-label="大きな正方形の中に入れた、4枚の合同な直角三角形"></svg>
 <div class="ctl"><p class="pyeq wide" id="pybeq"></p>
-<div class="py2 wide"><button id="pybgo" class="main"></button><button id="pybex">式で確かめる</button></div>
+<div class="py2 wide"><button id="pybgo" class="go"></button><button id="pybex">式で確かめる</button></div>
 <div class="wide"><label for="pyba">三角形の形 <output id="pybao"></output></label><input type="range" id="pyba" min="2" max="5" step="0.5" value="3"></div>
 <p class="say wide" id="pybsay"></p></div></div></section>
 
 <section data-tab="pyconv" hidden><h2 data-reset="pyconv">@a²＋@b²＝@c² になるのは、直角三角形だけ</h2><p>棒の先の○を指で動かして、角を開いてみよう。</p>
 <div class="lab"><svg id="pyc1" viewBox="0 0 620 450" role="img" aria-label="2本の棒の間の角と、2乗の大きさをくらべる帯"></svg>
-<div class="ctl"><div class="py2 wide" id="pycm"></div>
+<div class="ctl"><div class="py2 wide modes" id="pycm"></div>
 <p class="pyeq wide" id="pyceq"></p>
-<div class="wide pyg" id="pycA"><button id="pyc90" class="main">角を90°にする</button><div><label for="pycth">間の角 <output id="pyctho"></output></label><input type="range" id="pycth" min="20" max="150" step="5" value="60"></div><div class="py2 wide pysl"><div><label for="pyca"><i class="pyit">a</i> <output id="pycao"></output></label><input type="range" id="pyca" min="2" max="8" step="1" value="4"></div><div><label for="pycb"><i class="pyit">b</i> <output id="pycbo"></output></label><input type="range" id="pycb" min="2" max="8" step="1" value="3"></div></div></div>
+<div class="wide pyg" id="pycA"><button id="pyc90" class="go">角を90°にする</button><div><label for="pycth">間の角 <output id="pyctho"></output></label><input type="range" id="pycth" min="20" max="150" step="5" value="60"></div><div class="py2 wide pysl"><div><label for="pyca"><i class="pyit">a</i> <output id="pycao"></output></label><input type="range" id="pyca" min="2" max="8" step="1" value="4"></div><div><label for="pycb"><i class="pyit">b</i> <output id="pycbo"></output></label><input type="range" id="pycb" min="2" max="8" step="1" value="3"></div></div></div>
 <div class="wide pyg" id="pycB" hidden><div class="py3" id="pycan"></div><button id="pycnx">次の三角形</button></div>
 <p class="say wide" id="pycsay"></p></div></div></section>
 
@@ -47,7 +47,7 @@
 <div class="lab"><svg id="pyd1" viewBox="0 0 620 450" role="img" aria-label="三角定規と同じ形の直角三角形と、辺の比"></svg>
 <div class="ctl"><div class="py2 wide" id="pydk"></div>
 <p class="pyeq wide" id="pydeq"></p>
-<button id="pydgo" class="main wide"></button>
+<button id="pydgo" class="go wide"></button>
 <div class="wide"><p class="pyq">長さが分かっている辺</p><div class="py3" id="pydw"></div></div>
 <div class="wide"><label for="pydn"><span id="pydnl"></span>の長さ <output id="pydno"></output></label><input type="range" id="pydn" min="2" max="6" step="1" value="4"></div>
 <div class="py3 pyc wide" id="pydcell"></div>
@@ -67,20 +67,20 @@
 <div class="ctl"><div class="pyq0 wide"><p class="pyq">3辺の長さ（AB・BC・CA）</p><div class="py2" id="pyek"></div></div>
 <p class="pyeq wide" id="pyeeq"></p>
 <div class="py2 pyc wide" id="pyecell"></div>
-<div class="py2 wide"><button id="pyego" class="main"></button><button id="pyes"></button></div>
+<div class="py2 wide"><button id="pyego" class="go"></button><button id="pyes"></button></div>
 <div class="wide"><label for="pyex">BHの長さ <i class="pyit">x</i> <output id="pyexo"></output></label><input type="range" id="pyex" min="0" max="13" step="0.1" value="9"></div>
 <p class="say wide" id="pyesay"></p></div></div></section>
 
 <section data-tab="ptdist" hidden><h2 data-reset="ptdist">横の差と縦の差で、2点の距離が求められる</h2><p>点を指で動かしてみよう。</p>
 <div class="lab"><svg id="pyf1" viewBox="0 0 620 450" role="img" aria-label="座標の上の点と、点を結ぶ線分"></svg>
-<div class="ctl"><div class="py2 wide" id="pyfm"></div>
+<div class="ctl"><div class="py2 wide modes" id="pyfm"></div>
 <div class="py3 pyc wide" id="pyfcell"></div>
 <p class="pyeq wide" id="pyfeq"></p>
 <p class="say wide" id="pyfsay"></p></div></div></section>
 
 <section data-tab="chordtan" hidden><h2 data-reset="chordtan">円の中に、直角三角形を見つけよう</h2><p>○を指で動かして、弦や接線の長さを変えてみよう。</p>
 <div class="lab"><svg id="pyg1" viewBox="0 0 620 450" role="img" aria-label="円の弦と接線にできる直角三角形"></svg>
-<div class="ctl"><div class="py2 wide" id="pygm"></div>
+<div class="ctl"><div class="py2 wide modes" id="pygm"></div>
 <div class="py3 pyc wide" id="pygcell"></div>
 <p class="pyeq wide" id="pygeq"></p>
 <div class="py2 wide pysl" id="pygA"><div><label for="pygr">半径 <output id="pygro"></output></label><input type="range" id="pygr" min="3" max="6" step="1" value="5"></div><div><label for="pygd">OMの長さ <output id="pygdo"></output></label><input type="range" id="pygd" min="0" max="5" step="1" value="3"></div></div>
@@ -89,9 +89,9 @@
 
 <section data-tab="foldrect" hidden><h2 data-reset="foldrect">折った辺は長さが同じ。だから直角三角形で式が立つ</h2><p>オレンジの○をつかんで、紙を折ってみよう。</p>
 <div class="lab"><svg id="pyh1" viewBox="0 0 620 450" role="img" aria-label="角を折り返した長方形の紙"></svg>
-<div class="ctl"><div class="py3 wide" id="pyhk"></div>
+<div class="ctl"><div class="py3 wide modes" id="pyhk"></div>
 <p class="pyeq wide" id="pyheq"></p>
-<div class="py2 wide"><button id="pyhgo" class="main"></button><button id="pyhs"></button></div>
+<div class="py2 wide"><button id="pyhgo" class="go"></button><button id="pyhs"></button></div>
 <div class="wide" id="pyhP"><label for="pyhp">APの長さ <output id="pyhpo"></output></label><input type="range" id="pyhp" min="2" max="6" step="2" value="4"></div>
 <p class="say wide" id="pyhsay"></p></div></div></section>
 
@@ -105,7 +105,7 @@
 <section data-tab="coneheight" hidden><h2 data-reset="coneheight">錐の高さは、中の直角三角形で求める</h2><p>錐の中にかくれている直角三角形を取り出そう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="pyj1" class="pyv" viewBox="0 0 620 450" role="img" aria-label="円錐や正四角錐と、その中の直角三角形"></svg>
 <div class="ctl"><div class="py2 wide" id="pyjk"></div>
-<button id="pyjgo" class="main wide"></button>
+<button id="pyjgo" class="go wide"></button>
 <p class="pyeq wide" id="pyjeq"></p>
 <div class="py2 pyc wide" id="pyjcell"></div>
 <div class="py2 wide pysl" id="pyjA"><div><label for="pyjr">底面の半径 OB <output id="pyjro"></output></label><input type="range" id="pyjr" min="2" max="6" step="1" value="6"></div><div><label for="pyjl">母線 AB <output id="pyjlo"></output></label><input type="range" id="pyjl" min="7" max="13" step="1" value="10"></div></div>
@@ -116,20 +116,20 @@
 <div class="lab"><svg id="pyk1" class="pyv" viewBox="0 0 620 450" role="img" aria-label="直方体の頂点Aから頂点Gまでかけた糸と、その展開図"></svg>
 <div class="ctl"><div class="py3 pyb3 wide" id="pykcell"></div>
 <p class="pyeq wide" id="pykeq"></p>
-<button id="pykgo" class="main wide">もう一度開く</button>
+<button id="pykgo" class="go wide">もう一度開く</button>
 <div class="py3 wide pysl"><div><label for="pyka">横 AB <output id="pykao"></output></label><input type="range" id="pyka" min="2" max="6" step="1" value="4"></div><div><label for="pykb">縦 BC <output id="pykbo"></output></label><input type="range" id="pykb" min="2" max="6" step="1" value="2"></div><div><label for="pykc">高さ AE <output id="pykco"></output></label><input type="range" id="pykc" min="2" max="6" step="1" value="3"></div></div>
 <p class="say wide" id="pyksay"></p></div></div></section>
 
 <section data-tab="conethread" hidden><h2 data-reset="conethread">円錐にまいた糸は、おうぎ形の上で一直線のとき最短</h2><p>点Aから円錐を1周して、母線OA上の点Pまで糸をかけます。Pは指で動かせます。立体は指でなぞると回ります。</p>
 <div class="lab"><svg id="pym1" class="pyv" viewBox="0 0 620 450" role="img" aria-label="円錐に1周まきつけた糸と、側面を開いたおうぎ形"></svg>
 <div class="ctl"><p class="pyeq wide" id="pymeq"></p>
-<button id="pymgo" class="main wide">もう一度開く</button>
+<button id="pymgo" class="go wide">もう一度開く</button>
 <div class="py2 wide pysl"><div><label for="pymr">底面の半径 <output id="pymro"></output></label><input type="range" id="pymr" min="2" max="4" step="1" value="3"></div><div><label for="pymp">OPの長さ <output id="pympo"></output></label><input type="range" id="pymp" min="4" max="12" step="2" value="12"></div></div>
 <p class="say wide" id="pymsay"></p></div></div></section>
 
 <section data-tab="cubecut" hidden><h2 data-reset="cubecut">切り口の面積と体積から、頂点までの距離が分かる</h2><p>○を指で動かして、1辺6cmの立方体のかどを切ってみよう。立体は指でなぞると回ります。</p>
 <div class="lab"><svg id="pyo1" class="pyv" viewBox="0 0 620 450" role="img" aria-label="かどを切り取った立方体と、その切り口"></svg>
-<div class="ctl"><div class="py3 wide" id="pyok"></div>
+<div class="ctl"><div class="py3 wide modes" id="pyok"></div>
 <p class="pyeq wide" id="pyoeq"></p>
 <div class="py2 wide pysl"><div><label for="pyop">BP＝BQ <output id="pyopo"></output></label><input type="range" id="pyop" min="0" max="3" step="1" value="3"></div><div><label for="pyor">BR <output id="pyoro"></output></label><input type="range" id="pyor" min="0" max="3" step="1" value="3"></div></div>
 <p class="say wide" id="pyosay"></p></div></div></section>

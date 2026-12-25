@@ -15,15 +15,20 @@ const cardM=(fill='#f3f8fa')=>`<rect width="620" height="450" rx="18" fill="${fi
 
 /* ---- 1. 力の矢印（一直線上の2力） ---- */
 {
-const S=24,X=310,Y=350,M={a:4,c:3,same:false,key:''},g=glide();
+const S=24,X=310,Y=350,M={a:4,c:3,same:false,v:0,x:0,key:''},g=glide();
 $('ja1').innerHTML='<g id="jag"></g>'+hitC('jah1')+hitC('jah2');
-const step=dt=>{const gk=g.step({a:M.a,c:M.c,e:M.same?1:-1},dt),{a,c,e}=g.V,t=(e+1)/2,ya=lerp(Y-42,Y-62,t),yb=lerp(Y-42,Y-24,t),xa=X+45,xb=X+e*45,ta=xa+a*S,tb=xb+e*c*S,sd=e>0?1:-1;setC('jah1',ta,ya-10*t);setC('jah2',tb,yb+10*t);
- const k=[gk,M.a,M.c,M.same].join();if(k===M.key)return;M.key=k;const R=M.same?M.a+M.c:M.a-M.c,r=a+e*c;
- let o=cardM()+`<path d="M20 ${Y+3}H600" stroke="#8a9aa3" stroke-width="6"/>`;const B=vA(xb,yb,tb,yb,F2C,10)+(c>.1?`<circle cx="${xb}" cy="${yb}" r="6" fill="${INK}"/>`+oT(tb+sd*12,yb+7,`B ${M.c}N`,F2C,20,sd>0?'start':'end'):'');
+// 動いているように見せる景色（木と電柱と床の目もり）。箱が進んだ分だけ、反対向きに流れる
+const view=x=>{const m=(v,n)=>((v%n)+n)%n;let o='';for(let i=0;i<5;i++){const u=m(i*160-x*.45,800)-90;o+=`<g opacity=".55"><path d="M${f1_(u)} ${Y}v-34" stroke="#a08a68" stroke-width="8"/><circle cx="${f1_(u)}" cy="${Y-54}" r="${26+i%2*7}" fill="#b9d98f"/></g>`}
+ for(let i=0;i<13;i++){const u=m(i*60-x,780)-80;o+=`<path d="M${f1_(u)} ${Y+6}l-14 22" stroke="#8a9aa3" stroke-width="4" stroke-linecap="round"/>`}return`<g>${o}</g>`},f1_=v=>v.toFixed(1);
+$('ja1').insertAdjacentHTML('afterbegin','<defs><clipPath id="jaclip"><rect width="620" height="450" rx="18"/></clipPath></defs>');
+const step=dt=>{{const R=M.same?M.a+M.c:M.a-M.c,to=clamp(R*32,-260,260);M.v+=clamp(to-M.v,-(R?Math.abs(R)*45:320)*dt,(R?Math.abs(R)*45:320)*dt);if(Math.abs(to)<1&&Math.abs(M.v)<1)M.v=0;M.x+=calm?0:M.v*dt}
+ const gk=g.step({a:M.a,c:M.c,e:M.same?1:-1},dt),{a,c,e}=g.V,t=(e+1)/2,ya=lerp(Y-42,Y-62,t),yb=lerp(Y-42,Y-24,t),xa=X+45,xb=X+e*45,ta=xa+a*S,tb=xb+e*c*S,sd=e>0?1:-1;setC('jah1',ta,ya-10*t);setC('jah2',tb,yb+10*t);
+ const k=[gk,M.a,M.c,M.same,M.x.toFixed(1),M.v.toFixed(0)].join();if(k===M.key)return;M.key=k;const R=M.same?M.a+M.c:M.a-M.c,r=a+e*c;
+ let o=cardM()+`<g clip-path="url(#jaclip)">${view(M.x)}</g><path d="M0 ${Y+3}H620" stroke="#8a9aa3" stroke-width="6"/>`;if(Math.abs(M.v)>25){const d=M.v>0?-1:1,w=Math.min(34,Math.abs(M.v)*.2);for(let i=0;i<3;i++)o+=`<path d="M${X+d*56} ${Y-68+i*18}h${d*w}" stroke="#8a9aa3" stroke-width="3.5" stroke-linecap="round"/>`}const B=vA(xb,yb,tb,yb,F2C,10)+(c>.1?`<circle cx="${xb}" cy="${yb}" r="6" fill="${INK}"/>`+oT(tb+sd*12,yb+7,`B ${M.c}N`,F2C,20,sd>0?'start':'end'):'');
  o+=(Math.abs(e)<.98?B:'')+`<rect x="${X-45}" y="${Y-84}" width="90" height="84" rx="9" fill="#f3d9a8" stroke="${INK}" stroke-width="3.5"/>`+dkT(X,Y-34,'箱',24);
  o+=vA(xa,ya,ta,ya,F1C,10)+(a>.1?`<circle cx="${xa}" cy="${ya}" r="6" fill="${INK}"/>`+oT(ta+12,ya+7,`A ${M.a}N`,F1C,20,'start'):'')+(Math.abs(e)<.98?'':B);
  const z=Math.abs(r)<.08;o+=(z?'':vA(X,236,X+r*S,236,FRC,15))+`<circle cx="${X}" cy="236" r="${z?11:7}" fill="${z?FRC:INK}"/>`+oT(X+r*S/2,206,`合力 ${Math.abs(R)}N`,FRC,28);
- o+=dkT(X,90,!M.a&&!M.c?'力がはたらいていない':R?`箱は${R>0?'右':'左'}へ動き出す`:'つり合っていて、動かない',24,'middle','font-weight:900');$('jag').innerHTML=o;
+ o+=dkT(X,90,!M.a&&!M.c?'力がはたらいていない':R?`箱は${R>0?'右':'左'}へ動く`:'つり合っていて、動かない',24,'middle','font-weight:900');$('jag').innerHTML=o;
  $('jaao').textContent=M.a+' N';$('jabo').textContent=M.c+' N';press($('jas0'),M.same);press($('jas1'),!M.same);
  $('jaeqn').innerHTML=M.same?`${M.a} ＋ ${M.c} ＝ <b>${R}N</b>`:`${Math.max(M.a,M.c)} − ${Math.min(M.a,M.c)} ＝ <b>${Math.abs(R)}N</b>`;
  put('jasay',M.same?'<b>同じ向き</b>の2つの力は、<b>たし算</b>。':R||!M.a?'<b>反対向き</b>の2つの力は、<b>ひき算</b>。合力は、大きいほうの力の向きになります。':'大きさが同じで、向きが反対なら、合力は0。2つの力は<b>つり合って</b>います。')};
@@ -31,7 +36,7 @@ inp('jaa',v=>M.a=v,g.live('a'));inp('jab',v=>M.c=v,g.live('c'));$('jas0').onclic
 const dr=(h,k,id,f)=>dragOn('ja1',h,p=>{const v=clamp(f(p),0,6);g.hold(k,v);M[k]=Math.round(v);setv(id,v,1)},null,()=>{g.free(k);setv(id,M[k],1)});
 dr('jah1','a','jaa',p=>(p.x-X-45)/S);dr('jah2','c','jab',p=>((p.x-X)*(M.same?1:-1)-45)/S);
 animate($('ja1'),step);
-parts.fline={get:()=>({fa:M.a,fb:M.c,same:M.same}),start:d=>{if(d){M.a=d.fa;M.c=d.fb;M.same=d.same}g.clear();M.key='';setv('jaa',M.a,1);setv('jab',M.c,1);step(0)}};
+parts.fline={get:()=>({fa:M.a,fb:M.c,same:M.same}),start:d=>{if(d){M.a=d.fa;M.c=d.fb;M.same=d.same}M.v=0;M.x=0;g.clear();M.key='';setv('jaa',M.a,1);setv('jab',M.c,1);step(0)}};
 }
 
 /* ---- 2. 力の合成（平行四辺形） ---- */
@@ -53,22 +58,25 @@ parts.fsum={get:()=>({A:[...M.A],B:[...M.B],num:M.n}),start:d=>{if(d){M.A=d.A;M.
 
 /* ---- 3. 力の分解 ---- */
 {
-const S=28,OX=208,OY=320,LR=216,M={F:[6,6],p:0,q:90,n:3,key:''},g=glide();
-$('jc1').innerHTML='<g id="jcg"></g>'+hitC('jch2',32)+hitC('jch3',32)+hitC('jch1');
+const S=28,OX=208,OY=320,LR=216,M={F:[6,6],p:0,q:90,r1:LR,r2:LR,n:3,key:''},g=glide();
+$('jc1').innerHTML='<g id="jcg"></g>'+hitC('jch1',30)+hitC('jch2',28)+hitC('jch3',28);
 const cut=(F,p,q)=>{const c1=cosD(p),s1=sinD(p),c2=cosD(q),s2=sinD(q),D=c1*s2-s1*c2;return[(F[0]*s2-F[1]*c2)/D,(c1*F[1]-s1*F[0])/D]},mid=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
-const step=dt=>{const gk=g.step({fx:M.F[0],fy:M.F[1],p:M.p,q:M.q,n:M.n},dt),k=[gk,M.F,M.p,M.q,M.n].join();if(k===M.key)return;M.key=k;
+const step=dt=>{const gk=g.step({fx:M.F[0],fy:M.F[1],p:M.p,q:M.q,r1:M.r1,r2:M.r2,n:M.n},dt),k=[gk,M.F,M.p,M.q,M.n].join();if(k===M.key)return;M.key=k;
  const{fx,fy,p,q}=g.V,c1=cosD(p),s1=sinD(p),c2=cosD(q),s2=sinD(q),[a,b]=cut([fx,fy],p,q),pt=(x,y)=>[OX+x*S,OY-y*S],O=[OX,OY],f=pt(fx,fy),A=pt(a*c1,a*s1),B=pt(b*c2,b*s2),n=M.n,p1=clamp(g.V.n,0,1),p2=clamp(g.V.n-1,0,1),p3=clamp(g.V.n-2,0,1),[ra,rb]=cut(M.F,M.p,M.q),ok=ra>-.001&&rb>-.001;
- let o=cardW()+gridG(S,OX,OY);const ln=(d,c)=>{const x=cosD(d),y=sinD(d);return`<path d="M${OX-90*x} ${OY+90*y}L${OX+LR*x*1.12} ${OY-LR*y*1.12}" stroke="${c}" stroke-width="3" opacity=".45"/><circle cx="${OX+LR*x}" cy="${OY-LR*y}" r="11" fill="#fff" stroke="${c}" stroke-width="5"/>`};o+=ln(p,F1C)+ln(q,F2C);
+ let o=cardW()+gridG(S,OX,OY);const ln=(d,c,LR)=>{const x=cosD(d),y=sinD(d),e=Math.max(LR,216)+26;return`<path d="M${OX-90*x} ${OY+90*y}L${OX+e*x} ${OY-e*y}" stroke="${c}" stroke-width="3" opacity=".45"/><circle cx="${OX+LR*x}" cy="${OY-LR*y}" r="11" fill="#fff" stroke="${c}" stroke-width="5"/>`};o+=ln(p,F1C,g.V.r1)+ln(q,F2C,g.V.r2);
  if(p1>0)o+=dsh(...f,...mid(f,A,p1),F2C,3);if(p2>0)o+=dsh(...f,...mid(f,B,p2),F1C,3);o+=vA(OX,OY,...f,FRC,11);if(p3>0)o+=vA(OX,OY,...mid(O,A,p3),F1C,9)+vA(OX,OY,...mid(O,B,p3),F2C,9);o+=`<circle cx="${OX}" cy="${OY}" r="7" fill="${INK}"/>`+oT(clamp(f[0]+34,56,560),clamp(f[1]-16,32,432),'もとの力',FRC,20)+(p3>.9?oT(clamp((OX+A[0])/2+16*s1,50,570),clamp((OY+A[1])/2+30*Math.abs(c1),36,432),'分力1',F1C,19)+oT(clamp((OX+B[0])/2-44*Math.abs(s2),50,570),clamp((OY+B[1])/2-8,36,432),'分力2',F2C,19):'');$('jcg').innerHTML=o;
- setC('jch1',...f);setC('jch2',OX+LR*c1,OY-LR*s1);setC('jch3',OX+LR*c2,OY-LR*s2);
+ setC('jch1',...f);setC('jch2',OX+g.V.r1*c1,OY-g.V.r1*s1);setC('jch3',OX+g.V.r2*c2,OY-g.V.r2*s2);
  $('jcn').textContent=['① 緑の線に平行な線を引く','② 青の線に平行な線を引く','③ 分力の矢印をかく','作図を最初から見る'][n];press($('jcr0'),M.p===0&&M.q===90);press($('jcr1'),M.p===30&&M.q===120);
  cells('jccell',[['もとの力',abn(Math.hypot(...M.F))+'N'],['青の分力',n>2?abn(Math.abs(ra))+'N':'？'],['緑の分力',n>2?abn(Math.abs(rb))+'N':'？']]);
  put('jcsay',n<3?'もとの力を<b>対角線</b>とする、平行四辺形をかきます。':ok?'1つの力は、<b>2つの向きの力（分力）</b>に分けられます。分ける向きを変えると、分力の大きさも変わります。':'もとの力が2本の線の間にないので、片方の分力は<b>線の反対向き</b>になります。')};
 dragOn('jc1','jch1',p=>{const a=clamp((p.x-OX)/S,-5,9),b=clamp((OY-p.y)/S,-3,9),v=[Math.round(a)||0,Math.round(b)||0];g.hold('fx',a);g.hold('fy',b);if(v[0]||v[1])M.F=v},null,()=>g.free('fx','fy'));
-const dir=p=>Math.atan2(OY-p.y,p.x-OX)/RAD,r5=v=>Math.round(v/5)*5;dragOn('jc1','jch2',p=>{const v=clamp(dir(p),-25,M.q-20);g.hold('p',v);M.p=r5(v)},null,()=>g.free('p'));dragOn('jc1','jch3',p=>{const d=dir(p),v=clamp(d<-90?d+360:d,M.p+20,150);g.hold('q',v);M.q=r5(v)},null,()=>g.free('q'));
-$('jcn').onclick=()=>{M.n=(M.n+1)%4;if(!M.n)g.V.n=0};[[0,90],[30,120]].forEach(([p,q],i)=>$('jcr'+i).onclick=()=>{M.p=p;M.q=q});
+// ○は指についてくる。線の向きは指の方向で決まり（5°ごとに止まる）、2本の線は20°より近づかない
+const dir=(p,now)=>{const d=Math.atan2(OY-p.y,p.x-OX)/RAD;return now+((d-now+540)%360+360)%360-180},r5=v=>Math.round(v/5)*5,far=p=>clamp(Math.hypot(p.x-OX,p.y-OY),70,290);
+const hold=(h,k,rk,lo,hi)=>dragOn('jc1',h,p=>{const r=far(p);g.hold(rk,r);M[rk]=r;if(Math.hypot(p.x-OX,p.y-OY)<40)return;const v=clamp(dir(p,M[k]),lo(),hi());g.hold(k,v);M[k]=r5(v)},null,()=>g.free(k,rk));
+hold('jch2','p','r1',()=>-60,()=>M.q-20);hold('jch3','q','r2',()=>M.p+20,()=>180);
+$('jcn').onclick=()=>{M.n=(M.n+1)%4;if(!M.n)g.V.n=0};[[0,90],[30,120]].forEach(([p,q],i)=>$('jcr'+i).onclick=()=>{M.p=p;M.q=q;M.r1=M.r2=LR});
 animate($('jc1'),step);
-parts.fsplit={get:()=>({F:[...M.F],d1:M.p,d2:M.q,num:M.n}),start:d=>{if(d){M.F=d.F;M.p=d.d1;M.q=d.d2;M.n=d.num}g.clear();M.key='';step(0)}};
+parts.fsplit={get:()=>({F:[...M.F],d1:M.p,d2:M.q,num:M.n}),start:d=>{if(d){M.F=d.F;M.p=d.d1;M.q=d.d2;M.n=d.num}M.r1=M.r2=LR;g.clear();M.key='';step(0)}};
 }
 
 /* ---- 4. 斜面の上の物体にはたらく力 ---- */
@@ -155,22 +163,30 @@ const n2=v=>+v.toFixed(2);
 
 /* ---- 7. 水圧 ---- */
 {
-const M={d:12,D:12,v:false,t:0,key:''},Y0=80,S=8.4,X=220,yd=d=>Y0+d*S;
-lay('kwp1',rh('kwph',170,130));let q=0;dragOn('kwp1','kwph',p=>{M.d=clamp((p.y-q-Y0)/S,6,26);setv('kwpd',Math.round(M.d),1)},p=>q=p.y-yd(M.d));
+// 筒は画面の上から下へ少しずつ動き、まわりの水が大きく流れる（深さ100cmまで行ける）
+const LO=8,HI=95,M={d:12,D:12,v:false,t:0,key:''},S=8.4,X=220,ys=d=>140+(d-LO)*1.6;
+lay('kwp1',rh('kwph',170,130));$('kwp1').insertAdjacentHTML('beforeend','<defs><clipPath id="kwpclip"><rect x="0" y="0" width="450" height="450" rx="18"/></clipPath></defs>');
+let q=0;dragOn('kwp1','kwph',p=>{M.D=M.d=clamp(LO+(p.y-q-140)/1.6,LO,HI);setv('kwpd',Math.round(M.d),1)},p=>q=p.y-ys(M.d),()=>M.d=Math.round(M.d));
 inp('kwpd',v=>{M.d=v});const vb=pick('kwpv',[['0','横に向ける'],['1','たてに向ける']],()=>+M.v,k=>{M.v=k==='1'});
-const step=dt=>{M.D=ease(M.D,M.d,dt,14);M.t=ease(M.t,M.v?1:0,dt,8);const k=[M.D.toFixed(2),M.D%1===0,M.t.toFixed(3),M.t%1===0,M.v].join();if(k===M.key)return;M.key=k;
- const y=yd(M.D),a=M.t*90,R=44,H=30;let o=cardM()+`<path d="M44 ${Y0}V434H396V${Y0}Z" fill="#c9e6f6"/><path d="M40 50V436H400V50" fill="none" stroke="#7d93a0" stroke-width="6"/>`+ln(43,Y0,397,Y0,'#4aa3df',3);
- for(let d=0;d<=40;d+=10)o+=ln(400,yd(d),410,yd(d),GY,2.5)+pt(416,yd(d)+5,d+'cm',GY,13,'start');
+const step=dt=>{M.D=ease(M.D,M.d,dt,10);M.t=ease(M.t,M.v?1:0,dt,8);const k=[M.D.toFixed(2),M.D%1===0,M.t.toFixed(3),M.t%1===0,M.v].join();if(k===M.key)return;M.key=k;
+ const y=ys(M.D),top=y-M.D*S,yd=d=>top+d*S,bot=yd(112),a=M.t*90,R=44,H=30;
+ let w=`<rect x="44" y="${f1(Math.max(top,-20))}" width="352" height="480" fill="${mixW(M.D)}"/>`;if(top>-10)w+=ln(43,top,397,top,'#4aa3df',3);
+ // 水の中の景色（どれだけもぐったかが分かるように）
+ for(const[d,x,c,f]of[[24,330,'#ff9a3d',1],[46,96,'#e0607a',-1],[68,336,'#f2c230',-1],[88,100,'#7a8fe0',1]]){const Yf=yd(d);if(Yf>-30&&Yf<480)w+=`<g transform="translate(${x} ${f1(Yf)}) scale(${f} 1)"><path d="M-20 0Q0 -15 20 0Q0 15 -20 0ZM-17 0L-31 -10V10Z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="-3" r="2.4" fill="${INK}"/></g>`}
+ if(bot<470)w+=`<rect x="40" y="${f1(bot)}" width="360" height="80" fill="#d9c7a0"/>`+ln(40,bot,400,bot,'#a08a68',4);
+ let o=cardM()+`<g clip-path="url(#kwpclip)">${w}${ln(41,Math.max(-10,top-30),41,460,'#7d93a0',6)}${ln(399,Math.max(-10,top-30),399,460,'#7d93a0',6)}`;
+ for(let d=0;d<=110;d+=10){const Yt=yd(d);if(Yt>6&&Yt<446)o+=ln(402,Yt,412,Yt,GY,2.5)+pt(416,Yt+5,d,GY,13,'start')}o+='</g>'+pt(430,22,'cm',GY,12);
  const th=a*Math.PI/180,ux=Math.cos(th),uy=Math.sin(th);
  // 膜は左右（または上下）の2まい。深いほど大きくへこむ
- const de=s=>M.D+s*uy*R/S,di=s=>2+de(s)*.62;
- o+=`<path d="M${f1(X+M.t*78)} 20V${f1(y)}H${X}" fill="none" stroke="#9aa7b0" stroke-width="9" stroke-linejoin="round"/>`+`<g transform="translate(${X} ${f1(y)}) rotate(${f1(a)})"><path d="M${-R} ${-H}H${R}Q${f1(R-di(1)*1.6)} 0 ${R} ${H}H${-R}Q${f1(-R+di(-1)*1.6)} 0 ${-R} ${-H}Z" fill="#f4fbff" stroke="none"/><path d="M${-R} ${-H}H${R}M${-R} ${H}H${R}" stroke="${INK}" stroke-width="5"/>${[1,-1].map(s=>`<path d="M${s*R} ${-H}Q${f1(s*(R-di(s)*1.6))} 0 ${s*R} ${H}" fill="none" stroke="${RC}" stroke-width="6"/>`).join('')}</g>`;
- for(const s of[1,-1]){const L=8+de(s)*2;for(const g of[-17,0,17]){const bx=X+s*ux*(R+8)-uy*g,by=y+s*uy*(R+8)+ux*g;o+=arrow(bx+s*ux*L,by+s*uy*L,bx,by,BL,5)}}
+ const de=s=>M.D+s*uy*R/S,di=s=>2+20*(1-Math.exp(-de(s)/38));
+ o+=`<path d="M${f1(X+M.t*78)} -10V${f1(y)}H${X}" fill="none" stroke="#9aa7b0" stroke-width="9" stroke-linejoin="round"/>`+`<g transform="translate(${X} ${f1(y)}) rotate(${f1(a)})"><path d="M${-R} ${-H}H${R}Q${f1(R-di(1)*1.6)} 0 ${R} ${H}H${-R}Q${f1(-R+di(-1)*1.6)} 0 ${-R} ${-H}Z" fill="#f4fbff" stroke="none"/><path d="M${-R} ${-H}H${R}M${-R} ${H}H${R}" stroke="${INK}" stroke-width="5"/>${[1,-1].map(s=>`<path d="M${s*R} ${-H}Q${f1(s*(R-di(s)*1.6))} 0 ${s*R} ${H}" fill="none" stroke="${RC}" stroke-width="6"/>`).join('')}</g>`;
+ for(const s of[1,-1]){const L=10+de(s)*.95;for(const g of[-17,0,17]){const bx=X+s*ux*(R+8)-uy*g,by=y+s*uy*(R+8)+ux*g;o+=arrow(bx+s*ux*L,by+s*uy*L,bx,by,BL,5)}}
  // 深さと水圧のグラフ
- o+=`<rect x="462" y="${Y0-34}" width="146" height="386" rx="12" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`+pt(535,Y0-14,'水圧（Pa）',INK,13)+ln(482,Y0,598,Y0,INK,2.5)+ln(482,Y0,482,yd(40),INK,2.5)+ln(482,Y0,482+40*2.7,yd(40),'#9cc3ee',4)+ln(482,y,482+M.D*2.7,y,BL,2.5,'stroke-dasharray="6 5"')+`<circle cx="${f1(482+M.D*2.7)}" cy="${f1(y)}" r="8" fill="#ffd21f" stroke="${INK}" stroke-width="3"/>`+pt(535,432-8,'深いほど大きい',GY,12);
+ const gy=d=>62+d*3.5,gx=d=>478+d*1.12;o+=`<rect x="458" y="22" width="152" height="406" rx="12" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`+pt(534,44,'水圧（Pa）',INK,13)+ln(478,62,600,62,INK,2.5)+ln(478,62,478,gy(100),INK,2.5)+ln(478,62,gx(100),gy(100),'#9cc3ee',4)+ln(478,gy(M.D),gx(M.D),gy(M.D),BL,2.5,'stroke-dasharray="6 5"')+`<circle cx="${f1(gx(M.D))}" cy="${f1(gy(M.D))}" r="8" fill="#ffd21f" stroke="${INK}" stroke-width="3"/>`;
  drw('kwp1',o);ra('kwph',X-85,y-65);vb();$('kwpo').textContent=Math.round(M.D)+' cm';
- const U=d=>Math.round(d)*100;cel('kwpc',M.v?[['上の膜の水圧','約'+U(de(-1))+' Pa'],['下の膜の水圧','約'+U(de(1))+' Pa']]:[['左の膜の水圧','約'+U(M.D)+' Pa'],['右の膜の水圧','約'+U(M.D)+' Pa']]);
+ const U=d=>(Math.round(d)*100).toLocaleString('en-US');cel('kwpc',M.v?[['上の膜の水圧','約'+U(de(-1))+' Pa'],['下の膜の水圧','約'+U(de(1))+' Pa']]:[['左の膜の水圧','約'+U(M.D)+' Pa'],['右の膜の水圧','約'+U(M.D)+' Pa']]);
  put('kwpsay',M.v?'<b>下の膜</b>のほうが深いので、水圧が大きく、へこみも大きくなります。この<b>上下の水圧の差</b>が、次のページの<b>浮力</b>のもとです。':'水の重さによって生じる圧力を<b>水圧</b>といいます。水圧は<b>深いほど大きく</b>、同じ深さなら<b>あらゆる向きに同じ大きさ</b>ではたらきます。左右の膜は、同じだけへこみます。')};
+const mixW=d=>cMix('#c9e6f6','#7fb6dc',clamp((d-10)/90,0,1));
 animate($('kwp1'),step);
 parts.wpress={get:()=>({d:M.d,v:M.v}),start:d=>{if(d){M.d=d.d;M.v=d.v}M.D=M.d;M.t=+M.v;M.key='';setv('kwpd',M.d,1);step(0)}};
 }
@@ -240,26 +256,43 @@ const step=dt=>{M.P=ease(M.P,M.pr,dt,18);const k=[M.k,M.P.toFixed(4),M.P%1===0,O
  fin(o,hx,hy,fx,fy,F,s,p,nm)};
 const fin=(o,hx,hy,fx,fy,F,s,p,nm)=>{o+=hand(hx,hy)+(fy>.5?arrow(hx,hy-20-F*2,hx,hy-18,RC,8)+tx(hx+36,hy-30,F+'N',RC,20):arrow(hx+fx*18,hy+fy*18,hx+fx*(18+F*1.5),hy+fy*(18+F*1.5),RC,8)+tx(hx+(fx>.1?-6:58),hy+(fx>.1?-44:fy*20),F+'N',RC,20));drw('kwk1',o);ra('kwkh',hx-42,hy-42);kb();
  cel('kwkc',[['加える力',F+' N'],['引いた距離',(s*p).toFixed(2)+' m'],['した仕事',(F*s*p).toFixed(1)+' J']]);
+ {const gx=v=>44+v*176,gy=v=>132-v*2.7,on=Object.keys(TL).filter(j=>M.done[j]&&j!==M.k);let h=`<path d="M44 14V132H286" fill="none" stroke="${INK}" stroke-width="2.5"/>`+pt(38,gy(40)+5,'40N',INK,12,'end')+pt(38,gy(20)+5,'20N',INK,12,'end')+[.5,1].map(v=>ln(gx(v),132,gx(v),137,INK,2)+pt(gx(v),150,v+'m',INK,12)).join('')+pt(12,10,'力',INK,12,'start')+pt(292,136,'距離',INK,12,'start');
+  for(const j of on)h+=`<rect x="44" y="${gy(TL[j][1])}" width="${TL[j][2]*176}" height="${132-gy(TL[j][1])}" fill="none" stroke="${GY}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  h+=`<rect x="44" y="${gy(F)}" width="${s*176}" height="${132-gy(F)}" fill="#fff" stroke="${OR}" stroke-width="2.5"/><rect x="44" y="${gy(F)}" width="${f1(s*p*176)}" height="${132-gy(F)}" fill="${OR}" opacity=".75"/>`+(s*p>.25?pt(44+s*p*88,(gy(F)+132)/2+5,`${(F*s*p).toFixed(0)}J`,INK,15):'');$('kwkg').innerHTML=h}
  put('kwkt','<table><tr><th></th><th>力</th><th>距離</th><th>仕事</th></tr>'+Object.entries(TL).map(([j,v])=>`<tr><td>${v[0]}</td>`+(M.done[j]?`<td>${v[1]}N</td><td>${v[2]}m</td><td><b>20J</b></td>`:'<td>？</td><td>？</td><td>？</td>')+'</tr>').join('')+'</table>');
- const all4=Object.keys(M.done).length===4;put('kwksay',`<b>仕事（J）＝ 力（N）× 力の向きに動かした距離（m）</b><br>`+(all4||M.done[M.k]?`道具を使うと、力は小さくなりますが、動かす距離は長くなります。だから、<b>仕事の大きさは変わりません</b>。これを<b>仕事の原理</b>といいます。`:'手を動かして、荷物を0.5m持ち上げよう。4つの方法で、力・距離・仕事をくらべてみよう。')+'<br><small>道具の重さと摩擦は、考えないことにします。</small>')};
+ const all4=Object.keys(M.done).length===4;put('kwksay',`<b>仕事（J）＝ 力（N）× 力の向きに動かした距離（m）</b><br>`+(all4||M.done[M.k]?`道具を使うと、力は小さくなりますが、動かす距離は長くなります。だから、長方形の形は変わっても面積は同じで、<b>仕事の大きさは変わりません</b>。これを<b>仕事の原理</b>といいます。`:'手を動かして、荷物を0.5m持ち上げよう。オレンジの長方形（<b>力 × 距離</b>）の面積が、仕事の大きさです。4つの方法でくらべてみよう。')+'<br><small>道具の重さと摩擦は、考えないことにします。</small>')};
 animate($('kwk1'),step);
 parts.work={get:()=>({tl:M.k,pr:M.pr}),start:d=>{if(d){M.k=d.tl;M.pr=d.pr}M.done={};M.P=M.pr;M.key='';setv('kwkp',M.pr*100,1);step(0)}};
 }
 
-/* ---- 11. 仕事率 ---- */
+/* ---- 11. 仕事率（自分の手で持ち上げて、はかる） ---- */
 {
-const M={W:[30,30],T:[2,4],sec:-1,key:''},Hm=2;
-[0,1].forEach(i=>{const n='ab'[i];inp('kpw'+n,v=>{M.W[i]=v;M.sec=-1});inp('kpt'+n,v=>{M.T[i]=v;M.sec=-1})});$('kpgo').onclick=()=>{M.sec=M.sec<0?0:-1};
-const step=dt=>{const mt=Math.max(...M.T);if(M.sec>=0&&M.sec<mt)M.sec=Math.min(mt,M.sec+dt);const k=[M.W,M.T,M.sec.toFixed(3),M.sec%1===0].join();if(k===M.key)return;M.key=k;
- let o=cardM()+ln(20,400,600,400,'#a08a68',6);const pw=i=>M.W[i]*Hm/M.T[i];
- [0,1].forEach(i=>{const x=165+i*290,p=clamp(M.sec/M.T[i],0,1),y=396-p*220,w=40+M.W[i]*.7,c=i?GR:BL;
-  o+=`<path d="M${x-90} 400V74H${x+70}" fill="none" stroke="#7d8b94" stroke-width="12"/>`+rc(x-40,54,80,40,c)+pt(x,80,'AB'[i],'#fff',22)+`<circle cx="${x}" cy="104" r="12" fill="#e3ebef" stroke="${INK}" stroke-width="3"/>`+ln(x,116,x,y-w*.8,INK,3)+rc(x-w/2,y-w*.8,w,w*.8,'#d9a86c')+pt(x,y-w*.4+6,M.W[i]+'N',INK,17)+ln(x+82,396,x+82,176,GY,2,'stroke-dasharray="5 5"')+tx(x+92,290,'2m',GY,15,'start');
-  if(M.sec>=0)o+=tx(x,430,p<1?M.sec.toFixed(1)+' 秒':`${M.T[i]}秒で到着`,p<1?GY:c,17)});
- $('kpr1').innerHTML=o;$('kpgo').textContent=M.sec<0?'同時に持ち上げる':'はじめから';[0,1].forEach(i=>{const n='ab'[i];$(`kpw${n}o`).textContent=M.W[i]+' N';$(`kpt${n}o`).textContent=M.T[i]+' 秒'});
- cel('kprc',[0,1].map(i=>['AB'[i]+'の仕事率',(Math.abs(n2(pw(i))-pw(i))>1e-6?'約':'')+n2(pw(i))+' W']));
- const a=pw(0),b=pw(1);put('kprsay',`<b>仕事率（W）＝ 仕事（J）÷ かかった時間（s）</b><br>A：${M.W[0]}N×2m÷${M.T[0]}s　　B：${M.W[1]}N×2m÷${M.T[1]}s<br>`+(Math.abs(a-b)<1e-9?'仕事率は<b>同じ</b>です。':`1秒あたりにする仕事は、<b>${a>b?'A':'B'}のほうが大きい</b>です。`)+(M.W[0]===M.W[1]&&a!==b?'同じ仕事なら、短い時間で終わるほうが、仕事率が大きくなります。':''))};
+const M={w:30,cs:4,h:0,t:0,mode:'',log:[],key:''},Hm=2,X=150,Y0=404,PX=140,REF=[[8,'LED電球'],[40,'扇風機'],[100,'テレビ']];let q=0;
+const pw=(w,t)=>w*Hm/t,wd=()=>46+M.w*.5,yb=()=>Y0-M.h*PX;
+lay('kpr1',rh('kprh',120,110));
+const stop=()=>{M.mode='';M.h=0;M.t=0;M.key=''};
+dragOn('kpr1','kprh',p=>{if(M.mode==='crane'||M.mode==='done')return;const h=clamp((Y0-(p.y-q))/PX,0,Hm);if(!M.mode&&h>.03){M.mode='hand';M.t=0}if(M.mode==='hand')M.h=h},p=>{if(M.mode==='done')stop();q=p.y-yb()},()=>{if(M.mode==='hand')M.mode='fall'});
+const fin=who=>{M.mode='done';M.h=Hm;M.t=Math.max(.1,Math.round(M.t*10)/10);M.log.unshift({who,w:M.w,t:M.t});M.log.length=Math.min(4,M.log.length)};
+$('kpgo').onclick=()=>{if(M.mode==='crane'){stop();return}stop();M.mode='crane'};
+inp('kpwa',v=>{M.w=v;stop()});inp('kpta',v=>{M.cs=v;if(M.mode==='crane')stop()});$('kprx').onclick=()=>{M.log=[];stop()};
+const step=dt=>{if(M.mode==='hand'){M.t+=dt;if(M.h>=Hm-.02)fin('手')}if(M.mode==='crane'){M.t=Math.min(M.cs,M.t+dt);M.h=Hm*M.t/M.cs;if(M.t>=M.cs)fin('クレーン')}
+ if(M.mode==='fall'){M.h=Math.max(0,M.h-dt*3.2);if(!M.h)stop()}
+ const k=[M.w,M.cs,M.h.toFixed(3),M.t.toFixed(2),M.mode,M.log.length&&M.log.map(l=>l.w+'/'+l.t+l.who).join()].join();if(k===M.key)return;M.key=k;
+ const y=yb(),w=wd(),hh=w*.8;let o=cardM()+ln(16,Y0+4,300,Y0+4,'#a08a68',6)+ln(48,Y0,48,Y0-Hm*PX,GY,2,'stroke-dasharray="5 5"')+ln(38,Y0,58,Y0,GY,2.5)+ln(38,Y0-Hm*PX,262,Y0-Hm*PX,RC,2.5,'stroke-dasharray="8 6"')+tx(48,Y0-PX,'2m',GY,16);
+ o+=rc(X-w/2,y-hh,w,hh,'#d9a86c')+pt(X,y-hh/2+6,M.w+'N',INK,18);
+ if(M.mode==='crane')o+=ln(X,14,X,y-hh,INK,3)+rc(X-30,4,60,22,BL);else o+=`<path d="M${X-20} ${f1(y-hh)}q20 -26 40 0" fill="none" stroke="${INK}" stroke-width="4"/>`+hand(X,y-hh-18);
+ o+=rc(206,24,96,42,'#fff')+pt(254,52,`${M.t.toFixed(1)}秒`,INK,20);
+ // 記録の棒（1秒あたりの仕事）
+ const P=M.log.map(l=>pw(l.w,l.t)),mx=[50,100,200,400,800,1600].find(v=>v>=Math.max(0,...P))||3200,bx=v=>330+v/mx*250;
+ o+=`<rect x="312" y="14" width="296" height="424" rx="14" fill="#fff" stroke="#b9cbd5" stroke-width="2"/>`+pt(460,40,'仕事率（1秒あたりの仕事）',INK,15);
+ for(let i=0;i<4;i++){const l=M.log[i],yy=62+i*62;if(!l){if(!i)o+=pt(460,yy+34,'持ち上げると、ここに記録されます',GY,14);continue}const p=P[i],c=l.who==='手'?OR:BL;o+=pt(330,yy+12,`${l.who}　${l.w}N×2m÷${l.t.toFixed(1)}秒`,INK,14,'start')+`<rect x="330" y="${yy+20}" width="${f1(Math.max(3,p/mx*250))}" height="22" rx="5" fill="${c}"/>`+oT(Math.min(bx(p)+8,540),yy+37,`${ab_(p)}W`,c,17,'start')}
+ o+=ln(330,316,590,316,'#d3e0e6',2)+pt(330,340,'くらべてみよう（およその値）',GY,13,'start');REF.forEach(([v,n],i)=>{const yy=352+i*27;o+=`<rect x="330" y="${yy}" width="${f1(Math.max(2,Math.min(250,v/mx*250)))}" height="14" rx="4" fill="#c5d2da"/>`+oT(Math.min(330+v/mx*250+8,470),yy+12,`${n} ${v}W`,'#55697a',13,'start')});
+ drw('kpr1',o);ra('kprh',X-60,y-hh-50);$('kpwao').textContent=M.w+' N';$('kptao').textContent=M.cs+' 秒';$('kpgo').textContent=M.mode==='crane'?'止める':'クレーンで持ち上げる';$('kprx').disabled=!M.log.length;
+ const l=M.log[0],b=M.log[1];cel('kprc',[['仕事',M.w*Hm+' J'],['かかった時間',l?l.t.toFixed(1)+' 秒':'？'],['仕事率',l?ab_(pw(l.w,l.t))+' W':'？']]);
+ put('kprsay','<b>仕事率（W）＝ 仕事（J）÷ かかった時間（秒）</b><br>'+(!l?'荷物を指で上の赤い線まで持ち上げよう。すばやく上げたときと、ゆっくり上げたときで、くらべてみよう。':b&&b.w===l.w&&b.t!==l.t?`同じ仕事（${l.w*Hm}J）でも、時間が<b>短い</b>ほど、仕事率は<b>大きく</b>なります。`:b&&b.w!==l.w?'荷物の重さが2倍になると、仕事も2倍です。同じ時間で持ち上げれば、仕事率も2倍になります。':'荷物をもう一度持ち上げて、時間を変えてくらべてみよう。'))};
+const ab_=v=>(Math.abs(Math.round(v)-v)>1e-6?'約':'')+Math.round(v);
 animate($('kpr1'),step);
-parts.wrate={get:()=>({W:[...M.W],T:[...M.T]}),start:d=>{if(d){M.W=[...d.W];M.T=[...d.T]}M.sec=-1;M.key='';[0,1].forEach(i=>{setv('kpw'+'ab'[i],M.W[i],1);setv('kpt'+'ab'[i],M.T[i],1)});step(0)}};
+parts.wrate={get:()=>({w:M.w,cs:M.cs,log:M.log.map(l=>({...l}))}),start:d=>{if(d){M.w=d.w;M.cs=d.cs;M.log=d.log}stop();setv('kpwa',M.w,1);setv('kpta',M.cs,1);step(0)}};
 }
 
 /* ---- 12. 位置エネルギーと運動エネルギー（木片に当てる） ---- */
@@ -290,37 +323,43 @@ parts.enehit={get:()=>({h:M.h,m:M.m,ax:M.ax}),start:d=>{if(d){M.h=d.h;M.m=d.m;M.
 
 /* ---- 13. 力学的エネルギーの保存 ---- */
 {
-const M={md:'pen',a0:-45,x0:70,nail:false,loss:false,run:false,held:false,s:-45*RAD,v:0,x:70,E:0,E0:0,key:''},G=640,PX=205,PY=70,L=230,L2=115,NY=PY+L-L2,HM=L*(1-cosD(55));
+const M={md:'pen',a0:-45,x0:70,nail:false,loss:false,run:false,held:false,s:-45*RAD,v:0,x:70,E:0,E0:0,key:''},GP=640,GC=230,PX=205,PY=70,L=230,L2=115,NY=PY+L-L2,HM=L*(1-cosD(55));
 // ジェットコースターの線路（xから高さ）
-const TR=[[40,300],[70,292],[160,60],[215,20],[265,60],[325,170],[375,178],[425,60],[470,18],[560,20]],yb=360;
+const TR=[[20,330],[60,306],[150,96],[215,22],[285,96],[345,176],[405,110],[465,24],[515,60],[572,250],[600,352]],yb=372,G=()=>pen()?GP:GC;
+// 線路にそった長さ（車両をつなげて走らせるため）
+const AL=[0];
 const hx=x=>{let i=0;while(i<TR.length-2&&x>TR[i+1][0])i++;const[a,b]=TR[i],[c,d]=TR[i+1],sl=j=>j<=0||j>=TR.length-1?0:(TR[j+1][1]-TR[j-1][1])/(TR[j+1][0]-TR[j-1][0]),h=c-a,t=clamp((x-a)/h,0,1),t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*b+(t3-2*t2+t)*h*sl(i)+(-2*t3+3*t2)*d+(t3-t2)*h*sl(i+1)};
-const pen=()=>M.md==='pen',HT=()=>pen()?(M.s>0&&M.nail?L2*(1-Math.cos(M.s)):L*(1-Math.cos(M.s))):hx(M.x),top=()=>pen()?HM:300;
-const pos=()=>{if(!pen())return[M.x,yb-hx(M.x)-13];return M.s>0&&M.nail?[PX+Math.sin(M.s)*L2,NY+Math.cos(M.s)*L2]:[PX+Math.sin(M.s)*L,PY+Math.cos(M.s)*L]};
-const back=()=>{M.run=false;M.done=false;M.v=0;M.s=M.a0*RAD;M.x=M.x0;M.E0=M.E=G*HT();M.key=''};
+for(let i=1;i<=600;i++)AL.push(AL[i-1]+Math.hypot(1,hx(i)-hx(i-1)));const alo=(x,d)=>{const s0=AL[Math.floor(x)]+(x%1)*(AL[Math.ceil(x)]-AL[Math.floor(x)])+d;let i=1;while(i<600&&AL[i]<s0)i++;return i-1+(s0-AL[i-1])/(AL[i]-AL[i-1])};
+const pen=()=>M.md==='pen',HT=()=>pen()?(M.s>0&&M.nail?L2*(1-Math.cos(M.s)):L*(1-Math.cos(M.s))):hx(M.x),top=()=>pen()?HM:306;
+const pos=()=>{if(!pen())return[M.x,yb-hx(M.x)-18];return M.s>0&&M.nail?[PX+Math.sin(M.s)*L2,NY+Math.cos(M.s)*L2]:[PX+Math.sin(M.s)*L,PY+Math.cos(M.s)*L]};
+const back=()=>{M.run=false;M.done=false;M.v=0;M.s=M.a0*RAD;M.x=M.x0;M.E0=M.E=G()*HT();M.key=''};
 lay('kec1',rh('kech',90,90));
-dragOn('kec1','kech',p=>{M.v=0;M.run=M.done=false;if(pen()){M.a0=clamp(Math.atan2(p.x-PX,Math.max(10,p.y-PY))/RAD,-55,M.nail?-5:55);M.s=M.a0*RAD}else{M.x0=M.x=clamp(p.x,60,190)}M.E0=M.E=G*HT()},()=>{M.held=true},()=>{M.held=false;if(M.E0>G*2)M.run=true});
+dragOn('kec1','kech',p=>{M.v=0;M.run=M.done=false;if(pen()){M.a0=clamp(Math.atan2(p.x-PX,Math.max(10,p.y-PY))/RAD,-55,M.nail?-5:55);M.s=M.a0*RAD}else{M.x0=M.x=clamp(p.x,62,190)}M.E0=M.E=G()*HT()},()=>{M.held=true},()=>{M.held=false;if(M.E0>G()*2)M.run=true});
 const db=pick('kecm',[['pen','ふりこ'],['car','ジェットコースター']],()=>M.md,k=>{M.md=k;back()}),lb=pick('kecl',[['0','ない'],['1','ある']],()=>+M.loss,k=>{M.loss=k==='1';M.key=''});
 $('kecgo').onclick=()=>{if(M.run)M.run=false;else{if(M.done||Math.abs(M.v)<1&&HT()<1)back();M.run=true}M.key=''};$('kecre').onclick=back;$('kecn').onclick=()=>{M.nail=!M.nail;if(M.a0>0)M.a0=-M.a0;back()};
 // 進む向きの加速度（C：空気の抵抗などで、速さに比例してブレーキがかかる）
-const C=.2,slope=()=>(hx(M.x+.5)-hx(M.x-.5)),acc=()=>{const q=slope();return-G*(pen()?Math.sin(M.s):q/Math.hypot(1,q))-(M.loss?C*M.v:0)};
+const C=.2,slope=()=>(hx(M.x+.5)-hx(M.x-.5)),acc=()=>{const q=slope();return-G()*(pen()?Math.sin(M.s):q/Math.hypot(1,q))-(M.loss?C*M.v:0)};
 const step=dt=>{if(M.run&&!M.held){const n=12,h=dt/n;for(let i=0;i<n&&M.run;i++){
   M.v+=acc()*h/2;if(pen())M.s+=M.v/(M.s>0&&M.nail?L2:L)*h;else M.x+=M.v/Math.hypot(1,slope())*h;M.v+=acc()*h/2;
-  if(!pen()){if(M.x>=552){M.x=552;M.run=false;M.done=true}if(M.x<42){M.x=42;M.v=Math.abs(M.v)}}
-  if(M.loss)M.E=Math.min(M.E,G*HT()+M.v*M.v/2);else{const ke=M.E-G*HT();if(ke>30)M.v=Math.sign(M.v||1)*Math.sqrt(2*ke)}
+  if(!pen()){if(M.x>592){M.x=592;M.v=-Math.abs(M.v)}if(M.x<30){M.x=30;M.v=Math.abs(M.v)}}
+  if(M.loss)M.E=Math.min(M.E,G()*HT()+M.v*M.v/2);else{const ke=M.E-G()*HT();if(ke>30)M.v=Math.sign(M.v||1)*Math.sqrt(2*ke)}
   // ほとんど止まったら、いちばん低い所で静かに止める
-  if(M.loss&&Math.abs(M.v)<5&&(pen()?HT()<.03:Math.abs(slope())<.012)){M.run=false;M.done=true;M.v=0;if(pen())M.s=0;M.E=G*HT()}}}
- const h=HT(),pe=G*h,ke=M.run||Math.abs(M.v)>1?Math.max(0,M.E-pe):0,ht=M.E0-pe-ke>M.E0*.002?M.E0-pe-ke:0,k=[M.md,M.s.toFixed(4),M.x.toFixed(2),M.nail,M.loss,M.run,M.E.toFixed(0),M.E0.toFixed(0)].join();if(k===M.key)return;M.key=k;
+  if(M.loss&&Math.abs(M.v)<5&&(pen()?HT()<.03:Math.abs(slope())<.012)){M.run=false;M.done=true;M.v=0;if(pen())M.s=0;M.E=G()*HT()}}}
+ const h=HT(),pe=G()*h,ke=M.run||Math.abs(M.v)>1?Math.max(0,M.E-pe):0,ht=M.E0-pe-ke>M.E0*.002?M.E0-pe-ke:0,k=[M.md,M.s.toFixed(4),M.x.toFixed(2),M.nail,M.loss,M.run,M.E.toFixed(0),M.E0.toFixed(0)].join();if(k===M.key)return;M.key=k;
  const[x,y]=pos();let o=cardM();
  if(pen()){const y0=PY+L-L*(1-cosD(M.a0));o+=ln(30,y0,390,y0,GY,2,'stroke-dasharray="6 6"')+pt(388,y0-8,'はなした高さ',GY,13,'end')+rc(110,40,190,14,'#c9b79a')+ln(30,PY+L+16,390,PY+L+16,'#d3e0e6',3);
   o+=M.nail&&M.s>0?ln(PX,54,PX,NY,INK,3)+ln(PX,NY,x,y,INK,3):ln(PX,54,x,y,INK,3);if(M.nail)o+=`<circle cx="${PX}" cy="${NY}" r="7" fill="${RC}" stroke="${INK}" stroke-width="2.5"/>`+pt(PX+14,NY-8,'くぎ',RC,14,'start')}
- else{let d='';for(let q=30;q<=580;q+=5)d+=`${d?'L':'M'}${q} ${f1(yb-hx(clamp(q,40,560)))}`;o+=`<path d="${d}V404H30Z" fill="#e6f2cb"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`+ln(30,yb-hx(M.x0),580,yb-hx(M.x0),GY,2,'stroke-dasharray="6 6"')+tx(500,yb-hx(M.x0)-10,'はなした高さ',GY,13)}
- o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${pen()?18:13}" fill="#ffd21f" stroke="${INK}" stroke-width="3.5"/>`;
+ else{let d='';for(let q=24;q<=598;q+=4)d+=`${d?'L':'M'}${q} ${f1(yb-hx(q))}`;for(let q=40;q<=590;q+=38)o+=ln(q,yb-hx(q)+4,q,404,'#c3cfd6',4);
+  o+=ln(16,404,604,404,'#a9c178',6)+`<path d="${d}" fill="none" stroke="#8a96a1" stroke-width="11" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-dasharray="3 7"/>`+ln(30,yb-hx(M.x0),596,yb-hx(M.x0),GY,2,'stroke-dasharray="6 6"')+tx(330,yb-hx(M.x0)-10,'はなした高さ',GY,13);
+  // 3両の車両。線路の向きにかたむく
+  for(const[k,c]of[[-1,'#1f6fd0'],[0,'#d7263d'],[1,'#ff9a3d']]){const q=clamp(alo(clamp(M.x,24,598),k*33),4,599),sl=(hx(Math.min(600,q+2))-hx(q-2))/4;o+=`<g transform="translate(${f1(q)} ${f1(yb-hx(q)-5)}) rotate(${f1(-Math.atan(sl)/RAD)})"><path d="M-15 -8H15V-19Q15 -23 11 -23H8L5 -15H-15Z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-4" cy="-23" r="6" fill="#ffe0c2" stroke="${INK}" stroke-width="2.2"/><circle cx="-9" cy="-5" r="4.5" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="9" cy="-5" r="4.5" fill="#fff" stroke="${INK}" stroke-width="2.5"/></g>`}}
+ if(pen())o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="18" fill="#ffd21f" stroke="${INK}" stroke-width="3.5"/>`;
  // エネルギーの棒
- const HC='#9b78c2',E=G*top(),bar=(bx,by,bh,bw)=>{const hp=pe/E*bh,hk=ke/E*bh,hh=ht/E*bh;const H=M.E0/E*bh;let g='',yy=by+bh;for(const[v,c]of[[hh,HC],[hp,BL],[hk,OR]]){yy-=v;if(v>.3)g+=`<rect x="${bx}" y="${f1(yy)}" width="${bw}" height="${f1(v)}" fill="${c}"/>`}return g+rc(bx,by+bh-H,bw,H,'none',INK,2.5)};
+ const HC='#9b78c2',E=G()*top(),bar=(bx,by,bh,bw)=>{const hp=pe/E*bh,hk=ke/E*bh,hh=ht/E*bh;const H=M.E0/E*bh;let g='',yy=by+bh;for(const[v,c]of[[hh,HC],[hp,BL],[hk,OR]]){yy-=v;if(v>.3)g+=`<rect x="${bx}" y="${f1(yy)}" width="${bw}" height="${f1(v)}" fill="${c}"/>`}return g+rc(bx,by+bh-H,bw,H,'none',INK,2.5)};
  if(pen()){o+=bar(440,60,270,64);const L=(y,c,t,v)=>`<rect x="520" y="${y}" width="18" height="18" rx="4" fill="${c}"/>`+pt(520,y+38,t,INK,13,'start')+pt(520,y+58,v,c,17,'start');const pc=v=>M.E0>1?Math.round(v/M.E0*100)+'%':'0%';o+=L(70,OR,'運動エネルギー',pc(ke))+L(160,BL,'位置エネルギー',pc(pe))+(M.loss||ht?L(250,HC,'熱など',pc(ht)):'')+tx(205,388,M.loss?'':'2つの和は、いつも同じ',INK,17)}
  else{const w=520/E,yy=414;let bx=50;for(const[v,c,t]of[[pe,BL,'位置'],[ke,OR,'運動'],[ht,HC,'熱など']]){const q=v*w;if(q>.5)o+=`<rect x="${f1(bx)}" y="${yy}" width="${f1(q)}" height="24" fill="${c}"/>`+(q>44?pt(bx+q/2,yy+18,t,'#fff',14):'');bx+=q}o+=rc(50,yy,M.E0*w,24,'none',INK,2.5)}
  drw('kec1',o);ra('kech',x-45,y-45);db();lb();$('kecn').hidden=!pen();press($('kecn'),M.nail);$('kecn').textContent=M.nail?'くぎをぬく':'とちゅうに、くぎを打つ';$('kecgo').textContent=M.run?'止める':'はなす';
- put('kecsay',M.loss?'摩擦や空気の抵抗があると、力学的エネルギーの一部が<b>熱や音</b>などに変わるので、だんだん低い所までしか上がれなくなります。それでも、熱などもふくめた<b>エネルギー全体の量は変わりません</b>（エネルギーの保存）。':'低い所ほど速くなり、<b>位置エネルギーが運動エネルギー</b>に変わります。上がるときは、その逆です。2つの和を<b>力学的エネルギー</b>といい、摩擦などがなければ<b>一定</b>です（力学的エネルギーの保存）。'+(pen()?(M.nail?'<br>くぎで糸の長さが変わっても、<b>同じ高さ</b>まで上がります。':''):'<br>はなした高さより高い山は、こえられません。'))};
+ put('kecsay',M.loss?'摩擦や空気の抵抗があると、力学的エネルギーの一部が<b>熱や音</b>などに変わるので、だんだん低い所までしか上がれなくなります。それでも、熱などもふくめた<b>エネルギー全体の量は変わりません</b>（エネルギーの保存）。':'低い所ほど速くなり、<b>位置エネルギーが運動エネルギー</b>に変わります。上がるときは、その逆です。2つの和を<b>力学的エネルギー</b>といい、摩擦などがなければ<b>一定</b>です（力学的エネルギーの保存）。'+(pen()?(M.nail?'<br>くぎで糸の長さが変わっても、<b>同じ高さ</b>まで上がります。':''):'<br>まん中の車両は、はなした高さと同じ高さまで上がって、もどってきます。はなした高さより高い山は、こえられません。'))};
 animate($('kec1'),step);
 parts.enecons={get:()=>({md:M.md,ang:M.a0,sx:M.x0,nail:M.nail,loss:M.loss}),start:d=>{if(d)Object.assign(M,{md:d.md,a0:d.ang,x0:d.sx,nail:d.nail,loss:d.loss});M.held=false;back();step(0)}};
 }

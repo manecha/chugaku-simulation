@@ -1,6 +1,7 @@
 // 数学：連立方程式（中2）
 {
 // x は紫、y はオレンジ、合ったとき・答えは緑
+const ko=n=>n<10?n+'つ':n+'個'; // 10以上は「つ」で数えない
 const XC='#7433c9',YC='#e0782a',GR='#1f8a4c',GY='#8a9aa3',SB='#55697a',RE='#cf2438',BU='#1f6fd0',LN='#b9cbd5',f1=v=>v.toFixed(1),f2=v=>v.toFixed(2);
 const tx=(x,y,s,c=INK,z=18,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${s}</text>`;
 const tw=(x,y,s,z=18)=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" style="fill:#fff;font-size:${z}px;font-weight:900">${s}</text>`;
@@ -35,7 +36,7 @@ const turtle=(x,y,s)=>`<g transform="translate(${f1(x)} ${y}) scale(${f2(s)})"><
 const step=dt=>{const gk=g.step({x:M.x,y:M.y},dt),k=[gk,M.q,M.x,M.y,M.seen].join();if(k===M.key)return;M.key=k;const[H,F]=Q[M.q],{x,y}=M,h=x+y,f=2*x+4*y,oh=h===H,of=f===F,u=g.V.x,v=g.V.y;
  let o=card()+tx(12,58,'つる',XC,18,'start')+tx(12,134,'かめ',YC,18,'start');for(let i=0;i<10;i++){const p=clamp(u-i,0,1),r=clamp(v-i,0,1);if(p>.02)o+=crane(108+i*52,54,p);if(r>.02)o+=turtle(108+i*52,126,r*.82)}
  const bar=(yy,n,a,b,z,G,good,un)=>{const s=W/z;o+=tx(12,yy+22,n,good?GR:INK,18,'start')+box(X0,yy,a*s,30,XC,'none',3)+box(X0+a*s,yy,b*s,30,YC,'none',3)+ln(X0+G*s,yy-6,X0+G*s,yy+36,good?GR:RE,4)+tx(X0+G*s,yy-11,`${G}${un}`,good?GR:RE,17)};
- bar(178,'頭 '+h,u,v,20,H,oh,'つ');bar(252,'足 '+f,2*u,4*v,60,F,of,'本');
+ bar(178,'頭 '+h,u,v,20,H,oh,'個');bar(252,'足 '+f,2*u,4*v,60,F,of,'本');
  // 頭の数が合う組の表
  const n=H+1,cw=520/n,cx=i=>84+(i+.5)*cw;o+=box(12,316,596,122,'#fff',LN,12);
  for(let i=0;i<n;i++){const on=M.seen.includes(i),y2=H-i,ff=2*i+4*y2,go=on&&ff===F;if(go||oh&&i===x)o+=box(cx(i)-cw/2+2,319,cw-4,116,go?'#d3f0dd':'#e3f3fb','none',7);o+=tx(cx(i),343,i,XC,19)+(on?tx(cx(i),382,y2,YC,19)+tx(cx(i),423,ff,go?GR:INK,19):'')}
@@ -125,8 +126,8 @@ const step=dt=>{const q=Q[M.q],O=oth(q),full=M.n===q.R,N=q.O+q.R*q.k,cu=q.R*q.c,
  $('rzd1').firstChild.innerHTML=o;for(const i of[0,1]){const e=L.find(v=>v[0]==='r'+i);$('rzdh'+i).setAttribute('visibility',e?'visible':'hidden');if(e)at('rzdh'+i,e[2],Y+e[3]+2)}
  sel('rzdq',3,M.q);const T1=[C(`${two(q)}＝${q.v}`),sm('①を代入')+C(`${left.length&&full?left:q.r==='x'?`${part(q.R)}＋${oS}`:`${oS}＋${part(q.R)}`}＝${q.v}`),C(`${f}＝${q.v}`),...(cu?[C(`${T(N,O,1)}＝${q.v-cu}`)]:[]),C(`${O}＝${ans}`),sm('①に入れる')+C(`${q.r}＝${q.k>1?q.k+'×'+ans:ans}${q.c?'＋'+q.c:''}＝${val}`)],p=cu?0:1;
  lines('rzdeq',T1,!full?0:M.s===0?2:M.s===1?3-p+(p?0:0):M.s===2?4-p:5-p);
- $('rzdgo').textContent=!full?`${q.r} を1つ入れかえる`:M.s===0&&cu?`両側から${cu}つ取る`:M.s<2?`両側を${N}等分する`:M.s===2?`①に入れて ${q.r} を求める`:'最初から';
- put('rzdp',C(q.k>1?`${q.r} の袋1つは、${O} の袋${q.k}つと同じ重さです。`:`${q.r} の袋1つは、${O} の袋1つとおもり${q.c}つを合わせた重さと同じです。`)+'てんびんの上で入れかえて、袋を1種類にしよう。');
+ $('rzdgo').textContent=!full?`${q.r} を1つ入れかえる`:M.s===0&&cu?`両側から${ko(cu)}取る`:M.s<2?`両側を${N}等分する`:M.s===2?`①に入れて ${q.r} を求める`:'最初から';
+ put('rzdp',C(q.k>1?`${q.r} の袋1つは、${O} の袋${q.k}つと同じ重さです。`:`${q.r} の袋1つは、${O} の袋1つとおもり${ko(q.c)}を合わせた重さと同じです。`)+'てんびんの上で入れかえて、袋を1種類にしよう。');
  stk('rzdsay',[`袋が2種類あると、重さが分かりません。①を見ると、${C(q.r)} は <b>${C(ex(q))}</b> と入れかえられます。`,`同じ重さどうしの入れかえなので、つり合ったままです。${C(q.r)} は${q.R}つあるので、<b>全部入れかえよう</b>。`,`袋が ${C(O)} だけになりました。文字を式に置きかえて消す解き方を、<b>代入法</b>といいます。${q.R>1&&q.c?`${q.R}倍は、<b>かっこの中の全部</b>にかけます。`:''}`,`両側に同じことをしたので、つり合ったままです。`,`${C(O)}＝${ans} が分かりました。①に入れると、もう一方も分かります。`,`<b>${C(q.r==='x'?`x＝${val}、y＝${ans}`:`x＝${ans}、y＝${val}`)}</b> が解です。`],!M.n?0:!full?1:M.s===0?2:M.s===1?3:M.s===2?4:5)};
 const swap=()=>{if(M.n<Q[M.q].R)M.n++};for(const i of[0,1])$('rzdh'+i).onclick=swap;
 $('rzdgo').onclick=()=>{const q=Q[M.q];if(M.n<q.R)swap();else if(M.s===0)M.s=q.c?1:2;else if(M.s<3)M.s++;else{M.n=M.s=0;for(const k in P)delete P[k]}};
@@ -145,8 +146,13 @@ const step=dt=>{const gk=g.step({a:M.a,p:M.p,b:M.b,q:M.q},dt),to=+M.on;M.m=calm?
  const cup=(x,w,op)=>`<path d="M${x-w/2-6} 34H${x-w/2}V162Q${x-w/2} 170 ${x-w/2+8} 170H${x+w/2-8}Q${x+w/2} 170 ${x+w/2} 162V34" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`;
  const wa=100,H=v=>v*.38,ha=H(a)*(1-m),hb=H(b)*(1-m),W=190,hc=(H(a)+H(b))*wa/W*m;
  o+=box(100-wa/2+2,168-ha,wa-4,ha,mix(p),'none',3)+box(520-wa/2+2,168-hb,wa-4,hb,mix(q),'none',3)+box(310-W/2+2,168-hc,W-4,hc,mix(avg),'none',3);
- const dots=(n,off,x,w,h)=>{for(let i=0;i<n;i++){const[u,v]=R[(i+off)%60],ax=x-w/2+10+u*(w-20),ay=164-v*Math.max(0,h-8),bx=310-W/2+10+((i*2+(off?1:0))*.618034%1)*(W-20),by=164-R[(i*7+off)%60][1]*Math.max(0,(H(a)+H(b))*wa/W-8),X=ax+(bx-ax)*m,Y=ay+(by-ay)*m-Math.sin(m*Math.PI)*70;o+=`<rect x="${f1(X-3)}" y="${f1(Y-3)}" width="6" height="6" fill="#fff" stroke="${SB}" stroke-width="1.5"/>`}};
- dots(Math.round(sa/2),0,100,wa,H(a));dots(Math.round(sb/2),30,520,wa,H(b));o+=cup(100,wa,1)+cup(520,wa,1)+(m>.01?cup(310,W,f2(m)):'')+tx(100,24,'A',XC,20)+tx(520,24,'B',YC,20);if(m<.5)o+=tx(310,112,'＋',INK,36);
+ // 食塩の粒は、水といっしょに管の中を通って移る
+ const dots=(n,off,x,w,h)=>{const d=x<310?1:-1,T=[[x+d*36,160],[x+d*36,14],[310-d*60,14],[310-d*60,60],[310-d*60,Math.max(64,166-hc)]],Ln=T.slice(1).map((q,k)=>Math.hypot(q[0]-T[k][0],q[1]-T[k][1])),LT=Ln.reduce((a,b)=>a+b),at_=t=>{let s=t*LT;for(let k=0;k<4;k++){if(s<=Ln[k]||k===3){const e=Math.min(1,s/(Ln[k]||1));return[T[k][0]+(T[k+1][0]-T[k][0])*e,T[k][1]+(T[k+1][1]-T[k][1])*e]}s-=Ln[k]}};
+  if(m>0&&m<1){const op=Math.min(1,m*14,(1-m)*14),D=`M${T[0]}V14H${T[2][0]}`;o+=`<g opacity="${f2(op)}" fill="none" stroke-linejoin="round"><path d="${D}V60" stroke="${INK}" stroke-width="15"/><path d="${D}V61" stroke="#fff" stroke-width="10"/><path d="${D}V${f1(168-hc)}" stroke="${mix(off?q:p)}" stroke-width="10"/></g>`}
+  for(let i=0;i<n;i++){const[u,v]=R[(i+off)%60],hs=x<310?ha:hb,ax=x-w/2+10+u*(w-20),ay=164-v*Math.max(0,hs-8),bx=310-W/2+10+((i*2+(off?1:0))*.618034%1)*(W-20),by=164-R[(i*7+off)%60][1]*Math.max(0,hc-8),t=clamp((m-(i+.5)/n*.72)/.26,0,1);let X=ax,Y=ay;
+   if(t>=1){X=bx;Y=by}else if(t>.72){const e=(t-.72)/.28,z=at_(1);X=z[0]+(bx-z[0])*e;Y=z[1]+4+(by-z[1]-4)*e}else if(t>.15)[X,Y]=at_((t-.15)/.57);else if(t>0){const e=t/.15;X=ax+(T[0][0]-ax)*e;Y=ay+(T[0][1]-ay)*e}
+   o+=`<rect x="${f1(X-3)}" y="${f1(Y-3)}" width="6" height="6" fill="#fff" stroke="${SB}" stroke-width="1.5"/>`}};
+ dots(Math.round(sa/2),0,100,wa,H(a));dots(Math.round(sb/2),30,520,wa,H(b));o+=cup(100,wa,1)+cup(520,wa,1)+(m>.01?cup(310,W,f2(m)):'')+tx(100,24,'A',XC,20)+tx(520,24,'B',YC,20);if(m<.02)o+=tx(310,112,'＋',INK,36);
  // 面積図：横が食塩水の量、縦が濃度
  const X0=70,s=.86,B0=408,z=8.6,x1=X0+a*s,x2=x1+b*s,hA=(p+(avg-p)*m)*z,hB=(q+(avg-q)*m)*z;o+=ln(X0,B0,X0,B0-20*z-8,GY,2)+tx(12,226,'濃度',SB,15,'start');for(const v of[0,10,20])o+=tx(X0-8,B0-v*z+6,v+'%',SB,14,'end')+(v?ln(X0,B0-v*z,600,B0-v*z,'#dbe5ea',2):'');
  o+=box(X0,B0-hA,x1-X0,hA,m>.98?GR:XC,'none',0,'opacity=".85"')+box(x1,B0-hB,x2-x1,hB,m>.98?GR:YC,'none',0,'opacity=".85"')+ln(X0,B0,600,B0,INK,3);

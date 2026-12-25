@@ -262,10 +262,13 @@ const NU={st:['デンプン','#4a90d9',[[12],[4,2,4,2],[4,2,4,2],[2,2,2,2,2,2],A
 const SAY={st:['デンプンは、ブドウ糖がたくさんつながった大きな物質です。このままでは大きすぎて、<b>吸収できません</b>。','<b>だ液</b>にふくまれる消化酵素<b>アミラーゼ</b>が、デンプンを<b>麦芽糖</b>などに分解します。','胃液は、デンプンにははたらきません。','<b>すい液</b>のアミラーゼが、残りのデンプンも分解します。','<b>小腸の壁の消化酵素</b>が、最後に<b>ブドウ糖</b>まで分解します。これで吸収できます。'],
  pr:['タンパク質は、アミノ酸がたくさんつながった大きな物質です。このままでは大きすぎて、<b>吸収できません</b>。','だ液は、タンパク質にははたらきません。','<b>胃液</b>にふくまれる消化酵素<b>ペプシン</b>が、タンパク質を分解します。','<b>すい液</b>の<b>トリプシン</b>が、さらに小さく分解します。','<b>小腸の壁の消化酵素</b>が、最後に<b>アミノ酸</b>まで分解します。これで吸収できます。'],
  fa:['脂肪は、このままでは<b>吸収できません</b>。','だ液は、脂肪にははたらきません。','胃液のペプシンは、脂肪にははたらきません。','<b>胆汁</b>が脂肪を小さな粒にして、消化を助けます。胆汁は<b>肝臓</b>でつくられ、<b>消化酵素はふくみません</b>。<b>すい液</b>の<b>リパーゼ</b>が、<b>脂肪酸</b>と<b>モノグリセリド</b>に分解します。','もう<b>脂肪酸</b>と<b>モノグリセリド</b>になっているので、小腸で吸収できます。']};
-const M={n:'st',s:0,S:0,U:null,q:0,key:''},sb=btns('bddn',Object.entries(NU).map(([k,v])=>[k,v[0]]),()=>M.n,k=>{M.n=k;M.U=null});
-inp('bddp',v=>{M.s=v},v=>{M.L=v});
+const M={n:'st',s:0,S:0,U:null,q:0,run:false,w:0,key:''},sb=btns('bddn',Object.entries(NU).map(([k,v])=>[k,v[0]]),()=>M.n,k=>{M.n=k;M.U=null});
+inp('bddp',v=>{M.s=v},v=>{M.L=v;if(v!=null)M.run=false});
+$('bddgo').onclick=()=>{if(M.run)M.run=false;else{if(M.s>=4){M.s=0;M.S=0;M.U=null}M.run=true;M.w=.5}M.key=''};
 const tgt=G=>{const T=[];let x=322,y=158,g=0;const W=G.length>1?20:0;for(const n of G){if(x+n*22>604){x=322;y+=56}for(let i=0;i<n;i++)T.push([x+11+i*22,y,g]);x+=n*22+W;g++}return T};
-const step=dt=>{M.S=ease(M.S,M.L??M.s,dt,M.L!=null?20:7);const s=M.s,N=NU[M.n];let mv='';
+// 自動で進めるときは、1か所ごとに少し止まる
+const step=dt=>{if(M.run){M.w-=dt;if(M.w<=0){if(M.s<4){M.s++;M.w=M.s<4?3:2}else{M.run=false;M.key=''}setv('bddp',M.s,1)}}
+ M.S=M.run&&!calm?Math.min(M.s,M.S+dt*.9):ease(M.S,M.L??M.s,dt,M.L!=null?20:7);const s=M.s,N=NU[M.n];let mv='';{const t=M.run?'止める':M.s>=4?'もう一度、はじめから進める':'食べ物を進める';if($('bddgo').textContent!==t)$('bddgo').textContent=t}
  if(N[2]){const T=tgt(N[2][s]);if(!M.U)M.U=T.map(t=>[t[0],t[1]]);M.U.forEach((u,i)=>{u[0]=ease(u[0],T[i][0],dt,6);u[1]=ease(u[1],T[i][1],dt,6)});mv=M.U.map(u=>u.map(f1)).join()}
  M.q=ease(M.q,M.n==='fa'&&s>=3?1:0,dt,5);
  const k=[M.n,s,M.S.toFixed(3),M.S%1===0,mv,M.q.toFixed(3),M.q%1===0].join();if(k===M.key)return;M.key=k;
@@ -285,7 +288,7 @@ const step=dt=>{M.S=ease(M.S,M.L??M.s,dt,M.L!=null?20:7);const s=M.s,N=NU[M.n];l
  $('bdd1').innerHTML=o;sb();$('bddpo').textContent=ST[s];
  cellsV('bddcell',[['はたらく消化液',jc?jc.replace(/（.*/,''):'なし'],['最後にできる物質',M.n==='fa'?'脂肪酸・モノグリセリド':N[4]]]);put('bddsay',SAY[M.n][s])};
 animate($('bdd1'),step);
-parts.digest={get:()=>({n:M.n,s:M.s}),start:d=>{if(d){M.n=d.n;M.s=d.s}M.S=M.s;M.L=null;M.U=null;M.q=M.n==='fa'&&M.s>=3?1:0;M.key='';setv('bddp',M.s,1);step(0)}};
+parts.digest={get:()=>({n:M.n,s:M.s}),start:d=>{if(d){M.n=d.n;M.s=d.s}M.S=M.s;M.L=null;M.run=false;M.U=null;M.q=M.n==='fa'&&M.s>=3?1:0;M.key='';setv('bddp',M.s,1);step(0)}};
 }
 
 /* ---- だ液のはたらき ---- */
@@ -321,34 +324,41 @@ animate($('bds1'),step);
 parts.saliva={get:()=>({t:M.t}),start:d=>{if(d)M.t=d.t;again();step(0)}};
 }
 
-/* ---- 柔毛と吸収 ---- */
+/* ---- 柔毛と吸収（平らな壁と、同じ数の養分を流してくらべる） ---- */
 {
-const M={n:3,V:3,go:false,t:0,key:''},H=86,W0=250,X0=30;
-inp('bdjn',v=>{M.n=v});$('bdjgo').onclick=()=>{M.go=!M.go;M.key=''};
-// 図の線の長さが、平らなときの何倍か（山1つで、上り下りの長さ 2H が加わる）
+const NP=40,H=80,X0=16,W0=276,BA=[196,392],M={n:5,V:5,go:false,t:0,k:0,A:[[],[]],c:[0,0],out:[0,0],key:''};
+const clr=()=>{M.go=false;M.t=0;M.k=0;M.A=[[],[]];M.c=[0,0];M.out=[0,0];M.key=''};
+inp('bdjn',v=>{if(v!==M.n)clr();M.n=v});$('bdjgo').onclick=()=>{if(M.go){M.go=false;M.key='';return}if(M.k>=NP&&!M.A[0].length&&!M.A[1].length)clr();M.go=true;M.key=''};
 const ratio=n=>(W0+2*H*n)/W0;
-const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go&&!calm)M.t+=dt;const k=[M.V.toFixed(3),M.V%1===0,M.n,M.go,M.t].join();if(k===M.key)return;M.key=k;
- const n=M.n,h=n?H:0;let o=card()+tx(155,40,'小腸の壁の断面',INK,17)+tx(462,40,'1本の柔毛を拡大',INK,17);
- // 左：壁の断面
- let d=`M${X0} 270`;if(n){const w=W0/n,b=w*.62;for(let i=0;i<n;i++){const x=X0+w*i+(w-b)/2,r=Math.min(b/2,14);d+=`H${f1(x)}V${f1(270-H+r)}Q${f1(x)} ${270-H} ${f1(x+r)} ${270-H}H${f1(x+b-r)}Q${f1(x+b)} ${270-H} ${f1(x+b)} ${f1(270-H+r)}V270`}}d+=`H${X0+W0}`;
- o+=`<path d="${d}V312H${X0}Z" fill="#f7b9ae"/><path d="${d}" fill="none" stroke="${RC}" stroke-width="5" stroke-linejoin="round"/>`+tx(155,120,'養分',GY,14);
- for(let i=0;i<14;i++)o+=dot(40+i*17.5,140+(i*23%28),5,[BL,OR,'#d9a51c'][i%3]);
- // 線をまっすぐにのばした長さ
- const L=(W0+2*h*M.V)/(W0+2*H*10)*W0;
- o+=tx(X0,346,'赤い線をのばした長さ',INK,14,'start')+ln(X0,364,X0+W0/(W0+2*H*10)*W0,364,'#9fb0ba',9)+tx(X0+56,369,'平らなとき',GY,13,'start')+ln(X0,392,X0+L,392,RC,9);
- // 右：柔毛
- const vx=462;o+=`<path d="M330 400H396V150C396 72 528 72 528 150V400H594V436H330Z" fill="#f7b9ae" stroke="${RC}" stroke-width="4" stroke-linejoin="round"/>`;
+const vil=(n,V)=>{const w=W0/Math.max(1,n),bw=w*.56;return Array.from({length:n},(_,i)=>[X0+w*i+(w-bw)/2,bw])};
+const adv=(p,q,dt)=>{const base=BA[q],n=q?M.n:0,h=base-p.y,deep=n&&h<H;
+ if(p.in!=null){p.in+=dt;p.y+=p.iy*dt;p.x+=p.ix*dt;return p.in<.9}
+ p.x+=(deep?7:60)*dt+(Math.random()-.5)*Math.sqrt(dt)*(deep?34:26);p.y+=(Math.random()-.47)*Math.sqrt(dt)*44;if(p.y<base-H-26)p.y=2*(base-H-26)-p.y;if(p.x<X0+4)p.x=X0+4;
+ const eat=(ix,iy)=>{p.in=0;p.ix=ix;p.iy=iy;M.c[q]++};
+ if(p.y>=base-5){p.y=base-5;eat(0,20)}else if(n)for(const[x,bw]of vil(n)){if(p.y>base-H-4&&p.x>x-4&&p.x<x+bw+4){const top=p.y<base-H+5;eat(top?0:p.x<x+bw/2?bw*.5:-bw*.5,top?20:12);break}}
+ if(p.x>X0+W0){M.out[q]++;return false}return true};
+const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go){M.t+=dt;const d=Math.min(dt,.04);while(M.k<NP&&M.t>M.k*.2){const y=Math.random()*94,x=X0+6+Math.random()*30,c=M.k%3;for(const q of[0,1])M.A[q].push({x,y:BA[q]-8-y*.98,c});M.k++}
+  for(const q of[0,1])M.A[q]=M.A[q].filter(p=>adv(p,q,d));if(M.k>=NP&&!M.A[0].length&&!M.A[1].length){M.go=false;M.key=''}}
+ const k=[M.V.toFixed(3),M.V%1===0,M.n,M.go,M.t].join();if(k===M.key)return;M.key=k;const n=M.n,end=M.k>=NP&&!M.go&&!M.A[0].length&&!M.A[1].length,CL=[BL,OR,'#d9a51c'];
+ let o=card();
+ [0,1].forEach(q=>{const b=BA[q],hh=H*clamp(M.V/Math.max(.001,n),0,1);let d=`M${X0} ${b}`;if(q)for(const[x,bw]of vil(n)){const r=Math.min(bw/2,12);d+=`H${f1(x)}V${f1(b-H+r)}Q${f1(x)} ${b-H} ${f1(x+r)} ${b-H}H${f1(x+bw-r)}Q${f1(x+bw)} ${b-H} ${f1(x+bw)} ${f1(b-H+r)}V${b}`}d+=`H${X0+W0}`;
+  o+=`<rect x="${X0}" y="${b-H-34}" width="${W0}" height="${H+34}" fill="#fff" opacity=".8"/><path d="${d}V${b+22}H${X0}Z" fill="#f7b9ae"/><path d="${d}" fill="none" stroke="${RC}" stroke-width="4" stroke-linejoin="round"/>`+tx(X0+4,b-H-42,q?'柔毛のある壁':'平らな壁',INK,16,'start');
+  for(const p of M.A[q])o+=`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="5" fill="${CL[p.c]}" stroke="#fff" stroke-width="1.2" opacity="${p.in!=null?f1(1-p.in/.9):1}"/>`;
+  // 吸収した割合の棒
+  const c=M.c[q],w=112,bx=X0+W0-w-46;o+=`<rect x="${bx}" y="${b-H-56}" width="${w}" height="16" rx="8" fill="#dfe7eb"/><rect x="${bx}" y="${b-H-56}" width="${f1(c/NP*w)}" height="16" rx="8" fill="${GR}"/>`+tx(X0+W0,b-H-42,c+'個','#1f6b3c',16,'end')});
+ // 右：柔毛の拡大
+ const vx=462;o+=tx(vx,40,'1本の柔毛を拡大',INK,17)+`<path d="M330 400H396V150C396 72 528 72 528 150V400H594V436H330Z" fill="#f7b9ae" stroke="${RC}" stroke-width="4" stroke-linejoin="round"/>`;
  o+=`<path d="M446 420V176Q446 156 462 156Q478 156 478 176V420" fill="#fdf0b8" stroke="#c9a227" stroke-width="3"/>`;
  o+=`<path d="M424 424V170Q424 122 462 122Q500 122 500 170V424" fill="none" stroke="${ART}" stroke-width="7"/><path d="M424 190H446M424 240H446M424 290H446M424 340H446M478 190H500M478 240H500M478 290H500M478 340H500" stroke="${ART}" stroke-width="4"/>`;
  o+=ln(560,210,504,226,INK,2)+tx(604,204,'毛細血管',ART,15,'end')+ln(560,300,474,300,INK,2)+tx(604,290,'リンパ管','#9a7a10',15,'end');
  const A=[[352,150,'g'],[346,220,'a'],[352,290,'f'],[346,350,'g'],[572,140,'a'],[580,250,'f'],[574,350,'g'],[400,84,'a'],[520,84,'f']];
- A.forEach(([x,y,t],i)=>{const L0=x<vx,yy=clamp(y,150,360),P=t==='f'?[[x,y],[L0?424:500,yy],[vx,yy],[vx,426]]:[[x,y],[L0?424:500,yy],[L0?424:500,426]],q=M.go?(M.t*.22+i*.11)%1:0,[a,b]=calm&&M.go?P[P.length-2]:along(P,q);
+ A.forEach(([x,y,t],i)=>{const L0=x<vx,yy=clamp(y,150,360),P=t==='f'?[[x,y],[L0?424:500,yy],[vx,yy],[vx,426]]:[[x,y],[L0?424:500,yy],[L0?424:500,426]],q=M.t?(M.t*.22+i*.11)%1:0,[a,b]=calm&&M.go?P[P.length-2]:along(P,q);
   const inn=t==='f'&&q>.45;o+=t==='g'?`<path d="M${f1(a-9)} ${f1(b)}l4.5 -8h9l4.5 8l-4.5 8h-9Z" fill="${BL}" stroke="#fff" stroke-width="2"/>`:t==='a'?`<rect x="${f1(a-8)}" y="${f1(b-8)}" width="16" height="16" rx="4" fill="${OR}" stroke="#fff" stroke-width="2"/>`:dot(a,b,inn?10:7,'#d9a51c','#fff',2)});
- $('bdj1').innerHTML=o;$('bdjno').textContent=n?n+' 本':'なし（平ら）';press($('bdjgo'),M.go);$('bdjgo').textContent=M.go?'止める':'養分を吸収させる';
- cellsV('bdjcell',[['この図の表面の長さ',n?`約${ratio(n).toFixed(1)}倍`:'1倍（平ら）'],['吸収のしやすさ',n<3?'よくない':n<7?'よい':'とてもよい']]);
- put('bdjsay',`小腸の壁には<b>ひだ</b>があり、その表面に<b>柔毛</b>がたくさんあります。<b>表面積がとても大きく</b>なるので、養分を効率よく吸収できます。<br><b style="color:${BL}">⬢ ブドウ糖</b>・<b style="color:${OR}">■ アミノ酸</b> → <b>毛細血管</b>へ（肝臓に運ばれる）<br><b style="color:#9a7a10">● 脂肪酸・モノグリセリド</b> → 柔毛の中で再び<b>脂肪</b>になり、<b>リンパ管</b>へ`)};
+ $('bdj1').innerHTML=o;$('bdjno').textContent=n+' 本';$('bdjgo').textContent=M.go?'止める':end?'もう一度流す':M.k?'続ける':`養分を${NP}個ずつ流す`;
+ const pc=q=>M.k?`${M.c[q]}個 / ${NP}個`:'？';cellsV('bdjcell',[['平らな壁が吸収',pc(0)],['柔毛の壁が吸収',pc(1)],['表面の長さ（平らな壁の）',`約${ratio(n).toFixed(1)}倍`]]);
+ put('bdjsay',(end?`同じ数の養分を流したのに、柔毛のある壁は<b>${M.c[1]}個</b>、平らな壁は<b>${M.c[0]}個</b>を吸収しました。`:'2つの壁に、同じ数の養分を流します。どちらがたくさん吸収できるかな？<br>')+`柔毛があると<b>表面積がとても大きく</b>なり、養分が壁にふれやすいので、効率よく吸収できます。<br><b style="color:${BL}">⬢ ブドウ糖</b>・<b style="color:${OR}">■ アミノ酸</b> → <b>毛細血管</b>へ（肝臓に運ばれる）<br><b style="color:#9a7a10">● 脂肪酸・モノグリセリド</b> → 柔毛の中で再び<b>脂肪</b>になり、<b>リンパ管</b>へ`)};
 animate($('bdj1'),step);
-parts.villi={get:()=>({n:M.n}),start:d=>{if(d)M.n=d.n;M.V=M.n;M.go=false;M.t=0;M.key='';setv('bdjn',M.n,1);step(0)}};
+parts.villi={get:()=>({n:M.n}),start:d=>{if(d)M.n=d.n;M.V=M.n;clr();setv('bdjn',M.n,1);step(0)}};
 }
 
 /* ---- 肺のしくみ ---- */

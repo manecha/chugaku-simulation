@@ -12,7 +12,7 @@
 
 <section data-tab="reflect" hidden><h2 data-reset="reflect">入射角と反射角は、いつも等しい</h2><p id="vqap">光源（オレンジの○）を、指で動かしてみよう。</p>
 <div class="lab"><svg id="vqa1" viewBox="0 0 620 450" role="img" aria-label="鏡で反射する光"></svg>
-<div class="ctl"><div class="vq2 wide"><button id="vqam0">入射角と反射角</button><button id="vqam1">鏡にうつる像</button></div><div class="vqc wide" id="vqacell"></div><p class="say wide" id="vqasay"></p></div></div></section>
+<div class="ctl"><div class="vq2 wide modes"><button id="vqam0">入射角と反射角</button><button id="vqam1">鏡にうつる像</button></div><div class="vqc wide" id="vqacell"></div><p class="say wide" id="vqasay"></p></div></div></section>
 
 <section data-tab="refract" hidden><h2 data-reset="refract">光は、境界の面で曲がって進む</h2><p>光源（オレンジの○）を、指で動かしてみよう。</p>
 <div class="lab"><svg id="vqb1" viewBox="0 0 620 450" role="img" aria-label="空気と水の境界で屈折する光"></svg>
@@ -24,7 +24,7 @@
 
 <section data-tab="prism" hidden><h2 data-reset="prism">プリズムでは、光が2回曲がる</h2><p>光源（オレンジの○）を、指で動かしてみよう。</p>
 <div class="lab"><svg id="vqh1" viewBox="0 0 620 450" role="img" aria-label="プリズムを通る光"></svg>
-<div class="ctl"><div class="vq2 wide"><button id="vqhw0">1色の光</button><button id="vqhw1">白色光（発展）</button></div><div class="vqc wide" id="vqhcell"></div><p class="say wide" id="vqhsay"></p></div></div></section>
+<div class="ctl"><div class="vq2 wide modes"><button id="vqhw0">1色の光</button><button id="vqhw1">白色光（発展）</button></div><div class="vqc wide" id="vqhcell"></div><p class="say wide" id="vqhsay"></p></div></div></section>
 
 <section data-tab="lens" hidden><h2 data-reset="lens">物体の位置で、像の位置と大きさが変わる</h2><p>物体（青い矢印）と、右の焦点（●）を、指で左右に動かしてみよう。</p>
 <div class="lab"><svg id="vqc1" viewBox="0 0 620 450" role="img" aria-label="凸レンズとスクリーンにうつる像"></svg>
@@ -32,21 +32,21 @@
 
 <section data-tab="lensdraw" hidden><h2 data-reset="lensdraw">3本の光で、像の位置を作図する</h2><p>物体（青い矢印）と、右の焦点（●）を、指で左右に動かしてみよう。</p>
 <div class="lab"><svg id="vqd1" viewBox="0 0 620 450" role="img" aria-label="凸レンズの作図と、実像・虚像"></svg>
-<div class="ctl"><button id="vqdgo" class="main wide">1本目の光をかく</button><div class="vqt wide" id="vqdtab"></div><p class="say wide" id="vqdsay"></p></div></div></section>
+<div class="ctl"><button id="vqdgo" class="go wide">1本目の光をかく</button><div class="vqt wide" id="vqdtab"></div><p class="say wide" id="vqdsay"></p></div></div></section>
 
-<section data-tab="virtual" hidden><h2 data-reset="virtual">虚像は、光が来たように見える場所にある</h2><p>物体（青い矢印）と目を、指で動かしてみよう。</p>
+<section data-tab="virtual" hidden><h2 data-reset="virtual">虚像は、光が来たように見える場所にある</h2><p>ボタンで1つずつ進めて、虚像の正体をさぐろう。物体（青い矢印）と目は、指で動かせます。</p>
 <div class="lab"><svg id="vqi1" viewBox="0 0 620 450" role="img" aria-label="凸レンズをのぞいて見える虚像"></svg>
-<div class="ctl"><button id="vqis" class="wide">虚像の位置にスクリーンを置く</button><div class="vqt wide" id="vqitab"></div><p class="say wide" id="vqisay"></p></div></div></section>
+<div class="ctl"><div class="vq2 wide modes"><button id="vqim0">虚像（レンズをのぞく）</button><button id="vqim1">実像（スクリーンにうつす）</button></div><button id="vqigo" class="go wide">光の道すじを見る</button><button id="vqis" class="wide">虚像の位置にスクリーンを置く</button><div class="vqt wide" id="vqitab"></div><p class="say wide" id="vqisay"></p></div></div></section>
 
 <section data-tab="soundair" hidden><h2 data-reset="soundair">音は、物が振動して伝わる</h2><p>ブザーを鳴らして、容器の中の空気をぬいてみよう。</p>
 <div class="lab"><svg id="vqk1" viewBox="0 0 620 450" role="img" aria-label="容器の中のブザーと、空気の粒"></svg>
-<div class="ctl"><button id="vqkgo" class="main wide">ブザーを鳴らす</button><div class="wide"><label for="vqka">容器の中の空気 <output id="vqkao"></output></label><input type="range" id="vqka" min="0" max="100" step="20" value="100"></div><div class="vqc wide" id="vqkcell"></div><p class="say wide" id="vqksay"></p></div></div></section>
+<div class="ctl"><button id="vqkgo" class="go wide">ブザーを鳴らす</button><div class="wide"><label for="vqka">容器の中の空気 <output id="vqkao"></output></label><input type="range" id="vqka" min="0" max="100" step="20" value="100"></div><div class="vqc wide" id="vqkcell"></div><p class="say wide" id="vqksay"></p></div></div></section>
 
 <section data-tab="soundspeed" hidden><h2 data-reset="soundspeed">光はすぐ届き、音はおくれて届く</h2><p>人を指で左右に動かして、雷までの距離を変えよう。</p>
 <div class="lab"><svg id="vqj1" viewBox="0 0 620 450" role="img" aria-label="雷の光と音が届くまで"></svg>
-<div class="ctl"><button id="vqjgo" class="main wide">雷を落とす</button><p class="jeqn wide" id="vqjeq" style="background:#fff6dc;border-radius:14px;padding:10px;text-align:center;font-size:22px;font-weight:700"></p><div class="vqc wide" id="vqjcell"></div><p class="say wide" id="vqjsay"></p></div></div></section>
+<div class="ctl"><button id="vqjgo" class="go wide">雷を落とす</button><p class="jeqn wide" id="vqjeq" style="background:#fff6dc;border-radius:14px;padding:10px;text-align:center;font-size:22px;font-weight:700"></p><div class="vqc wide" id="vqjcell"></div><p class="say wide" id="vqjsay"></p></div></div></section>
 
-<section data-tab="sound" hidden><h2 data-reset="sound">音の大きさは振幅、高さは振動数で決まる</h2><p>弦をはじいて、波形を見よう。ことじ（三角）は、指で左右に動かせます。</p>
+<section data-tab="sound" hidden><h2 data-reset="sound">音の大きさは振幅、高さは振動数で決まる</h2><p>弦を指でつまんで引き、はなしてみよう。大きく引くほど、強くはじけます。ことじ（三角）は、指で左右に動かせます。</p>
 <div class="lab"><svg id="vqe1" viewBox="0 0 620 450" role="img" aria-label="モノコードの弦と、オシロスコープの波形"></svg>
-<div class="ctl"><button id="vqego" class="main wide">弦をはじく</button><div class="vqc wide" id="vqecell"></div><p class="say wide" id="vqesay"></p><div class="wide"><p><b>弦の長さ</b></p><div class="vq3"><button id="vqel0">長い</button><button id="vqel1">ふつう</button><button id="vqel2">短い</button></div></div><div class="wide"><p><b>弦をはるおもり</b></p><div class="vq2"><button id="vqet0">1個（弱くはる）</button><button id="vqet1">2個（強くはる）</button></div></div><div class="wide"><p><b>はじく強さ</b></p><div class="vq3"><button id="vqes0">弱く</button><button id="vqes1">ふつう</button><button id="vqes2">強く</button></div></div><button id="vqek" class="wide">今の波形を残してくらべる</button><button id="vqeau" class="wide">音も出す</button></div></div></section>
+<div class="ctl"><button id="vqego" class="go wide">弦をはじく</button><div class="vqc wide" id="vqecell"></div><p class="say wide" id="vqesay"></p><div class="wide"><p><b>弦の長さ</b></p><div class="vq3"><button id="vqel0">長い</button><button id="vqel1">ふつう</button><button id="vqel2">短い</button></div></div><div class="wide"><p><b>弦をはるおもり</b></p><div class="vq2"><button id="vqet0">1個（弱くはる）</button><button id="vqet1">2個（強くはる）</button></div></div><div class="wide"><p><b>はじく強さ</b></p><div class="vq3"><button id="vqes0">弱く</button><button id="vqes1">ふつう</button><button id="vqes2">強く</button></div></div><button id="vqek" class="wide">今の波形を残してくらべる</button><button id="vqeau" class="wide">音も出す</button></div></div></section>
 </main>

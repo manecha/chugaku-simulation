@@ -1,5 +1,6 @@
 // 数学：空間図形（中1）
 {
+const ko=n=>n<10?n+'つ':n+'個'; // 10以上は「つ」で数えない
 const RC='#cf2438',BC='#1f6fd0',GC='#1f8a4c',OC='#e0782a',GY='#8a9aa3',SB='#55697a',f1=v=>v.toFixed(1);
 const tx=(x,y,s,c=INK,z=20,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${s}</text>`;
 const seg=(p,q,c,w=3,e='')=>`<path d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`,dash='stroke-dasharray="2 8"';
@@ -85,7 +86,7 @@ const step=dt=>{const to=M.k?0:1;M.t=calm?to:Math.abs(M.t-to)<.004?to:ease(M.t,t
  if(still&&!M.round&&M.see===2)S.e.forEach(e=>{const side=e[2]>=caps&&e[3]>=caps;o+=seg(P[e[0]],P[e[1]],side?BC:Math.min(e[2],e[3])?GC:RC,7,fr[e[2]]||fr[e[3]]?'':'stroke-dasharray="1 12"')});
  if(still&&!M.round&&M.see===3)P.forEach((p,i)=>o+=spot(p,i<n?RC:GC,11));
  $('kza1').innerHTML=o+hint;mark(M.k);markS(M.see-1);const nm=(M.round?'円':KN[n]+'角')+(M.k?'錐':'柱');
- put('kzaeq',`<b>${nm}</b><br><small>底面：${M.round?'円':KN[n]+'角形'}が${M.k?1:2}つ<br>側面：${M.round?'曲面':(M.k?'三角形':'長方形')+`が${n}つ`}</small>`);
+ put('kzaeq',`<b>${nm}</b><br><small>底面：${M.round?'円':KN[n]+'角形'}が${M.k?1:2}つ<br>側面：${M.round?'曲面':(M.k?'三角形':'長方形')+`が${ko(n)}`}</small>`);
  const F=M.k?[`${n}＋1`,n+1]:[`${n}＋2`,n+2],E=M.k?[`${n}×2`,n*2]:[`${n}×3`,n*3],T=M.k?[`${n}＋1`,n+1]:[`${n}×2`,n*2];[F,E,T].forEach((x,i)=>{const b=$('kzac').children[i];b.innerHTML=`${['面','辺','頂点'][i]}<b>${M.round?'―':x[1]}</b><small>${M.round?'&nbsp;':x[0]}</small>`;b.disabled=M.round});
  $('kzano').textContent=M.round?'円':KN[n]+'角形';setv('kzan',n);$('kzar').textContent=M.round?'底面を多角形に戻す':'底面を円にする';press($('kzar'),M.round);
  stk('kzasay',['<b>角柱</b>は、合同な2つの底面（黄色）が平行で、側面はどれも<b>長方形</b>です。','<b>角錐</b>は、底面（黄色）が1つで、側面はどれも<b>三角形</b>です。側面は、上の1つの頂点に集まります。','底面が円の柱を<b>円柱</b>といいます。側面は<b>曲面</b>です。底面の角をふやすほど、角柱は円柱に近づきます。','底面が円の錐を<b>円錐</b>といいます。側面は<b>曲面</b>です。底面の角をふやすほど、角錐は円錐に近づきます。'],(M.round?2:0)+M.k)};
@@ -109,7 +110,7 @@ const best=[3,1,4,0,0,0],mark=pick('kzbs',i=>{M.s=i;M.v=best[i];W.stop();V.set(.
 const step=dt=>{W.step(dt);const k=[V.step(dt),M.s,M.v].join();if(k===M.key)return;M.key=k;const[nm,fs,S]=L[M.s],c=camera(V.y,V.e),on=S.f.map(q=>q.includes(M.v)),num=on.filter(Boolean).length,P=S.v.map(p=>scr(c(p))),fr=S.n.map(n=>c(n)[2]>1e-4);
  let o=card+paint(S,c,scr,{face:i=>on[i]?'#ffd76a':'#bfe3f5',op:.8}),n=0;S.f.forEach((q,i)=>{if(on[i]){n++;const m=mid(q.map(j=>P[j]));o+=`<g opacity="${fr[i]?1:.4}">${tx(m[0],m[1]+10,n,OC,28)}</g>`}});
  $('kzb1').innerHTML=o+spot(P[M.v],RC,12)+hint;mark(M.s);const all=S.v.map((_,i)=>S.f.filter(q=>q.includes(i)).length),same=new Set(all).size===1;
- put('kzbeq',`${nm}<br><small>面：${fs}が${S.f.length}つ</small>`);put('kzbcell',[['赤い頂点に<br>集まる面',num],['辺の数',S.e.length],['頂点の数',S.v.length]].map(([a,b],i)=>`<div class="${i?'':'kzo'}">${a}<b>${b}</b></div>`).join(''));
+ put('kzbeq',`${nm}<br><small>面：${fs}が${ko(S.f.length)}</small>`);put('kzbcell',[['赤い頂点に<br>集まる面',num],['辺の数',S.e.length],['頂点の数',S.v.length]].map(([a,b],i)=>`<div class="${i?'':'kzo'}">${a}<b>${b}</b></div>`).join(''));
  stk('kzbsay',[`どの面も合同な<b>${fs}</b>で、どの頂点にも面が<b>${num}つ</b>ずつ集まっています。へこみのないこのような立体が<b>正多面体</b>で、全部で<b>5種類</b>しかありません。`,`どの面も合同な正三角形ですが、面が<b>3つ</b>集まる頂点と、<b>4つ</b>集まる頂点があります。だから、これは正多面体では<b>ありません</b>。`],same?0:1)};
 $('kzbn').onclick=()=>face((M.v+1)%L[M.s][2].v.length);animate($('kzb1'),step);V.set(...L[0][3]);
 parts.regular={get:()=>({body:M.s,vert:M.v,view:[V.y,V.e]}),start:d=>{if(d){M.s=d.body;M.v=d.vert;V.set(...d.view)}W.stop();M.key='';step(0)}};

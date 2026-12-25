@@ -8,7 +8,7 @@
 
 <section data-tab="atom"><h2 data-reset="atom">電子の数が変わると、イオンになる</h2><p>電子を指で<b>引っ張り出す</b>と取れます。「電子の箱」から<b>引っ張ってくる</b>と、加えられます。</p>
 <div class="duo"><svg id="xa1" viewBox="0 0 520 430" role="img" aria-label="原子核と電子の模型"></svg><svg id="xa2" viewBox="0 0 520 430" role="img" aria-label="陽子と電子の数の比較"></svg></div>
-<div class="pan"><div class="eight wide" id="xapre"></div><div class="three wide"><button id="xaion" class="main">イオンにする</button><button id="xam">電子を1個取る</button><button id="xapl">電子を1個わたす</button></div>
+<div class="pan"><div class="eight wide" id="xapre"></div><div class="three wide"><button id="xaion" class="go">イオンにする</button><button id="xam">電子を1個取る</button><button id="xapl">電子を1個わたす</button></div>
 <div class="four wide" id="xacell"></div>
 <div><label for="xap">陽子の数（元素が決まる） <output id="xapo"></output></label><input type="range" id="xap" min="1" max="20" step="1" value="11"></div>
 <div><label for="xae">電子の数 <output id="xaeo"></output></label><input type="range" id="xae" min="0" max="20" step="1" value="11"></div>
@@ -18,28 +18,28 @@
 
 <section data-tab="dissolve" hidden><h2 data-reset="dissolve">水にとけると、イオンに分かれる</h2><p>上にある物質を、指で水の中へ入れてみよう。</p>
 <div class="duo"><svg id="xs1" viewBox="0 0 520 430" role="img" aria-label="物質を水に入れて、とけるようす"></svg><svg id="xs2" viewBox="0 0 520 430" role="img" aria-label="1つ分の電離の拡大図と式"></svg></div>
-<div class="pan"><div class="five wide"><button id="xs_nacl">食塩</button><button id="xs_cucl">塩化銅</button><button id="xs_naoh">水酸化Na</button><button id="xs_hcl">塩化水素</button><button id="xs_sugar">砂糖</button></div><button id="xsgo" class="main wide">水に入れる</button>
+<div class="pan"><div class="five wide"><button id="xs_nacl">食塩</button><button id="xs_cucl">塩化銅</button><button id="xs_naoh">水酸化Na</button><button id="xs_hcl">塩化水素</button><button id="xs_sugar">砂糖</button></div><button id="xsgo" class="go wide">水に入れる</button>
 <div class="four wide" id="xscell"></div><p class="say wide" id="xssay"></p>
 <div><label for="xsz">拡大図を動かす <output id="xszo"></output></label><input type="range" id="xsz" min="0" max="100" step="1" value="0"></div><div><label for="xsn">入れる量 <output id="xsno"></output></label><input type="range" id="xsn" min="4" max="8" step="2" value="6"></div>
 <button id="xsw" class="wide">水の分子をかくす</button><p class="wide" style="font-size:15px">水の分子がイオンを取り囲んで引きはなすしくみは、発展の内容です。左の図では、水の分子を省いています。</p></div></section>
 
 <section data-tab="conduct" hidden><h2 data-reset="conduct">電解質の水溶液に、電流が流れるわけ</h2><p>4つをくらべて、電流が流れるには何が必要かを見つけよう。</p>
 <div class="duo"><svg id="xc1" viewBox="0 0 520 430" role="img" aria-label="電極と豆電球をつないだ実験"></svg><svg id="xc2" viewBox="0 0 520 430" role="img" aria-label="電極の間を粒で表した拡大図"></svg></div>
-<div class="pan"><div class="four wide"><button id="xc_solid">食塩の固体</button><button id="xc_salt">食塩水</button><button id="xc_sugar">砂糖水</button><button id="xc_water">精製水</button></div><button id="xcpw" class="main wide">電源を入れる</button>
+<div class="pan"><div class="four wide"><button id="xc_solid">食塩の固体</button><button id="xc_salt">食塩水</button><button id="xc_sugar">砂糖水</button><button id="xc_water">精製水</button></div><button id="xcpw" class="go wide">電源を入れる</button>
 <p class="say wide" id="xcsay"></p><div class="wide"><label for="xca">水にとかす量 <output id="xcao"></output></label><input type="range" id="xca" min="0" max="5" step="1" value="3"></div>
 <p class="wide">水にとかすと電流が流れる物質を<b>電解質</b>、流れない物質を<b>非電解質</b>といいます。電解質には塩化銅・塩化水素・水酸化ナトリウム、非電解質には砂糖・エタノールなどがあります。</p><p class="wide" style="font-size:15px">導線の中は電子が、水溶液の中はイオンが動きます。電極の表面で起こることは、次の「電気分解」で見られます。</p></div></section>
 
 <section data-tab="elysis" hidden><h2 data-reset="elysis">イオンが電極へ動いて、電流が流れる</h2><p>電源を入れて、＋のイオンと−のイオンが、それぞれどちらの電極へ動くかを見よう。</p>
 <div class="duo"><svg id="xe1" viewBox="0 0 520 430" role="img" aria-label="水溶液に電流を流す実験"></svg><svg id="xe2" viewBox="0 0 520 430" role="img" aria-label="電極の表面で起こる、電子の受けわたし"></svg></div>
 <div class="pan"><div class="four wide xb"><button id="xe_cucl">塩化銅水溶液</button><button id="xe_hcl">塩酸</button><button id="xe_sugar">砂糖水</button><button id="xe_water">精製水</button></div>
-<div class="two wide"><button id="xepw" class="main">電源を入れる</button><button id="xere">はじめから</button></div><div class="four wide" id="xecell"></div>
+<div class="two wide"><button id="xepw" class="go">電源を入れる</button><button id="xere">はじめから</button></div><div class="four wide" id="xecell"></div>
 <div><label for="xev">電圧 <output id="xevo"></output></label><input type="range" id="xev" min="1" max="3" step="1" value="2"></div>
 <div><label for="xen">水溶液のこさ <output id="xeno"></output></label><input type="range" id="xen" min="5" max="10" step="1" value="8"></div>
 <p class="say wide" id="xesay"></p><p class="wide">黄色い丸は電子です。導線の中は<b>電子</b>が、水溶液の中は<b>イオン</b>が動いて、電気を運びます。</p><p class="wide" style="font-size:15px">水の分子は省いています。塩素は水にとけやすいので、実際の実験では、集まる気体の量が少なくなります。</p></div></section>
 
 <section data-tab="acid" hidden><h2 data-reset="acid">イオンは、どちらの電極へ動く？</h2><p>糸にしみこませた液に電圧を加えて、色の広がる向きを見よう。</p>
 <div class="duo"><svg id="xh1" viewBox="0 0 520 430" role="img" aria-label="試験紙の上でイオンが動く実験"></svg><svg id="xh2" viewBox="0 0 520 430" role="img" aria-label="イオンの種類と動く向き"></svg></div>
-<div class="pan"><div class="two wide"><button id="xhpw" class="main">電圧を加える</button><button id="xhfl">＋極と−極を入れかえる</button></div>
+<div class="pan"><div class="two wide"><button id="xhpw" class="go">電圧を加える</button><button id="xhfl">＋極と−極を入れかえる</button></div>
 <div class="three"><button id="xhh">塩酸</button><button id="xho">水酸化Na</button><button id="xhc">塩化銅</button></div><div class="three"><button id="xh_ph">pH試験紙</button><button id="xh_blue">青リトマス</button><button id="xh_red">赤リトマス</button></div>
 <p class="say wide" id="xhsay"></p>
 <div class="wide"><label for="xhv">電圧 <output id="xhvo"></output></label><input type="range" id="xhv" min="1" max="3" step="1" value="2"></div>
@@ -52,7 +52,7 @@
 
 <section data-tab="neutral" hidden><h2 data-reset="neutral">中和すると、イオンの数はどうなる？</h2><p>加える向きと指示薬を選んで、少しずつ加えよう。左の粒と右のグラフが、いっしょに変わります。</p>
 <div class="duo"><svg id="xn1" viewBox="0 0 520 430" role="img" aria-label="中和のようすをイオンで表した図"></svg><svg id="xn2" viewBox="0 0 520 430" role="img" aria-label="加えた体積とイオンの数のグラフ"></svg></div>
-<div class="pan"><div class="two wide"><button id="xnadd" class="main">2cm³加える</button><button id="xnre">0に戻す</button></div>
+<div class="pan"><div class="two wide"><button id="xnadd" class="go">2cm³加える</button><button id="xnre">0に戻す</button></div>
 <div class="wide"><label for="xnv">加えた体積 <output id="xnvo"></output></label><input type="range" id="xnv" min="0" max="24" step="2" value="0"></div>
 <div class="four wide" id="xncell"></div><p class="eqn wide" id="xneq"></p><p class="say wide" id="xnsay"></p>
 <div class="two wide"><button id="xnd0">酸にアルカリを加える</button><button id="xnd1">アルカリに酸を加える</button></div><div class="two wide"><button id="xni_btb">BTB溶液</button><button id="xni_pp">フェノールフタレイン溶液</button></div>
@@ -66,12 +66,12 @@
 <div class="duo"><svg id="xm1" viewBox="0 0 520 430" role="img" aria-label="金属と水溶液の組み合わせの表"></svg><svg id="xm2" viewBox="0 0 520 430" role="img" aria-label="金属の表面での電子の受け渡し"></svg></div>
 <div class="pan"><div><p><b>金属の板</b></p><div class="three"><button id="xmmMg">Mg</button><button id="xmmZn">Zn</button><button id="xmmCu">Cu</button></div></div>
 <div><p><b>水溶液</b></p><div class="three"><button id="xmsMg">硫酸Mg</button><button id="xmsZn">硫酸亜鉛</button><button id="xmsCu">硫酸銅</button></div></div>
-<div class="two wide"><button id="xmgo" class="main">金属の板を入れる</button><button id="xmall">全部の結果を見る</button></div>
+<div class="two wide"><button id="xmgo" class="go">金属の板を入れる</button><button id="xmall">全部の結果を見る</button></div>
 <p class="say wide" id="xmsay"></p><p class="eqn wide" id="xmrank"></p><p class="wide">水溶液のイオンより、<b>イオンになりやすい金属</b>を入れたときだけ変化が起こります。この差を利用したのが<b>電池</b>です。</p><p class="wide" style="font-size:15px">マグネシウムの表面からは、少し気体が出ることもありますが、図では省いています。</p></div></section>
 
 <section data-tab="daniell" hidden><h2 data-reset="daniell">電子が導線を通ると、電池になる</h2><p>スイッチを入れて、電子・イオン・金属の板がどう変わるかを見よう。</p>
 <div class="duo"><svg id="xd1" viewBox="0 0 520 430" role="img" aria-label="ダニエル電池のしくみ"></svg><svg id="xd2" viewBox="0 0 520 430" role="img" aria-label="−極と＋極で起こる変化の式"></svg></div>
-<div class="pan"><div class="three wide"><button id="xdn" class="main">スイッチを入れる</button><button id="xds">セロハンをはずす</button><button id="xdre">はじめから</button></div>
+<div class="pan"><div class="three wide"><button id="xdn" class="go">スイッチを入れる</button><button id="xds">セロハンをはずす</button><button id="xdre">はじめから</button></div>
 <div class="four wide" id="xdcell"></div><p class="say wide" id="xdsay"></p>
 <div class="three wide"><button id="xd_zc">亜鉛と銅</button><button id="xd_mc">マグネシウムと銅</button><button id="xd_mz">マグネシウムと亜鉛</button></div>
 <p class="wide"><b>セロハン</b>は、2つの水溶液がすぐに混ざるのを防ぎながら、イオンを少しずつ通して、電気のかたよりをなくします。電池は、<b>化学エネルギーを電気エネルギーに</b>変える装置です。</p><p class="wide" style="font-size:15px">亜鉛と銅の組み合わせが、ダニエル電池です。ほかの組み合わせは、同じしくみの電池です。モーターの速さは目安です。</p></div></section>

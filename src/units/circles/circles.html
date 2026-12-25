@@ -15,7 +15,7 @@
 <div class="lab"><svg id="cqa1" viewBox="0 0 620 450" role="img" aria-label="円Oの弧ABに対する中心角と円周角"></svg>
 <div class="ctl"><div class="cq2 wide" id="cqan"><button data-k="1">円周角を1つ</button><button data-k="3">円周角を3つ</button></div>
 <div class="cq2 wide" id="cqacell"></div>
-<button id="cqago" class="main wide"></button>
+<button id="cqago" class="go wide"></button>
 <div class="wide"><label for="cqac">弧ABに対する中心角 <output id="cqaco"></output></label><input type="range" id="cqac" min="40" max="240" step="10" value="100"></div>
 <p class="say wide" id="cqasay"></p></div></div></section>
 
@@ -23,16 +23,16 @@
 <div class="lab"><svg id="cqb1" viewBox="0 0 620 450" role="img" aria-label="円周角の定理を、2つの二等辺三角形で説明する図"></svg>
 <div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">中心Oの場所</p><div class="cq3" id="cqbk"><button data-k="0">角の内側</button><button data-k="1">辺の上</button><button data-k="2">角の外側</button></div></div>
 <p class="cqq wide" id="cqbq"></p>
-<div class="cq2 wide"><button id="cqbgo" class="main"></button><button id="cqbbk">1つもどす</button></div>
+<div class="cq2 wide"><button id="cqbgo" class="go"></button><button id="cqbbk">1つもどす</button></div>
 <p class="say wide" id="cqbsay"></p>
 <div class="cq4 wide" id="cqbcell"></div></div></div></section>
 
 <section data-tab="semicircle" hidden><h2 data-reset="semicircle">直径と直角は、いつもセット</h2><p id="cqclead"></p>
 <div class="lab"><svg id="cqc1" viewBox="0 0 620 450" role="img" aria-label="直径に対する円周角が直角になる図"></svg>
-<div class="ctl"><div class="cq2 wide" id="cqck"><button data-k="0">直径から直角へ</button><button data-k="1">お皿の中心をさがす</button></div>
+<div class="ctl"><div class="cq2 wide modes" id="cqck"><button data-k="0">直径から直角へ</button><button data-k="1">お皿の中心をさがす</button></div>
 <div class="cq2 wide" id="cqccell"></div>
 <p class="cqq wide" id="cqcq"></p>
-<div class="cq2 wide" id="cqcbt"><button id="cqcgo" class="main">線をひく</button><button id="cqcre">線を消す</button></div>
+<div class="cq2 wide" id="cqcbt"><button id="cqcgo" class="go">線をひく</button><button id="cqcre">線を消す</button></div>
 <div class="wide" id="cqcwb"><label for="cqcw">定規のかたむき <output id="cqcwo"></output></label><input type="range" id="cqcw" min="-30" max="30" step="5" value="10"></div>
 <p class="say wide" id="cqcsay"></p></div></div></section>
 
@@ -46,9 +46,9 @@
 
 <section data-tab="circang" hidden><h2 data-reset="circang">どの弧に対する円周角かを見る</h2><p>∠<i>x</i> の大きさを考えてから、ボタンで1つずつ確かめよう。円周上の○を動かすと、角度が変わります。</p>
 <div class="lab"><svg id="cqe1" viewBox="0 0 620 450" role="img" aria-label="円周角の定理を使って角度を求める図"></svg>
-<div class="ctl"><div class="cq3 wide" id="cqek"><button data-k="0">ちょうちょ</button><button data-k="1">ブーメラン</button><button data-k="2">直径つき</button></div>
+<div class="ctl"><div class="cq3 wide modes" id="cqek"><button data-k="0">ちょうちょ</button><button data-k="1">ブーメラン</button><button data-k="2">直径つき</button></div>
 <p class="cqq wide" id="cqeq"></p>
-<div class="cq2 wide"><button id="cqego" class="main"></button><button id="cqebk">1つもどす</button></div>
+<div class="cq2 wide"><button id="cqego" class="go"></button><button id="cqebk">1つもどす</button></div>
 <p class="say wide" id="cqesay"></p>
 <button id="cqenx" class="wide">角度を変える</button></div></div></section>
 
@@ -56,7 +56,7 @@
 <div class="lab"><svg id="cqk1" viewBox="0 0 620 450" role="img" aria-label="円の中で交わる2本の弦がつくる角"></svg>
 <div class="ctl"><div class="cq3 wide" id="cqkn"><button data-k="9">9等分</button><button data-k="10">10等分</button><button data-k="12">12等分</button></div>
 <p class="cqq wide" id="cqkq"></p>
-<div class="cq2 wide"><button id="cqkgo" class="main"></button><button id="cqkbk">1つもどす</button></div>
+<div class="cq2 wide"><button id="cqkgo" class="go"></button><button id="cqkbk">1つもどす</button></div>
 <div class="cq3 wide" id="cqkcell"></div>
 <p class="say wide" id="cqksay"></p>
 <button id="cqknx" class="wide">点の場所を変える</button></div></div></section>
@@ -64,7 +64,7 @@
 <section data-tab="sameangle" hidden><h2 data-reset="sameangle">同じ角になる点を集めると、円の弧になる</h2><p>三角定規の2つの辺を、ピンAとBに当てたまま、角の先の○をすべらせよう。先が通った所に印がつきます。</p>
 <div class="lab"><svg id="cqf1" viewBox="0 0 620 450" role="img" aria-label="2本のピンに三角定規を当ててすべらせ、角の先に印をつける図"></svg>
 <div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">ピンに当てる角</p><div class="cq4" id="cqfk"><button data-k="30">30°</button><button data-k="45">45°</button><button data-k="60">60°</button><button data-k="90">90°</button></div></div>
-<button id="cqfgo" class="main wide">はしからはしまで、すべらせる</button>
+<button id="cqfgo" class="go wide">はしからはしまで、すべらせる</button>
 <div class="cq2 wide"><button id="cqfci"></button><button id="cqfre">印を消す</button></div>
 <p class="cqq wide" id="cqfq"></p>
 <p class="say wide" id="cqfsay"></p></div></div></section>
@@ -73,39 +73,39 @@
 <div class="lab"><svg id="cqg1" viewBox="0 0 620 450" role="img" aria-label="点Pを動かして、∠APBと∠ACBをくらべる図"></svg>
 <div class="ctl"><div class="cq3 wide" id="cqgcell"></div>
 <p class="cqq wide" id="cqgq"></p>
-<button id="cqggo" class="main wide"></button>
+<button id="cqggo" class="go wide"></button>
 <div class="wide"><label for="cqgw">∠ACB <output id="cqgwo"></output></label><input type="range" id="cqgw" min="40" max="90" step="5" value="55"></div>
 <p class="say wide" id="cqgsay"></p></div></div></section>
 
 <section data-tab="hidcircle" hidden><h2 data-reset="hidcircle">等しい角を見つけると、円がかける</h2><p>図に円はありません。∠<i>x</i> を考えてから、ボタンで1つずつ確かめよう。○を動かすと、角度が変わります。</p>
 <div class="lab"><svg id="cql1" viewBox="0 0 620 450" role="img" aria-label="等しい角から4点を通る円を見つけて、角度を求める図"></svg>
-<div class="ctl"><div class="cq2 wide" id="cqlk"><button data-k="0">等しい角が2つ</button><button data-k="1">直角が2つ</button></div>
+<div class="ctl"><div class="cq2 wide modes" id="cqlk"><button data-k="0">等しい角が2つ</button><button data-k="1">直角が2つ</button></div>
 <p class="cqq wide" id="cqlq"></p>
-<div class="cq2 wide"><button id="cqlgo" class="main"></button><button id="cqlbk">1つもどす</button></div>
+<div class="cq2 wide"><button id="cqlgo" class="go"></button><button id="cqlbk">1つもどす</button></div>
 <p class="say wide" id="cqlsay"></p>
 <button id="cqlnx" class="wide">角度を変える</button></div></div></section>
 
 <section data-tab="tandraw" hidden><h2 data-reset="tandraw">OPを直径とする円が、接点を教えてくれる</h2><p>点Pから円Oに接線をひこう。鉛筆の先の○を、点線にそって動かします。点Pも動かせます。</p>
 <div class="lab"><svg id="cqh1" viewBox="0 0 620 450" role="img" aria-label="円外の点Pから円Oへの接線の作図"></svg>
 <div class="ctl"><p class="cqq wide" id="cqhq"></p>
-<div class="cq2 wide"><button id="cqhgo" class="main"></button><button id="cqhbk">1手もどす</button></div>
+<div class="cq2 wide"><button id="cqhgo" class="go"></button><button id="cqhbk">1手もどす</button></div>
 <div class="wide"><label for="cqhr">円Oの半径 <output id="cqhro"></output></label><input type="range" id="cqhr" min="2" max="3.5" step="0.5" value="3"></div>
 <p class="say wide" id="cqhsay"></p></div></div></section>
 
 <section data-tab="tanlen" hidden><h2 data-reset="tanlen">円外の点からひいた、2本の接線の長さは等しい</h2><p id="cqilead"></p>
 <div class="lab"><svg id="cqi1" viewBox="0 0 620 450" role="img" aria-label="円の外の点からひいた2本の接線"></svg>
-<div class="ctl"><div class="cq2 wide" id="cqik"><button data-k="0">2本の接線</button><button data-k="1">三角形と円</button></div>
+<div class="ctl"><div class="cq2 wide modes" id="cqik"><button data-k="0">2本の接線</button><button data-k="1">三角形と円</button></div>
 <div class="cq3 wide" id="cqicell"></div>
-<button id="cqigo" class="main wide"></button>
+<button id="cqigo" class="go wide"></button>
 <div class="wide" id="cqifb"><label for="cqif">折る角度 <output id="cqifo"></output></label><input type="range" id="cqif" min="0" max="180" step="5" value="0"></div>
 <p class="cqq wide" id="cqiq"></p>
 <p class="say wide" id="cqisay"></p></div></div></section>
 
 <section data-tab="circsim" hidden><h2 data-reset="circsim">等しい円周角から、相似な三角形が見つかる</h2><p id="cqjlead"></p>
 <div class="lab"><svg id="cqj1" viewBox="0 0 620 450" role="img" aria-label="円の中や外で交わる2直線がつくる、相似な三角形"></svg>
-<div class="ctl"><div class="cq2 wide" id="cqjk"><button data-k="0">円の中で交わる</button><button data-k="1">円の外で交わる</button></div>
+<div class="ctl"><div class="cq2 wide modes" id="cqjk"><button data-k="0">円の中で交わる</button><button data-k="1">円の外で交わる</button></div>
 <p class="cqq wide" id="cqjq"></p>
-<button id="cqjgo" class="main wide"></button>
+<button id="cqjgo" class="go wide"></button>
 <div class="cq3 wide" id="cqjcell"></div>
 <p class="say wide" id="cqjsay"></p></div></div></section>
 </main>

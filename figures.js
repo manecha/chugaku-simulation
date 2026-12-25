@@ -1,6 +1,7 @@
 // 数学：平面図形（中1）
 {
 // 点Aは赤、点Bは青、点Cは緑。もとの図形は水色、動かした図形はオレンジで、どのページもそろえる
+const ko=n=>n<10?n+'つ':n+'個'; // 10以上は「つ」で数えない
 const PT=['#cf2438','#1f6fd0','#1f8a4c'],PN=['A','B','C'],PC=['hzr','hzb','hzg'],GY='#8a9aa3',SB='#55697a',OR='#e0782a',OL='#ffdfbd',BL='#2b7da3',BF='#c9e9f8',f1=v=>v.toFixed(1);
 const tx=(x,y,s,c=INK,z=20,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" style="fill:${c};font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${s}</text>`;
 const ln=(x1,y1,x2,y2,c,w=3,e='')=>`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`,ds='stroke-dasharray="3 8"';
@@ -92,7 +93,7 @@ const step=dt=>{if(M.run){M.f=calm?180:Math.min(180,M.f+dt*110);g.V.f=M.f;if(M.f
   if(L[i]>34)for(const a of[p,q]){const x=(a[0]+m[0])/2,y=(a[1]+m[1])/2;for(const s of al?[[0],[-4,4],[-7,0,7]][i]:[0])o+=ln(x+vx*s-ux*9,y+vy*s-uy*9,x+vx*s+ux*9,y+vy*s+uy*9,c,3)}
   o+=dot(m,c,5);if(!al&&L[i]>20&&dist(m,O)>32)o+=tx(m[0]-ux*20-vx*17,m[1]-uy*20-vy*17+7,'M',c,20)});
  o+=P.map((p,i)=>dot(p,PT[i])+(f>1?dot(Q[i],PT[i]):'')).join('')+names(P)+(done?names(Q,'′'):'');
- {const s=[[1,1],[-1,1]].map(([k])=>[M.x+k*ux*(H+34),M.y+k*uy*(H+34)]).sort((a,b)=>a[1]-b[1])[0];o+=tx(s[0]-uy*18,s[1]+ux*18+7,'ℓ',INK,28)}
+ {const s=[1,-1].flatMap(k=>[1,-1].map(z=>[M.x+k*ux*(H+34)-z*uy*18,M.y+k*uy*(H+34)+z*ux*18])).filter(q=>q[0]>18&&q[0]<602&&q[1]>18&&q[1]<430).map((q,i)=>[q,Math.min(60,...[...P,...Q].map(z=>dist(z,q)))-q[1]/40]).sort((a,b)=>b[1]-a[1])[0];if(s)o+=tx(s[0][0],s[0][1]+7,'ℓ',INK,28)} // ほかの文字と重ならない側に書く
  const E=[[M.x+ux*H,M.y+uy*H],[M.x-ux*H,M.y-uy*H]];o+=knob(E[0],INK)+knob(E[1],INK)+`<circle cx="${f1(M.x)}" cy="${f1(M.y)}" r="15" fill="${INK}" stroke="#fff" stroke-width="4"/>`;
  $('hzc1').firstChild.innerHTML=o;at('hzch1',...E[0]);at('hzch2',...E[1]);at('hzcm',...O);picked('hzcs',M.s);
  const n=PN[M.s],ax=!al&&L[M.s]<4;cells('hzccell',al?PN.map((n,i)=>[`${n}、${n}′からℓ`,cm(L[i]),PC[i]]):[[n+'M',cm(L[M.s]),PC[M.s]],[n+'′M',done?cm(L[M.s]):'—',PC[M.s]],[`${n}${n}′とℓ`,done&&!ax?'90°':'—',PC[M.s]]]);
@@ -302,7 +303,7 @@ const step=dt=>{const q=Q[M.q],kk=K.tick(dt),dn=M.n>0&&K.done(),ok=dn&&M.n===q.a
  $('hzi1').firstChild.innerHTML=card()+q.b()+K.ink()+(ok?q.e(sm(M.f)):'')+K.tool();
  put('hziq',`<small>問${M.q+1}</small><br>`+q.q.replace(/\[(.*?)\]/,(m,a)=>M.n?`<u>${a}</u>`:a));
  const ask=!M.n||dn&&!ok;[...$('hzik').children].forEach(b=>{press(b,M.n>0&&!ask&&b.dataset.k===q.a[M.n-1]);b.disabled=!ask});
- $('hzigo').textContent=ok?'もう一度かく':'自動で1手かく';$('hzigo').disabled=ask||K.auto;$('hzigo').classList.toggle('main',!ask&&!ok);$('hzinx').classList.toggle('main',ok);$('hzinx').textContent=M.q<Q.length-1?'次の問題':'はじめの問題へ';
+ $('hzigo').textContent=ok?'もう一度かく':'自動で1手かく';$('hzigo').disabled=ask||K.auto;$('hzigo').classList.toggle('go',!ask&&!ok);$('hzinx').classList.toggle('main',ok);$('hzinx').textContent=M.q<Q.length-1?'次の問題':'はじめの問題へ';
  const s=K.S()[K.i];stk('hzisay',[M.n?'90°ができました。次に使う作図はどれかな？':'問題文の中に、手がかりの言葉があります。使う作図を選ぼう。',HINT.p+'問題文にあてはまるかな？',HINT.a+'問題文にあてはまるかな？',HINT.v+'問題文にあてはまるかな？',`<b>${NM[q.a[Math.max(0,M.n-1)]]}</b>を使います。${s?s.t+'。':''}`,q.w],ok?5:ask?M.bad?1+'pav'.indexOf(M.bad):0:4)};
 $('hzik').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k===Q[M.q].a[M.n]){M.bad='';M.n++}else M.bad=b.dataset.k;M.key=''};
 $('hzigo').onclick=()=>{if(K.done()){K.set(0);M.f=0}else K.go()};$('hzinx').onclick=()=>{M.q=(M.q+1)%Q.length;start()};
@@ -355,7 +356,7 @@ const step=dt=>{const mx=360/M.a;if(M.run){M.n=calm?mx:Math.min(mx,M.n+dt*Math.m
  const R=M.r,A=M.a,q=rf(A,360),full=A===360;
  put('hzjw',`<p><span>円全体の</span>${fr(A,360)}${full||red(A,360)[1]===360?'':`＝&nbsp;<b>${q}</b>`}${full?'＝&nbsp;<b>1</b>':''}</p><p><span class="hzr">弧の長さ</span><span>2π×${R}×${fr(A,360)}＝&nbsp;<b class="hzr">${pi(2*R*A,360)} cm</b></span></p>`+(M.m?`<p><span class="hzo">まわり</span><span>弧＋${R}×2＝&nbsp;<b class="hzo">${pi(2*R*A,360)}＋${2*R} cm</b></span></p>`:`<p><span class="hzb">面積</span><span>π×${R}²×${fr(A,360)}＝&nbsp;<b class="hzb">${pi(R*R*A,360)} cm²</b></span></p>`));press($('hzjm'),M.m);$('hzjm').disabled=full;$('hzjgo').classList.toggle('main',!M.m);
  $('hzjao').textContent=A+'°';$('hzjro').textContent=R+'cm';setv('hzja',A);setv('hzjr',R);$('hzjgo').textContent=sp&&!M.run?'おうぎ形1つに戻す':'円になるまで並べる';$('hzjgo').disabled=M.run||full;
- const w=360%A===0;stk('hzjsay',['半径が同じなら、弧の長さも面積も<b>中心角に比例</b>します。だから、円の<b>何分のいくつか</b>で求められます。<br>面積は、'+fr(1,2)+'×弧の長さ×半径 でも求められます。',w?`${A}°のおうぎ形を<b>${360/A}つ</b>並べると、円になりました。だから、1つ分は円の<b>${fr(1,360/A)}</b>です。`:`${Math.floor(360/A)}つ並べても、すき間が${360%A}°残ります。こういうときも、円の${fr(A,360)}と考えれば求められます。`,'中心角が360°になると、<b>円</b>になります。','まわりの長さは、弧の長さに<b>半径2本分</b>をたします。弧だけを答えないように気をつけよう。'],full?2:M.m?3:sp?1:0)};
+ const w=360%A===0;stk('hzjsay',['半径が同じなら、弧の長さも面積も<b>中心角に比例</b>します。だから、円の<b>何分のいくつか</b>で求められます。<br>面積は、'+fr(1,2)+'×弧の長さ×半径 でも求められます。',w?`${A}°のおうぎ形を<b>${ko(360/A)}</b>並べると、円になりました。だから、1つ分は円の<b>${fr(1,360/A)}</b>です。`:`${ko(Math.floor(360/A))}並べても、すき間が${360%A}°残ります。こういうときも、円の${fr(A,360)}と考えれば求められます。`,'中心角が360°になると、<b>円</b>になります。','まわりの長さは、弧の長さに<b>半径2本分</b>をたします。弧だけを答えないように気をつけよう。'],full?2:M.m?3:sp?1:0)};
 const one=()=>{M.n=1;M.run=false;if(M.a===360)M.m=false};
 inp('hzja',v=>{M.a=v;one()});inp('hzjr',v=>M.r=v,g.live('r'));$('hzjgo').onclick=()=>{M.m=false;if(M.n>1.001)one();else M.run=true};$('hzjm').onclick=()=>{one();M.m=!M.m;M.q=0};
 dragOn('hzj1','hzjh',p=>{const v=((an(O,[p.x,p.y])%360)+360)%360,c=g.V.a;let a=c+w18(v-c);a=clamp(a,10,360);g.hold('a',a);M.a=clamp(Math.round(a/5)*5,10,360);if(M.a===360)M.m=false},one,()=>g.free('a'));
@@ -386,7 +387,7 @@ const step=dt=>{M.q=M.s<1?0:calm?1:Math.min(1,M.q+dt/1.4);const n=N(),D=360/n,gk
  put('hzmw',`<p><span class="${cl}">${W}の</span><span>${M.s?`${fr(pn(v),pn(al))}＝&nbsp;<b class="${cl}">${rf(v,al)}</b>`:q}</span></p><p><span>中心角</span><span>${M.s>1?`360°×${rf(v,al)}＝&nbsp;<b>${A}°</b>`:q}</span></p>`);
  [...$('hzmk').children].forEach(b=>press(b,+b.dataset.k===M.m));$('hzmgo').textContent=['円全体とくらべる','中心角を求める','答えをかくす'][M.s];
  $('hzmro').textContent=M.r+'cm';$('hzmvn').textContent=M.m?'面積':'弧の長さ';$('hzmvo').textContent=pn(v)+(M.m?'cm²':'cm');setv('hzmr',M.r);$('hzmv').max=n-1;setv('hzmv',M.k);
- stk('hzmsay',['中心角は何度くらいか、予想してみよう。',`${W}を等しく${n}つに分けると、おうぎ形は<b>${M.k}つ分</b>です。`,'弧の長さも面積も<b>中心角に比例</b>するので、中心角も360°の同じ割合になります。'],M.s)};
+ stk('hzmsay',['中心角は何度くらいか、予想してみよう。',`${W}を${n}等分すると、おうぎ形は<b>${ko(M.k)}分</b>です。`,'弧の長さも面積も<b>中心角に比例</b>するので、中心角も360°の同じ割合になります。'],M.s)};
 const fix=()=>M.k=clamp(M.k,1,N()-1);
 inp('hzmr',v=>{const w=M.k/N();M.r=v;M.k=Math.round(w*N());fix()},g.live('r'));
 $('hzmk').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.k===M.m)return;const w=M.k/N();M.m=+b.dataset.k;M.k=Math.round(w*N());fix();M.s=0};

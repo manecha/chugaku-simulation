@@ -178,10 +178,10 @@ const M={dist:30,fl:10,yaw:0,key:''},g=glide(),LX=290,Y=225,H=8,amin=f=>Math.max
 $('vqc1').innerHTML='<rect id="vqch0" width="620" height="450" rx="18" fill="#f3f8fa" style="cursor:grab;touch-action:none"/><g style="pointer-events:none"></g>'+hit('vqch1')+hit('vqch2');
 let V0=null;const pj=(x,y,z)=>{const p=V0.yaw*DEG,c=Math.cos(p),s=Math.sin(p),q=p*.3;return[LX+(x*c+z*s)*CM,Y-(y*Math.cos(q)+(x*s-z*c)*Math.sin(q))*CM]};
 const P=(...a)=>pj(...a).map(f1).join(' '),poly=(L,fill,st='none',w=2,e='')=>`<path d="M${L.map(p=>P(...p)).join('L')}Z" fill="${fill}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,sg3=(a,b,c,w,e='')=>`<path d="M${P(...a)}L${P(...b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${e}/>`;
-// 物体の形：矢印（x-y の面）と、旗（y-z の面）。像は y と z の向きが逆になり、m 倍になる
-const shape=(x,m,c,fo)=>{const Y_=y=>y*m,Z=z=>z*m;let o=sg3([x,0,0],[x,Y_(H-1.4),0],c,7)+poly([[x-1.3*Math.abs(m),Y_(H-2),0],[x,Y_(H),0],[x+1.3*Math.abs(m),Y_(H-2),0]],c);
- for(const[y0,y1,z1]of[[4.6,6,4],[2.4,3.6,2.8]])o+=poly([[x,Y_(y0),0],[x,Y_(y0),Z(z1)],[x,Y_(y1),Z(z1)],[x,Y_(y1),0]],c,c,1.5,`fill-opacity="${fo}" stroke-opacity="${fo}"`);return o};
-const step=dt=>{const gk=g.step({dist:M.dist,fl:M.fl,yaw:M.yaw},dt);if(gk===M.key)return;M.key=gk;V0=g.V;const f=g.V.fl,a=Math.max(g.V.dist,amin(f)),b=f*a/(a-f),m=-b/a,yw=g.V.yaw,fo=clamp(yw/8,0,1),side=clamp(1-yw/25,0,1);
+// 物体の形：横から見るときは矢印、ななめや後ろから見るときは「F」の字（y-z の面）。像は y と z の向きが逆になり、m 倍になる
+const FP=[[0,-1.9],[H,-1.9],[H,3.3],[H-1.7,3.3],[H-1.7,-.1],[H-3.4,-.1],[H-3.4,2.4],[H-5.1,2.4],[H-5.1,-.1],[0,-.1]];
+const shape=(x,m,c,fo)=>{const Y_=y=>y*m;return(fo<1?`<g opacity="${1-fo}">${sg3([x,0,0],[x,Y_(H-1.4),0],c,7)+poly([[x-1.3*Math.abs(m),Y_(H-2),0],[x,Y_(H),0],[x+1.3*Math.abs(m),Y_(H-2),0]],c)}</g>`:'')+(fo>0?`<g opacity="${fo}">${poly(FP.map(([y,z])=>[x,y*m,z*m]),c,'#fff',1.5)}</g>`:'')};
+const step=dt=>{const gk=g.step({dist:M.dist,fl:M.fl,yaw:M.yaw},dt);if(gk===M.key)return;M.key=gk;V0=g.V;const f=g.V.fl,a=Math.max(g.V.dist,amin(f)),b=f*a/(a-f),m=-b/a,yw=g.V.yaw,fo=clamp((yw-4)/10,0,1),side=clamp(1-yw/25,0,1);
  let o=sg3([-41,0,0],[45,0,0],'#55697a',2.5);
  if(side>0){let t='';for(let c=-40;c<=40;c+=5){t+=sg3([c,0,0],[c,c%10?-.9:-1.6,0],'#55697a',2);if(c%10===0&&c){const[x,y]=pj(c,-4.3,0);t+=tx(x,y,Math.abs(c),'#6b7f8a',13)}}o+=`<g opacity="${side}">${t}${tx(606,Y-10,'(cm)','#6b7f8a',13,'end')}</g>`}
  for(const s of[-2,2]){const[x,y]=pj(s*f,0,0);o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`+(side>.5?tx(x,y-12,'2倍','#55697a',13):'')}
@@ -200,7 +200,7 @@ const step=dt=>{const gk=g.step({dist:M.dist,fl:M.fl,yaw:M.yaw},dt);if(gk===M.ke
  $('vqc1').children[1].innerHTML=o;{const[x,y]=pj(-a,H/2,0);at('vqch1',x,y)}{const[x,y]=pj(f,0,0);at('vqch2',x,y)}
  const F=M.fl,A=M.dist,B=F*A/(A-F),z=A>2*F?0:A===2*F?1:2,nb=Math.abs(B-rd(B))<1e-9?B:'約'+(Math.round(B*10+1e-7)/10).toFixed(1);$('vqcvo').textContent=yw<1?'横から':yw<40?'ななめから':'物体の後ろから';setv('vqcv',M.yaw);
  rows('vqctab',[['焦点距離',`${F}cm`],['物体の位置',['焦点距離の2倍より遠い','焦点距離の2倍','焦点と、焦点距離の2倍の間'][z]],['像の位置',['焦点と、焦点距離の2倍の間','焦点距離の2倍','焦点距離の2倍より遠い'][z]],['像の大きさ',['物体より小さい','物体と同じ','物体より大きい'][z]],['像の向き','上下も左右も逆'],['レンズから',`物体 ${A}cm　像 ${nb}cm`]]);
- put('vqcsay',yw>=15?'物体と像を、同じ向き（光の進む向き）から見くらべると、像は物体と<b>上下も左右も逆</b>になっています。旗のついている側を見くらべてみよう。':z===1?'物体が焦点距離の<b>2倍</b>の位置にあるとき、像も2倍の位置にでき、大きさは物体と<b>同じ</b>です。':'光軸に平行な光は、レンズを通ると<b>焦点</b>を通ります。物体を焦点に<b>近づける</b>ほど、像はレンズから<b>遠く</b>なり、<b>大きく</b>なります。スクリーンにうつる像を<b>実像</b>といいます。')};
+ put('vqcsay',yw>=15?'物体と像を、同じ向き（光の進む向き）から見くらべると、像は物体と<b>上下も左右も逆</b>になっています。「F」の字の向きを見くらべてみよう。':z===1?'物体が焦点距離の<b>2倍</b>の位置にあるとき、像も2倍の位置にでき、大きさは物体と<b>同じ</b>です。':'光軸に平行な光は、レンズを通ると<b>焦点</b>を通ります。物体を焦点に<b>近づける</b>ほど、像はレンズから<b>遠く</b>なり、<b>大きく</b>なります。スクリーンにうつる像を<b>実像</b>といいます。')};
 const cw=()=>Math.cos(M.yaw*DEG);
 dragOn('vqc1','vqch1',p=>{const a=clamp((LX-p.x)/CM/cw(),amin(M.fl),40);g.hold('dist',a);M.dist=Math.max(Math.ceil(amin(M.fl)),rd(a))},null,()=>g.free('dist'));
 dragOn('vqc1','vqch2',p=>{const f=clamp((p.x-LX)/CM/cw(),6,14);g.hold('fl',f);M.fl=rd(f);const lo=Math.ceil(amin(M.fl));if(M.dist<lo)M.dist=lo},null,()=>g.free('fl'));
@@ -246,33 +246,44 @@ parts.lensdraw={get:()=>({dist:M.dist,fl:M.fl,r:M.r}),start:d=>{if(d)Object.assi
 
 /* ---- 虚像とは ---- */
 {
-const M={dist:6,ey:2,scr:false,key:''},g=glide(),LX=330,Y=235,H=5,FL=10,EX=34;
+const M={dist:6,ey:2,scr:false,n:0,re:false,rd:22,key:''},g=glide(),LX=330,Y=235,H=5,FL=10,EX=34;
 $('vqi1').innerHTML='<defs><clipPath id="vqiclip"><rect x="2" y="2" width="616" height="446" rx="18"/></clipPath></defs><g clip-path="url(#vqiclip)"></g>'+hit('vqih1')+hit('vqih2');
 const X=u=>LX+u*CM,Yp=v=>Y-v*CM;
-const step=dt=>{const gk=g.step({dist:M.dist,ey:M.ey},dt),k=[gk,M.scr].join();if(k===M.key)return;M.key=k;const a=g.V.dist,ey=g.V.ey,b=FL*a/(FL-a),hv=H*b/a,Vt=[-b,hv];
+const see=(cap,o)=>`<circle cx="525" cy="112" r="68" fill="#fff" stroke="#3b7fa6" stroke-width="3"/>`+tx(525,34,cap,'#55697a',14)+o;
+const step=dt=>{const gk=g.step({dist:M.dist,ey:M.ey,n:M.n,re:+M.re,rd:M.rd},dt),k=[gk,M.scr,M.n,M.re].join();if(k===M.key)return;M.key=k;const n=g.V.n,o1=u=>`opacity="${clamp(u,0,1).toFixed(2)}"`;segV();
+ if(M.re){const a=g.V.rd,b=FL*a/(a-FL),hi=-H*b/a,I=[b,hi];let o=card()+axisG(LX,Y,-45,40,FL)+lensG(LX,Y);
+  if(n>.02)for(const v of[H,0,-6]){const q=[X(0)+(X(b)-X(0))*clamp(n,0,1),Yp(v)+(Yp(hi)-Yp(v))*clamp(n,0,1)];o+=ray(X(-a),Yp(H),X(0),Yp(v),RC,3.5)+ray(X(0),Yp(v),q[0],q[1],RC,3.5)}
+  if(n>1.02)o+=`<g ${o1(n-1)}><rect x="${f1(X(b)-1)}" y="${f1(Yp(4))}" width="10" height="${f1((4-hi+3)*CM)}" fill="#fffbe8" stroke="${INK}" stroke-width="2.5"/>${tx(X(b)+5,Yp(4)-10,'スクリーン','#55697a',14)}${arrowG(X(b),Y,Yp(hi),RC,7)}${tx(X(b)+5,Yp(hi)+48,'実像',RC,17)}</g>`+see('スクリーンにうつるもの',`<g ${o1(n-1)}>${arrowG(525,84,84+Math.min(62,32*b/a),RC,8)}</g>`);
+  o+=arrowG(X(-a),Y,Yp(H),BL,8)+tx(X(-a),Y+52,'物体',BL,17);$('vqi1').children[1].innerHTML=o;at('vqih1',X(-a),Yp(H/2));at('vqih2',-99,-99);
+  tx2('vqigo',['光の道すじを見る','光が集まる所にスクリーンを置く','はじめから'][Math.min(2,M.n)]);$('vqis').hidden=true;
+  rows('vqitab',[['物体の位置',`焦点の外側（${M.rd}cm）`],['光',M.n?'本当に1点に集まる':'？'],['スクリーン',M.n>1?'うつる（上下左右が逆）':'？']]);
+  put('vqisay',['物体を、焦点の<b>外側</b>に置きました。物体から出た光は、レンズを通ったあとどうなるかな？','レンズを通った光が、<b>本当に1点に集まって</b>います。','光が本当に集まっているので、スクリーンに<b>うつります</b>。これが<b>実像</b>です。虚像とくらべてみよう。'][Math.min(2,M.n)]);return}
+ const a=g.V.dist,ey=g.V.ey,b=FL*a/(FL-a),hv=H*b/a,Vt=[-b,hv];
  let o=card()+axisG(LX,Y,-45,40,FL)+lensG(LX,Y);
  // 目に入る光：虚像の先と目を結ぶ線が、レンズを通る点で曲がって目に届く
- const Ly=e=>Vt[1]+(e-Vt[1])*(0-Vt[0])/(EX-Vt[0]),L=[Ly(ey+.7),Ly(ey-.7)],ok=L.every(v=>Math.abs(v)<15);
- if(ok){o+=`<path d="M${X(-a)} ${Yp(H)}L${X(0)} ${f1(Yp(L[0]))}L${X(EX)} ${f1(Yp(ey+.7))}L${X(EX)} ${f1(Yp(ey-.7))}L${X(0)} ${f1(Yp(L[1]))}Z" fill="#ffb27a" opacity=".35"/>`;
-  for(const[l,e]of[[L[0],ey+.7],[L[1],ey-.7]])o+=dl(X(0),Yp(l),X(Vt[0]),Yp(Vt[1]),'#d24b3a',2)+ray(X(-a),Yp(H),X(0),Yp(l),RC,3.5)+ray(X(0),Yp(l),X(EX),Yp(e),RC,3.5)}
- else o+=tx(X(EX)-10,Yp(ey)+44,'レンズを通して見えない',GY,15,'end');
- // 虚像（光が来たように見える場所）とスクリーン
+ const Ly=e=>Vt[1]+(e-Vt[1])*(0-Vt[0])/(EX-Vt[0]),L=[Ly(ey+.7),Ly(ey-.7)],ok=L.every(v=>Math.abs(v)<15),u1=clamp(n,0,1),u2=clamp(n-1,0,1),u3=clamp(n-2,0,1);
+ if(ok&&u1>0){const go=(x0,y0,x1,y1,t)=>t<=0?'':ray(x0,y0,x0+(x1-x0)*t,y0+(y1-y0)*t,RC,3.5),ta=clamp(u1*2,0,1),tb=clamp(u1*2-1,0,1);
+  if(u1>.98)o+=`<path d="M${X(-a)} ${Yp(H)}L${X(0)} ${f1(Yp(L[0]))}L${X(EX)} ${f1(Yp(ey+.7))}L${X(EX)} ${f1(Yp(ey-.7))}L${X(0)} ${f1(Yp(L[1]))}Z" fill="#ffb27a" opacity=".35"/>`;
+  for(const[l,e]of[[L[0],ey+.7],[L[1],ey-.7]])o+=(u2>0?dl(X(0),Yp(l),X(0)+(X(Vt[0])-X(0))*u2,Yp(l)+(Yp(Vt[1])-Yp(l))*u2,'#d24b3a',2.5):'')+go(X(-a),Yp(H),X(0),Yp(l),ta)+go(X(0),Yp(l),X(EX),Yp(e),tb)}
+ if(!ok)o+=tx(X(EX)-10,Yp(ey)+44,'レンズを通して見えない',GY,15,'end');
  if(M.scr)o+=`<rect x="${f1(X(-b)-5)}" y="${f1(Yp(hv+6))}" width="10" height="${f1((hv+12)*CM)}" fill="#fffbe8" stroke="${INK}" stroke-width="2.5"/>`+tx(X(-b),Yp(-6)+22,'何もうつらない','#55697a',15);
- o+=arrowG(X(-b),Y,Yp(hv),RC,6,true)+tx(X(-b),Yp(hv)-12,'虚像',RC,17)+arrowG(X(-a),Y,Yp(H),BL,8)+tx(X(-a),Y+52,'物体',BL,17);
- o+=eyeG(X(EX)+16,Yp(ey),0)+tx(X(EX)+16,Yp(ey)-24,'目',INK,16);
+ if(u3>0)o+=`<g ${o1(u3)}>${arrowG(X(-b),Y,Yp(hv),RC,6,true)+tx(X(-b),Yp(hv)-12,'虚像',RC,17)}</g>`;
+ o+=arrowG(X(-a),Y,Yp(H),BL,8)+tx(X(-a),Y+52,'物体',BL,17)+eyeG(X(EX)+16,Yp(ey),0)+tx(X(EX)+16,Yp(ey)-24,'目',INK,16);
  // 目に見えるもの
- const cx=525,cy=110,mm=b/a;o+=`<circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="#3b7fa6" stroke-width="3"/>`+tx(cx,cy-74,'目に見えるもの','#55697a',14);
- if(ok){const h=Math.min(74,16*mm),yb=cy+38;o+=`<g opacity=".4">${arrowG(cx-34,yb,yb-16,BL,6)}</g>`+tx(cx-34,yb+20,'もとの大きさ','#8a9aa3',12)+arrowG(cx+30,yb,yb-h,BL,8)+tx(cx+30,yb+20,`${n1(b/a)}倍`,BL,14)}
- else o+=tx(cx,cy+6,'見えない',GY,16);
+ {const mm=b/a,h=Math.min(74,16*mm),yb=150;o+=see('レンズをのぞくと見えるもの',ok?`<g opacity=".4">${arrowG(491,yb,yb-16,BL,6)}</g>`+tx(491,yb+18,'もとの大きさ','#8a9aa3',11)+arrowG(553,yb,yb-h,BL,8)+tx(553,yb+18,`${n1(mm)}倍`,BL,14):tx(525,118,'見えない',GY,16))}
  $('vqi1').children[1].innerHTML=o;at('vqih1',X(-a),Yp(H/2));at('vqih2',X(EX)+16,Yp(ey));
- const A=M.dist,B=FL*A/(FL-A),fm=v=>Math.abs(v-rd(v))<1e-9?v:'約'+(Math.round(v*10+1e-7)/10).toFixed(1);tx2('vqis',M.scr?'スクリーンをどける':'虚像の位置にスクリーンを置く');
- rows('vqitab',[['物体の位置',`焦点の内側（${A}cm）`],['虚像の位置',`レンズの左 ${fm(B)}cm`],['見える大きさ',`物体の${fm(B/A)}倍・同じ向き`]]);
- put('vqisay',M.scr?'虚像の位置にスクリーンを置いても、<b>何もうつりません</b>。光は実際にはそこを通っていないからです。光が集まってできる<b>実像</b>とのちがいです。':ok?'レンズで曲がった光が目に入ると、目は光が<b>まっすぐ来た</b>と感じます。そのため、点線をのばした先（光が来たように見える場所）に、大きな物体があるように見えます。これが<b>虚像</b>です。虫めがねで見る像や、鏡にうつる像も虚像です。':'目の位置が高すぎるか低すぎて、レンズを通った光が目に入りません。目を動かしてみよう。')};
+ const A=M.dist,B=FL*A/(FL-A),fm=v=>Math.abs(v-rd(v))<1e-9?v:'約'+(Math.round(v*10+1e-7)/10).toFixed(1);tx2('vqis',M.scr?'スクリーンをどける':'虚像の位置にスクリーンを置く');$('vqis').hidden=M.n<3;
+ tx2('vqigo',['光の道すじを見る','目が「光が来た」と感じる向きへのばす','大きな物体が見える場所をさがす','はじめから'][M.n]);
+ rows('vqitab',[['物体の位置',`焦点の内側（${A}cm）`],['見える大きさ',`物体の${fm(B/A)}倍・同じ向き`],['虚像の位置',M.n>2?`レンズの左 ${fm(B)}cm`:'？']]);
+ put('vqisay',!ok?'目の位置が高すぎるか低すぎて、レンズを通った光が目に入りません。目を動かしてみよう。':M.scr?'虚像の位置にスクリーンを置いても、<b>何もうつりません</b>。光は、そこを通っていないからです。「実像」に切りかえて、くらべてみよう。':['虫めがねをのぞくと、物体が<b>大きく</b>見えます。でも、その大きな物体は、どこにあるのでしょう？','物体から出た光は、レンズで<b>曲がって</b>から目に入ります。','でも目は、光が<b>まっすぐ来た</b>と感じます。だから、点線の先から光が来たように見えます。','点線が集まる所に、大きな物体が<b>あるように見えます</b>。これが<b>虚像</b>です。実際には、そこに物体も光もありません。鏡にうつる像も虚像です。'][M.n])};
+const segV=()=>{press($('vqim0'),!M.re);press($('vqim1'),M.re)};
+const go0=()=>{M.n=0;M.scr=false;delete g.V.n;M.key=''};
+$('vqigo').onclick=()=>{if(M.n>=(M.re?2:3))go0();else M.n++;M.scr=false};[0,1].forEach(i=>$('vqim'+i).onclick=()=>{M.re=!!i;go0()});
 $('vqis').onclick=()=>M.scr=!M.scr;
-dragOn('vqi1','vqih1',p=>{const a=clamp((LX-p.x)/CM,2,8);g.hold('dist',a);M.dist=rd(a)},null,()=>g.free('dist'));
+dragOn('vqi1','vqih1',p=>{const v=(LX-p.x)/CM;if(M.re){const a=clamp(v,16,38);g.hold('rd',a);M.rd=rd(a);return}const a=clamp(v,2,8);g.hold('dist',a);M.dist=rd(a)},null,()=>g.free('dist','rd'));
 dragOn('vqi1','vqih2',p=>{const e=clamp((Y-p.y)/CM,-12,16);g.hold('ey',e);M.ey=rd(e)},null,()=>g.free('ey'));
 animate($('vqi1'),step);
-parts.virtual={get:()=>({dist:M.dist,ey:M.ey,scr:M.scr}),start:d=>{if(d)Object.assign(M,d);g.clear();M.key='';step(0)}};
+parts.virtual={get:()=>({dist:M.dist,ey:M.ey,scr:M.scr,n:M.n,re:M.re,rd:M.rd}),start:d=>{if(d)Object.assign(M,d);g.clear();M.key='';step(0)}};
 }
 
 /* ---- 音の伝わり方（容器の空気をぬく） ---- */
@@ -334,21 +345,21 @@ parts.soundspeed={get:()=>({dist:M.dist}),start:d=>{if(d)M.dist=d.dist;M.t=-1;M.
 
 /* ---- 音の大小と高低（モノコードとオシロスコープ） ---- */
 {
-const LS=[40,30,20],M={len:30,ten:0,str:1,ref:null,snd:false,env:0,ph:0,key:''},g=glide(),X0=70,PX=10.5,OY=318,BR=512;
-$('vqe1').innerHTML='<g></g>'+hit('vqeh1');
+const LS=[40,30,20],M={len:30,ten:0,str:1,ref:null,snd:false,env:0,ph:0,pl:null,key:''},g=glide(),X0=70,PX=10.5,OY=318,BR=512;
+$('vqe1').innerHTML='<g></g><rect id="vqeh0" x="60" y="50" height="60" fill="transparent" class="grab"/>'+hit('vqeh1');
 // 振動数：弦が短いほど、強くはるほど多い（おもり2個で √2 倍）
 const fq=(L,T)=>220*40/L*(T?Math.SQRT2:1);
 const wave=(f,A,c,w,e='')=>{let d='';for(let i=0;i<=540;i+=2)d+=(i?'L':'M')+(40+i)+' '+f1(OY-A*Math.sin(2*Math.PI*f*i/540*.01));return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`};
 let AC=null;const play=(f,s)=>{if(!M.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain(),t0=AC.currentTime;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime([.05,.1,.2][s],t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+2.4);o.connect(v).connect(AC.destination);o.start(t0);o.stop(t0+2.5)}catch(e){}};
 const dk=s=>s.replace('stroke:#fff','stroke:#183a2f');
-const step=dt=>{if(M.env>0){M.env=Math.max(0,M.env-dt*.4);M.ph+=dt*2*Math.PI*fq(M.len,M.ten)/45}const gk=g.step({len:M.len,ten:M.ten},dt),k=[gk,M.str,M.env.toFixed(3),M.env?M.ph.toFixed(2):0,M.ref&&M.ref.join(),M.snd].join();if(k===M.key)return;M.key=k;
+const step=dt=>{if(M.env>0){M.env=Math.max(0,M.env-dt*.4);M.ph+=dt*2*Math.PI*fq(M.len,M.ten)/45}const gk=g.step({len:M.len,ten:M.ten},dt),k=[gk,M.str,M.env.toFixed(3),M.env?M.ph.toFixed(2):0,M.ref&&M.ref.join(),M.snd,M.pl&&M.pl.map(v=>v.toFixed(1)).join()].join();if(k===M.key)return;M.key=k;
  const L=g.V.len,BX=X0+L*PX,f=fq(M.len,M.ten),amp=(M.str+1)*.33*M.env,nw=g.V.ten+1;
  let o=`<rect width="620" height="450" rx="18" fill="#f3f8fa"/><rect x="40" y="96" width="${BR-40}" height="58" rx="8" fill="#e8c48f" stroke="${INK}" stroke-width="3"/>`+ln(56,96,56,74,INK,4);
  // 右はしは滑車。弦は滑車にかかって、おもりで引っぱられている
  o+=`<circle cx="${BR+12}" cy="92" r="12" fill="#fff" stroke="${INK}" stroke-width="3"/>`+ln(BR+24,92,BR+24,112,'#4a5866',2.5);
  for(let i=0;i<2;i++){const op=clamp(nw-i,0,1),y=112+i*34;o+=`<rect x="${BR+9}" y="${f1(y)}" width="30" height="28" rx="4" fill="#8d99a6" stroke="${INK}" stroke-width="2.5" opacity="${f1(op)}"/>`}
  o+=tx(BR+46,132,'おもり','#55697a',14,'start');
- let d='';for(let i=0;i<=40;i++){const x=X0+(BX-X0)*i/40;d+=(i?'L':'M')+f1(x)+' '+f1(80-amp*22*Math.sin(Math.PI*i/40)*Math.cos(M.ph))}
+ let d='';if(M.pl)d=`M${X0} 80L${f1(M.pl[0])} ${f1(80+M.pl[1])}L${f1(BX)} 80`;else for(let i=0;i<=40;i++){const x=X0+(BX-X0)*i/40;d+=(i?'L':'M')+f1(x)+' '+f1(80-amp*22*Math.sin(Math.PI*i/40)*Math.cos(M.ph))}
  o+=`<path d="${d}" fill="none" stroke="#4a5866" stroke-width="${2.5+g.V.ten*1.5}"/>`+ln(BX,80,BR+12,80,'#8a96a1',2.5)+ln(X0-14,80,X0,80,'#8a96a1',2.5);
  o+=`<path d="M${f1(BX)} 80L${f1(BX-14)} 96H${f1(BX+14)}Z" fill="#fff7e0" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`+tx((X0+BX)/2,58,`振動する部分 ${M.len}cm`,'#55697a',15)+tx(300,140,'モノコード','#7a5a2a',15);
  let gd='';for(let x=40;x<=580;x+=54)gd+=`M${x} 196V440`;for(let y=OY-108;y<=OY+108;y+=36)gd+=`M40 ${y}H580`;
@@ -356,15 +367,18 @@ const step=dt=>{if(M.env>0){M.env=Math.max(0,M.env-dt*.4);M.ph+=dt*2*Math.PI*fq(
  if(M.ref)o+=wave(M.ref[0],(M.ref[1]+1)*33,'#9fb8ad',3,'stroke-dasharray="7 6" opacity=".8"');
  o+=wave(f,amp*100,'#7dffb6',4);
  if(M.env>.05){const A=amp*100,P=540/(f*.01),x1=40+P/4;o+=`<path d="M${f1(x1)} ${OY}V${f1(OY-A)}" stroke="#ffd166" stroke-width="3"/>`+dk(tx(x1+8,OY-A/2+5,'振幅','#ffd166',15,'start'))+`<path d="M${f1(40+P*1.25)} ${OY+A+16}H${f1(40+P*2.25)}" stroke="#ffd166" stroke-width="3"/>`+dk(tx(40+P*1.75,OY+A+38,'1回の振動','#ffd166',14))}
- $('vqe1').firstChild.innerHTML=o;at('vqeh1',BX,90);
+ $('vqe1').firstChild.innerHTML=o;at('vqeh1',BX,90);$('vqeh0').setAttribute('width',f1(BX-60));
  LS.forEach((v,i)=>press($('vqel'+i),M.len===v));[0,1].forEach(i=>press($('vqet'+i),M.ten===i));[0,1,2].forEach(i=>press($('vqes'+i),M.str===i));press($('vqeau'),M.snd);tx2('vqek',M.ref?'残した波形を消す':'今の波形を残してくらべる');
  cellsV('vqecell',[['振動数（音の高さ）',`${rd(f)}Hz`],['振幅（音の大きさ）',['小さい','ふつう','大きい'][M.str]]]);
  put('vqesay',`1秒間に振動する回数を<b>振動数</b>（単位はHz）といいます。弦を<b>短く</b>したり、おもりを重くして<b>強くはったり</b>すると、振動数が多くなり、<b>高い音</b>になります。<b>強くはじく</b>と<b>振幅</b>が大きくなり、<b>大きい音</b>になります。`)};
 $('vqego').onclick=()=>{M.env=1;M.ph=0;play(fq(M.len,M.ten),M.str)};
+// 弦をつまんで上下に引き、はなすとはじける。大きく引くほど、強くはじく
+const pull=p=>{M.env=0;M.pl=[clamp(p.x,X0+20,X0+M.len*PX-20),clamp(p.y-80,-24,24)]};
+dragOn('vqe1','vqeh0',pull,pull,()=>{const a=Math.abs(M.pl[1]);M.pl=null;if(a<3)return;M.str=a<10?0:a<18?1:2;M.env=1;M.ph=0;play(fq(M.len,M.ten),M.str)});
 LS.forEach((v,i)=>$('vqel'+i).onclick=()=>M.len=v);[0,1].forEach(i=>$('vqet'+i).onclick=()=>M.ten=i);[0,1,2].forEach(i=>$('vqes'+i).onclick=()=>M.str=i);
 $('vqek').onclick=()=>M.ref=M.ref?null:[fq(M.len,M.ten),M.str];$('vqeau').onclick=()=>M.snd=!M.snd;
 dragOn('vqe1','vqeh1',p=>{const L=clamp((p.x-X0)/PX,18,42);g.hold('len',L);M.len=LS.reduce((b,v)=>Math.abs(v-L)<Math.abs(b-L)?v:b)},null,()=>g.free('len'));
 animate($('vqe1'),step);
-parts.sound={get:()=>({len:M.len,ten:M.ten,str:M.str,ref:M.ref,snd:M.snd}),start:d=>{if(d)Object.assign(M,{len:d.len,ten:d.ten,str:d.str,ref:d.ref,snd:d.snd});M.env=0;M.ph=0;g.clear();M.key='';step(0)}};
+parts.sound={get:()=>({len:M.len,ten:M.ten,str:M.str,ref:M.ref,snd:M.snd}),start:d=>{if(d)Object.assign(M,{len:d.len,ten:d.ten,str:d.str,ref:d.ref,snd:d.snd});M.env=0;M.ph=0;M.pl=null;g.clear();M.key='';step(0)}};
 }
 }

@@ -236,7 +236,7 @@ const step=dt=>{if(M.run){M.t=Math.min(10,M.t+dt*.8);if(M.t>=10)M.run=false}
  TB.forEach(([n],i)=>{const x=330+i*90,f=fill(i);o+=`<path d="M${x-14} 110V230a14 14 0 0 0 28 0V110" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`+(f>0?`<path d="M${x-12} ${f1(244-f*60)}V230a12 12 0 0 0 24 0V${f1(244-f*60)}Z" fill="${['#f6d8f1','#ecdcf2','#dfe9f2'][i]}"/>`:'')+tx(x,100,n,i===cur?RC:INK,16)+(i===cur&&M.t<9?ln(300,120,x,118,'#7d93a0',3)+(M.run||boil?`<circle cx="${x}" cy="${f1(130+((M.t*120)%40))}" r="3" fill="#9fd3ef"/>`:''):'')});
  // グラフ
  for(let v=20;v<=100;v+=20)o+=ln(GX0,gy(v),GX1,gy(v),'#dde7ec',1)+tx(GX0-6,gy(v)+4,v,GY,11,'end');
- TB.forEach(([n,a,b],i)=>{o+=`<rect x="${f1(gx(a))}" y="${GY1}" width="${f1(gx(b)-gx(a))}" height="${GY0-GY1}" fill="${['#f6d8f1','#ecdcf2','#dfe9f2'][i]}" opacity=".5"/>`+tx((gx(a)+gx(b))/2,GY1+14,n,GY,12)});
+ TB.forEach(([n,a,b],i)=>{o+=`<rect x="${f1(gx(a))}" y="${GY1}" width="${f1(gx(b)-gx(a))}" height="${GY0-GY1}" fill="${['#f6d8f1','#ecdcf2','#dfe9f2'][i]}" opacity=".5"/>`+tx((gx(a)+gx(b))/2,GY0-8,n,GY,13)});
  let d='';for(let t=0;t<=M.t+1e-9;t+=.05)d+=`${d?'L':'M'}${f1(gx(t))} ${f1(gy(temp(t)))}`;if(M.t>0)o+=`<path d="${d}" fill="none" stroke="${RC}" stroke-width="4"/>`;
  o+=tx(GX1,GY0+20,'時間（分）',GY,11,'end')+tx(GX0-6,GY1-8,'℃',GY,11,'end');
  $('pqr1').innerHTML=o;$('pqrgo').textContent=M.run?'止める':M.t>=10?'加熱しおわり':'加熱する';for(let i=0;i<3;i++)press($('pqrt'+i),M.sel===i);
@@ -439,7 +439,7 @@ const step=dt=>{if(M.p<1)M.p=Math.min(1,M.p+dt/(M.ph===1?3.4:2.6));
   const L=Object.keys(M.sort).filter(i=>M.sort[i]===v);L.forEach((i,n)=>{const ok=OS[i][1]===v,x=306+(n%2)*148,yy=y+44+Math.floor(n/2)*34;s+=`<rect x="${x}" y="${yy}" width="140" height="28" rx="8" fill="${ok?'#e6f5ec':'#fde8eb'}"/>`+pt(x+10,yy+19,(ok?'○ ':'× ')+OS[i][0],ok?GR:RC,13,'start')});return s};
  o+=box(24,'有機物（炭素をふくむ）',1)+box(232,'無機物',0);
  $('pqo1').innerHTML=o;sb();
- $('pqolm').disabled=!(M.ph===1&&p>=1||M.ph===2);$('pqogo').disabled=M.ph===1&&p<1;const can=M.ph===2&&p>=1;$('pqoy').disabled=!can;$('pqon').disabled=!can;press($('pqoy'),M.sort[M.s]===1);press($('pqon'),M.sort[M.s]===0);
+ {const go=M.ph===0,lm=M.ph===1&&p>=1,a=$('pqogo'),b=$('pqolm');a.disabled=!go;b.disabled=!lm;a.classList.toggle('go',go);b.classList.toggle('go',lm);a.textContent=go?'燃やす':M.ph===1&&p<1?'燃やしている…':'燃やした';b.textContent=M.ph===2?(p<1?'ふっている…':'石灰水で調べた'):'石灰水を入れてふる'}const can=M.ph===2&&p>=1;$('pqoy').disabled=!can;$('pqon').disabled=!can;press($('pqoy'),M.sort[M.s]===1);press($('pqon'),M.sort[M.s]===0);
  const all=OS.every((_,i)=>M.sort[i]!==undefined),ok=OS.filter((v,i)=>M.sort[i]===v[1]).length;
  put('pqosay',M.ph===2&&p>=1?(org?`<b>二酸化炭素ができた</b>ので、${nm}は炭素をふくんでいます。`:bn===2?'スチールウール（鉄）は燃えたのに、石灰水はにごりません。燃えても<b>二酸化炭素はできない</b>ので、無機物です。':`${nm}からは二酸化炭素ができませんでした。`)+(M.sort[M.s]===undefined?'<b>③</b> 有機物か無機物か、分けてみよう。':'<b>①</b> に戻って、ほかの物質も調べよう。'):all?`<b>8つ中${ok}つ正解</b>。炭素をふくむ物質を<b>有機物</b>といい、燃えると<b>二酸化炭素</b>ができます（多くは水もできる）。それ以外を<b>無機物</b>といいます。ただし、炭素そのものや二酸化炭素は無機物です。`:M.ph===0?'<b>①</b> 調べる物質を選んで、<b>②</b>「燃やして集気びんに入れる」を押そう。':M.ph===1&&p>=1?'火が消えました。次は「石灰水を入れてふる」を押そう。白くにごれば、二酸化炭素ができた証拠です。':'燃えるようすを見よう。')};
 animate($('pqo1'),step);
@@ -536,18 +536,19 @@ parts.filter={get:()=>({rod:M.rod,wall:M.wall}),start:d=>{if(d){M.rod=d.rod;M.wa
 
 /* ---- ガスバーナーの使い方 ---- */
 {
-const M={v:false,match:false,g:0,a:0,G:0,A:0,lit:false,warn:0,done:[0,0,0,0,0],out:'',T:0,key:''};
+const M={v:false,c:false,match:false,g:0,a:0,G:0,A:0,lit:false,warn:0,done:[0,0,0,0,0],out:'',T:0,key:''};
 inp('pqbg',v=>{M.g=v});inp('pqba',v=>{M.a=v});
-$('pqbv').onclick=()=>{M.v=!M.v;M.key=''};$('pqbm').onclick=()=>{M.match=!M.match;M.key=''};
+$('pqbv').onclick=()=>{M.v=!M.v;M.key=''};$('pqbc').onclick=()=>{M.c=!M.c;M.key=''};$('pqbm').onclick=()=>{M.match=!M.match;M.key=''};
 const hr=(id,x,y,w,h)=>`<rect id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="transparent" class="grab"/>`;
-$('pqb1').innerHTML='<g></g>'+hr('pqbhv',14,340,70,76)+hr('pqbhm',440,372,120,58)+hr('pqbha',256,284,88,36)+hr('pqbhg',248,324,104,40);
+$('pqb1').innerHTML='<g></g>'+hr('pqbhv',14,340,70,76)+hr('pqbhc',172,336,68,76)+hr('pqbhm',440,372,120,58)+hr('pqbha',256,284,88,36)+hr('pqbhg',248,324,104,40);
 dragOn('pqb1','pqbhv',()=>{},()=>{M.v=!M.v;M.key=''});
+dragOn('pqb1','pqbhc',()=>{},()=>{M.c=!M.c;M.key=''});
 dragOn('pqb1','pqbhm',()=>{},()=>{M.match=!M.match;M.key=''});
 {let x0=0,v0=0;const turn=(k,id)=>dragOn('pqb1',id,p=>{M[k]=Math.round(Math.max(0,Math.min(100,v0+(p.x-x0)*.9)));setv(id==='pqbhg'?'pqbg':'pqba',M[k],1)},p=>{x0=p.x;v0=M[k]});turn('g','pqbhg');turn('a','pqbha')}
 const SP=['元栓とコックを開ける','マッチに火をつける','ガス調節ねじを開けて火をつける','ガスの量で炎の大きさを調節','空気調節ねじを開けて青い炎に'];
 const step=dt=>{M.T+=dt;M.G=ease(M.G,M.g,dt,6);M.A=ease(M.A,M.a,dt,6);
- const flow=M.v?M.G/100:0,air=M.A/100;
- if(M.v)M.done[0]=1;if(M.match&&M.done[0])M.done[1]=1;
+ const op=M.v&&M.c,flow=op?M.G/100:0,air=M.A/100;
+ if(op)M.done[0]=1;if(M.match&&M.done[0])M.done[1]=1;
  if(flow>.04&&M.match&&!M.lit){M.lit=true;M.out='';M.done[2]=1}
  if(flow<.04)M.lit=false;
  if(M.lit&&air>flow*1.5+.12){M.lit=false;M.out='空気が多すぎて、火が消えた！'}
@@ -555,12 +556,12 @@ const step=dt=>{M.T+=dt;M.G=ease(M.G,M.g,dt,6);M.A=ease(M.A,M.a,dt,6);
  if(M.lit&&M.done[2]&&flow>.3&&flow<.75)M.done[3]=1;
  if(M.lit&&M.done[3]&&q>.55&&q<1.5)M.done[4]=1;
  M.warn=!M.lit&&flow>.04?M.warn+dt:0;
- const k=[M.v,M.match,M.G.toFixed(1),M.A.toFixed(1),M.lit,M.warn>1.2,M.done.join(''),Math.floor(M.T*12)].join();if(k===M.key)return;M.key=k;
+ const k=[M.v,M.c,M.match,M.G.toFixed(1),M.A.toFixed(1),M.lit,M.warn>1.2,M.done.join(''),Math.floor(M.T*12)].join();if(k===M.key)return;M.key=k;
  let o=card();
  // 元栓・ホース
  o+=`<rect x="448" y="380" width="104" height="42" rx="6" fill="#f4e4c8" stroke="${INK}" stroke-width="2"/><rect x="456" y="388" width="88" height="8" fill="#8a5a3a"/>`+pt(500,414,M.match?'マッチを消す':'マッチをする',INK,12);
  o+='';
- o+=`<path d="M60 392H120Q160 392 170 376H246" fill="none" stroke="#e0782a" stroke-width="10" stroke-linecap="round"/><rect x="30" y="378" width="36" height="28" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`+`<rect x="${M.v?24:42}" y="${M.v?366:352}" width="${M.v?48:12}" height="${M.v?12:40}" rx="5" fill="${RC}"/>`+pt(48,430,'元栓',INK,13)+`<rect x="190" y="365" width="30" height="22" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/><rect x="${M.v?186:200}" y="${M.v?371:353}" width="${M.v?38:10}" height="${M.v?10:34}" rx="5" fill="${RC}"/>`+pt(205,406,'コック',INK,13);
+ o+=`<path d="M60 392H120Q160 392 170 376H246" fill="none" stroke="#e0782a" stroke-width="10" stroke-linecap="round"/><rect x="30" y="378" width="36" height="28" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`+`<rect x="${M.v?24:42}" y="${M.v?366:352}" width="${M.v?48:12}" height="${M.v?12:40}" rx="5" fill="${RC}"/>`+pt(48,430,'元栓',INK,13)+`<rect x="190" y="365" width="30" height="22" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/><rect x="${M.c?186:200}" y="${M.c?371:353}" width="${M.c?38:10}" height="${M.c?10:34}" rx="5" fill="${RC}"/>`+pt(205,406,'コック',INK,13);
  // バーナー
  o+=`<rect x="240" y="368" width="120" height="18" rx="6" fill="#7d8b94"/><rect x="288" y="200" width="24" height="170" fill="#b8c3ca" stroke="${INK}" stroke-width="2"/>`;
  const ring=(y,h,w,v,lab,ly)=>{let s=`<rect x="${300-w/2}" y="${y}" width="${w}" height="${h}" rx="4" fill="#9aa7b0" stroke="${INK}" stroke-width="2"/>`;for(let i=0;i<4;i++){const ph=(v*0.06+i/4)%1,x=300-w/2+4+ph*(w-8);s+=ln(x,y+3,x,y+h-3,INK,1.5)}return s+ln(300+w/2+4,y+h/2,420,ly,GY,1.5)+pt(424,ly+5,lab,INK,13,'start')};
@@ -579,12 +580,12 @@ const step=dt=>{M.T+=dt;M.G=ease(M.G,M.g,dt,6);M.A=ease(M.A,M.a,dt,6);
  SP.forEach((s,i)=>{const d=M.done[i];o+=`<circle cx="36" cy="${62+i*26}" r="9" fill="${d?GR:'#fff'}" stroke="${d?GR:'#9aa7b0'}" stroke-width="2"/>`+pt(36,67+i*26,d?'✓':i+1,d?'#fff':'#6b7a83',12,'middle',900)+pt(52,67+i*26,s,d?INK:GY,12,'start')});
  if(M.warn>1.2)o+=tx(440,80,'ガスが出たまま！',RC,18)+tx(440,104,'火をつけるか、ねじを閉める',RC,14);
  else if(M.out)o+=tx(440,80,M.out,RC,15);
- $('pqb1').firstChild.innerHTML=o;press($('pqbv'),M.v);press($('pqbm'),M.match);$('pqbv').textContent=M.v?'元栓とコックを閉める':'元栓とコックを開ける';$('pqbm').textContent=M.match?'マッチを消す':'マッチに火をつける';
+ $('pqb1').firstChild.innerHTML=o;press($('pqbv'),M.v);press($('pqbc'),M.c);press($('pqbm'),M.match);$('pqbv').textContent=M.v?'元栓を閉める':'元栓を開ける';$('pqbc').textContent=M.c?'コックを閉める':'コックを開ける';$('pqbm').textContent=M.match?'マッチを消す':'マッチに火をつける';
  $('pqbgo').textContent=M.g+'';$('pqbao').textContent=M.a+'';
  const col=!M.lit?'—':q<.45?'オレンジ（空気が足りない）':q<1.5?'青い炎':'青い（消えそう）';
  cellsV('pqbcell',[['炎',M.lit?'ついている':'ついていない'],['炎の色',col]]);
  let s;
- if(!M.v&&!M.lit)s='まず、2つのねじが閉まっていることを確かめてから、<b>元栓とコック</b>を開けよう。';
+ if(!op&&!M.lit)s=M.v?'元栓が開きました。次に、バーナーの近くの<b>コック</b>も開けよう。':M.c?'コックだけ開いていても、<b>元栓</b>が閉まっているので、ガスは来ません。':'まず、2つのねじが閉まっていることを確かめてから、<b>元栓</b>、<b>コック</b>の順に開けよう。';
  else if(!M.match&&!M.lit&&flow>.04)s='火のないままガスを出すのは危険です。<b>先にマッチに火をつけてから</b>、ガス調節ねじを開けよう。';
  else if(!M.lit&&M.A>5)s='空気調節ねじは、<b>火がついてから</b>開けます。いったん閉めよう。';
  else if(!M.lit)s='マッチの火を近づけながら、<b>ガス調節ねじ（下）</b>を少しずつ開けよう。ねじは<b>上から見て反時計回り</b>に回すと開きます。';
@@ -593,7 +594,7 @@ const step=dt=>{M.T+=dt;M.G=ease(M.G,M.g,dt,6);M.A=ease(M.A,M.a,dt,6);
  if(M.lit&&M.match)s+='　火がついたら、マッチは消そう。';
  put('pqbsay',s)};
 animate($('pqb1'),step);
-parts.burner={get:()=>({g:M.g,a:M.a,v:M.v}),start:d=>{if(d){M.g=d.g;M.a=d.a;M.v=d.v}M.G=M.g;M.A=M.a;M.match=false;M.lit=false;M.warn=0;M.out='';M.done=[0,0,0,0,0];setv('pqbg',M.g,1);setv('pqba',M.a,1);M.key='';step(0)}};
+parts.burner={get:()=>({g:M.g,a:M.a,v:M.v,c:M.c}),start:d=>{if(d){M.g=d.g;M.a=d.a;M.v=d.v;M.c=!!d.c}M.G=M.g;M.A=M.a;M.match=false;M.lit=false;M.warn=0;M.out='';M.done=[0,0,0,0,0];setv('pqbg',M.g,1);setv('pqba',M.a,1);M.key='';step(0)}};
 }
 
 /* ---- メスシリンダーの読み方 ---- */

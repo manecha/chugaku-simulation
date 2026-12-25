@@ -307,7 +307,7 @@ parts.polltube={get:()=>({u:M.u,f:M.f,h:M.t}),start:d=>{if(d){M.u=d.u;M.f=d.f;M.
 {
 const DK='#5a4434',PA='#eadfb8',R=112;
 const ST=[[8,'受精卵','1個','1','受精卵です。黒っぽいほうが上になります。ここから、体細胞分裂がくり返されます。'],[19,'2細胞','2個','1/2','縦に割れて、2つの細胞になりました。染色体の数は、どちらも受精卵と同じです。'],[30,'4細胞','4個','1/4','もう一度縦に割れて、4つになりました。指で回して、反対側も見てみよう。'],[41,'8細胞','8個','1/8','こんどは横に割れました。上の細胞は小さく、下の細胞は大きくなっています。'],[53,'16〜32細胞','16〜32個','およそ 1/20','細胞の数はふえたのに、<b>全体の大きさは受精卵とほとんど同じ</b>です。1つ1つの細胞は、どんどん小さくなります。'],[63,'細胞がさらにふえる','100個以上','とても小さい','クワの実のような形になりました。まだ全体の大きさは変わりません。'],[73,'さらに小さな細胞に','数千個以上','とても小さい','1つ1つの細胞が、見分けられないほど小さくなりました。'],[84,'体の形ができ始める','とても多い','—','全体が細長くなり、背中側に、神経のもとになるみぞができてきました。細胞が集まって、<b>組織や器官</b>をつくり始めます。'],[94,'頭と尾ができる','とても多い','—','頭と尾が区別できるようになりました。'],[101,'おたまじゃくし','とても多い','—','おたまじゃくしになりました。自分で食物をとり始める前までを、<b>胚</b>といいます。このあと、あしが生えて尾がなくなり、親と同じ体になります。']];
-const M={t:0,yaw:25,run:false,key:''};
+const M={t:0,yaw:-62,run:false,key:''};
 const TI=.38,rot=([x,y,z],a)=>{const c=Math.cos(a),s=Math.sin(a),X=x*c+z*s,Z=-x*s+z*c;return[X,y*Math.cos(TI)-Z*Math.sin(TI),y*Math.sin(TI)+Z*Math.cos(TI)]};
 const fib=n=>Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]}),F64=fib(76),F3=fib(420);
 inp('hrgt',v=>{M.t=v;M.run=false});
@@ -339,7 +339,7 @@ parts.frogdev={get:()=>({h:M.t,q:M.yaw}),start:d=>{if(d){M.t=d.h;M.yaw=d.q}M.run
 
 /* エンドウの形質。d：顕性か。中心が (0,0)、半径およそ r */
 const WR=(()=>{let d='';for(let i=0;i<=60;i++){const a=i/60*2*Math.PI,q=.9+.075*Math.cos(a*7+.6)+.05*Math.cos(a*4+1.8);d+=(i?'L':'M')+(q*Math.cos(a)).toFixed(3)+' '+(q*Math.sin(a)).toFixed(3)}return d+'Z'})();
-const pea=(x,y,r,d,kind='seed')=>{let h='';if(kind==='flower'){const f=d?'#b0509a':'#ffffff',g=d?'#8c3478':'#e9eef2',s=d?'#5f1f52':'#8a9aa3';h=`<path d="M0 .1C-.98 .05 -1.02 -.82 -.3 -.92L0 -.78L.3 -.92C1.02 -.82 .98 .05 0 .1Z" fill="${f}" stroke="${s}" stroke-width=".1"/><path d="M0 .78C-.62 .62 -.6 -.28 0 -.3C.6 -.28 .62 .62 0 .78Z" fill="${g}" stroke="${s}" stroke-width=".1"/><path d="M0 .72V.98" stroke="#5f8128" stroke-width=".18" stroke-linecap="round"/>`}
+const pea=(x,y,r,d,kind='seed')=>{let h='';if(kind==='flower'){const f=d?'#e25468':'#ffffff',g=d?'#c03048':'#e9eef2',s=d?'#7d1a2c':'#8a9aa3';h=`<path d="M0 .1C-.98 .05 -1.02 -.82 -.3 -.92L0 -.78L.3 -.92C1.02 -.82 .98 .05 0 .1Z" fill="${f}" stroke="${s}" stroke-width=".1"/><path d="M0 .78C-.62 .62 -.6 -.28 0 -.3C.6 -.28 .62 .62 0 .78Z" fill="${g}" stroke="${s}" stroke-width=".1"/><path d="M0 .72V.98" stroke="#5f8128" stroke-width=".18" stroke-linecap="round"/>`}
  else{const y1=kind==='seed'||d,f=y1?'#f2cf4a':'#8fc05a',s=y1?'#a07a14':'#4f7a24';h=kind==='seed'&&!d?`<path d="${WR}" fill="${f}" stroke="${s}" stroke-width=".11" stroke-linejoin="round"/><path d="M-.55 -.3Q-.2 -.05 -.35 .35M-.05 -.6Q.15 -.25 .5 -.4M0 .1Q.25 .3 .1 .62M.38 .02Q.5 .15 .62 .1" fill="none" stroke="${s}" stroke-width=".1" stroke-linecap="round"/>`:`<circle r=".95" fill="${f}" stroke="${s}" stroke-width=".11"/><ellipse cx="-.32" cy="-.38" rx=".26" ry=".16" fill="#fff" opacity=".65" transform="rotate(-35 -.32 -.38)"/>`}
  return`<g transform="translate(${f1(x)} ${f1(y)}) scale(${r})">${h}</g>`};
 const gene=(x,y,g,z=17)=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" style="font-size:${z}px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;pointer-events:none">${[...g].map(c=>`<tspan style="fill:${c==='A'?RC:BL}">${c}</tspan>`).join('')}</text>`;
@@ -601,7 +601,7 @@ const step=dt=>{if(M.run){M.h=Math.min(550,M.h+dt*46);setv('hrmt',M.h);if(M.h>=5
    else if(fr!==undefined){const y0=GP[fr][3];o+=P(`M${f1(x-26)} ${y0}C${f1(x-10)} ${y0} ${f1(x-14)} ${y} ${f1(x)} ${y}`,'none',c,7)}
    if(now<=a){o+=ln(x,y,Math.max(x,nx),y,c,11)}}
   o+=ln(nx,20,nx,406,RC,2.5,'stroke-dasharray="6 6"');
-  for(const[id,n,a,y,c]of GP){if(now>a)continue;const x=X(a),s=ss(0,14,a-now),ix=Math.min(nx,566),lb=`${n}　約${(a/100).toFixed(1).replace('.0','')}億年前`,nr=nx-x<195;o+=id==='bird'?tx(x-26,y+16,lb,c,15,'end'):nr?tx(Math.max(ix,x)+38,y+6,lb,c,15,'start'):tx(x+4,y-12,lb,c,15,'start');o+=G(Math.max(ix,x)+2,y,(.84*s).toFixed(2),`<circle r="35" fill="#fff" stroke="${c}" stroke-width="3"/>`+G(0,1,.82,IC[id]))}
+  for(const[id,n,a,y,c]of GP){if(now>a)continue;const x=X(a),s=ss(0,14,a-now),ix=Math.min(nx,566),lb=`${n}　約${(a/100).toFixed(1).replace('.0','')}億年前`,nr=nx-x<195;o+=id==='bird'?tx(x-26,y+16,lb,c,15,'end'):nr?(Math.max(ix,x)>431?tx(Math.max(ix,x)-33,y-12,lb,c,15,'end'):tx(Math.max(ix,x)+38,y+6,lb,c,15,'start')):tx(x+4,y-12,lb,c,15,'start');o+=G(Math.max(ix,x)+2,y,(.84*s).toFixed(2),`<circle r="35" fill="#fff" stroke="${c}" stroke-width="3"/>`+G(0,1,.82,IC[id]))}
   if(M.h<50)o+=tx(330,230,'脊椎動物は、まだほとんどいない',GY,17);
   $('hrm1').innerHTML=o;const L=GP.filter(g=>now<=g[2]),g=L.length&&L.reduce((a,b)=>b[2]<a[2]?b:a);$('hrmto').textContent=now<1?'現在':now>=100?`約${(now/100).toFixed(1)}億年前`:`約${Math.round(now)*100}万年前`;name('hrmgo',M.run?'止める':M.h>=550?'はじめから進める':'時代を進める');
   cellsV('hrmc',[['現れたグループ',`${L.length} / 5`],['いちばん新しい',g?g[1]:'—']]);

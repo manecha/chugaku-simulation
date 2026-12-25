@@ -14,7 +14,7 @@
 
 <section data-tab="treediag"><h2 data-reset="treediag">樹形図をかいて、もれなく数える</h2><p>カードを2枚ならべて、2けたの整数を作ります。十の位の数をタップして、枝をのばそう。</p>
 <div class="lab"><svg id="kka1" viewBox="0 0 620 450" role="img" aria-label="カードで2けたの整数を作るときの樹形図"></svg>
-<div class="ctl"><button id="kkago" class="main wide"></button>
+<div class="ctl"><button id="kkago" class="go wide"></button>
 <div class="wide"><label for="kkan">カードの枚数 <output id="kkano"></output></label><input type="range" id="kkan" min="3" max="5" step="1" value="4"></div>
 <button id="kkaz" class="wide">0のカードを入れる</button>
 <div class="wide"><p class="kkq">色をつける整数</p><div class="kk3"><button id="kkaf0">なし</button><button id="kkaf1">偶数</button><button id="kkaf2">3の倍数</button></div></div>
@@ -33,13 +33,13 @@
 <div class="ctl"><div class="wide"><label for="kkcr">赤玉 <output id="kkcro"></output></label><input type="range" id="kkcr" min="0" max="8" step="1" value="3"></div>
 <div class="wide"><label for="kkcw">白玉 <output id="kkcwo"></output></label><input type="range" id="kkcw" min="0" max="8" step="1" value="5"></div>
 <p class="kkk wide" id="kkck"></p>
-<button id="kkcgo" class="main wide">1個取り出す（あとで袋にもどす）</button>
+<button id="kkcgo" class="go wide">1個取り出す（あとで袋にもどす）</button>
 <p class="say wide" id="kkcsay"></p></div></div></section>
 
 <section data-tab="coins2" hidden><h2 data-reset="coins2">「表と裏が1枚ずつ」は、3つに1つ？</h2><p>コインをタップして投げてみよう。どれが出やすいか予想してから、たくさん投げてみよう。</p>
 <div class="lab"><svg id="kkd1" viewBox="0 0 620 450" role="img" aria-label="2枚のコインを投げた結果の割合を表す柱"></svg>
 <div class="ctl"><div class="wide"><p class="kkq">予想：いちばん出やすいのは？</p><div class="kk3"><button id="kkdg0">2枚とも表</button><button id="kkdg1">1枚ずつ</button><button id="kkdg2">どれも同じ</button></div></div>
-<div class="kk4 wide"><button id="kkdn0" class="main">1回</button><button id="kkdn1" class="main">10回</button><button id="kkdn2" class="main">100回</button><button id="kkdn3" class="main">1000回</button></div>
+<div class="kk4 wide"><button id="kkdn0" class="go">1回</button><button id="kkdn1" class="go">10回</button><button id="kkdn2" class="go">100回</button><button id="kkdn3" class="go">1000回</button></div>
 <button id="kkds" class="wide"></button>
 <p class="kkk wide" id="kkdk"></p>
 <p class="say wide" id="kkdsay"></p></div></div></section>
@@ -52,7 +52,7 @@
 <div class="wide" id="kkew2" hidden><label for="kkev2">目の積が <output id="kkevo2"></output></label><input type="range" id="kkev2" min="0" max="17" step="1" value="9"></div>
 <div class="kk4 wide"><button id="kker0">ちょうど</button><button id="kker1">以上</button><button id="kker2">以下</button><button id="kker3">の倍数</button></div>
 <p class="kkk wide" id="kkek"></p>
-<div class="kk4 wide"><button id="kken0" class="main">1回振る</button><button id="kken1" class="main">10回</button><button id="kken2" class="main">100回</button><button id="kken3" class="main">1000回</button></div>
+<div class="kk4 wide"><button id="kken0" class="go">1回振る</button><button id="kken1" class="go">10回</button><button id="kken2" class="go">100回</button><button id="kken3" class="go">1000回</button></div>
 <p class="say wide" id="kkesay"></p></div></div></section>
 
 <section data-tab="drawballs" hidden><h2 data-reset="drawballs">同じ色の玉も、1個ずつ区別して数える</h2><p>袋から玉を2個取り出します。取り出し方を変えると、表のどこが変わるかな？</p>
@@ -62,13 +62,13 @@
 <div class="wide"><label for="kkgw">白玉 <output id="kkgwo"></output></label><input type="range" id="kkgw" min="1" max="3" step="1" value="2"></div>
 <div class="kk3 wide"><button id="kkge0">2個とも赤</button><button id="kkge1">赤と白</button><button id="kkge2">2個とも白</button></div>
 <p class="kkk wide" id="kkgk"></p>
-<button id="kkggo" class="main wide">取り出してみる</button>
+<button id="kkggo" class="go wide">取り出してみる</button>
 <p class="say wide" id="kkgsay"></p></div></div></section>
 
 <section data-tab="lottery" hidden><h2 data-reset="lottery">くじは、先に引くほうが得？</h2><p>Aさん、Bさんの順に1本ずつ引きます。引いたくじは、もどしません。予想してから引いてみよう。</p>
 <div class="lab"><svg id="kkh1" viewBox="0 0 620 450" role="img" aria-label="2人が順番にくじを引くようすと、すべての引き方の樹形図"></svg>
 <div class="ctl"><div class="wide"><p class="kkq">予想：当たりやすいのは？</p><div class="kk3"><button id="kkhg0">先のA</button><button id="kkhg1">後のB</button><button id="kkhg2">同じ</button></div></div>
-<div class="kk4 wide"><button id="kkhn0" class="main">1回引く</button><button id="kkhn1" class="main">10回</button><button id="kkhn2" class="main">100回</button><button id="kkhn3" class="main">1000回</button></div>
+<div class="kk4 wide"><button id="kkhn0" class="go">1回引く</button><button id="kkhn1" class="go">10回</button><button id="kkhn2" class="go">100回</button><button id="kkhn3" class="go">1000回</button></div>
 <div class="wide"><label for="kkhw">当たりくじ <output id="kkhwo"></output></label><input type="range" id="kkhw" min="1" max="2" step="1" value="2"></div>
 <div class="wide"><label for="kkhl">はずれくじ <output id="kkhlo"></output></label><input type="range" id="kkhl" min="1" max="3" step="1" value="3"></div>
 <button id="kkhv" class="wide"></button>
@@ -79,24 +79,24 @@
 <div class="lab"><svg id="kkn1" viewBox="0 0 620 450" role="img" aria-label="じゃんけんの手と、人数ごとのあいこの割合"></svg>
 <div class="ctl"><div class="wide"><p class="kkq">予想：あいこになりやすいのは？</p><div class="kk3"><button id="kkng0">2人のとき</button><button id="kkng1">3人のとき</button><button id="kkng2">同じ</button></div></div>
 <div class="wide"><label for="kknn">じゃんけんをする人数 <output id="kknno"></output></label><input type="range" id="kknn" min="2" max="4" step="1" value="2"></div>
-<div class="kk4 wide"><button id="kknr0" class="main">1回</button><button id="kknr1" class="main">10回</button><button id="kknr2" class="main">100回</button><button id="kknr3" class="main">1000回</button></div>
+<div class="kk4 wide"><button id="kknr0" class="go">1回</button><button id="kknr1" class="go">10回</button><button id="kknr2" class="go">100回</button><button id="kknr3" class="go">1000回</button></div>
 <button id="kknv" class="wide"></button>
 <p class="kkk wide" id="kknk"></p>
 <p class="say wide" id="kknsay"></p></div></div></section>
 
 <section data-tab="atleast" hidden><h2 data-reset="atleast">「少なくとも」は、反対の場合をのぞく</h2><p>コインをタップして投げてみよう。表が1枚も出ないことは、どれくらいあるかな？ さいころでも試せます。</p>
 <div class="lab"><svg id="kki1" viewBox="0 0 620 450" role="img" aria-label="コインやさいころを投げた結果と、1つも出ない場合を取りのぞく図"></svg>
-<div class="ctl"><div class="kk2 wide"><button id="kkim0">コイン</button><button id="kkim1">さいころ2つ</button></div>
+<div class="ctl"><div class="kk2 wide modes"><button id="kkim0">コイン</button><button id="kkim1">さいころ2つ</button></div>
 <div class="wide" id="kkiw0"><label for="kkin">コインの枚数 <output id="kkino"></output></label><input type="range" id="kkin" min="2" max="4" step="1" value="3"></div>
 <div class="wide" id="kkiw1" hidden><label for="kkiv">出したい目 <output id="kkivo"></output></label><input type="range" id="kkiv" min="1" max="6" step="1" value="6"></div>
-<div class="kk4 wide"><button id="kkir0" class="main">1回</button><button id="kkir1" class="main">10回</button><button id="kkir2" class="main">100回</button><button id="kkir3" class="main">1000回</button></div>
-<button id="kkivw" class="wide"></button><button id="kkigo" class="main wide"></button>
+<div class="kk4 wide"><button id="kkir0" class="go">1回</button><button id="kkir1" class="go">10回</button><button id="kkir2" class="go">100回</button><button id="kkir3" class="go">1000回</button></div>
+<button id="kkivw" class="wide"></button><button id="kkigo" class="go wide"></button>
 <p class="kkk wide" id="kkik"></p>
 <p class="say wide" id="kkisay"></p></div></div></section>
 
 <section data-tab="dicewalk" hidden><h2 data-reset="dicewalk">目の和だけ、頂点を進む</h2><p>点PはAを出発し、大小2つのさいころの目の和だけ、A→B→C…の順に進みます。止まりやすい頂点はあるかな？</p>
 <div class="lab"><svg id="kkj1" viewBox="0 0 620 450" role="img" aria-label="図形の頂点を進む点Pと、止まる頂点を書いた36マスの表"></svg>
-<div class="ctl"><button id="kkjgo" class="main wide">さいころを振って進む</button>
+<div class="ctl"><button id="kkjgo" class="go wide">さいころを振って進む</button>
 <div class="wide"><label for="kkjn">図形 <output id="kkjno"></output></label><input type="range" id="kkjn" min="3" max="6" step="1" value="4"></div>
 <p class="kkk wide" id="kkjk"></p>
 <p class="say wide" id="kkjsay"></p></div></div></section>
@@ -106,7 +106,7 @@
 <div class="ctl"><div class="wide"><p class="kkq">直線の傾き</p><div class="kk4"><button id="kklm0">−2</button><button id="kklm1">−1</button><button id="kklm2">1</button><button id="kklm3">2</button></div></div>
 <div class="wide"><label for="kklk">切片 <output id="kklko"></output></label><input type="range" id="kklk" min="-6" max="14" step="1" value="7"></div>
 <p class="kkk wide" id="kklkk"></p>
-<button id="kklgo" class="main wide">さいころを振って点をとる</button>
+<button id="kklgo" class="go wide">さいころを振って点をとる</button>
 <p class="say wide" id="kklsay"></p></div></div></section>
 
 <section data-tab="doors3" hidden><h2 data-reset="doors3">3つのドア　選び直すほうが得？</h2><p>当たりは1つだけ。ドアを1つ選ぶと、当たりの場所を知っている司会者が、残りからはずれのドアを開けて見せます。</p>

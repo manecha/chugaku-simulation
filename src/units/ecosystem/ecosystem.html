@@ -8,20 +8,20 @@
 <!-- 生物どうしのつながり -->
 <section data-tab="foodweb"><h2 data-reset="foodweb">生物は「食べる・食べられる」でつながっている</h2><p><b>食べられる生物</b>から<b>食べる生物</b>へ、指で線を引こう。</p>
 <div class="lab"><svg id="szf1" viewBox="0 0 620 450" role="img" aria-label="草原の8つの生物の食べる・食べられるの関係"></svg>
-<div class="ctl"><div class="wide"><div class="sz3" id="szfv"></div></div><div class="sz2 wide"><button id="szfcol">役割で色分け</button><button id="szfre">線を消す</button></div><p class="say wide" id="szfsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><div class="sz3 modes" id="szfv"></div></div><div class="sz2 wide"><button id="szfcol">役割で色分け</button><button id="szfre">線を消す</button></div><p class="say wide" id="szfsay"></p></div></div></section>
 
 <section data-tab="ecobal" hidden><h2 data-reset="ecobal">数が変わっても、やがてもとのつり合いにもどる</h2><p>ピラミッドの段の幅を変えて、時間を進めよう。</p>
 <div class="lab"><svg id="szb1" viewBox="0 0 620 450" role="img" aria-label="植物・草食動物・肉食動物の数のピラミッドとグラフ"></svg>
-<div class="ctl"><div class="wide"><p><b>はじめのできごと</b></p><div class="sz2" id="szbe"></div></div><div class="sz2 wide"><button id="szbgo" class="main"></button><button id="szbq">予想問題</button></div><div class="wide szq" id="szbqb" hidden><p id="szbqt" style="font-weight:900;margin-bottom:8px"></p><div class="sz2" id="szbqo"></div></div><p class="say wide" id="szbsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>はじめのできごと</b></p><div class="sz2" id="szbe"></div></div><div class="sz2 wide"><button id="szbgo" class="go"></button><button id="szbq">予想問題</button></div><div class="wide szq" id="szbqb" hidden><p id="szbqt" style="font-weight:900;margin-bottom:8px"></p><div class="sz2" id="szbqo"></div></div><p class="say wide" id="szbsay"></p></div></div></section>
 
 <section data-tab="biomag" hidden><h2 data-reset="biomag">分解されにくい物質は、上の生物ほど濃くなる</h2><p>赤い粒は、体に入った物質です。食べられるたびに、粒がどこへ行くか見よう。</p>
 <div class="lab"><svg id="szm1" viewBox="0 0 620 450" role="img" aria-label="海の食物連鎖と体にたまる物質"></svg>
-<div class="ctl"><div class="wide"><p><b>物質の性質</b></p><div class="sz2" id="szmk"></div></div><div class="wide"><label for="szmn">水中の物質の量 <output id="szmno"></output></label><input type="range" id="szmn" min="1" max="3" step="1" value="1"></div><div class="sz2 wide"><button id="szmgo" class="main"></button><button id="szmre">はじめから</button></div><div class="szc wide" id="szmcell"></div><p class="say wide" id="szmsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>物質の性質</b></p><div class="sz2" id="szmk"></div></div><div class="wide"><label for="szmn">水中の物質の量 <output id="szmno"></output></label><input type="range" id="szmn" min="1" max="3" step="1" value="1"></div><div class="sz2 wide"><button id="szmgo" class="go"></button><button id="szmre">はじめから</button></div><div class="szc wide" id="szmcell"></div><p class="say wide" id="szmsay"></p></div></div></section>
 
 <!-- 分解者 -->
 <section data-tab="soil" hidden><h2 data-reset="soil">落ち葉の下には、たくさんの小動物がいる</h2><p>土を選んで、電球をつけよう。土の中の動物は、どう動くかな？</p>
 <div class="lab"><svg id="szs1" viewBox="0 0 620 450" role="img" aria-label="ツルグレン装置で土の中の小動物を集める実験"></svg>
-<div class="ctl"><div class="wide"><p><b>① 土をとる場所</b></p><div class="sz3" id="szsp"></div></div><div class="wide"><p><b>② 小動物を集める</b></p><button id="szsgo" class="main" style="width:100%"></button></div><div class="wide"><p><b>見つかった数</b></p><div class="szc t" id="szscell"></div></div><p class="say wide" id="szssay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>① 土をとる場所</b></p><div class="sz3" id="szsp"></div></div><div class="wide"><p><b>② 小動物を集める</b></p><button id="szsgo" class="go" style="width:100%"></button></div><div class="wide"><p><b>見つかった数</b></p><div class="szc t" id="szscell"></div></div><p class="say wide" id="szssay"></p></div></div></section>
 
 <section data-tab="decomp" hidden><h2 data-reset="decomp">土の中の微生物は、有機物を分解する</h2><p>土をまぜた水をこした液に、デンプンを加えました。片方だけ、先に<b>沸騰</b>させてあります。</p>
 <div class="lab"><svg id="szd1" viewBox="0 0 620 450" role="img" aria-label="微生物のはたらきを調べる対照実験"></svg>
@@ -30,7 +30,7 @@
 <!-- 物質の循環 -->
 <section data-tab="carbon" hidden><h2 data-reset="carbon">炭素は、大気と生物の間をめぐる</h2><p id="szcp"></p>
 <div class="lab"><svg id="szc1" viewBox="0 0 620 450" role="img" aria-label="大気・植物・動物・分解者・化石燃料の間の炭素の流れ"></svg>
-<div class="ctl"><div class="wide"><div class="sz3" id="szcm"></div></div><div class="wide" id="szcA"><p id="szcat" style="font-weight:900;margin-bottom:8px"></p><div class="sz2" id="szcgo"></div></div><div class="wide" id="szcB" hidden><div class="sz2"><button id="szcd">分解者がいない</button><button id="szcf">化石燃料を燃やす</button></div></div><div class="wide szq" id="szcC" hidden><p style="font-weight:900;margin-bottom:8px">赤い矢印が表すのは？</p><div class="sz2" id="szcqo"></div><button id="szcqn" class="main" style="width:100%;margin-top:10px">次の問題</button></div><div class="szc wide" id="szccell"></div><p class="say wide" id="szcsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><div class="sz3 modes" id="szcm"></div></div><div class="wide" id="szcA"><p id="szcat" style="font-weight:900;margin-bottom:8px"></p><div class="sz2" id="szcgo"></div></div><div class="wide" id="szcB" hidden><div class="sz2"><button id="szcd">分解者がいない</button><button id="szcf">化石燃料を燃やす</button></div></div><div class="wide szq" id="szcC" hidden><p style="font-weight:900;margin-bottom:8px">赤い矢印が表すのは？</p><div class="sz2" id="szcqo"></div><button id="szcqn" class="main" style="width:100%;margin-top:10px">次の問題</button></div><div class="szc wide" id="szccell"></div><p class="say wide" id="szcsay"></p></div></div></section>
 
 <!-- 環境の調査 -->
 <section data-tab="streamcheck" hidden><h2 data-reset="streamcheck">川底の生物から、水のきれいさがわかる</h2><p>石をどけて、下にいる生物を探そう。この川の水は、きれいかな？</p>

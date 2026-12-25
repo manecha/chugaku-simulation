@@ -73,8 +73,8 @@ const step=dt=>{const moon=M.pl===1,G=9.8*(moon?1/6:1)*100;[0,1].forEach(i=>{pre
  // ばねばかり：目もりの板は動かず、ばねと指針とフックがいっしょにのびる
  const X=150,T=50,PB=T+ln0+6*PN+14,ptr=T+ln0-10+ext;o+=`<rect x="${X-60}" y="${T-16}" width="120" height="14" rx="4" fill="#8a96a1"/>`+`<rect x="${X-30}" y="${T}" width="60" height="${PB-T}" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
  for(let n=0;n<=6;n++){const y=T+ln0-10+n*PN;o+=ln(X+4,y,X+14,y,'#55697a',2)+`<text x="${X+17}" y="${y+5}" style="fill:#55697a;font-size:12px;font-weight:700">${n}</text>`}
- let z='';for(let i=0;i<=12;i++){const y=T+8+(ln0-26+ext)*i/12;z+=(i?'L':'M')+(X+(i%2?-10:10)-6)+' '+f1(y)}o+=`<path d="${z}" fill="none" stroke="#55697a" stroke-width="2.5"/>`+ln(X-18,ptr,X+14,ptr,RC,3)+ln(X-6,PB,X-6,PB+14+ext,moon?'#e6edf2':INK,3)+ln(X-6,ptr,X-6,PB,INK,2.5);
- const bot=PB+14+ext;o+=`<rect x="${X-34}" y="${f1(bot)}" width="68" height="${f1(30+ms/30)}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`+tx(X,bot+26+ms/60,`${M.ms}g`,'#7a5a2a',16)+tx(X+20,PB-4,'N','#55697a',12);
+ let z=`M${X-6} ${T}V${T+5}`;for(let i=1;i<12;i++)z+=`L${X-6+(i%2?-10:10)} ${f1(T+5+(ptr-T-11)*i/12)}`;z+=`L${X-6} ${f1(ptr-6)}V${f1(ptr)}`;o+=`<path d="${z}" fill="none" stroke="#55697a" stroke-width="2.5"/>`+ln(X-18,ptr,X+14,ptr,RC,3)+ln(X-6,PB,X-6,PB+14+ext,moon?'#e6edf2':INK,3)+ln(X-6,ptr,X-6,PB,INK,2.5);
+ const bot=PB+14+ext;o+=`<rect x="${X-40}" y="${f1(bot)}" width="68" height="${f1(30+ms/30)}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`+tx(X-6,bot+26+ms/60,`${M.ms}g`,'#7a5a2a',16)+tx(X+20,PB-4,'N','#55697a',12);
  o+=lab(moon,tx(X,T-26,'ばねばかり',moon?'#fff':INK,16));
  // 上皿てんびん（いつもつり合う）
  const C=440,BY=250;o+=`<path d="M${C-20} ${GD}L${C} ${BY+10}L${C+20} ${GD}Z" fill="#b8c4cc" stroke="${INK}" stroke-width="2.5"/>`+`<rect x="${C-120}" y="${BY}" width="240" height="10" rx="4" fill="#8a96a1" stroke="${INK}" stroke-width="2"/>`;
@@ -166,13 +166,16 @@ parts.balance2={get:()=>({m:M.m,h1x:M.h1x,h1y:M.h1y,h2x:M.h2x,h2y:M.h2y,hold:M.h
 const FS=[{nm:'氷',s:.06,k:.04,c:'#dff3fb'},{nm:'木',s:.4,k:.3,c:'#e8c99a'},{nm:'じゅうたん',s:.75,k:.6,c:'#c98a8a'}],M={f:1,hx:170},FL=360,BW=110,BH=90,N=9.8;
 const B={x:310,v:0};let P=0,Fr=0,mv=false;M.hy=FL-BH/2;
 $('wqe1').innerHTML='<g></g>'+hit('wqeh1',32);
-const reset=()=>{B.x=310;B.v=0;M.hx=170;M.hy=FL-BH/2};
+const reset=()=>{B.x=310;B.v=0;M.hx=170;M.hy=FL-BH/2;D.x=170;D.y=M.hy};
 // 手は自由に動かせる。箱の左右の面に当たった分だけ、箱を押す（右から押すと P は負）
-const touch=()=>{const L=B.x-BW/2,R=B.x+BW/2,inY=M.hy>FL-BH-14&&M.hy<FL+4;if(!inY)return 0;if(M.hx<B.x){const p=M.hx+16-L;return p>0?Math.min(8,.12*p):0}const p=R-(M.hx-16);return p>0?-Math.min(8,.12*p):0};
+// D は画面に出す手の位置。箱の中には入らず、反対側へは箱の上をこえないと行けない
+const D={x:170,y:FL-BH/2},TOP=FL-BH-16;
+const touch=()=>{const L=B.x-BW/2,R=B.x+BW/2,up=D.y<=TOP+.5;if(M.hy<=TOP){D.x=M.hx;D.y=M.hy;return 0}if(up&&Math.abs(M.hx-B.x)<BW/2+14){D.x=M.hx;D.y=TOP;return 0}
+ const lt=up?M.hx<B.x:D.x<B.x,p=lt?M.hx+16-L:R-(M.hx-16);D.y=M.hy;D.x=lt?Math.min(M.hx,L-16):Math.max(M.hx,R+16);return p>0?(lt?1:-1)*Math.min(8,.12*p):0};
 const step=dt=>{const S=FS[M.f],n=10,h=dt/n;for(let k=0;k<n;k++){P=touch();
   if(Math.abs(B.v)<.5&&Math.abs(P)<=S.s*N){B.v=0;Fr=-P;mv=false}else{Fr=-S.k*N*Math.sign(B.v||P);mv=true;const v0=B.v;B.v+=(P+Fr)*100*h;if(v0>0&&B.v<0||v0<0&&B.v>0)B.v=0;B.x+=B.v*h}
   if(B.x<10+BW/2){B.x=10+BW/2;B.v=0}if(B.x>610-BW/2){B.x=610-BW/2;B.v=0}}
- const L=B.x-BW/2,R=B.x+BW/2,y0=FL-BH/2,lt=M.hx<B.x,inY=M.hy>FL-BH-14&&M.hy<FL+4,hx=inY?(lt?Math.min(M.hx,L-16):Math.max(M.hx,R+16)):M.hx,hy=M.hy;
+ const L=B.x-BW/2,R=B.x+BW/2,y0=FL-BH/2,hx=D.x,hy=D.y;
  let o=card()+`<rect x="10" y="${FL}" width="600" height="80" fill="${S.c}"/>`+ln(10,FL,610,FL,INK,3)+tx(596,FL+30,S.nm,'#55697a',16,'end');
  if(M.f===2)for(let x=16;x<610;x+=10)o+=ln(x,FL+2,x+3,FL+10,'#a86a6a',2);if(M.f===1)for(let x=30;x<600;x+=80)o+=ln(x,FL+18,Math.min(x+50,604),FL+22,'#c9a36a',2);
  o+=`<rect x="${f1(L)}" y="${FL-BH}" width="${BW}" height="${BH}" rx="6" fill="#f3d9a8" stroke="${INK}" stroke-width="3"/>`+tx(B.x,y0-14,'箱 1kg','#7a5a2a',15);
@@ -220,7 +223,7 @@ const M={sx:150,sy:330,cx:300,cy:380,n:0,rub:0},PV=[460,40],LEN=230,HB=-6;const 
 $('wqg1').innerHTML='<g></g><rect id="wqgh1" width="176" height="40" fill="transparent" class="grab"/>'+hit('wqgh2',30);
 const reset=()=>{Object.assign(M,{sx:150,sy:330,cx:300,cy:380,n:0,rub:0});B.a=0;B.w=0};
 const tip=()=>[PV[0]+LEN*Math.sin(B.a),PV[1]+LEN*Math.cos(B.a)];
-const sym=(x,y,q,s=1)=>{let o='';const c=q<0?BL:RC,k=Math.min(9,Math.abs(q));for(let i=0;i<k;i++){const px=x+((i%5)-2)*13*s,py=y+(i<5?-6:8);o+=`<text x="${f1(px)}" y="${f1(py+5)}" text-anchor="middle" style="fill:${c};font-size:16px;font-weight:900">${q<0?'−':'+'}</text>`}return o};
+const sym=(x,y,q,s=1)=>{let o='';const c=q<0?BL:RC,k=Math.min(10,Math.abs(q));for(let i=0;i<k;i++){const px=x+((i%5)-2)*13*s,py=y+(i<5?-6:8);o+=`<text x="${f1(px)}" y="${f1(py+5)}" text-anchor="middle" style="fill:${c};font-size:16px;font-weight:900">${q<0?'−':'+'}</text>`}return o};
 const step=dt=>{const n=10,h=dt/n,T=tip();for(let k=0;k<n;k++){const[bx,by]=tip();let fx=0;for(const[x,y,q]of[[M.sx,M.sy,-M.n],[M.cx,M.cy,M.n]]){if(!q)continue;const dx=bx-x,dy=by-y,r=Math.max(30,Math.hypot(dx,dy));fx+=1500*HB*q*dx/(r*r*r)}
   const tq=fx*Math.cos(B.a)-9.8*.6*Math.sin(B.a);B.w+=tq*h*3.2;B.w*=1-2.2*h;B.a=clamp(B.a+B.w*h,-1.1,1.1)}
  let o=card()+ln(PV[0]-60,PV[1],PV[0]+60,PV[1],'#8a96a1',8)+ln(...PV,...T,'#8a7a6a',2);
@@ -234,7 +237,7 @@ const step=dt=>{const n=10,h=dt/n,T=tip();for(let k=0;k<n;k++){const[bx,by]=tip(
  cellsV('wqgcell',[['ストロー',M.n?`−の電気（${M.n}）`:'電気なし'],['布',M.n?`＋の電気（${M.n}）`:'電気なし']]);
  put('wqgsay',!M.n?'布をストローの上で何度も動かして、<b>こすって</b>みよう。':`こすると、布から<b>電子</b>（−の電気）がストローに移り、ストローは<b>−</b>、布は<b>＋</b>の電気をおびます。つるしたストローは−なので、${near[1]<220?(near[0]==='ストロー'?'近づけたストロー（−）とは、<b>同じ種類</b>の電気なので<b>しりぞけ合い</b>ます。':'近づけた布（＋）とは、<b>ちがう種類</b>の電気なので<b>引き合い</b>ます。'):'ストローや布を近づけてみよう。'}電気の力も、<b>はなれていてもはたらく力</b>です。`)};
 dragOn('wqg1','wqgh1',p=>{M.sx=clamp(p.x,90,530);M.sy=clamp(p.y,40,420)});
-dragOn('wqg1','wqgh2',p=>{const x=clamp(p.x,50,570),y=clamp(p.y,30,420),dd=Math.hypot(x-M.cx,y-M.cy);if(Math.abs(y-M.sy)<30&&Math.abs(x-M.sx)<90){M.rub+=dd;while(M.rub>90&&M.n<9){M.rub-=90;M.n++}}M.cx=x;M.cy=y});
+dragOn('wqg1','wqgh2',p=>{const x=clamp(p.x,50,570),y=clamp(p.y,30,420),dd=Math.hypot(x-M.cx,y-M.cy);if(Math.abs(y-M.sy)<30&&Math.abs(x-M.sx)<90){M.rub+=dd;while(M.rub>90&&M.n<10){M.rub-=90;M.n++}}M.cx=x;M.cy=y});
 $('wqgr').onclick=reset;
 animate($('wqg1'),step);
 parts.elecforce={get:()=>({}),start:()=>{reset();step(0)}};

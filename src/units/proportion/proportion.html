@@ -16,7 +16,7 @@
 
 <section data-tab="funcdef"><h2 data-reset="funcdef">xを決めると、yが1つに決まる関係が「関数」</h2><p>図の○を指で動かして、表をうめよう。1つのxに、yはいくつ入るでしょう。</p>
 <div class="lab"><svg id="pra1" viewBox="0 0 620 450" role="img" aria-label="xの値と、それに対応するyの値を表した図"></svg>
-<div class="ctl"><div class="pr2 wide" id="praex"></div>
+<div class="ctl"><div class="pr2 wide modes" id="praex"></div>
 <p class="preq s wide" id="praq"></p>
 <table class="prt wide" id="prat"></table>
 <div class="pr2 wide"><button id="prayes">関数である</button><button id="prano">関数でない</button></div>
@@ -25,7 +25,7 @@
 
 <section data-tab="coords" hidden><h2 data-reset="coords">座標は、点の住所</h2><p>点Pを、指で好きな所へ動かしてみよう。</p>
 <div class="lab"><svg id="prd1" viewBox="0 0 620 450" role="img" aria-label="座標平面の上の点P"></svg>
-<div class="ctl"><div class="pr2 wide"><button id="prdf">座標を読む</button><button id="prdg">点を置くゲーム</button></div>
+<div class="ctl"><div class="pr2 wide modes"><button id="prdf">座標を読む</button><button id="prdg">点を置くゲーム</button></div>
 <p class="preq wide" id="prdeq"></p>
 <button id="prdok" class="main wide"></button>
 <p class="say wide" id="prdsay"></p></div></div></section>
@@ -48,15 +48,15 @@
 <section data-tab="invgraph" hidden><h2 data-reset="invgraph">反比例のグラフは、なめらかな2つの曲線</h2><p>点Pを指で動かすと、長方形の角の通った跡が残ります。</p>
 <div class="lab"><svg id="pri1" viewBox="0 0 620 450" role="img" aria-label="反比例のグラフと、面積が一定の長方形"></svg>
 <div class="ctl"><p class="preq wide" id="prieq"></p>
-<button id="prif" class="main wide"></button>
+<button id="prif" class="go wide"></button>
 <table class="prt wide" id="prit"></table>
 <div class="wide"><label for="pria">比例定数 <i class="prv">a</i> <output id="priao"></output></label><input type="range" id="pria" min="-12" max="12" step="1" value="6"></div>
 <p class="say wide" id="prisay"></p></div></div></section>
 
 <section data-tab="gears" hidden><h2 data-reset="gears">身のまわりにある反比例</h2><p id="prklead"></p>
 <div class="lab"><svg id="prk1" viewBox="0 0 620 450" role="img" aria-label="かみ合う歯車、または、おもりをつるしたてんびん"></svg>
-<div class="ctl"><div class="pr2 wide"><button id="prkg">歯車</button><button id="prkb">てんびん</button></div>
-<div class="wide" id="prkgc"><p style="font-weight:700;margin-bottom:6px">歯車Bの歯の数</p><div class="pr4" id="prkn"></div><button id="prkgo" class="main" style="width:100%;margin-top:10px"></button></div>
+<div class="ctl"><div class="pr2 wide modes"><button id="prkg">歯車</button><button id="prkb">てんびん</button></div>
+<div class="wide" id="prkgc"><p style="font-weight:700;margin-bottom:6px">歯車Bの歯の数</p><div class="pr4" id="prkn"></div><button id="prkgo" class="go" style="width:100%;margin-top:10px"></button></div>
 <div class="wide" id="prkbc"><label for="prkw">右のおもりの重さ <output id="prkwo"></output></label><input type="range" id="prkw" min="10" max="60" step="2" value="20"></div>
 <table class="prt wide" id="prkt"></table>
 <p class="preq s wide" id="prkeq"></p>
@@ -64,8 +64,8 @@
 
 <section data-tab="propinv" hidden><h2 data-reset="propinv">交点の座標から、式と面積を求める</h2><p>点Aは、比例と反比例のグラフの交点です。指で動かしてみよう。</p>
 <div class="lab"><svg id="prm1" viewBox="0 0 620 450" role="img" aria-label="比例と反比例のグラフの交点と三角形"></svg>
-<div class="ctl"><div class="pr2 wide"><button id="prmo">三角形OAC</button><button id="prmb">三角形ABC</button></div>
+<div class="ctl"><div class="pr2 wide modes"><button id="prmo">三角形OAC</button><button id="prmb">三角形ABC</button></div>
 <div class="prs wide" id="prms"></div>
-<div class="pr2 wide"><button id="prmgo" class="main"></button><button id="prmk"></button></div>
+<div class="pr2 wide"><button id="prmgo" class="go"></button><button id="prmk"></button></div>
 <p class="say wide" id="prmsay"></p></div></div></section>
 </main>

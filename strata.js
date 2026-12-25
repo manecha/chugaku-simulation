@@ -317,8 +317,9 @@ const step=dt=>{M.U+=(M.uT-M.U)*Math.min(1,dt*3);
  if(M.on&&Math.abs(M.uT-M.U)<1){acc+=dt;// 波が、海面の高さの陸地を少しずつけずって平らにする
   const sl=SEA+M.U;let c=-1;for(let i=N-1;i>=0;i--){if(Yl[i]<sl-1){c=i;break}}if(c>=0){let w=0;for(let i=c+1;i<N&&Math.abs(Yl[i]-sl)<2;i++)w++;const need=.06+w*.004;if(acc>need){acc=0;Yl[c]=sl;shells=shells.filter(([x,y])=>Yl[Math.floor(x/5)]<=y+1);if(Math.random()<.3)shells.push([c*5+2,sl])}}}
  const k=[M.on,M.U.toFixed(2),M.U%1===0,Yl.join()].join();if(k===M.key)return;M.key=k;const U=M.U;
- let o=card('#eaf5fb');let d=`M0 450`;for(let i=0;i<N;i++)d+=`L${i*5} ${f1(Yl[i]-U)}`;o+=`<path d="${d}L620 ${f1(Yl[N-1]-U)}L620 450Z" fill="#a8977f" stroke="#5f8a3a" stroke-width="4" stroke-linejoin="round"/>`;
- o+=`<rect x="0" y="${SEA}" width="620" height="150" fill="#7cc4e8" opacity=".55"/>`+ln(0,SEA,620,SEA,'#3b8fc0',2.5)+tx(604,SEA-10,'海面','#3b6f8f',14,'end');
+ let o=card('#eaf5fb')+`<rect x="0" y="${SEA}" width="620" height="150" fill="#a5d6ef"/>`,shore=Yl.findIndex(y=>y-U>=SEA-.5);if(shore<0)shore=N;let d=`M0 450`;for(let i=0;i<N;i++)d+=`L${i*5} ${f1(Yl[i]-U)}`;o+=`<path d="${d}L620 ${f1(Yl[N-1]-U)}L620 450Z" fill="#a8977f" stroke="#5f8a3a" stroke-width="4" stroke-linejoin="round"/>`;
+ // 海は、地面より上にだけある。陸の中には、海面と同じ高さを点線で示す
+ o+=ln(0,SEA,shore*5,SEA,'#3b8fc0',2,'stroke-dasharray="3 8"')+ln(shore*5,SEA,620,SEA,'#3b8fc0',3)+tx(604,SEA-10,'海面','#3b6f8f',14,'end');
  for(const[x,y]of shells)o+=`<path d="M${x-5} ${f1(y-U)}q5 -9 10 0Z" fill="#f2e2c8" stroke="#8a6a4a" stroke-width="1.2"/>`;
  // 平らな所（段）を数える
  let flats=0,run=0,lvls=[];for(let i=1;i<N;i++){if(Math.abs(Yl[i]-Yl[i-1])<.5){run++}else{if(run>=6)lvls.push(Yl[i-1]);run=0}}if(run>=6)lvls.push(Yl[N-1]);flats=lvls.filter(y=>y-U<SEA-6).length;

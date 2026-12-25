@@ -15,7 +15,7 @@
 
 <section data-tab="daytemp" hidden><h2 data-reset="daytemp">晴れの日は、気温と湿度が逆の動きになる</h2><p>グラフの縦の線を左右に動かして、時刻を変えよう。晴れの日と雨の日をくらべよう。</p>
 <div class="lab"><svg id="ktg1" viewBox="0 0 620 450" role="img" aria-label="1日の気温と湿度のグラフ"></svg>
-<div class="ctl"><div class="wide"><p><b>天気</b></p><div class="kt2" id="ktgd"></div></div><div class="wide"><label for="ktgt">時刻 <output id="ktgto"></output></label><input type="range" id="ktgt" min="0" max="24" step="0.5" value="9"></div><div class="wide"><button id="ktggo" class="main" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktgcell"></div><p class="say wide" id="ktgsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>天気</b></p><div class="kt2" id="ktgd"></div></div><div class="wide"><label for="ktgt">時刻 <output id="ktgto"></output></label><input type="range" id="ktgt" min="0" max="24" step="0.5" value="9"></div><div class="wide"><button id="ktggo" class="go" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktgcell"></div><p class="say wide" id="ktgsay"></p></div></div></section>
 
 <!-- 圧力と大気圧 -->
 <section data-tab="pressure" hidden><h2 data-reset="pressure">同じ力でも、面積が小さいほど圧力は大きい</h2><p>びんを持ち上げて、スポンジの上に落としてみよう。力と面積を変えると、へこみ方はどう変わるかな？</p>
@@ -24,16 +24,16 @@
 
 <section data-tab="airpress" hidden><h2 data-reset="airpress">高い所ほど、上にある空気が少なく気圧が低い</h2><p>菓子ぶくろを持って、山に登ろう。ふくろの形はどう変わるかな？</p>
 <div class="lab"><svg id="kti1" viewBox="0 0 620 450" role="img" aria-label="大気圧のはたらき"></svg>
-<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2" id="ktim"></div></div><div class="wide" id="ktib"><div><label for="ktih">高さ <output id="ktiho"></output></label><input type="range" id="ktih" min="0" max="3700" step="100" value="0"></div></div><div class="wide" id="ktin" hidden><button id="ktigo" class="main" style="width:100%">次へ</button></div><p class="say wide" id="ktisay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2 modes" id="ktim"></div></div><div class="wide" id="ktib"><div><label for="ktih">高さ <output id="ktiho"></output></label><input type="range" id="ktih" min="0" max="3700" step="100" value="0"></div></div><div class="wide" id="ktin" hidden><button id="ktigo" class="go" style="width:100%">次へ</button></div><p class="say wide" id="ktisay"></p></div></div></section>
 
 <!-- 水蒸気と雲 -->
 <section data-tab="humid" hidden><h2 data-reset="humid">冷やすと、ふくみきれない水蒸気が水滴になる</h2><p>棒グラフを左右に動かして、気温を変えよう。棒が曲線より上に出た分が、水滴になって出てきます。</p>
 <div class="lab"><svg id="kta1" viewBox="0 0 620 450" role="img" aria-label="飽和水蒸気量の曲線と、空気1立方メートルにふくまれる水蒸気"></svg>
-<div class="ctl"><div class="wide"><label for="ktat">気温 <output id="ktato"></output></label><input type="range" id="ktat" min="0" max="35" step="1" value="25"></div><div class="wide"><label for="ktaw">空気1m³にふくまれる水の量 <output id="ktawo"></output></label><input type="range" id="ktaw" min="2" max="30" step="0.5" value="13"></div><div class="kt2 wide"><button id="ktago" class="main">冷やしていく</button><button id="ktare">25℃にもどす</button></div><div class="ktc wide" id="ktacell"></div><p class="say wide" id="ktasay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktat">気温 <output id="ktato"></output></label><input type="range" id="ktat" min="0" max="35" step="1" value="25"></div><div class="wide"><label for="ktaw">空気1m³にふくまれる水の量 <output id="ktawo"></output></label><input type="range" id="ktaw" min="2" max="30" step="0.5" value="13"></div><div class="kt2 wide"><button id="ktago" class="go">冷やしていく</button><button id="ktare">25℃にもどす</button></div><div class="ktc wide" id="ktacell"></div><p class="say wide" id="ktasay"></p></div></div></section>
 
 <section data-tab="dewpoint" hidden><h2 data-reset="dewpoint">空気を冷やして、水蒸気の量を調べる</h2><p>氷でコップの水を冷やすと、コップにふれた空気も冷えます。右の「入れ物」がいっぱいになるのは、何℃のときかな？</p>
 <div class="lab"><svg id="ktb1" viewBox="0 0 620 450" role="img" aria-label="金属のコップを冷やして露点を調べる実験"></svg>
-<div class="ctl"><div class="wide"><button id="ktbgo" class="main" style="width:100%">氷を入れて冷やす</button></div><div class="kt2 wide"><button id="ktbre">はじめから</button><button id="ktbnew">別の日の部屋で調べる</button></div><div class="ktc wide" id="ktbcell"></div><p class="say wide" id="ktbsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><button id="ktbgo" class="go" style="width:100%">氷を入れて冷やす</button></div><div class="kt2 wide"><button id="ktbre">はじめから</button><button id="ktbnew">別の日の部屋で調べる</button></div><div class="ktc wide" id="ktbcell"></div><p class="say wide" id="ktbsay"></p></div></div></section>
 
 <section data-tab="humcalc" hidden><h2 data-reset="humcalc">「入れ物」を思いうかべて、計算してみよう</h2><p>表を使って、湿度・露点・水滴の量を求めよう。答えると、入れ物が動いて確かめられます。</p>
 <div class="lab"><svg id="ktu1" viewBox="0 0 620 450" role="img" aria-label="飽和水蒸気量の表と、湿度や露点の計算問題"></svg>
@@ -41,24 +41,24 @@
 
 <section data-tab="cloudrise" hidden><h2 data-reset="cloudrise">空気が上昇すると、膨張して冷え、雲ができる</h2><p>空気のかたまりを指で持ち上げよう。どの高さから雲ができ始めるかな？</p>
 <div class="lab"><svg id="ktc1" viewBox="0 0 620 450" role="img" aria-label="上昇する空気のかたまりと、高さと温度のグラフ"></svg>
-<div class="ctl"><div class="wide"><p><b>空気が上昇する理由</b></p><div class="kt3" id="ktcw"></div></div><div class="kt2 wide"><button id="ktcgo" class="main">上昇させる</button><button id="ktcre">地上にもどす</button></div><div class="wide"><label for="ktct">地上の気温 <output id="ktcto"></output></label><input type="range" id="ktct" min="20" max="30" step="1" value="25"></div><div class="wide"><label for="ktcd">地上の空気の露点 <output id="ktcdo"></output></label><input type="range" id="ktcd" min="5" max="30" step="1" value="15"><div class="ends"><span>水蒸気が少ない</span><span>多い</span></div></div><div class="ktc wide" id="ktccell"></div><p class="say wide" id="ktcsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>空気が上昇する理由</b></p><div class="kt3 modes" id="ktcw"></div></div><div class="kt2 wide"><button id="ktcgo" class="go">上昇させる</button><button id="ktcre">地上にもどす</button></div><div class="wide"><label for="ktct">地上の気温 <output id="ktcto"></output></label><input type="range" id="ktct" min="20" max="30" step="1" value="25"></div><div class="wide"><label for="ktcd">地上の空気の露点 <output id="ktcdo"></output></label><input type="range" id="ktcd" min="5" max="30" step="1" value="15"><div class="ends"><span>水蒸気が少ない</span><span>多い</span></div></div><div class="ktc wide" id="ktccell"></div><p class="say wide" id="ktcsay"></p></div></div></section>
 
 <section data-tab="cloudlab" hidden><h2 data-reset="cloudlab">ピストンを引くと、フラスコの中に雲ができる</h2><p>ピストンの取っ手を、右へすばやく引いてみよう。押しもどすと、どうなるかな？</p>
 <div class="lab"><svg id="ktd1" viewBox="0 0 620 450" role="img" aria-label="フラスコと注射器で雲をつくる実験"></svg>
-<div class="ctl"><div class="kt2 wide"><button id="ktdpull" class="main">ピストンを引く</button><button id="ktdpush">押しもどす</button></div><div class="wide"><p><b>見る速さ</b></p><div class="kt2" id="ktdv"></div></div><div class="wide"><p><b>フラスコの中のぬるま湯</b></p><div class="kt2" id="ktdw"></div></div><div class="wide"><p><b>線香のけむり</b></p><div class="kt2" id="ktds"></div></div><div class="ktc wide" id="ktdcell"></div><p class="say wide" id="ktdsay"></p></div></div></section>
+<div class="ctl"><div class="kt2 wide"><button id="ktdpull" class="go">ピストンを引く</button><button id="ktdpush">押しもどす</button></div><div class="wide"><p><b>見る速さ</b></p><div class="kt2" id="ktdv"></div></div><div class="wide"><p><b>フラスコの中のぬるま湯</b></p><div class="kt2" id="ktdw"></div></div><div class="wide"><p><b>線香のけむり</b></p><div class="kt2" id="ktds"></div></div><div class="ktc wide" id="ktdcell"></div><p class="say wide" id="ktdsay"></p></div></div></section>
 
 <!-- 大気の動き -->
 <section data-tab="isobar" hidden><h2 data-reset="isobar">等圧線の間かくがせまいほど、強い風がふく</h2><p>オレンジ色の観測地点を動かして、風の向きと強さを調べよう。</p>
 <div class="lab"><svg id="ktj1" viewBox="0 0 620 450" role="img" aria-label="等圧線と風"></svg>
-<div class="ctl"><div class="wide"><label for="ktja">高気圧と低気圧の気圧の差 <output id="ktjao"></output></label><input type="range" id="ktja" min="4" max="24" step="1" value="14"></div><div class="wide"><p><b>地球の自転のえいきょう</b></p><div class="kt2" id="ktjr"></div></div><div class="wide"><button id="ktjgo" class="main" style="width:100%">風をふかせる</button></div><div class="kt2 wide"><button id="ktjask">気圧を読む問題</button><button id="ktjans">答えを見る</button></div><div class="wide" id="ktjqb" hidden><p><b>A地点の気圧は？</b></p><div class="kt2" id="ktjop"></div></div><div class="ktc wide" id="ktjcell"></div><p class="say wide" id="ktjsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktja">高気圧と低気圧の気圧の差 <output id="ktjao"></output></label><input type="range" id="ktja" min="4" max="24" step="1" value="14"></div><div class="wide"><p><b>地球の自転のえいきょう</b></p><div class="kt2" id="ktjr"></div></div><div class="wide"><button id="ktjgo" class="go" style="width:100%">風をふかせる</button></div><div class="kt2 wide"><button id="ktjask">気圧を読む問題</button><button id="ktjans">答えを見る</button></div><div class="wide" id="ktjqb" hidden><p><b>A地点の気圧は？</b></p><div class="kt2" id="ktjop"></div></div><div class="ktc wide" id="ktjcell"></div><p class="say wide" id="ktjsay"></p></div></div></section>
 
 <section data-tab="highlow" hidden><h2 data-reset="highlow">高気圧はふき出し、低気圧はふきこむ</h2><p>バーを動かして、オレンジ色の空気のつぶを追いかけよう。上の図と下の図は、同じつぶを別の方向から見たものです。</p>
 <div class="lab"><svg id="ktk1" viewBox="0 0 620 450" role="img" aria-label="高気圧と低気圧の空気の流れ"></svg>
-<div class="ctl"><div class="wide"><label for="ktks">空気の動き </label><input type="range" id="ktks" min="0" max="100" step="1" value="35"></div><div class="wide"><button id="ktkgo" class="main" style="width:100%">空気を動かす</button></div><p class="say wide" id="ktksay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktks">空気の動き </label><input type="range" id="ktks" min="0" max="100" step="1" value="35"></div><div class="wide"><button id="ktkgo" class="go" style="width:100%">空気を動かす</button></div><p class="say wide" id="ktksay"></p></div></div></section>
 
 <section data-tab="frontform" hidden><h2 data-reset="frontform">冷たい空気は、暖かい空気の下にもぐりこむ</h2><p>水そうの仕切りを、上へ引いてみよう。</p>
 <div class="lab"><svg id="ktl1" viewBox="0 0 620 450" role="img" aria-label="寒気と暖気がふれ合う実験"></svg>
-<div class="ctl"><div class="kt2 wide"><button id="ktlgo" class="main">仕切りを上げる</button><button id="ktlre">はじめから</button></div><p class="say wide" id="ktlsay"></p></div></div></section>
+<div class="ctl"><div class="kt2 wide"><button id="ktlgo" class="go">仕切りを上げる</button><button id="ktlre">はじめから</button></div><p class="say wide" id="ktlsay"></p></div></div></section>
 
 <section data-tab="frontpush" hidden><h2 data-reset="frontpush">強くおすほうへ、前線が動く</h2><p>青と赤の矢印の先を引っぱって、寒気と暖気がおす力を変えよう。前線はどちらへ動くかな？</p>
 <div class="lab"><svg id="kts1" viewBox="0 0 620 450" role="img" aria-label="寒気と暖気がおし合うようすと前線"></svg>
@@ -66,26 +66,26 @@
 
 <section data-tab="frontcut" hidden><h2 data-reset="frontcut">寒冷前線と温暖前線では、雲と雨がちがう</h2><p>点線を上下に動かして、天気図を切る位置を変えよう。下に、横から見た断面が出ます。</p>
 <div class="lab"><svg id="ktm1" viewBox="0 0 620 450" role="img" aria-label="前線の天気図と断面"></svg>
-<div class="ctl"><div class="wide"><p><b>前線</b></p><div class="kt3" id="ktmm"></div></div><p class="say wide" id="ktmsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>前線</b></p><div class="kt3 modes" id="ktmm"></div></div><p class="say wide" id="ktmsay"></p></div></div></section>
 
 <section data-tab="frontpass" hidden><h2 data-reset="frontpass">前線が通ると、気温と風向が変わる</h2><p>低気圧を西から東へ動かそう。観測地点の気温・天気・風が、下のグラフにかかれます。</p>
 <div class="lab"><svg id="ktn1" viewBox="0 0 620 450" role="img" aria-label="前線の通過と気温のグラフ"></svg>
-<div class="ctl"><div class="wide"><label for="ktnt">時刻 <output id="ktnto"></output></label><input type="range" id="ktnt" min="0" max="24" step="0.5" value="5"></div><div class="wide"><button id="ktngo" class="main" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktncell"></div><p class="say wide" id="ktnsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktnt">時刻 <output id="ktnto"></output></label><input type="range" id="ktnt" min="0" max="24" step="0.5" value="5"></div><div class="wide"><button id="ktngo" class="go" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktncell"></div><p class="say wide" id="ktnsay"></p></div></div></section>
 
 <!-- 日本の天気 -->
 <section data-tab="seabreeze" hidden><h2 data-reset="seabreeze">昼は海から、夜は陸から風がふく</h2><p>太陽やグラフを左右に動かして、時刻を変えよう。風の向きはいつ変わるかな？</p>
 <div class="lab"><svg id="kto1" viewBox="0 0 620 450" role="img" aria-label="海風と陸風"></svg>
-<div class="ctl"><div class="wide"><label for="ktot">時刻 <output id="ktoto"></output></label><input type="range" id="ktot" min="0" max="24" step="0.5" value="13"></div><div class="wide"><button id="ktogo" class="main" style="width:100%">時間を進める</button></div><p class="say wide" id="ktosay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktot">時刻 <output id="ktoto"></output></label><input type="range" id="ktot" min="0" max="24" step="0.5" value="13"></div><div class="wide"><button id="ktogo" class="go" style="width:100%">時間を進める</button></div><p class="say wide" id="ktosay"></p></div></div></section>
 
 <section data-tab="monsoon" hidden><h2 data-reset="monsoon">冬の季節風が、日本海側に雪をふらせる</h2><p>空気のかたまりを動かして、ふくまれる水蒸気の量の変わり方を見よう。</p>
 <div class="lab"><svg id="ktp1" viewBox="0 0 620 450" role="img" aria-label="季節風と日本の断面"></svg>
-<div class="ctl"><div class="wide"><p><b>季節</b></p><div class="kt2" id="ktpm"></div></div><div class="kt2 wide"><button id="ktpgo" class="main">風をふかせる</button><button id="ktpre">はじめから</button></div><div class="ktc wide" id="ktpcell"></div><p class="say wide" id="ktpsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>季節</b></p><div class="kt2" id="ktpm"></div></div><div class="kt2 wide"><button id="ktpgo" class="go">風をふかせる</button><button id="ktpre">はじめから</button></div><div class="ktc wide" id="ktpcell"></div><p class="say wide" id="ktpsay"></p></div></div></section>
 
 <section data-tab="airmass" hidden><h2 data-reset="airmass">季節ごとに、強くなる気団が変わる</h2><p>月を動かして、どの気団が強くなるか、天気図がどう変わるかを見よう。</p>
 <div class="lab"><svg id="ktq1" viewBox="0 0 620 450" role="img" aria-label="日本のまわりの気団と天気図"></svg>
-<div class="ctl"><div class="wide"><label for="ktqm">月 <output id="ktqmo"></output></label><input type="range" id="ktqm" min="1" max="12" step="1" value="1"></div><div class="wide"><button id="ktqgo" class="main" style="width:100%">1年を自動で進める</button></div><div class="wide"><p><b>季節</b></p><div class="kt3" id="ktqb"></div></div><div class="ktc wide" style="grid-template-columns:1fr" id="ktqcell"></div><p class="say wide" id="ktqsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><label for="ktqm">月 <output id="ktqmo"></output></label><input type="range" id="ktqm" min="1" max="12" step="1" value="1"></div><div class="wide"><button id="ktqgo" class="go" style="width:100%">1年を自動で進める</button></div><div class="wide"><p><b>季節</b></p><div class="kt3" id="ktqb"></div></div><div class="ktc wide" style="grid-template-columns:1fr" id="ktqcell"></div><p class="say wide" id="ktqsay"></p></div></div></section>
 
 <section data-tab="westerly" hidden><h2 data-reset="westerly">天気は西から東へ変わっていく</h2><p>天気図を左右に動かして、日にちを進めよう。台風の進む道も見てみよう。</p>
 <div class="lab"><svg id="ktr1" viewBox="0 0 620 450" role="img" aria-label="偏西風と天気の移り変わり"></svg>
-<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2" id="ktrv"></div></div><div class="wide" id="ktra"><label for="ktrt">日にち <output id="ktrto"></output></label><input type="range" id="ktrt" min="0" max="6" step="0.25" value="0"></div><div class="wide" id="ktrb" hidden><p><b>時期</b></p><div class="kt3" id="ktrm"></div></div><div class="wide" id="ktrc2" hidden><label for="ktrs">台風の動き </label><input type="range" id="ktrs" min="0" max="100" step="1" value="0"></div><div class="wide"><button id="ktrgo" class="main" style="width:100%">日にちを進める</button></div><p class="say wide" id="ktrsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2 modes" id="ktrv"></div></div><div class="wide" id="ktra"><label for="ktrt">日にち <output id="ktrto"></output></label><input type="range" id="ktrt" min="0" max="6" step="0.25" value="0"></div><div class="wide" id="ktrb" hidden><p><b>時期</b></p><div class="kt3" id="ktrm"></div></div><div class="wide" id="ktrc2" hidden><label for="ktrs">台風の動き </label><input type="range" id="ktrs" min="0" max="100" step="1" value="0"></div><div class="wide"><button id="ktrgo" class="go" style="width:100%">日にちを進める</button></div><p class="say wide" id="ktrsay"></p></div></div></section>
 </main>

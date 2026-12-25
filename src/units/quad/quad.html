@@ -14,7 +14,7 @@
 
 <section data-tab="isofold"><h2 data-reset="isofold">二等辺三角形は、折るとぴったり重なる</h2><p>○を指で動かして形を変え、まん中の線で折ってみよう。</p>
 <div class="lab"><svg id="qda1" viewBox="0 0 620 450" role="img" aria-label="二等辺三角形ABCを、頂点Aを通る線で折る図"></svg>
-<div class="ctl"><button id="qdago" class="main wide"></button>
+<div class="ctl"><button id="qdago" class="go wide"></button>
 <div class="qdw wide" id="qdaw"></div>
 <div class="qd2 wide" style="column-gap:20px"><div><label for="qdat">頂角 <output id="qdato"></output></label><input type="range" id="qdat" min="20" max="120" step="10" value="50"></div><div><label for="qdaf">折る角度 <output id="qdafo"></output></label><input type="range" id="qdaf" min="0" max="180" step="1" value="0"></div></div>
 <p class="say wide" id="qdasay"></p></div></div></section>
@@ -22,35 +22,35 @@
 <section data-tab="isocond" hidden><h2 data-reset="isocond">2つの角が等しいと、二等辺三角形になる</h2><p>点Aを指で動かして、2つの角をそろえてみよう。下の4つを全部見つけられるかな？</p>
 <div class="lab"><svg id="qdb1" viewBox="0 0 620 450" role="img" aria-label="底辺BCの上で点Aを動かせる三角形"></svg>
 <div class="ctl"><div class="qd3 qdc wide" id="qdbang"></div><div class="qd3 qdc wide" id="qdblen"></div>
-<button id="qdbgo" class="main wide"></button>
+<button id="qdbgo" class="go wide"></button>
 <div class="qd2 wide" style="column-gap:20px"><div><label for="qdbb">∠B <output id="qdbbo"></output></label><input type="range" id="qdbb" min="20" max="120" step="5" value="45"></div><div><label for="qdbc">∠C <output id="qdbco"></output></label><input type="range" id="qdbc" min="20" max="120" step="5" value="65"></div></div>
 <div class="qd4 qdc wide" id="qdbf"></div>
 <p class="say wide" id="qdbsay"></p></div></div></section>
 
 <section data-tab="isochain" hidden><h2 data-reset="isochain">同じ長さの棒をつなぐと、角が2倍、3倍になる</h2><p>角の間に、同じ長さの棒をジグザグに入れます。角の大きさは、右上の○で変えられます。</p>
 <div class="lab"><svg id="qdc1" viewBox="0 0 620 450" role="img" aria-label="角Aの2辺の間に、同じ長さの棒をつないだ図"></svg>
-<div class="ctl"><div class="qd2 wide"><button id="qdcgo" class="main">棒を1本足す</button><button id="qdcbk">1本もどす</button></div>
+<div class="ctl"><div class="qd2 wide"><button id="qdcgo" class="go">棒を1本足す</button><button id="qdcbk">1本もどす</button></div>
 <div class="qdw wide" id="qdcw"></div>
 <div class="wide"><label for="qdca">∠A（<i class="v">a</i>） <output id="qdcao"></output></label><input type="range" id="qdca" min="15" max="40" step="1" value="20"></div>
 <p class="say wide" id="qdcsay"></p></div></div></section>
 
 <section data-tab="twinequi" hidden><h2 data-reset="twinequi">正三角形を2つ並べると、合同な三角形ができる</h2><p>点Cを指で動かすと、2つの正三角形の大きさが変わります。オレンジの△ACEを回してみよう。</p>
 <div class="lab"><svg id="qdd1" viewBox="0 0 620 450" role="img" aria-label="線分AB上の点Cで、正三角形ACDと正三角形CBEを並べた図"></svg>
-<div class="ctl"><button id="qddgo" class="main wide"></button>
+<div class="ctl"><button id="qddgo" class="go wide"></button>
 <div class="wide"><p class="qdt">合同といえる理由を調べる</p><div class="qd3" id="qdds"><button data-i="1">AC＝DC</button><button data-i="2">CE＝CB</button><button data-i="3">∠ACE<br>＝∠DCB</button></div></div>
 <div class="qd2 wide" style="column-gap:20px"><div><label for="qddc">ACの長さ <output id="qddco"></output></label><input type="range" id="qddc" min="5" max="15" step="1" value="12"></div><div><label for="qddr">回す角 <output id="qddro"></output></label><input type="range" id="qddr" min="0" max="60" step="0.5" value="0"></div></div>
 <p class="say wide" id="qddsay"></p></div></div></section>
 
 <section data-tab="rightcong" hidden><h2 data-reset="rightcong">直角三角形は、斜辺ともう1つで決まる</h2><p id="qdelead"></p>
 <div class="lab"><svg id="qde1" viewBox="0 0 620 450" role="img" aria-label="決めた長さや角だけで三角形を作る図"></svg>
-<div class="ctl"><div class="qd3 wide" id="qdek"><button data-k="0">斜辺と<br>他の1辺</button><button data-k="1">斜辺と<br>1つの鋭角</button><button data-k="2">直角で<br>ないとき</button></div>
-<button id="qdego" class="main wide"></button>
+<div class="ctl"><div class="qd3 wide modes" id="qdek"><button data-k="0">斜辺と<br>他の1辺</button><button data-k="1">斜辺と<br>1つの鋭角</button><button data-k="2">直角で<br>ないとき</button></div>
+<button id="qdego" class="go wide"></button>
 <div class="qd2 wide" style="column-gap:20px"><div id="qdeb1"><label for="qdeb">AC <output id="qdebo"></output></label><input type="range" id="qdeb" min="4" max="8" step="0.5" value="6"></div><div id="qdea1"><label for="qdea">∠B <output id="qdeao"></output></label><input type="range" id="qdea" min="25" max="65" step="5" value="40"></div><div><label for="qdec"><span id="qdecn"></span> <output id="qdeco"></output></label><input type="range" id="qdec" min="4" max="9" step="0.5" value="8"></div></div>
 <p class="say wide" id="qdesay"></p></div></div></section>
 
 <section data-tab="rightiso" hidden><h2 data-reset="rightiso">2本の垂線の長さは、ℓの上に移せる</h2><p>∠A＝90°、AB＝ACの三角形を、BかCの○を指で動かして、点Aを中心に回してみよう。</p>
 <div class="lab"><svg id="qdm1" viewBox="0 0 620 450" role="img" aria-label="直角二等辺三角形ABCの頂点Aを通る直線ℓに、BとCから垂線をひいた図"></svg>
-<div class="ctl"><button id="qdmgo" class="main wide"></button>
+<div class="ctl"><button id="qdmgo" class="go wide"></button>
 <div class="qd3 qdc wide" id="qdmcell"></div>
 <div class="wide"><p class="qdt">△ABDと△CAEが合同になる理由</p><div class="qd3" id="qdms"><button data-i="1">斜辺</button><button data-i="2">1つの鋭角</button><button data-i="3">だから</button></div></div>
 <div class="wide"><label for="qdmf">△ABCを回す</label><input type="range" id="qdmf" min="10" max="170" step="5" value="35"></div>
@@ -58,7 +58,7 @@
 
 <section data-tab="paraprop" hidden><h2 data-reset="paraprop">平行四辺形は、180°回すと自分に重なる</h2><p>4つの頂点は、指で動かせます。形を変えてから、180°回してみよう。</p>
 <div class="lab"><svg id="qdf1" viewBox="0 0 620 450" role="img" aria-label="平行四辺形ABCDと、対角線の交点O"></svg>
-<div class="ctl"><button id="qdfgo" class="main wide"></button>
+<div class="ctl"><button id="qdfgo" class="go wide"></button>
 <div class="wide"><p class="qdt">調べる所</p><div class="qd3" id="qdfs"><button data-i="0">対辺</button><button data-i="1">対角</button><button data-i="2">対角線</button></div></div>
 <div class="qd4 qdc wide" id="qdfcell"></div>
 <div class="wide"><label for="qdfr">回す角 <output id="qdfro"></output></label><input type="range" id="qdfr" min="0" max="180" step="1" value="0"></div>
@@ -68,20 +68,20 @@
 <div class="lab"><svg id="qdg1" viewBox="0 0 620 450" role="img" aria-label="点Dを動かして条件に合う四角形ABCDを作る図"></svg>
 <div class="ctl"><div class="qd2 wide" id="qdgk"><button data-k="0">2組の対辺が<br>それぞれ平行</button><button data-k="1">2組の対辺が<br>それぞれ等しい</button><button data-k="2">2組の対角が<br>それぞれ等しい</button><button data-k="3">対角線が<br>中点で交わる</button><button data-k="4">1組の対辺が<br>平行で等しい</button><button data-k="5">1組が平行で<br>もう1組が等しい</button></div>
 <div class="qd2 qdc wide" id="qdgcell"></div>
-<button id="qdggo" class="wide"></button>
+<button id="qdggo" class="go wide"></button>
 <p class="say wide" id="qdgsay"></p></div></div></section>
 
 <section data-tab="specialp" hidden><h2 data-reset="specialp">長方形・ひし形・正方形は、特別な平行四辺形</h2><p>○を指で動かして、いろいろな四角形に変えてみよう。</p>
 <div class="lab"><svg id="qdh1" viewBox="0 0 620 450" role="img" aria-label="形を変えられる平行四辺形ABCD"></svg>
-<div class="ctl"><div class="qd2 wide" id="qdhk"><button data-k="0">辺と角から作る</button><button data-k="1">対角線から作る</button></div>
+<div class="ctl"><div class="qd2 wide modes" id="qdhk"><button data-k="0">辺と角から作る</button><button data-k="1">対角線から作る</button></div>
 <svg id="qdhv" class="wide" viewBox="0 0 440 132" role="img" aria-label="平行四辺形、長方形、ひし形、正方形の関係"></svg>
 <div class="qd3 wide" style="column-gap:22px"><div><label for="qdhp"><span id="qdhpn"></span> <output id="qdhpo"></output></label><input type="range" id="qdhp" min="4" max="8" step="1" value="6"></div><div><label for="qdhq"><span id="qdhqn"></span> <output id="qdhqo"></output></label><input type="range" id="qdhq" min="4" max="10" step="1" value="9"></div><div><label for="qdhr"><span id="qdhrn"></span> <output id="qdhro"></output></label><input type="range" id="qdhr" min="40" max="140" step="5" value="65"></div></div>
 <p class="say wide" id="qdhsay"></p></div></div></section>
 
 <section data-tab="paperfold" hidden><h2 data-reset="paperfold">平行線があると、二等辺三角形が現れる</h2><p id="qdllead"></p>
 <div class="lab"><svg id="qdl1" viewBox="0 0 620 450" role="img" aria-label="長方形を対角線で折った図、平行四辺形の角の二等分線をひいた図"></svg>
-<div class="ctl"><div class="qd2 wide" id="qdlk"><button data-k="0">長方形を折る</button><button data-k="1">角の二等分線をひく</button></div>
-<button id="qdlgo" class="main wide"></button>
+<div class="ctl"><div class="qd2 wide modes" id="qdlk"><button data-k="0">長方形を折る</button><button data-k="1">角の二等分線をひく</button></div>
+<button id="qdlgo" class="go wide"></button>
 <div class="qd3 wide" id="qdls"><button data-i="1"></button><button data-i="2">錯角</button><button data-i="3">だから</button></div>
 <div class="qd3 qdc wide" id="qdlcell"></div>
 <div class="qd2 wide" id="qdlr0" style="column-gap:20px"><div><label for="qdlh">たて <output id="qdlho"></output></label><input type="range" id="qdlh" min="4" max="8" step="1" value="6"></div><div><label for="qdlw">横 <output id="qdlwo"></output></label><input type="range" id="qdlw" min="9" max="14" step="1" value="12"></div></div>
@@ -90,17 +90,17 @@
 
 <section data-tab="eqarea" hidden><h2 data-reset="eqarea">平行線の上なら、頂点を動かしても面積は同じ</h2><p id="qdilead"></p>
 <div class="lab"><svg id="qdi1" viewBox="0 0 620 450" role="img" aria-label="底辺BCと、BCに平行な直線の上の点Aでできる三角形"></svg>
-<div class="ctl"><div class="qd2 wide" id="qdik"><button data-k="0">ℓの上を動かす</button><button data-k="1">同じ面積をさがす</button></div>
+<div class="ctl"><div class="qd2 wide modes" id="qdik"><button data-k="0">ℓの上を動かす</button><button data-k="1">同じ面積をさがす</button></div>
 <div class="qd3 qdc wide" id="qdicell"></div>
-<button id="qdigo" class="main wide"></button>
+<button id="qdigo" class="go wide"></button>
 <div class="qd2 wide" style="column-gap:20px"><div><label for="qdib">底辺BC <output id="qdibo"></output></label><input type="range" id="qdib" min="4" max="10" step="2" value="6"></div><div><label for="qdih"><span id="qdihn"></span> <output id="qdiho"></output></label><input type="range" id="qdih" min="3" max="8" step="1" value="6"></div></div>
 <p class="say wide" id="qdisay"></p></div></div></section>
 
 <section data-tab="reshape" hidden><h2 data-reset="reshape">平行線にそってすべらせると、面積は変わらない</h2><p>ボタンで線を1本ずつひいてから、点をすべらせよう。はじめの形は、○を動かして変えられます。</p>
 <div class="lab"><svg id="qdj1" viewBox="0 0 620 450" role="img" aria-label="面積を変えずに形を変える図"></svg>
-<div class="ctl"><div class="qd2 wide" id="qdjk"><button data-k="0">四角形を三角形に</button><button data-k="1">境界線をまっすぐに</button></div>
+<div class="ctl"><div class="qd2 wide modes" id="qdjk"><button data-k="0">四角形を三角形に</button><button data-k="1">境界線をまっすぐに</button></div>
 <p class="qdq wide" id="qdjq"></p>
-<div class="qd2 wide"><button id="qdjgo" class="main"></button><button id="qdjbk">1つもどす</button></div>
+<div class="qd2 wide"><button id="qdjgo" class="go"></button><button id="qdjbk">1つもどす</button></div>
 <div class="wide" id="qdjs1"><label for="qdjs">すべらせる</label><input type="range" id="qdjs" min="0" max="100" step="1" value="0"></div>
 <div class="qd3 qdc wide" id="qdjcell"></div>
 <p class="say wide" id="qdjsay"></p></div></div></section>

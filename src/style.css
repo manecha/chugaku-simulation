@@ -30,7 +30,17 @@ svg text{font:700 17px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
 /* ボタンとスライダー（指で押しやすい大きさ） */
 button{font:inherit;font-weight:700;line-height:1.35;min-height:50px;padding:9px 18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;cursor:pointer;touch-action:manipulation}
 button[aria-pressed=true]{background:var(--c);border-color:var(--ink);font-weight:900}
-button.main{background:var(--c);border-color:var(--ink)}
+/* ボタンは3種類。始めるボタン（go）＝オレンジ、図が変わる切りかえ（modes）＝図の上の濃い色、条件を選ぶボタン＝選んでいるものだけ教科の色 */
+button.main{border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:var(--bg);font-weight:900}
+button.go[aria-pressed=true]{background:var(--bg);border-color:var(--a);color:var(--a)}
+.gorow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.gorow:not(:has(>:not([hidden]))),.gorow:not(:has(button:not([hidden]))){display:none}.go *,.modes [aria-pressed=true] *{color:inherit!important}
+.gorow>*{flex:1 1 100%;margin:0}.gorow>button{flex:1 1 auto}.gorow>button.go{flex-grow:3}
+.modes.modes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0;padding:4px;background:var(--soft);border:2px solid var(--ink);border-radius:17px}
+.modes.modes>button{flex:1 1 auto;min-height:44px;padding:6px 14px;border:0;border-radius:12px;background:none;font-size:inherit}
+.modes.modes>button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pan>.modes.modes{margin:0}
 :focus-visible{outline:3px solid var(--s);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row button{flex:1 1 auto}
 label{display:block;position:relative;font-weight:700}output{position:absolute;right:0;top:0;font-weight:900}

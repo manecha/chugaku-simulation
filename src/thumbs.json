@@ -236,5 +236,8 @@
    "#gjrgo"
   ],
   "wait": 2500
- }
+ },
+ "villi": {"click": ["#bdjgo"], "wait": 4000},
+ "power": {"click": ["#zpgo"], "wait": 6000},
+ "digest": {"click": ["#bddgo"], "wait": 700}
 }

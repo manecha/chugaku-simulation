@@ -5,14 +5,14 @@
 
 <section data-tab="loupe"><h2 data-reset="loupe">ルーペは、目に近づけて持つ</h2><p>ルーペと花を、指で左右に動かそう。花が大きく、はっきり見えるのはどんなとき？</p>
 <div class="lab"><svg id="lvl1" viewBox="0 0 620 450" role="img" aria-label="ルーペで花を観察するようす"></svg>
-<div class="ctl"><div class="wide"><p><b>見る物</b></p><div class="lv2" id="lvlm"></div></div>
+<div class="ctl"><div class="wide"><p><b>見る物</b></p><div class="lv2 modes" id="lvlm"></div></div>
 <p class="say wide" id="lvlsay" aria-live="polite"></p></div></div></section>
 <section data-tab="microscope" hidden><h2 data-reset="microscope">顕微鏡は、低い倍率から順に使う</h2><p>図の部品を、指でタップしたり回したりしよう。赤い点線が、次に動かす所です。</p>
 <div class="lab"><svg id="lvm1" viewBox="0 0 620 450" role="img" aria-label="顕微鏡の操作と見え方"></svg>
 <div class="ctl"><div class="wide"><p><b>接眼レンズ</b></p><div class="lv2" id="lvme"></div></div>
 <div class="wide"><p><b>対物レンズ</b></p><div class="lv3" id="lvmo"></div></div>
 <div class="wide"><label for="lvmi">反射鏡の角度 <output id="lvmio"></output></label><input type="range" id="lvmi" min="0" max="100" step="1" value="12"></div>
-<div class="wide"><button id="lvmgo" class="main" style="width:100%">プレパラートをのせる</button></div>
+<div class="wide"><button id="lvmgo" class="go" style="width:100%">プレパラートをのせる</button></div>
 <div class="wide"><label for="lvmp">調節ねじ（対物レンズとの間） <output id="lvmpo"></output></label><input type="range" id="lvmp" min="0" max="100" step="1" value="95"></div>
 <p class="say wide" id="lvmsay" aria-live="polite"></p></div></div></section>
 <section data-tab="slidemove" hidden><h2 data-reset="slidemove">顕微鏡では、上下左右が逆に見える</h2><p>左のプレパラートを指で動かそう。右の見え方は、どちらへ動くかな？</p>
@@ -28,18 +28,18 @@
 <p class="say wide" id="lvcsay" aria-live="polite"></p></div></div></section>
 <section data-tab="flower" hidden><h2 data-reset="flower">花は、外側から がく・花弁・おしべ・めしべ</h2><p>アブラナの花を、外側から順に指ではずして、下の台に並べよう。</p>
 <div class="lab"><svg id="lvf1" viewBox="0 0 620 450" role="img" aria-label="アブラナの花の分解"></svg>
-<div class="ctl"><div class="lv2 wide"><button id="lvfgo" class="main">次の部分をはずす</button><button id="lvfcut">子房を切って中を見る</button></div>
+<div class="ctl"><div class="lv2 wide"><button id="lvfgo" class="go">次の部分をはずす</button><button id="lvfcut">子房を切って中を見る</button></div>
 <p class="say wide" id="lvfsay" aria-live="polite"></p></div></div></section>
 <section data-tab="fruit" hidden><h2 data-reset="fruit">子房は果実に、胚珠は種子になる</h2><p>花粉を指で柱頭まで運んでから、時間を進めよう。</p>
 <div class="lab"><svg id="lvr1" viewBox="0 0 620 450" role="img" aria-label="受粉してから果実ができるまで"></svg>
 <div class="ctl"><div class="wide"><p><b>花</b></p><div class="lv2" id="lvrk"></div></div>
-<div class="wide"><button id="lvrgo" class="main" style="width:100%">花粉を柱頭につける</button></div>
+<div class="wide"><button id="lvrgo" class="go" style="width:100%">花粉を柱頭につける</button></div>
 <div class="wide"><label for="lvrt">時間 <output id="lvrto"></output></label><input type="range" id="lvrt" min="0" max="100" step="1" value="0"></div>
 <p class="say wide" id="lvrsay" aria-live="polite"></p></div></div></section>
 <section data-tab="pine" hidden><h2 data-reset="pine">マツの花は、胚珠がむき出し</h2><p>虫めがねを、雌花・雄花・まつかさの上へ動かそう。</p>
 <div class="lab"><svg id="lvp1" viewBox="0 0 620 450" role="img" aria-label="マツの枝と、りん片の拡大図"></svg>
-<div class="ctl"><div class="wide"><p><b>見る所</b></p><div class="lv3" id="lvps"></div></div>
-<div class="lv2 wide"><button id="lvpw" class="main">風をふかせる</button><button id="lvpc">アブラナと比べる</button></div>
+<div class="ctl"><div class="wide"><p><b>見る所</b></p><div class="lv3 modes" id="lvps"></div></div>
+<div class="lv2 wide"><button id="lvpw" class="go">風をふかせる</button><button id="lvpc">アブラナと比べる</button></div>
 <p class="say wide" id="lvpsay" aria-live="polite"></p></div></div></section>
 <section data-tab="monodicot" hidden><h2 data-reset="monodicot">子葉・葉脈・根の特徴はセット</h2><p>2つのなかまを切りかえて、ちがいを見つけよう。</p>
 <div class="lab"><svg id="lvd1" viewBox="0 0 620 450" role="img" aria-label="子葉・葉脈・根のちがい"></svg>
@@ -48,7 +48,7 @@
 <p class="say wide" id="lvdsay" aria-live="polite"></p></div></div></section>
 <section data-tab="fern" hidden><h2 data-reset="fern">シダとコケは、胞子でふえる</h2><p>胞子をとばしたり、水のとり入れ方を見たりして、2つをくらべよう。</p>
 <div class="lab"><svg id="lve1" viewBox="0 0 620 450" role="img" aria-label="シダ植物とコケ植物の体のつくり"></svg>
-<div class="ctl"><div class="lv2 wide"><button id="lvego" class="main">胞子をとばす</button><button id="lvew">水のとり入れ方</button></div>
+<div class="ctl"><div class="lv2 wide"><button id="lvego" class="go">胞子をとばす</button><button id="lvew">水のとり入れ方</button></div>
 <p class="say wide" id="lvesay" aria-live="polite"></p></div></div></section>
 <section data-tab="plantkey" hidden><h2 data-reset="plantkey">特徴をたどって、植物を分類する</h2><p>植物を分かれ道の先へ動かして、なかまを見つけよう。</p>
 <div class="lab"><svg id="lvk1" viewBox="0 0 620 450" role="img" aria-label="植物の分類の図"></svg>

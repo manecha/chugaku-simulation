@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="空間図形のシミュレーション（中1数学）｜中学シミュレーション教室"><meta property="og:description" content="中1数学「空間図形」を、図を指で動かしながら学べる無料のシミュレーター。角柱と角錐、正多面体、直線と直線、直線と平面、動かしてできる立体、回転体、展開図、最短のひも、投影図、柱と角錐の表面積、円錐の側面、錐と球など全13ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/solid-figures/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "空間図形のシミュレーション", "description": "中1数学「空間図形」を、図を指で動かしながら学べる無料のシミュレーター。角柱と角錐、正多面体、直線と直線、直線と平面、動かしてできる立体、回転体、展開図、最短のひも、投影図、柱と角錐の表面積、円錐の側面、錐と球など全13ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/solid-figures/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校1年", "about": "数学 空間図形", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "空間図形", "item": "https://chugaku-sim.com/solid-figures/"}]}]</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="stylesheet" href="../style.css?v=aea90bff">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
@@ -105,7 +105,7 @@
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
 .kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
-#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style><style>
 .cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
@@ -332,13 +332,13 @@
 <div class="ctl"><div class="kz3 wide" id="kzcs"><button>直方体</button><button>三角柱</button><button>四角錐</button></div>
 <p class="kzeq wide" id="kzceq"></p>
 <button id="kzcre" class="wide">1本目の辺を選び直す</button>
-<button id="kzcall" class="main wide"></button>
+<button id="kzcall" class="go wide"></button>
 <div class="kz3 kzc wide" id="kzccell"></div>
 <p class="say wide" id="kzcsay"></p></div></div></section>
 
 <section data-tab="lineplane" hidden><h2 data-reset="lineplane">平面と垂直かどうかは、2本の直線で決まる</h2><p>オレンジの○を指で動かして、傾けてみよう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzd1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="平面と、傾けられる直線や平面"></svg>
-<div class="ctl"><div class="kz2 wide" id="kzdm"><button>直線と平面</button><button>平面と平面</button></div>
+<div class="ctl"><div class="kz2 wide modes" id="kzdm"><button>直線と平面</button><button>平面と平面</button></div>
 <p class="kzeq wide" id="kzdeq"></p>
 <div class="wide"><label for="kzdt">傾き <output id="kzdto"></output></label><input type="range" id="kzdt" min="0" max="90" step="5" value="60"></div>
 <div class="wide"><label for="kzdh1">平面Pからの高さ <output id="kzdho"></output></label><input type="range" id="kzdh1" min="0" max="4" step="1" value="0"></div>
@@ -346,10 +346,10 @@
 
 <section data-tab="sweep" hidden><h2 data-reset="sweep">面を動かすと立体に、線を動かすと面になる</h2><p>オレンジの○を指で動かして、何ができるか予想しよう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzm1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="面や線分を動かして立体を作る図"></svg>
-<div class="ctl"><div class="kz3 kzs wide" id="kzmm"><button>面を<br>引き上げる</button><button>線分を立てて<br>1周させる</button><button>上のはしを<br>止めて1周</button></div>
+<div class="ctl"><div class="kz3 kzs wide modes" id="kzmm"><button>面を<br>引き上げる</button><button>線分を立てて<br>1周させる</button><button>上のはしを<br>止めて1周</button></div>
 <div class="kz3 wide" id="kzmb"><button>三角形</button><button>四角形</button><button>円</button></div>
 <p class="kzeq wide" id="kzmeq"></p>
-<button id="kzmgo" class="main wide"></button>
+<button id="kzmgo" class="go wide"></button>
 <div class="wide"><label for="kzmq">動かした量</label><input type="range" id="kzmq" min="0" max="100" step="1" value="35"></div>
 <p class="say wide" id="kzmsay"></p></div></div></section>
 
@@ -357,7 +357,7 @@
 <div class="lab"><svg id="kze1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="平面図形を軸のまわりに回して立体を作る図"></svg>
 <div class="ctl"><div class="kz4 wide kzs" id="kzes"><button>長方形</button><button>直角<br>三角形</button><button>半円</button><button>家の形</button></div>
 <p class="kzeq wide" id="kzeeq"></p>
-<button id="kzego" class="main wide"></button>
+<button id="kzego" class="go wide"></button>
 <div class="kz3 wide kzs" id="kzec"><button>切らない</button><button>軸をふくむ<br>平面で切る</button><button>軸に垂直な<br>平面で切る</button></div>
 <div class="wide"><label for="kzev"><span id="kzel"></span> <output id="kzevo"></output></label><input type="range" id="kzev" min="0" max="100" step="1" value="25"></div>
 <p class="say wide" id="kzesay"></p></div></div></section>
@@ -365,7 +365,7 @@
 <section data-tab="net" hidden><h2 data-reset="net">組み立てると、どことどこが重なる？</h2><p>展開図の辺や点をタップして、重なる所を予想してから組み立てよう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzf1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="開いたり組み立てたりできる展開図"></svg>
 <div class="ctl"><div class="kz4 wide" id="kzfs"><button>立方体</button><button>三角柱</button><button>四角錐</button><button>三角錐</button></div>
-<button id="kzfgo" class="main wide"></button>
+<button id="kzfgo" class="go wide"></button>
 <div class="wide"><label for="kzfo">開きぐあい</label><input type="range" id="kzfo" min="0" max="100" step="1" value="100"></div>
 <div class="wide"><p style="font-weight:700;margin-bottom:6px">調べるもの</p><div class="kz3" id="kzfm"><button>重なる辺</button><button>重なる点</button><button>向かい合う面</button></div></div>
 <button id="kzfn" class="wide"></button>
@@ -374,7 +374,7 @@
 <section data-tab="string" hidden><h2 data-reset="string">ひもが最短になるのは、展開図で一直線のとき</h2><p>右の展開図の○を、指で上下に動かしてみよう。立体は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzg1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="立体にかけたひもと、その展開図"></svg>
 <div class="ctl"><div class="kz3 wide kzs" id="kzgs"><button>直方体</button><button>三角柱<br>（1周）</button><button>円錐<br>（1周）</button></div>
-<button id="kzggo" class="main wide">いちばん短くする</button>
+<button id="kzggo" class="go wide">いちばん短くする</button>
 <div class="kz2 wide" style="column-gap:20px"><div><label for="kzgp">点Pの場所</label><input type="range" id="kzgp" min="0" max="100" step="1" value="88"></div>
 <div id="kzgqb"><label for="kzgq">点Qの場所</label><input type="range" id="kzgq" min="0" max="100" step="1" value="30"></div>
 </div>
@@ -383,7 +383,7 @@
 <section data-tab="projection" hidden><h2 data-reset="projection">正面と真上から見て、立体を平面に表す</h2><p>立体を選んで、画面にうつる図を見よう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzh1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="立体を正面・真上・横から画面にうつした図"></svg>
 <div class="ctl"><div class="kz4 wide kzs" id="kzhs"><button>円柱</button><button>三角柱</button><button>四角錐</button><button>円錐</button><button>球</button><button>直方体</button><button>横の<br>三角柱</button><button>横の<br>円柱</button></div>
-<button id="kzhgo" class="main wide"></button>
+<button id="kzhgo" class="go wide"></button>
 <div class="wide"><label for="kzho">画面の開きぐあい</label><input type="range" id="kzho" min="0" max="100" step="1" value="0"></div>
 <button id="kzhsd" class="wide"></button>
 <div class="kz3 kzc wide" id="kzhcell"></div>
@@ -392,7 +392,7 @@
 <section data-tab="surface" hidden><h2 data-reset="surface">切り開くと、表面積の求め方が見える</h2><p>立体を切り開いて、側面がどんな形になるかを確かめよう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzi1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="切り開いたり組み立てたりできる柱と四角錐"></svg>
 <div class="ctl"><div class="kz4 wide" id="kzis"><button>四角柱</button><button>三角柱</button><button>円柱</button><button>四角錐</button></div>
-<button id="kzigo" class="main wide"></button>
+<button id="kzigo" class="go wide"></button>
 <div class="wide"><label for="kzio">開きぐあい</label><input type="range" id="kzio" min="0" max="100" step="1" value="0"></div>
 <p class="kzeq s wide" id="kzieq"></p>
 <div class="wide"><label for="kzih" id="kzihl"></label><input type="range" id="kzih" min="2" max="10" step="1" value="6"></div>
@@ -401,7 +401,7 @@
 
 <section data-tab="conenet" hidden><h2 data-reset="conenet">円錐の側面を開くと、おうぎ形になる</h2><p>円錐を切り開いて、おうぎ形の中心角の決まり方を調べよう。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzj1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="切り開いたり組み立てたりできる円錐"></svg>
-<div class="ctl"><button id="kzjgo" class="main wide"></button>
+<div class="ctl"><button id="kzjgo" class="go wide"></button>
 <div class="wide"><label for="kzjo">開きぐあい</label><input type="range" id="kzjo" min="0" max="100" step="1" value="0"></div>
 <div class="wide"><label for="kzjl">母線の長さ <output id="kzjlo"></output></label><input type="range" id="kzjl" min="2" max="12" step="2" value="6"></div>
 <div class="wide"><label for="kzjr">底面の半径 <output id="kzjro"></output></label><input type="range" id="kzjr" min="1" max="8" step="1" value="2"></div>
@@ -410,8 +410,8 @@
 
 <section data-tab="volume" hidden><h2 data-reset="volume">錐の体積は柱の3分の1、球は円柱の3分の2</h2><p>上の容器いっぱいの水を、下の柱に注いでみよう。球の表面積も調べられます。図は指でなぞると回ります。</p>
 <div class="lab"><svg id="kzk1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="上の容器の水を、下の柱に注ぐ図"></svg>
-<div class="ctl"><div class="kz4 kzs wide" id="kzks"><button>円錐</button><button>四角錐</button><button>球</button><button>球の<br>表面積</button></div>
-<button id="kzkgo" class="main wide"></button>
+<div class="ctl"><div class="kz4 kzs wide modes" id="kzks"><button>円錐</button><button>四角錐</button><button>球</button><button>球の<br>表面積</button></div>
+<button id="kzkgo" class="go wide"></button>
 <p class="kzeq s wide" id="kzkeq"></p>
 <div class="wide"><label for="kzkr"><span id="kzkrl"></span> <output id="kzkro"></output></label><input type="range" id="kzkr" min="1" max="6" step="1" value="3"></div>
 <div class="wide"><label for="kzkh">高さ <output id="kzkho"></output></label><input type="range" id="kzkh" min="3" max="12" step="3" value="6"></div>
@@ -421,9 +421,9 @@
 <div class="lab"><svg id="kzl1" class="kzv" viewBox="0 0 620 450" role="img" aria-label="3つの点を通る平面で切った立方体"></svg>
 <div class="ctl"><div class="kz3 wide" id="kzlx"><button>例1</button><button>例2</button><button>例3</button><button>例4</button><button>例5</button><button>例6</button></div>
 <p class="kzeq wide" id="kzleq"></p>
-<button id="kzlgo" class="main wide"></button>
+<button id="kzlgo" class="go wide"></button>
 <button id="kzlcut" class="wide"></button>
 <p class="say wide" id="kzlsay"></p></div></div></section>
 </main>
-<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../solid.js?v=9f271a6f"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=0c7d40fe"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=51cbecac"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=23ea6f1f"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=133bdee1"></script><script src="../motion.js?v=0f31cf3d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../solid.js?v=503a8069"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

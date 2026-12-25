@@ -23,33 +23,33 @@
 <section data-tab="eqmove" hidden><h2 data-reset="eqmove">「＝」をまたぐと、符号が反転する</h2><p>カードを指でつまんで、「＝」の反対側へ動かそう。x の項は左、数の項は右に集めます。</p>
 <div class="lab"><svg id="hec1" viewBox="0 0 620 450" role="img" aria-label="方程式の項のカード。＝をまたぐと符号が変わる"></svg>
 <div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">方程式をえらぶ</p><div class="he2" id="hecq"></div></div>
-<button id="hecw" class="main wide"></button>
+<button id="hecw" class="go wide"></button>
 <p class="say wide" id="hecsay"></p></div></div></section>
 
 <section data-tab="eqfrac" hidden><h2 data-reset="eqfrac">かける数は、すべての項にかける</h2><p>3つの形からえらんで、バーで数を変えてみよう。</p>
 <div class="lab"><svg id="hee1" viewBox="0 0 620 450" role="img" aria-label="かっこや小数、分数のある方程式を、整数だけの形に直すようす"></svg>
-<div class="ctl"><div class="he3 wide"><button id="heet0">かっこ</button><button id="heet1">小数</button><button id="heet2">分数</button></div>
+<div class="ctl"><div class="he3 wide modes"><button id="heet0">かっこ</button><button id="heet1">小数</button><button id="heet2">分数</button></div>
 <div class="wide" id="heew0"><label for="heek">かっこの外の数 <output id="heeko"></output></label><input type="range" id="heek" min="2" max="5" step="1" value="3"></div>
 <div class="wide" id="heew1" hidden><label for="heem">両辺にかける数 <output id="heemo"></output></label><input type="range" id="heem" min="1" max="12" step="1" value="1"></div>
-<button id="heef" class="main wide"></button><button id="heerd" class="wide">別の方程式にする</button>
+<button id="heef" class="go wide"></button><button id="heerd" class="wide">別の方程式にする</button>
 <p class="say wide" id="heesay"></p></div></div></section>
 
 <section data-tab="eqshare" hidden><h2 data-reset="eqshare">あめの数を、2通りの式で表す</h2><p id="hegp"></p>
 <div class="lab"><svg id="heg1" viewBox="0 0 620 450" role="img" aria-label="あめを配ったときの余りと不足をくらべる図"></svg>
 <div class="ctl"><div class="wide"><label for="hegx">子どもの人数 x <output id="hegxo"></output></label><input type="range" id="hegx" min="2" max="10" step="1" value="3"></div>
-<p class="heeq wide" id="hegeq"></p><div class="he2 wide"><button id="heggo" class="main"></button><button id="hegrd">別の問題にする</button></div>
+<p class="heeq wide" id="hegeq"></p><div class="he2 wide"><button id="heggo" class="go"></button><button id="hegrd">別の問題にする</button></div>
 <p class="say wide" id="hegsay"></p></div></div></section>
 
 <section data-tab="eqspeed" hidden><h2 data-reset="eqspeed">道のりの関係から、方程式をつくる</h2><p id="hehp"></p>
 <div class="lab"><svg id="heh1" viewBox="0 0 620 450" role="img" aria-label="2人が進むようすと、道のりの線分図"></svg>
-<div class="ctl"><div class="he3 wide"><button id="heht0">追いつく</button><button id="heht1">出会う</button><button id="hehpl" class="main"></button></div>
+<div class="ctl"><div class="he3 wide modes"><button id="heht0">追いつく</button><button id="heht1">出会う</button><button id="hehpl" class="go"></button></div>
 <div class="wide"><label for="hehx"><span id="hehxl"></span> <output id="hehxo"></output></label><input type="range" id="hehx" min="0" max="18" step="1" value="0"></div>
-<p class="heeq wide" id="heheq"></p><div class="he2 wide"><button id="hehgo" class="main"></button><button id="hehrd">別の問題にする</button></div>
+<p class="heeq wide" id="heheq"></p><div class="he2 wide"><button id="hehgo" class="go"></button><button id="hehrd">別の問題にする</button></div>
 <p class="say wide" id="hehsay"></p></div></div></section>
 
 <section data-tab="eqratio" hidden><h2 data-reset="eqratio">外側の積と、内側の積が等しい</h2><p>大きい長方形の右上の○を動かして、小さい長方形と同じ形にしよう。</p>
 <div class="lab"><svg id="hei1" viewBox="0 0 620 450" role="img" aria-label="2つの長方形の縦と横の比と、外側の積・内側の積の棒"></svg>
 <div class="ctl"><div class="wide"><label for="heix">大きい長方形の横 x <output id="heixo"></output></label><input type="range" id="heix" min="1" max="20" step="1" value="6"></div>
-<p class="heeq wide" id="heieq"></p><div class="he2 wide"><button id="heigo" class="main"></button><button id="heird">別の問題にする</button></div>
+<p class="heeq wide" id="heieq"></p><div class="he2 wide"><button id="heigo" class="go"></button><button id="heird">別の問題にする</button></div>
 <p class="say wide" id="heisay"></p></div></div></section>
 </main>

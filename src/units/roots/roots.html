@@ -23,7 +23,7 @@
 <div class="lab"><svg id="rta1" viewBox="0 0 620 450" role="img" aria-label="方眼の点の上に作った正方形と、その面積"></svg>
 <div class="ctl"><p class="rteq wide" id="rtaeq"></p>
 <div class="wide"><p class="rtq">正方形の面積をえらぶ</p><div class="rt4" id="rtab"></div></div>
-<button id="rtas" class="main wide"></button>
+<button id="rtas" class="go wide"></button>
 <p class="say wide" id="rtasay"></p></div></div></section>
 
 <section data-tab="plusminus" hidden><h2 data-reset="plusminus">正の数の平方根は、正と負の2つある</h2><p id="rtbp"></p>
@@ -35,7 +35,7 @@
 
 <section data-tab="rootsize" hidden><h2 data-reset="rootsize">面積が大きい正方形ほど、1辺も長い</h2><p id="rtcp"></p>
 <div class="lab"><svg id="rtc1" viewBox="0 0 620 450" role="img" aria-label="数直線の上に立てた2つの正方形"></svg>
-<div class="ctl"><div class="rt2 wide" id="rtcb"></div>
+<div class="ctl"><div class="rt2 wide modes" id="rtcb"></div>
 <p class="rteq wide" id="rtceq"></p>
 <div class="rt2 wide" id="rtcr0" style="column-gap:20px"><div><label for="rtca">Aの面積 <output id="rtcao"></output></label><input type="range" id="rtca" min="1" max="20" step="1" value="7"></div><div><label for="rtcc">Bの面積 <output id="rtcco"></output></label><input type="range" id="rtcc" min="1" max="20" step="1" value="9"></div></div>
 <div class="rt2 wide" id="rtcr1" style="column-gap:20px"><div><label for="rtcm">左の数 <output id="rtcmo"></output></label><input type="range" id="rtcm" min="0" max="3" step="1" value="2"></div><div><label for="rtcn">右の数 <output id="rtcno"></output></label><input type="range" id="rtcn" min="1" max="4" step="1" value="3"></div></div>
@@ -44,7 +44,7 @@
 <section data-tab="intpart" hidden><h2 data-reset="intpart">小数部分は、もとの数から整数部分をひいた残り</h2><p id="rtkp"></p>
 <div class="lab"><svg id="rtk1" viewBox="0 0 620 450" role="img" aria-label="長さが√の棒から、長さ1の棒を切り取っていく図"></svg>
 <div class="ctl"><p class="rteq wide" id="rtkeq"></p>
-<button id="rtkgo" class="main wide"></button>
+<button id="rtkgo" class="go wide"></button>
 <div class="wide"><label for="rtka">棒の長さ <output id="rtkao"></output></label><input type="range" id="rtka" min="2" max="24" step="1" value="7"></div>
 <p class="say wide" id="rtksay"></p></div></div></section>
 
@@ -53,14 +53,14 @@
 <div class="ctl"><div class="rt3 wide" id="rtdb"></div>
 <p class="rteq wide" id="rtdeq"></p>
 <div class="wide"><label for="rtdi">わくの場所</label><input type="range" id="rtdi" min="0" max="9" step="1" value="0"></div>
-<button id="rtdgo" class="main wide"></button>
+<button id="rtdgo" class="go wide"></button>
 <p class="say wide" id="rtdsay"></p></div></div></section>
 
 <section data-tab="rational" hidden><h2 data-reset="rational">分数で表せる数と、表せない数がある</h2><p id="rtep"></p>
 <div class="lab"><svg id="rte1" viewBox="0 0 620 450" role="img" aria-label="わり算のあまりがたどる道すじ、または数のなかま分け"></svg>
-<div class="ctl"><div class="rt2 wide" id="rteb"></div>
+<div class="ctl"><div class="rt2 wide modes" id="rteb"></div>
 <p class="rteq wide" id="rteeq"></p>
-<button id="rtego" class="main wide"></button>
+<button id="rtego" class="go wide"></button>
 <div class="rt2 wide" id="rter0" style="column-gap:20px"><div><label for="rtea">わられる数 <output id="rteao"></output></label><input type="range" id="rtea" min="1" max="12" step="1" value="3"></div><div><label for="rtec">わる数 <output id="rteco"></output></label><input type="range" id="rtec" min="2" max="13" step="1" value="7"></div></div>
 <p class="say wide" id="rtesay"></p></div></div></section>
 
@@ -81,13 +81,13 @@
 <section data-tab="rootadd" hidden><h2 data-reset="rootadd">√{2} ＋ √{3} は、√{5} にならない</h2><p>2本の棒をつないで長さをくらべます。上の○を左右に動かして、棒の長さを変えてみよう。</p>
 <div class="lab"><svg id="rth1" viewBox="0 0 620 450" role="img" aria-label="長さが√の棒をつないで、長さをくらべる図"></svg>
 <div class="ctl"><p class="rteq wide" id="rtheq"></p>
-<button id="rthgo" class="main wide"></button>
+<button id="rthgo" class="go wide"></button>
 <div class="rt2 wide" style="column-gap:20px"><div><label for="rtha">左の棒 <output id="rthao"></output></label><input type="range" id="rtha" min="0" max="6" step="1" value="0"></div><div><label for="rthb">右の棒 <output id="rthbo"></output></label><input type="range" id="rthb" min="0" max="6" step="1" value="1"></div></div>
 <p class="say wide" id="rthsay"></p></div></div></section>
 
 <section data-tab="rootint" hidden><h2 data-reset="rootint">素因数が全部ペアになると、√がはずれる</h2><p id="rtip"></p>
 <div class="lab"><svg id="rti1" viewBox="0 0 620 450" role="img" aria-label="素因数のカードを、同じ数どうしでペアにした図"></svg>
-<div class="ctl"><div class="rt2 wide" id="rtib"></div>
+<div class="ctl"><div class="rt2 wide modes" id="rtib"></div>
 <p class="rteq wide" id="rtieq"></p>
 <div class="wide"><p class="rtq" id="rtiq"></p><div class="rt4" id="rtic"></div></div>
 <div class="wide"><p class="rtq">もとの数をえらぶ</p><div class="rt6" id="rtin"></div></div>
@@ -95,7 +95,7 @@
 
 <section data-tab="doublearea" hidden><h2 data-reset="doublearea">半径を2倍にすると、面積は4倍になる</h2><p id="rtmp"></p>
 <div class="lab"><svg id="rtm1" viewBox="0 0 620 450" role="img" aria-label="ピザの半径を変えて、面積をくらべる図"></svg>
-<div class="ctl"><div class="rt2 wide" id="rtmb"></div>
+<div class="ctl"><div class="rt2 wide modes" id="rtmb"></div>
 <p class="rteq wide" id="rtmeq"></p>
 <div class="wide" id="rtmr0"><p class="rtq">面積を何倍にする？</p><div class="rt3" id="rtmt"></div></div>
 <div class="rt2 wide" id="rtmr1" style="column-gap:20px"><div><label for="rtma">Aの半径 <output id="rtmao"></output></label><input type="range" id="rtma" min="2" max="4" step="1" value="2"></div><div><label for="rtmc">Bの半径 <output id="rtmco"></output></label><input type="range" id="rtmc" min="2" max="4" step="1" value="3"></div></div>
@@ -105,7 +105,7 @@
 <section data-tab="paper" hidden><h2 data-reset="paper">半分にしても同じ形になる紙は、1：√{2}</h2><p>ボタンを押してから、紙の下の○を上下に動かそう。半分にした紙が、元の紙とぴったり重なる形をさがします。</p>
 <div class="lab"><svg id="rtj1" viewBox="0 0 620 450" role="img" aria-label="紙を半分に切り、回して拡大し、元の形とくらべる図"></svg>
 <div class="ctl"><p class="rteq wide" id="rtjeq"></p>
-<button id="rtjgo" class="main wide"></button>
+<button id="rtjgo" class="go wide"></button>
 <div class="wide"><label for="rtjr">短い辺を1としたときの、長い辺 <output id="rtjro"></output></label><input type="range" id="rtjr" min="1" max="1.8" step="0.01" value="1.2"></div>
 <p class="say wide" id="rtjsay"></p></div></div></section>
 </main>
