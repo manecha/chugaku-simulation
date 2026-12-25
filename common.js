@@ -1,25 +1,28 @@
 // どの単元でも使う部品
-// 単元ごとのページ（/pythagorean-theorem/ など）では SOLO に最初のタブの名前が入る。そのページにない単元の部品には、画面に出ない仮の要素を返す
+// 単元ごとのページ（/pythagorean-theorem/ など）では SOLO に単元の id が入る。そのページにない単元の部品には、画面に出ない仮の要素を返す
 const SOLO=document.documentElement.dataset.solo,ghost={},limbo=document.createElement('section');
 const mkGhost=()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.getContext=t=>document.createElement('canvas').getContext(t);limbo.append(g);return g};
 const $=i=>document.getElementById(i)||(SOLO&&i!=='tally'?ghost[i]??=mkGhost():null),all=s=>[...document.querySelectorAll(s)];
 const press=(e,v)=>e.setAttribute('aria-pressed',v);
 
-// ページの切りかえ（#magnet などで画面を選ぶ）
-let now;
+// ページの切りかえ（#magnet などで画面を選ぶ。#list-em なら、その単元のシミュレーターの一覧）
+let now,key;const pos={};if('scrollRestoration'in history)history.scrollRestoration='manual';
 function show(){
- const h=location.hash.slice(1)||SOLO||'',t=document.querySelector(`[data-tab="${CSS.escape(h)}"]`);
- const v=t?t.closest('[data-view]').dataset.view:document.querySelector(`[data-view="${CSS.escape(h)}"]`)?h:'home';
- if(SOLO&&!t){location.replace('../#'+h);return} // ほかの単元やトップ画面へ
+ if(key!==undefined)pos[key]=scrollY; // 一覧に戻ったとき、前に見ていた高さにする
+ const h=location.hash.slice(1)||(SOLO?'list-'+SOLO:''),li=h.startsWith('list-')&&document.querySelector(`[data-view="${CSS.escape(h.slice(5))}"]`),t=document.querySelector(`[data-tab="${CSS.escape(h)}"]`);
+ const v=li?li.dataset.view:t?t.closest('[data-view]').dataset.view:document.querySelector(`[data-view="${CSS.escape(h)}"]`)?h:'home';
+ if(SOLO&&!t&&!li){location.replace('../#'+h);return} // ほかの単元やトップ画面へ
  if(t){all('[data-tab]').forEach(e=>e.hidden=e!==t);all('.tabs a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');setTimeout(()=>{const b=a.closest('.tabs');b.scrollLeft+=a.getBoundingClientRect().left-b.getBoundingClientRect().left-60})}else a.removeAttribute('aria-current')})}
+ if(li)all('[data-tab]').forEach(e=>e.hidden=true);
+ all('.ov').forEach(e=>e.hidden=!li||e.closest('[data-view]')!==li);all('.tabs').forEach(e=>e.hidden=!!li);all('.tolist').forEach(e=>e.hidden=!!li);all('.top small').forEach(e=>e.hidden=!li);
  all('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
  // 単元をえらぶ画面に戻ったら、すべての設定を最初に戻す
  if(v==='home'&&now&&now!=='home')for(const k in parts){parts[k].home?.();reset(k)}
  now=v;
- $('back').hidden=v==='home';scrollTo(0,0);tally(v,t&&h);
+ $('back').hidden=v==='home';key=v==='home'?v:li?h:undefined;scrollTo(0,key===undefined?0:pos[key]||0);tally(v,t&&h);
 }
 addEventListener('hashchange',show);
-// トップ画面の単元のボタンは、単元ごとのページへのリンク。ふつうに押したときは、ページを読みこみ直さずに切りかえる
+// トップ画面の単元のボタンは、単元ごとのページへのリンク。ふつうに押したときは、単元の一覧（#list-〇〇）へ、ページを読みこみ直さずに切りかえる
 addEventListener('click',e=>{const a=e.target.closest?.('a[data-go]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.hash=a.dataset.go});
 
 // アクセス数の記録（GoatCounter）。どのページが開かれたかだけを送り、Cookie は使わない。
@@ -27,10 +30,10 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[data-go]');if(!a||e.b
 const off=()=>{try{return localStorage.getItem('nocount')==='1'}catch{return false}};
 let sent;
 function tally(v,h){
- const p='/'+(h||(v==='home'?'':v));if(p===sent)return;const r=sent===undefined?document.referrer:'';sent=p;
+ const p='/'+(h||(v==='home'?'':v));if(p===sent)return;const r=sent===undefined?document.referrer:'';sent=p;const o=!h&&v!=='home'&&document.querySelector(`[data-view="${v}"] h1`);
  if(location.hostname!=='chugaku-sim.com'||navigator.webdriver||off())return;
  try{const a=h&&document.querySelector(`.tabs a[href="#${h}"]`),n=h&&a?.closest('main')?.querySelector('h1');
-  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
+  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:o?`${o.textContent}：一覧`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
 }
 // トップ画面の説明文を続けて25回タップすると、その端末を数えない（もう一度25回で、数える）。生徒がうっかり切りかえないよう、多めにしてある
 {const e=$('tally');let n=0,z=0;const say=()=>e.textContent=off()?'この端末は、アクセス数に入れていません':'アクセス数を、個人を特定しない形で記録しています';

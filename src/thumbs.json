@@ -1,0 +1,240 @@
+{
+ "_unit": {
+  "light": "reflect",
+  "force1": "balance2",
+  "strata": "volcano",
+  "line": "linear",
+  "uses": "tri",
+  "square": "sqdomain",
+  "squse": "sqline",
+  "em": "magnet",
+  "sky": "moon",
+  "eq": "magnitude",
+  "motion": "slopef",
+  "circuit": "bulbs",
+  "chem": "atom",
+  "body": "heart",
+  "boxplot": "iqr",
+  "change": "massconserve",
+  "circles": "inscribed",
+  "congruence": "starangle",
+  "data": "histogram",
+  "ecosystem": "carbon",
+  "expressions": "expand",
+  "factoring": "squareof",
+  "figures": "rotate",
+  "heredity": "polltube",
+  "lineq": "eqbal",
+  "living": "flower",
+  "matter": "statechg",
+  "polynomials": "sameterm",
+  "probability": "janken",
+  "proportion": "gears",
+  "pythagorean": "threesq",
+  "quad": "paraprop",
+  "quadratic": "makesq",
+  "roots": "sqroot",
+  "sampling": "bagballs",
+  "signed": "abs",
+  "similarity": "triratio",
+  "simul": "saltmix",
+  "solid": "pillar",
+  "technology": "biomass",
+  "weather": "isobar"
+ },
+ "eqdots": {
+  "click": [
+   "#lhgo"
+  ],
+  "wait": 2500
+ },
+ "igneous": {
+  "click": [
+   "#yqego"
+  ],
+  "wait": 5000
+ },
+ "sound": {
+  "click": [
+   "#vqego"
+  ],
+  "wait": 700
+ },
+ "toss": {
+  "click": [
+   "#dthn2"
+  ],
+  "wait": 3000
+ },
+ "factor": {
+  "click": [
+   "2",
+   "2"
+  ],
+  "wait": 1500
+ },
+ "molecule": {
+  "click": [
+   "H2O"
+  ],
+  "wait": 1500
+ },
+ "times": {
+  "click": [
+   "#ngfgo"
+  ],
+  "wait": 2500
+ },
+ "evolution": {
+  "set": {
+   "hrmt": 330
+  },
+  "wait": 600
+ },
+ "ratio31": {
+  "click": [
+   "#hrj100"
+  ],
+  "wait": 2500
+ },
+ "mendel": {
+  "click": [
+   "#hrhgo"
+  ],
+  "wait": 3500
+ },
+ "punnett": {
+  "click": [
+   "#hrigo"
+  ],
+  "wait": 3500
+ },
+ "testpea": {
+  "click": [
+   "#hrkgo"
+  ],
+  "wait": 3500
+ },
+ "treediag": {
+  "click": [
+   "#kkago"
+  ],
+  "wait": 4000
+ },
+ "lensdraw": {
+  "click": [
+   "#vqdgo"
+  ],
+  "wait": 2500
+ },
+ "quartile": {
+  "click": [
+   "#bxago"
+  ],
+  "wait": 2500
+ },
+ "perpbis": {
+  "click": [
+   "#hzego"
+  ],
+  "wait": 2500
+ },
+ "stepfare": {
+  "set": {
+   "zqex": 30
+  },
+  "wait": 900
+ },
+ "stepcomp": {
+  "set": {
+   "zqfx": 35
+  },
+  "wait": 900
+ },
+ "rational": {
+  "click": [
+   "#rtego",
+   "#rtego",
+   "#rtego"
+  ],
+  "wait": 1500
+ },
+ "samplesize": {
+  "click": [
+   "#hyball"
+  ],
+  "wait": 6000
+ },
+ "bagballs": {
+  "click": [
+   "#hycgo"
+  ],
+  "wait": 3500
+ },
+ "dictwords": {
+  "click": [
+   "#hyeg1"
+  ],
+  "wait": 4000
+ },
+ "coins2": {
+  "click": [
+   "#kkdn2"
+  ],
+  "wait": 3500
+ },
+ "atleast": {
+  "click": [
+   "#kkir2"
+  ],
+  "wait": 3500
+ },
+ "lottery": {
+  "click": [
+   "#kkhn2"
+  ],
+  "wait": 3500
+ },
+ "hooke": {
+  "set": {
+   "wqcn": 3
+  },
+  "wait": 1500
+ },
+ "eqspeed": {
+  "set": {
+   "hehx": 9
+  },
+  "wait": 600
+ },
+ "heatcurve": {
+  "click": [
+   "#pqhgo"
+  ],
+  "wait": 6000
+ },
+ "bakesoda": {
+  "click": [
+   "#kgago"
+  ],
+  "wait": 2500
+ },
+ "density": {
+  "click": [
+   "木"
+  ],
+  "wait": 1500
+ },
+ "foldrect": {
+  "click": [
+   "#pyhgo"
+  ],
+  "wait": 2500
+ },
+ "protect": {
+  "click": [
+   "#gjrgo"
+  ],
+  "wait": 2500
+ }
+}

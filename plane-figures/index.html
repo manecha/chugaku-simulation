@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-solo="shift" lang="ja"><head><meta charset="utf-8">
+<html data-solo="figures" lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>平面図形のシミュレーション（中1数学）｜中学シミュレーション教室</title>
 <meta name="description" content="中1数学「平面図形」を、図を指で動かしながら学べる無料のシミュレーター。平行移動、回転移動、対称移動、どの移動？、垂直二等分線、角の二等分線、垂線、円と接線、作図の利用、最短の道すじ、弧の長さと面積など全13ページ。iPad・スマホ・パソコン対応。">
@@ -14,16 +14,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
 #tally{margin:0;padding:12px 16px;text-align:center;font-size:12px;background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.home{display:grid}@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 62px)}}
-.home>div{background:var(--c);padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
-/* 縦向きタブレット：数学と理科を上下に並べる */
-@media(min-width:640px) and (max-width:959px){.home{min-height:calc(100vh - 62px)}.home>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px 32px}.home ul{grid-column:2;grid-row:1/3;align-self:center}}
-.home h1{font-size:clamp(34px,6vw,56px)}.home svg{max-width:420px;margin:0 auto}
-.home ul{list-style:none;padding:0;display:grid;gap:10px}
-.home li>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-radius:16px;line-height:1.35}
-.home a{background:var(--bg);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;border:2px solid var(--ink)}
-.home li.fld{font-weight:900;font-size:15px;color:var(--ink);opacity:.8;padding:6px 4px 0;margin-bottom:-4px}
-.home li span{color:var(--ink);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}.home small{font-size:15px;font-weight:700;flex:none}
+.home{display:grid;--h1:light-dark(#ff9d7a,#e0744d);--h2:light-dark(#ffd65c,#d9a920);--h3:light-dark(#8fcf8a,#4f9a55)}
+@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 200px)}.home.one{grid-template-columns:1fr}}
+.home>div{background:var(--c);padding:clamp(18px,3vw,36px) clamp(20px,3.2vw,40px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:12px}
+@media(min-width:960px){.home.one>div{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
+.home h1{font-size:clamp(34px,5vw,50px)}
+.home svg{max-width:460px;margin:0 auto;user-select:none;-webkit-user-select:none;overflow:visible}
+.home .hit{fill:transparent;cursor:grab;touch-action:none}.home .hit:active{cursor:grabbing}
+.home ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.home li a,.home li>span{display:flex;align-items:center;gap:12px;min-height:72px;height:100%;padding:7px 14px 7px 7px;border-radius:16px;line-height:1.35;color:var(--ink);font-weight:900;font-size:17px;text-decoration:none}
+.home li a{background:var(--bg);border:2px solid var(--ink)}.home li>span{padding-left:14px;border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.home li b{flex:1}.home small{font-size:14px;font-weight:700;flex:none;color:var(--sub)}
+.home li img{flex:none;width:83px;height:54px;object-fit:cover;background:#f3f8fa;border-radius:10px}
+.home li.fld{grid-column:1/-1;font-weight:900;font-size:16px;color:var(--ink);padding:8px 4px 0;margin-bottom:-4px}
+@media(hover:hover){.home li a,.cards a{transition:transform .15s}.home li a:hover,.cards a:hover{transform:translateY(-2px)}}
+/* 並べかえ・しぼりこみ */
+.hbar{padding:14px max(20px,calc((100vw - 1120px)/2));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.hbar p{flex:1 0 100%;font-weight:700}.hbar>div{display:flex;align-items:center;gap:6px}.hbar>div>span{font-weight:700;font-size:15px;margin-right:2px;white-space:nowrap}
+.hbar button{min-height:44px;padding:6px 14px;border-radius:22px;white-space:nowrap}.hbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hbar input{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;width:100%;-webkit-appearance:none;appearance:none}
+.hbar .q{flex:1 1 260px}.hbar .q input{flex:1 1 0}.hbar .q button{flex:none}
+@media(max-width:639px){.hbar{gap:8px;padding-block:12px}.hbar>div{flex:1 0 100%}.hbar button{padding:4px 6px;min-height:42px}.hbar>div>button{flex:1}.hbar>div>span{width:4.2em}.hbar .q button{flex:none;padding-inline:16px}}
+/* シミュレーターのカード（単元の一覧と、検索の結果） */
+.ov{padding-top:8px}.ov h2{font-size:20px;margin:20px 0 10px}.ov h2:first-child{margin-top:10px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.cards a{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:18px;overflow:hidden;color:var(--ink);background:var(--bg);text-decoration:none;line-height:1.4}
+.cards img{width:100%;height:auto;aspect-ratio:400/260;object-fit:cover;background:#f3f8fa;border-bottom:2px solid var(--line)}
+.cards b{padding:8px 12px 0;font-size:18px}.cards span{padding:2px 12px 10px;font-size:14px;color:var(--sub)}
+@media(max-width:639px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards b{font-size:16px;padding-inline:10px}.cards span{font-size:13px;padding-inline:10px}}
+.unit .head .top{display:flex;align-items:center;gap:8px 14px}.head .top h1{flex:0 1 auto}.head .top small{font-weight:700;font-size:16px}
+.head .tolist{flex:none;margin-left:auto;display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px;border-radius:21px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}
+.head .tolist svg{width:16px;height:16px;flex:none}
 </style><style>.vq2,.vq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.vq3{grid-template-columns:repeat(3,minmax(0,1fr))}.vq2 button,.vq3 button{padding:9px 6px}
 .vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
 .vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
@@ -286,8 +307,9 @@
 <nav><a href="../" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="../" id="back">単元をえらぶ</a></nav>
 <main data-view="figures" class="math unit">
 
-<div class="head"><h1>平面図形</h1><div class="tabs"><div class="grp"><span>図形の移動</span><div><a href="#shift">平行移動</a><a href="#rotate">回転移動</a><a href="#mirror">対称移動</a><a href="#whichmove">どの移動？</a></div></div><div class="grp"><span>基本の作図</span><div><a href="#perpbis">垂直二等分線</a><a href="#anglebis">角の二等分線</a><a href="#perpline">垂線</a><a href="#tangent">円と接線</a><a href="#usecons">作図の利用</a><a href="#shortest">最短の道すじ</a></div></div><div class="grp"><span>おうぎ形</span><div><a href="#sector">弧の長さと面積</a><a href="#angleof">中心角を求める</a><a href="#leaf">葉っぱの形の面積</a></div></div></div></div>
+<div class="head"><div class="top"><h1>平面図形</h1><small>中1・図形</small><a class="tolist" href="#list-figures"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></g></svg>一覧</a></div><div class="tabs"><div class="grp"><span>図形の移動</span><div><a href="#shift">平行移動</a><a href="#rotate">回転移動</a><a href="#mirror">対称移動</a><a href="#whichmove">どの移動？</a></div></div><div class="grp"><span>基本の作図</span><div><a href="#perpbis">垂直二等分線</a><a href="#anglebis">角の二等分線</a><a href="#perpline">垂線</a><a href="#tangent">円と接線</a><a href="#usecons">作図の利用</a><a href="#shortest">最短の道すじ</a></div></div><div class="grp"><span>おうぎ形</span><div><a href="#sector">弧の長さと面積</a><a href="#angleof">中心角を求める</a><a href="#leaf">葉っぱの形の面積</a></div></div></div></div>
 
+<section class="ov" hidden><h2>図形の移動</h2><div class="cards"><a href="#shift"><img src="../thumbs/shift.webp" alt="" loading="lazy" width="400" height="260"><b>平行移動</b><span>平行移動は、同じ向きに同じ長さだけずらす</span></a><a href="#rotate"><img src="../thumbs/rotate.webp" alt="" loading="lazy" width="400" height="260"><b>回転移動</b><span>回転移動は、1つの点を中心に回す</span></a><a href="#mirror"><img src="../thumbs/mirror.webp" alt="" loading="lazy" width="400" height="260"><b>対称移動</b><span>対称移動は、直線を折り目にして折り返す</span></a><a href="#whichmove"><img src="../thumbs/whichmove.webp" alt="" loading="lazy" width="400" height="260"><b>どの移動？</b><span>3つの移動を使い分けて、重ねよう</span></a></div><h2>基本の作図</h2><div class="cards"><a href="#perpbis"><img src="../thumbs/perpbis.webp" alt="" loading="lazy" width="400" height="260"><b>垂直二等分線</b><span>垂直二等分線は、2点から等しい距離にある</span></a><a href="#anglebis"><img src="../thumbs/anglebis.webp" alt="" loading="lazy" width="400" height="260"><b>角の二等分線</b><span>角の二等分線は、2辺から等しい距離にある</span></a><a href="#perpline"><img src="../thumbs/perpline.webp" alt="" loading="lazy" width="400" height="260"><b>垂線</b><span>垂線は、点がどこにあっても同じ手順でかける</span></a><a href="#tangent"><img src="../thumbs/tangent.webp" alt="" loading="lazy" width="400" height="260"><b>円と接線</b><span>接線は、接点を通る半径に垂直</span></a><a href="#usecons"><img src="../thumbs/usecons.webp" alt="" loading="lazy" width="400" height="260"><b>作図の利用</b><span>問題の言葉から、使う作図を選ぼう</span></a><a href="#shortest"><img src="../thumbs/shortest.webp" alt="" loading="lazy" width="400" height="260"><b>最短の道すじ</b><span>折り返すと、最短の道すじが見える</span></a></div><h2>おうぎ形</h2><div class="cards"><a href="#sector"><img src="../thumbs/sector.webp" alt="" loading="lazy" width="400" height="260"><b>弧の長さと面積</b><span>おうぎ形は、円の何分のいくつかで考える</span></a><a href="#angleof"><img src="../thumbs/angleof.webp" alt="" loading="lazy" width="400" height="260"><b>中心角を求める</b><span>中心角は、円全体とくらべて求める</span></a><a href="#leaf"><img src="../thumbs/leaf.webp" alt="" loading="lazy" width="400" height="260"><b>葉っぱの形の面積</b><span>おうぎ形2つから、正方形をひく</span></a></div></section>
 <section data-tab="shift"><h2 data-reset="shift">平行移動は、同じ向きに同じ長さだけずらす</h2><p>オレンジの三角形を、指で動かしてみよう。</p>
 <div class="lab"><svg id="hza1" viewBox="0 0 620 450" role="img" aria-label="方眼の上で三角形を平行移動し、対応する点を矢印で結んだ図"></svg>
 <div class="ctl"><button id="hzago" class="main wide">もう一度ずらす</button>
@@ -386,5 +408,5 @@
 <div class="hzw wide" id="hzkw"></div>
 <p class="say wide" id="hzksay"></p></div></div></section>
 </main>
-<script src="../common.js?v=3ef6d6e0"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../figures.js?v=5104bd61"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../figures.js?v=5104bd61"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

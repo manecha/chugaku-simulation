@@ -20,6 +20,9 @@ with sync_playwright() as p:
     for w, h in ((1180, 820), (820, 1180), (390, 844)):
         g = b.new_page(viewport={'width': w, 'height': h}); E = []; g.on('pageerror', lambda e: E.append(str(e)[:200]))
         g.route('**/fonts.g*', lambda r: r.abort())
+        for v in ['home'] + ['list-' + x for x in re.findall(r'<main data-view="([^"]+)"', s) if x != 'home' and (len(sys.argv) < 2 or x == sys.argv[1])]:  # トップ画面と、単元の一覧
+            E.clear(); g.goto(f'{U}?{v}#{v}'); g.wait_for_timeout(200); sw = g.evaluate('document.documentElement.scrollWidth')
+            if sw > w or E: bad += 1; print(f'× {w}px {v}: 横幅 {sw}px ' + ' / '.join(E[:2]))
         for t in tabs:
             E.clear(); g.goto(f'{U}?{t}#{t}'); g.wait_for_timeout(250)
             sw = g.evaluate('document.documentElement.scrollWidth'); ok = g.evaluate(f'!!parts["{t}"]'); msg = []

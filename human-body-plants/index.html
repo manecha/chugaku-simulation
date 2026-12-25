@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-solo="cell" lang="ja"><head><meta charset="utf-8">
+<html data-solo="body" lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生物の体のつくりとはたらきのシミュレーション（中2理科）｜中学シミュレーション教室</title>
 <meta name="description" content="中2理科「生物の体のつくりとはたらき」を、図を指で動かしながら学べる無料のシミュレーター。細胞のつくり、光合成の実験、光合成と呼吸、蒸散、水と養分の通り道、消化の道すじ、だ液のはたらき、柔毛と吸収、肺のしくみなど全17ページ。iPad・スマホ・パソコン対応。">
@@ -14,16 +14,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
 #tally{margin:0;padding:12px 16px;text-align:center;font-size:12px;background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.home{display:grid}@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 62px)}}
-.home>div{background:var(--c);padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
-/* 縦向きタブレット：数学と理科を上下に並べる */
-@media(min-width:640px) and (max-width:959px){.home{min-height:calc(100vh - 62px)}.home>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px 32px}.home ul{grid-column:2;grid-row:1/3;align-self:center}}
-.home h1{font-size:clamp(34px,6vw,56px)}.home svg{max-width:420px;margin:0 auto}
-.home ul{list-style:none;padding:0;display:grid;gap:10px}
-.home li>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-radius:16px;line-height:1.35}
-.home a{background:var(--bg);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;border:2px solid var(--ink)}
-.home li.fld{font-weight:900;font-size:15px;color:var(--ink);opacity:.8;padding:6px 4px 0;margin-bottom:-4px}
-.home li span{color:var(--ink);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}.home small{font-size:15px;font-weight:700;flex:none}
+.home{display:grid;--h1:light-dark(#ff9d7a,#e0744d);--h2:light-dark(#ffd65c,#d9a920);--h3:light-dark(#8fcf8a,#4f9a55)}
+@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 200px)}.home.one{grid-template-columns:1fr}}
+.home>div{background:var(--c);padding:clamp(18px,3vw,36px) clamp(20px,3.2vw,40px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:12px}
+@media(min-width:960px){.home.one>div{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
+.home h1{font-size:clamp(34px,5vw,50px)}
+.home svg{max-width:460px;margin:0 auto;user-select:none;-webkit-user-select:none;overflow:visible}
+.home .hit{fill:transparent;cursor:grab;touch-action:none}.home .hit:active{cursor:grabbing}
+.home ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.home li a,.home li>span{display:flex;align-items:center;gap:12px;min-height:72px;height:100%;padding:7px 14px 7px 7px;border-radius:16px;line-height:1.35;color:var(--ink);font-weight:900;font-size:17px;text-decoration:none}
+.home li a{background:var(--bg);border:2px solid var(--ink)}.home li>span{padding-left:14px;border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.home li b{flex:1}.home small{font-size:14px;font-weight:700;flex:none;color:var(--sub)}
+.home li img{flex:none;width:83px;height:54px;object-fit:cover;background:#f3f8fa;border-radius:10px}
+.home li.fld{grid-column:1/-1;font-weight:900;font-size:16px;color:var(--ink);padding:8px 4px 0;margin-bottom:-4px}
+@media(hover:hover){.home li a,.cards a{transition:transform .15s}.home li a:hover,.cards a:hover{transform:translateY(-2px)}}
+/* 並べかえ・しぼりこみ */
+.hbar{padding:14px max(20px,calc((100vw - 1120px)/2));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.hbar p{flex:1 0 100%;font-weight:700}.hbar>div{display:flex;align-items:center;gap:6px}.hbar>div>span{font-weight:700;font-size:15px;margin-right:2px;white-space:nowrap}
+.hbar button{min-height:44px;padding:6px 14px;border-radius:22px;white-space:nowrap}.hbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hbar input{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;width:100%;-webkit-appearance:none;appearance:none}
+.hbar .q{flex:1 1 260px}.hbar .q input{flex:1 1 0}.hbar .q button{flex:none}
+@media(max-width:639px){.hbar{gap:8px;padding-block:12px}.hbar>div{flex:1 0 100%}.hbar button{padding:4px 6px;min-height:42px}.hbar>div>button{flex:1}.hbar>div>span{width:4.2em}.hbar .q button{flex:none;padding-inline:16px}}
+/* シミュレーターのカード（単元の一覧と、検索の結果） */
+.ov{padding-top:8px}.ov h2{font-size:20px;margin:20px 0 10px}.ov h2:first-child{margin-top:10px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.cards a{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:18px;overflow:hidden;color:var(--ink);background:var(--bg);text-decoration:none;line-height:1.4}
+.cards img{width:100%;height:auto;aspect-ratio:400/260;object-fit:cover;background:#f3f8fa;border-bottom:2px solid var(--line)}
+.cards b{padding:8px 12px 0;font-size:18px}.cards span{padding:2px 12px 10px;font-size:14px;color:var(--sub)}
+@media(max-width:639px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards b{font-size:16px;padding-inline:10px}.cards span{font-size:13px;padding-inline:10px}}
+.unit .head .top{display:flex;align-items:center;gap:8px 14px}.head .top h1{flex:0 1 auto}.head .top small{font-weight:700;font-size:16px}
+.head .tolist{flex:none;margin-left:auto;display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px;border-radius:21px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}
+.head .tolist svg{width:16px;height:16px;flex:none}
 </style><style>.vq2,.vq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.vq3{grid-template-columns:repeat(3,minmax(0,1fr))}.vq2 button,.vq3 button{padding:9px 6px}
 .vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
 .vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
@@ -286,7 +307,7 @@
 <nav><a href="../" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="../" id="back">単元をえらぶ</a></nav>
 <main data-view="body" class="sci unit">
 
-<div class="head"><h1>生物の体のつくりとはたらき</h1><div class="tabs">
+<div class="head"><div class="top"><h1>生物の体のつくりとはたらき</h1><small>中2・生物</small><a class="tolist" href="#list-body"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></g></svg>一覧</a></div><div class="tabs">
 <div class="grp"><span>細胞</span><div><a href="#cell">細胞のつくり</a></div></div>
 <div class="grp"><span>植物</span><div><a href="#leafexp">光合成の実験</a><a href="#photoresp">光合成と呼吸</a><a href="#transpire">蒸散</a><a href="#vessels">水と養分の通り道</a></div></div>
 <div class="grp"><span>消化と吸収</span><div><a href="#digest">消化の道すじ</a><a href="#saliva">だ液のはたらき</a><a href="#villi">柔毛と吸収</a></div></div>
@@ -296,6 +317,7 @@
 <div class="grp"><span>刺激と反応</span><div><a href="#senses">目と耳のつくり</a><a href="#reaction">反応時間</a><a href="#reflex">反射と意識した反応</a><a href="#muscle">骨と筋肉</a></div></div>
 </div></div>
 
+<section class="ov" hidden><h2>細胞</h2><div class="cards"><a href="#cell"><img src="../thumbs/cell.webp" alt="" loading="lazy" width="400" height="260"><b>細胞のつくり</b><span>細胞には、共通のつくりと植物だけのつくりがある</span></a></div><h2>植物</h2><div class="cards"><a href="#leafexp"><img src="../thumbs/leafexp.webp" alt="" loading="lazy" width="400" height="260"><b>光合成の実験</b><span>光合成には、葉緑体と光が必要</span></a><a href="#photoresp"><img src="../thumbs/photoresp.webp" alt="" loading="lazy" width="400" height="260"><b>光合成と呼吸</b><span>呼吸は一日中、光合成は光があるときだけ</span></a><a href="#transpire"><img src="../thumbs/transpire.webp" alt="" loading="lazy" width="400" height="260"><b>蒸散</b><span>蒸散は、葉の裏側でさかん</span></a><a href="#vessels"><img src="../thumbs/vessels.webp" alt="" loading="lazy" width="400" height="260"><b>水と養分の通り道</b><span>水は道管、葉でできた養分は師管を通る</span></a></div><h2>消化と吸収</h2><div class="cards"><a href="#digest"><img src="../thumbs/digest.webp" alt="" loading="lazy" width="400" height="260"><b>消化の道すじ</b><span>養分は、小さく分解されてから吸収される</span></a><a href="#saliva"><img src="../thumbs/saliva.webp" alt="" loading="lazy" width="400" height="260"><b>だ液のはたらき</b><span>だ液は、デンプンを糖に変える</span></a><a href="#villi"><img src="../thumbs/villi.webp" alt="" loading="lazy" width="400" height="260"><b>柔毛と吸収</b><span>柔毛があると、養分を効率よく吸収できる</span></a></div><h2>呼吸</h2><div class="cards"><a href="#lungs"><img src="../thumbs/lungs.webp" alt="" loading="lazy" width="400" height="260"><b>肺のしくみ</b><span>横隔膜が下がると、肺に空気が入る</span></a><a href="#alveoli"><img src="../thumbs/alveoli.webp" alt="" loading="lazy" width="400" height="260"><b>気体の交換</b><span>酸素と二酸化炭素は、肺胞と細胞で入れかわる</span></a></div><h2>血液の循環</h2><div class="cards"><a href="#heart"><img src="../thumbs/heart.webp" alt="" loading="lazy" width="400" height="260"><b>心臓のつくり</b><span>心臓は、4つの部屋で血液を送り出す</span></a><a href="#circulate"><img src="../thumbs/circulate.webp" alt="" loading="lazy" width="400" height="260"><b>血液の循環</b><span>血液は、肺と全身を順にめぐる</span></a></div><h2>排出</h2><div class="cards"><a href="#excrete"><img src="../thumbs/excrete.webp" alt="" loading="lazy" width="400" height="260"><b>肝臓とじん臓</b><span>肝臓で尿素に変え、じん臓でこし出す</span></a></div><h2>刺激と反応</h2><div class="cards"><a href="#senses"><img src="../thumbs/senses.webp" alt="" loading="lazy" width="400" height="260"><b>目と耳のつくり</b><span>目は光、耳は音の刺激を受けとる</span></a><a href="#reaction"><img src="../thumbs/reaction.webp" alt="" loading="lazy" width="400" height="260"><b>反応時間</b><span>刺激に気づいてから動くまでに、時間がかかる</span></a><a href="#reflex"><img src="../thumbs/reflex.webp" alt="" loading="lazy" width="400" height="260"><b>反射と意識した反応</b><span>反射では、せきずいが直接命令を出す</span></a><a href="#muscle"><img src="../thumbs/muscle.webp" alt="" loading="lazy" width="400" height="260"><b>骨と筋肉</b><span>縮む筋肉とゆるむ筋肉が、組になってはたらく</span></a></div></section>
 <section data-tab="cell"><h2 data-reset="cell">細胞には、共通のつくりと植物だけのつくりがある</h2><p>図の中か、ボタンで部分を選んで、植物と動物の細胞を比べよう。</p>
 <div class="lab"><svg id="bde1" viewBox="0 0 620 450" role="img" aria-label="植物の細胞と動物の細胞"></svg>
 <div class="ctl"><div class="wide"><p><b>見る部分</b></p><div class="bd3" id="bdep"></div></div><div class="bd2 bdx1 wide"><button id="bdego" class="main">染色液をたらす</button></div><div class="bdc wide" id="bdecell"></div><p class="say wide" id="bdesay"></p></div></div></section>
@@ -373,5 +395,5 @@
 <div class="lab"><svg id="bdm1" viewBox="0 0 620 450" role="img" aria-label="うでの骨と筋肉"></svg>
 <div class="ctl"><div class="wide"><label for="bdma">うでの曲げ方 <output id="bdmao"></output></label><input type="range" id="bdma" min="0" max="130" step="1" value="20"></div><div class="bdc wide" id="bdmcell"></div><p class="say wide" id="bdmsay"></p></div></div></section>
 </main>
-<script src="../common.js?v=3ef6d6e0"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../body.js?v=c604ded7"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../body.js?v=c604ded7"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

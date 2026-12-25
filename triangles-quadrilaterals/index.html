@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-solo="isofold" lang="ja"><head><meta charset="utf-8">
+<html data-solo="quad" lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三角形と四角形のシミュレーション（中2数学）｜中学シミュレーション教室</title>
 <meta name="description" content="中2数学「三角形と四角形」を、図を指で動かしながら学べる無料のシミュレーター。二等辺三角形の性質、二等辺三角形になる条件、二等辺三角形をつなぐ、正三角形を2つ並べる、直角三角形の合同条件、直角二等辺三角形と垂線など全13ページ。iPad・スマホ・パソコン対応。">
@@ -14,16 +14,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
 <style>
 #tally{margin:0;padding:12px 16px;text-align:center;font-size:12px;background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.home{display:grid}@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 62px)}}
-.home>div{background:var(--c);padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
-/* 縦向きタブレット：数学と理科を上下に並べる */
-@media(min-width:640px) and (max-width:959px){.home{min-height:calc(100vh - 62px)}.home>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px 32px}.home ul{grid-column:2;grid-row:1/3;align-self:center}}
-.home h1{font-size:clamp(34px,6vw,56px)}.home svg{max-width:420px;margin:0 auto}
-.home ul{list-style:none;padding:0;display:grid;gap:10px}
-.home li>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-radius:16px;line-height:1.35}
-.home a{background:var(--bg);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;border:2px solid var(--ink)}
-.home li.fld{font-weight:900;font-size:15px;color:var(--ink);opacity:.8;padding:6px 4px 0;margin-bottom:-4px}
-.home li span{color:var(--ink);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}.home small{font-size:15px;font-weight:700;flex:none}
+.home{display:grid;--h1:light-dark(#ff9d7a,#e0744d);--h2:light-dark(#ffd65c,#d9a920);--h3:light-dark(#8fcf8a,#4f9a55)}
+@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 200px)}.home.one{grid-template-columns:1fr}}
+.home>div{background:var(--c);padding:clamp(18px,3vw,36px) clamp(20px,3.2vw,40px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:12px}
+@media(min-width:960px){.home.one>div{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
+.home h1{font-size:clamp(34px,5vw,50px)}
+.home svg{max-width:460px;margin:0 auto;user-select:none;-webkit-user-select:none;overflow:visible}
+.home .hit{fill:transparent;cursor:grab;touch-action:none}.home .hit:active{cursor:grabbing}
+.home ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.home li a,.home li>span{display:flex;align-items:center;gap:12px;min-height:72px;height:100%;padding:7px 14px 7px 7px;border-radius:16px;line-height:1.35;color:var(--ink);font-weight:900;font-size:17px;text-decoration:none}
+.home li a{background:var(--bg);border:2px solid var(--ink)}.home li>span{padding-left:14px;border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.home li b{flex:1}.home small{font-size:14px;font-weight:700;flex:none;color:var(--sub)}
+.home li img{flex:none;width:83px;height:54px;object-fit:cover;background:#f3f8fa;border-radius:10px}
+.home li.fld{grid-column:1/-1;font-weight:900;font-size:16px;color:var(--ink);padding:8px 4px 0;margin-bottom:-4px}
+@media(hover:hover){.home li a,.cards a{transition:transform .15s}.home li a:hover,.cards a:hover{transform:translateY(-2px)}}
+/* 並べかえ・しぼりこみ */
+.hbar{padding:14px max(20px,calc((100vw - 1120px)/2));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.hbar p{flex:1 0 100%;font-weight:700}.hbar>div{display:flex;align-items:center;gap:6px}.hbar>div>span{font-weight:700;font-size:15px;margin-right:2px;white-space:nowrap}
+.hbar button{min-height:44px;padding:6px 14px;border-radius:22px;white-space:nowrap}.hbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hbar input{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;width:100%;-webkit-appearance:none;appearance:none}
+.hbar .q{flex:1 1 260px}.hbar .q input{flex:1 1 0}.hbar .q button{flex:none}
+@media(max-width:639px){.hbar{gap:8px;padding-block:12px}.hbar>div{flex:1 0 100%}.hbar button{padding:4px 6px;min-height:42px}.hbar>div>button{flex:1}.hbar>div>span{width:4.2em}.hbar .q button{flex:none;padding-inline:16px}}
+/* シミュレーターのカード（単元の一覧と、検索の結果） */
+.ov{padding-top:8px}.ov h2{font-size:20px;margin:20px 0 10px}.ov h2:first-child{margin-top:10px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.cards a{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:18px;overflow:hidden;color:var(--ink);background:var(--bg);text-decoration:none;line-height:1.4}
+.cards img{width:100%;height:auto;aspect-ratio:400/260;object-fit:cover;background:#f3f8fa;border-bottom:2px solid var(--line)}
+.cards b{padding:8px 12px 0;font-size:18px}.cards span{padding:2px 12px 10px;font-size:14px;color:var(--sub)}
+@media(max-width:639px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards b{font-size:16px;padding-inline:10px}.cards span{font-size:13px;padding-inline:10px}}
+.unit .head .top{display:flex;align-items:center;gap:8px 14px}.head .top h1{flex:0 1 auto}.head .top small{font-weight:700;font-size:16px}
+.head .tolist{flex:none;margin-left:auto;display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px;border-radius:21px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}
+.head .tolist svg{width:16px;height:16px;flex:none}
 </style><style>.vq2,.vq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.vq3{grid-template-columns:repeat(3,minmax(0,1fr))}.vq2 button,.vq3 button{padding:9px 6px}
 .vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
 .vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
@@ -286,8 +307,9 @@
 <nav><a href="../" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="../" id="back">単元をえらぶ</a></nav>
 <main data-view="quad" class="math unit">
 
-<div class="head"><h1>三角形と四角形</h1><div class="tabs"><div class="grp"><span>三角形</span><div><a href="#isofold">二等辺三角形の性質</a><a href="#isocond">二等辺三角形になる条件</a><a href="#isochain">二等辺三角形をつなぐ</a><a href="#twinequi">正三角形を2つ並べる</a><a href="#rightcong">直角三角形の合同条件</a><a href="#rightiso">直角二等辺三角形と垂線</a></div></div><div class="grp"><span>平行四辺形</span><div><a href="#paraprop">平行四辺形の性質</a><a href="#paracond">平行四辺形になる条件</a><a href="#specialp">特別な平行四辺形</a><a href="#paperfold">平行線と二等辺三角形</a></div></div><div class="grp"><span>平行線と面積</span><div><a href="#eqarea">平行線と面積</a><a href="#reshape">面積を変えずに変形</a><a href="#samearea">同じ面積の三角形</a></div></div></div></div>
+<div class="head"><div class="top"><h1>三角形と四角形</h1><small>中2・図形</small><a class="tolist" href="#list-quad"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></g></svg>一覧</a></div><div class="tabs"><div class="grp"><span>三角形</span><div><a href="#isofold">二等辺三角形の性質</a><a href="#isocond">二等辺三角形になる条件</a><a href="#isochain">二等辺三角形をつなぐ</a><a href="#twinequi">正三角形を2つ並べる</a><a href="#rightcong">直角三角形の合同条件</a><a href="#rightiso">直角二等辺三角形と垂線</a></div></div><div class="grp"><span>平行四辺形</span><div><a href="#paraprop">平行四辺形の性質</a><a href="#paracond">平行四辺形になる条件</a><a href="#specialp">特別な平行四辺形</a><a href="#paperfold">平行線と二等辺三角形</a></div></div><div class="grp"><span>平行線と面積</span><div><a href="#eqarea">平行線と面積</a><a href="#reshape">面積を変えずに変形</a><a href="#samearea">同じ面積の三角形</a></div></div></div></div>
 
+<section class="ov" hidden><h2>三角形</h2><div class="cards"><a href="#isofold"><img src="../thumbs/isofold.webp" alt="" loading="lazy" width="400" height="260"><b>二等辺三角形の性質</b><span>二等辺三角形は、折るとぴったり重なる</span></a><a href="#isocond"><img src="../thumbs/isocond.webp" alt="" loading="lazy" width="400" height="260"><b>二等辺三角形になる条件</b><span>2つの角が等しいと、二等辺三角形になる</span></a><a href="#isochain"><img src="../thumbs/isochain.webp" alt="" loading="lazy" width="400" height="260"><b>二等辺三角形をつなぐ</b><span>同じ長さの棒をつなぐと、角が2倍、3倍になる</span></a><a href="#twinequi"><img src="../thumbs/twinequi.webp" alt="" loading="lazy" width="400" height="260"><b>正三角形を2つ並べる</b><span>正三角形を2つ並べると、合同な三角形ができる</span></a><a href="#rightcong"><img src="../thumbs/rightcong.webp" alt="" loading="lazy" width="400" height="260"><b>直角三角形の合同条件</b><span>直角三角形は、斜辺ともう1つで決まる</span></a><a href="#rightiso"><img src="../thumbs/rightiso.webp" alt="" loading="lazy" width="400" height="260"><b>直角二等辺三角形と垂線</b><span>2本の垂線の長さは、ℓの上に移せる</span></a></div><h2>平行四辺形</h2><div class="cards"><a href="#paraprop"><img src="../thumbs/paraprop.webp" alt="" loading="lazy" width="400" height="260"><b>平行四辺形の性質</b><span>平行四辺形は、180°回すと自分に重なる</span></a><a href="#paracond"><img src="../thumbs/paracond.webp" alt="" loading="lazy" width="400" height="260"><b>平行四辺形になる条件</b><span>この条件で、必ず平行四辺形になる？</span></a><a href="#specialp"><img src="../thumbs/specialp.webp" alt="" loading="lazy" width="400" height="260"><b>特別な平行四辺形</b><span>長方形・ひし形・正方形は、特別な平行四辺形</span></a><a href="#paperfold"><img src="../thumbs/paperfold.webp" alt="" loading="lazy" width="400" height="260"><b>平行線と二等辺三角形</b><span>平行線があると、二等辺三角形が現れる</span></a></div><h2>平行線と面積</h2><div class="cards"><a href="#eqarea"><img src="../thumbs/eqarea.webp" alt="" loading="lazy" width="400" height="260"><b>平行線と面積</b><span>平行線の上なら、頂点を動かしても面積は同じ</span></a><a href="#reshape"><img src="../thumbs/reshape.webp" alt="" loading="lazy" width="400" height="260"><b>面積を変えずに変形</b><span>平行線にそってすべらせると、面積は変わらない</span></a><a href="#samearea"><img src="../thumbs/samearea.webp" alt="" loading="lazy" width="400" height="260"><b>同じ面積の三角形</b><span>頂点をすべらせて、同じ面積の三角形を見つけよう</span></a></div></section>
 <section data-tab="isofold"><h2 data-reset="isofold">二等辺三角形は、折るとぴったり重なる</h2><p>○を指で動かして形を変え、まん中の線で折ってみよう。</p>
 <div class="lab"><svg id="qda1" viewBox="0 0 620 450" role="img" aria-label="二等辺三角形ABCを、頂点Aを通る線で折る図"></svg>
 <div class="ctl"><button id="qdago" class="main wide"></button>
@@ -389,5 +411,5 @@
 <div class="wide"><label for="qdkt">点Eの場所</label><input type="range" id="qdkt" min="25" max="75" step="1" value="45"><div class="ends"><span>Aに近い</span><span>Bに近い</span></div></div>
 <p class="say wide" id="qdksay"></p></div></div></section>
 </main>
-<script src="../common.js?v=3ef6d6e0"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../quad.js?v=3dcdac0f"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+<script src="../common.js?v=9aeefbf9"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../quad.js?v=3dcdac0f"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
 </body></html>

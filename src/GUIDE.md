@@ -11,6 +11,7 @@ HTML・CSS・JavaScriptだけで作った静的なサイトです。`index.html`
 ```
 （リポジトリの一番上）   ← GitHub Pages で公開されるフォルダー。ここのファイルは src/build.py が作る
   index.html, *.js, style.css, sw.js, manifest.json, icon.png, README.md, CNAME
+  thumbs/<タブ>.webp      一覧に出す小さな画像。src/thumbs.py が作る
   <アドレス>/index.html   単元ごとのページ（検索から来た人の入口）。これも src/build.py が作る
 src/
   build.py        組み立て。src/ から上のファイルを全部作る
@@ -21,6 +22,7 @@ src/
   style.css       共通のデザイン
   units.json      以前からある単元の一覧（トップ画面の並び・準備中の単元を含む）
   slugs.json      単元ごとのページのアドレス
+  thumbs.py       一覧に出す小さな画像（サムネイル）を作る。thumbs.json に、撮る前の操作とトップ画面の単元の絵を書く
   history.txt     更新の記録（README に入る）
   GUIDE.md        この説明（README の後半に入る）
   units/<id>/     ★ 新しい単元はここに置く（1単元1フォルダー）
@@ -57,7 +59,7 @@ src/
 `src/units/<自分の単元>/` 以外はすべて変更しない。特に次のものは共通なので、まとめ役のチャットだけが変更します。
 
 - `src/index.src`（トップ画面）、`src/units.json`、`src/parts/`、`src/js/`（共通の部品・ほかの単元）
-- `src/slugs.json`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/GUIDE.md`
+- `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/GUIDE.md`
 - 単元ごとのページ（`pythagorean-theorem/index.html` など）と、一番上の公開ファイル（`index.html`、`*.js`、`style.css`、`sw.js`、`manifest.json`、`icon.png`、`README.md`、`CNAME`）
 - ほかの単元のフォルダー
 
@@ -161,6 +163,12 @@ parts.flower={get:()=>({a:M.a}),start:d=>{if(d){M.a=d.a}M.run=false;M.key='';set
 - アドレスは `src/slugs.json` で決めます（まとめ役だけが変更）。新しい単元を統合するときに1つ足します。書かないと単元の id がアドレスになります。**公開したアドレスは変えない**（検索の登録やリンクが切れるため）
 - 単元ごとのページでは `<html data-solo="最初のタブ">` が付き、`src/js/common.js` の `SOLO` で見分けます。今までの `https://chugaku-sim.com/#<タブ>` もそのまま使えます
 - `src/index.src` の `google-site-verification` は、Google Search Console の持ち主の確認用。消すと確認が外れるので残す
+
+## トップ画面と、単元の一覧
+
+- トップ画面の動きは `src/js/home.js`、見た目は `src/index.src`。遊べる図（三角形・坂と発電）、並べかえ・しぼりこみ・検索が入っています
+- 単元を開くと、まずシミュレーターの一覧（`#list-<id>`）が出ます。一覧は `src/build.py` がタブと見出し（h2）から自動で作ります。単元のほうに書くものはありません
+- 単元を統合したとき、図を大きく変えたときは、組み立てたあとに `python3 src/thumbs.py <id>` でサムネイルを作り直します（まとめ役だけ）。最初の画面では空に見えるページは `src/thumbs.json` に「撮る前にする操作」を書きます
 
 ## アクセス数の記録
 

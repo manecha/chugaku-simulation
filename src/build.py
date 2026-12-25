@@ -43,6 +43,10 @@ for u in U:
     if not u['pages']:
         for t, n in re.findall(r'<a href="#([^"]+)">(.*?)</a>', tabs): u['pages'].append({'tab': t, 'name': T(n), 'group': '', 'grade': u['grade'], 'field': u['field'], 'exam': None})
     if not u['pages'] or u['pages'][0]['tab'] != u['start']: err.append(f'{u["id"]}: start は最初のタブ（{u["pages"][:1]}）と同じにしてください')
+for u in U:
+    m = re.search(r'<main data-view="' + u['id'] + r'"[^>]*>(.*?)</main>', s, re.S)
+    for p in u['pages']:
+        h2 = re.search(r'data-tab="' + re.escape(p['tab']) + r'"[^>]*>.*?<h2[^>]*>(.*?)</h2>', m[1], re.S); p['say'] = re.sub(r'√\{([^}]*)\}', r'√\1', T(H.unescape(h2[1]))).replace('@', '') if h2 else ''
 def li(u):
     if u['status'] == '公開': return f'<li><a href="#{u["start"]}">{H.escape(u["name"])}<small>{u["grade"]}</small></a></li>'
     return f'<li><span>{H.escape(u["name"])}<small>{u["grade"]}・準備中</small></span></li>'
@@ -72,6 +76,20 @@ if err:
 if '--check' in sys.argv: print('OK'); sys.exit(0)
 
 # ---- 3. 公開するファイルを書き出す ----
+# 単元ごとの一覧（シミュレーターのカード）を、見出しのすぐ下に入れる
+GRID = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></g></svg>'
+for u in U:
+    if not u['pages']: continue
+    i = s.index('<main data-view="' + u['id'] + '"'); j = s.index('</main>', i); m = s[i:j]; ov = ''; g0 = None
+    for p in u['pages']:
+        if p['group'] != g0:
+            ov += ('</div>' if g0 is not None else '') + (f'<h2>{p["group"]}</h2>' if p['group'] else '') + '<div class="cards">'; g0 = p['group']
+        sy = f'<span>{H.escape(p["say"])}</span>' if p['say'] and p['say'] != H.unescape(p['name']) else ''
+        ov += f'<a href="#{p["tab"]}"><img src="thumbs/{p["tab"]}.webp" alt="" loading="lazy" width="400" height="260"><b>{p["name"]}</b>{sy}</a>'
+    m = re.sub(r'<h1>(.*?)</h1>', lambda x: f'<div class="top"><h1>{x[1]}</h1><small>{u["grade"]}・{u["field"]}</small><a class="tolist" href="#list-{u["id"]}">{GRID}一覧</a></div>', m, count=1, flags=re.S)
+    k = m.index('<section'); s = s[:i] + m[:k] + f'<section class="ov" hidden>{ov}</div></section>\n' + m[k:] + s[j:]
+s = s.replace('@@COUNT@@', f'{sum(bool(u["pages"]) for u in U)}単元・{sum(len(u["pages"]) for u in U)}のシミュレーターがあります。')
+
 for f in glob.glob(os.path.join(S, 'js', '*.js')) + [u['_js'] for u in NEW] + [os.path.join(S, 'style.css'), os.path.join(S, 'icon.png')]:
     shutil.copy(f, os.path.join(ROOT, os.path.basename(f)))
 s = re.sub(r'<meta name="claude:search"[^>]*>\n', '', s)  # 説明文は index.src の description を使う
@@ -83,7 +101,11 @@ s = s.replace('<script>boot()</script>', '<script>boot();if("serviceWorker" in n
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256(open(os.path.join(ROOT, m[2]), "rb").read()).hexdigest()[:8]}"', s)
 SLUG = json.load(open(os.path.join(S, 'slugs.json'), encoding='utf-8'))
 go = {u['start']: SLUG.get(u['id'], u['id']) for u in U if u['status'] == '公開'}
-top = re.sub(r'<li><a href="#([^"]+)">', lambda m: f'<li><a href="{go[m[1]]}/" data-go="{m[1]}">' if m[1] in go else m[0], s)
+PIC = json.load(open(os.path.join(S, "thumbs.json"), encoding="utf-8")).get("_unit", {})  # トップ画面の単元の絵にするページ
+BY = {u['start']: u for u in U}
+def card(m):
+    u = BY[m[1]]; return f'<li data-u="{u["id"]}"><a href="{go[m[1]]}/" data-go="list-{u["id"]}"><img src="thumbs/{PIC.get(u["id"], u["start"])}.webp" alt="" loading="lazy" width="83" height="54"><b>{m[2]}</b><small>{m[3]}</small></a></li>'
+top = re.sub(r'<li><a href="#([^"]+)">(.*?)<small>(.*?)</small></a></li>', card, s)
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(top)
 vs = re.findall(r'(?:src|href)="([\w-]+\.(?:js|css)\?v=\w+)"', s)
 # 検索エンジン向け：単元ごとのページ・robots.txt・サイトマップ
@@ -101,7 +123,7 @@ for u in U:
         desc += ('、' if i else '') + n
     desc += f'の全{len(names)}ページ。iPad・スマホ・パソコン対応。' if not desc.endswith('など') else f'全{len(names)}ページ。iPad・スマホ・パソコン対応。'
     e = lambda x: H.escape(x, quote=True); h = s[:s.index('</head>')]
-    h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(title)}</title>', h).replace('<html ', f'<html data-solo="{u["start"]}" ', 1).replace(f'rel="canonical" href="{B0}"', f'rel="canonical" href="{url}"')
+    h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(title)}</title>', h).replace('<html ', f'<html data-solo="{u["id"]}" ', 1).replace(f'rel="canonical" href="{B0}"', f'rel="canonical" href="{url}"')
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(desc), h); h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m[1] + e(desc), h)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(title), h).replace(f'property="og:url" content="{B0}"', f'property="og:url" content="{url}"')
     ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{u["name"]}のシミュレーション', 'description': desc, 'url': url, 'inLanguage': 'ja', 'isAccessibleForFree': True, 'learningResourceType': 'シミュレーション', 'educationalLevel': '中学校' + u['grade'][1:] + '年', 'about': f'{u["subject"]} {u["name"]}', 'isPartOf': {'@type': 'WebSite', 'name': '中学シミュレーション教室', 'url': B0}},
@@ -111,7 +133,7 @@ for u in U:
     js = ''.join(m[0] for m in re.finditer(r'<script src="([\w-]+)\.js\?v=\w+"></script>', s) if (njs.get(m[1]) == u['id'] or m[1] in LIB if u['id'] in nid else m[1] not in njs))
     body = own.replace(' hidden>', '>', 1); body = re.sub(r'<style>.*?</style>', '', body, flags=re.S)
     page = h + STY + '</head><body>\n' + nav + '\n' + body + '\n' + js + s[s.index('<script>boot();'):].replace('register("sw.js")', 'register("../sw.js")')
-    page = re.sub(r'(src|href)="((?:[\w-]+\.(?:js|css)(?:\?v=\w+)?)|icon\.png|manifest\.json)"', r'\1="../\2"', page)
+    page = re.sub(r'(src|href)="((?:[\w-]+\.(?:js|css)(?:\?v=\w+)?)|icon\.png|manifest\.json)"', r'\1="../\2"', page).replace('src="thumbs/', 'src="../thumbs/')
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True); open(os.path.join(ROOT, slug, 'index.html'), 'w', encoding='utf-8').write(page)
 today = datetime.date.today().isoformat()
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {B0}sitemap.xml\n')
@@ -147,7 +169,7 @@ for ul in re.findall(r'<ul>.*?</ul>', home, re.S):
     m0 = re.search(r'<main data-view="[^"]+" class="(math|sci)[^"]*"[^>]*>(?:(?!</main>).)*?data-tab="' + L[0][0] + '"', s, re.S)
     o += '### ' + ('数学' if m0[1] == 'math' else '理科') + '\n\n| 単元 | 学年 | 内容 |\n|---|---|---|\n'
     for h, n, g in L:
-        i = s.index(f'data-tab="{h}"'); a = s.rindex('<main', 0, i); tab = s[a:i]
+        i = s.index(f'data-tab="{h}"'); a = s.rindex('<main', 0, i); tab = s[a:i]; tab = tab[:tab.find('<section')]
         tl = [T(x) for x in re.findall(r'<a href="#[^"]+">(.*?)</a>', tab[tab.index('class="tabs"'):], re.S)]
         o += f'| [{T(n)}](https://chugaku-sim.com/{go.get(h, '#' + h)}{'/' if h in go else ''}) | {T(g)} | {"、".join(tl)} |\n'
     o += '\n'
@@ -155,4 +177,6 @@ if wip: o += '準備中：' + '、'.join(wip) + '\n\n'
 o += '## 更新の記録\n\n' + ''.join(f'- {l}' for l in open(os.path.join(S, 'history.txt'), encoding='utf-8')) + '\n'
 o += rd(os.path.join(S, 'GUIDE.md'))
 open(os.path.join(ROOT, 'README.md'), 'w', encoding='utf-8').write(o)
+miss = [p['tab'] for u in U for p in u['pages'] if not os.path.exists(os.path.join(ROOT, 'thumbs', p['tab'] + '.webp'))]
+if miss: print('サムネイルがないページ', len(miss), '（python3 src/thumbs.py で作る）：' + ', '.join(miss[:8]))
 print('作成しました：index.html ほか', len(vs), 'ファイル、単元', len(U), '（うち src/units から', len(NEW), '）')
