@@ -160,6 +160,7 @@ parts.flower={get:()=>({a:M.a}),start:d=>{if(d){M.a=d.a}M.run=false;M.key='';set
 - トップの `index.html` は「#」で画面を切りかえるので、検索では全部で1ページとして扱われます。そこで `src/build.py` が、単元ごとに `https://chugaku-sim.com/<アドレス>/` のページを自動で作ります。中身はその単元のページだけで、題名・説明・サイトマップも単元の情報から作ります。手で直さないこと
 - アドレスは `src/slugs.json` で決めます（まとめ役だけが変更）。新しい単元を統合するときに1つ足します。書かないと単元の id がアドレスになります。**公開したアドレスは変えない**（検索の登録やリンクが切れるため）
 - 単元ごとのページでは `<html data-solo="最初のタブ">` が付き、`src/js/common.js` の `SOLO` で見分けます。今までの `https://chugaku-sim.com/#<タブ>` もそのまま使えます
+- `src/index.src` の `google-site-verification` は、Google Search Console の持ち主の確認用。消すと確認が外れるので残す
 
 ## アクセス数の記録
 
