@@ -1,0 +1,8 @@
+{"_説明": "単元ごとのページのアドレス（https://chugaku-sim.com/<ここの名前>/）。検索に登録されるので、一度公開したら変えない。書いていない単元は、単元の id がそのままアドレスになる。",
+"signed":"positive-negative-numbers","expressions":"algebraic-expressions","lineq":"linear-equations","polynomials":"polynomials","simul":"simultaneous-equations","factoring":"factoring","roots":"square-roots","quadratic":"quadratic-equations",
+"proportion":"proportion","line":"linear-function","uses":"linear-function-problems","square":"quadratic-function","squse":"quadratic-function-problems",
+"figures":"plane-figures","solid":"solid-figures","congruence":"parallel-congruence","quad":"triangles-quadrilaterals","similarity":"similarity","circles":"circle","pythagorean":"pythagorean-theorem",
+"data":"data-distribution","boxplot":"box-plot","probability":"probability","sampling":"sampling",
+"light":"light-sound","force1":"force","circuit":"electric-circuit","em":"electromagnetism","motion":"motion-energy","technology":"energy-technology",
+"matter":"substances","change":"chemical-change","chem":"ions","living":"living-things","body":"human-body-plants","heredity":"heredity","ecosystem":"ecosystem",
+"eq":"earthquake","strata":"volcano-strata","weather":"weather","sky":"astronomy"}

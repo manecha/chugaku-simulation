@@ -1,12 +1,16 @@
 // どの単元でも使う部品
-const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+// 単元ごとのページ（/pythagorean-theorem/ など）では SOLO に最初のタブの名前が入る。そのページにない単元の部品には、画面に出ない仮の要素を返す
+const SOLO=document.documentElement.dataset.solo,ghost={},limbo=document.createElement('section');
+const mkGhost=()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.getContext=t=>document.createElement('canvas').getContext(t);limbo.append(g);return g};
+const $=i=>document.getElementById(i)||(SOLO&&i!=='tally'?ghost[i]??=mkGhost():null),all=s=>[...document.querySelectorAll(s)];
 const press=(e,v)=>e.setAttribute('aria-pressed',v);
 
 // ページの切りかえ（#magnet などで画面を選ぶ）
 let now;
 function show(){
- const h=location.hash.slice(1),t=document.querySelector(`[data-tab="${CSS.escape(h)}"]`);
+ const h=location.hash.slice(1)||SOLO||'',t=document.querySelector(`[data-tab="${CSS.escape(h)}"]`);
  const v=t?t.closest('[data-view]').dataset.view:document.querySelector(`[data-view="${CSS.escape(h)}"]`)?h:'home';
+ if(SOLO&&!t){location.replace('../#'+h);return} // ほかの単元やトップ画面へ
  if(t){all('[data-tab]').forEach(e=>e.hidden=e!==t);all('.tabs a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');setTimeout(()=>{const b=a.closest('.tabs');b.scrollLeft+=a.getBoundingClientRect().left-b.getBoundingClientRect().left-60})}else a.removeAttribute('aria-current')})}
  all('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
  // 単元をえらぶ画面に戻ったら、すべての設定を最初に戻す
@@ -15,6 +19,8 @@ function show(){
  $('back').hidden=v==='home';scrollTo(0,0);tally(v,t&&h);
 }
 addEventListener('hashchange',show);
+// トップ画面の単元のボタンは、単元ごとのページへのリンク。ふつうに押したときは、ページを読みこみ直さずに切りかえる
+addEventListener('click',e=>{const a=e.target.closest?.('a[data-go]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.hash=a.dataset.go});
 
 // アクセス数の記録（GoatCounter）。どのページが開かれたかだけを送り、Cookie は使わない。
 // 公開サイト以外（確認用ページや点検中）と、「数えない」にした端末では送らない。送れなくても教材の動きには影響しない
@@ -52,6 +58,7 @@ const parts={};
 // リセット：開いたときの状態（init）に戻す
 function reset(k){const p=parts[k];p.start(structuredClone(p.init));if(k==='wire')reset('wire2')}
 function boot(){
+ if(SOLO)for(const k in parts)if(!document.querySelector(`[data-tab="${k}"]`)&&!(k==='wire2'&&document.querySelector('[data-tab="wire"]')))delete parts[k];
  const hot=window.claude?.hot;
  hot?.snapshot?.(()=>Object.fromEntries(Object.entries(parts).map(([k,p])=>[k,p.get()])));
  for(const p of Object.values(parts)){p.init=structuredClone(p.get());delete p.init.c} // c（方位磁石）は各単元の最初の配置を使う

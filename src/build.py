@@ -81,12 +81,41 @@ s = s.replace('<link rel="stylesheet" href="style.css">', '''<link rel="styleshe
 s = s.replace('<script>boot()</script>', '<script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js")</script>')
 # ファイルの中身が変わると番号も変わるので、古い保存分と混ざらない
 s = re.sub(r'(src|href)="([\w-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256(open(os.path.join(ROOT, m[2]), "rb").read()).hexdigest()[:8]}"', s)
-open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
+SLUG = json.load(open(os.path.join(S, 'slugs.json'), encoding='utf-8'))
+go = {u['start']: SLUG.get(u['id'], u['id']) for u in U if u['status'] == '公開'}
+top = re.sub(r'<li><a href="#([^"]+)">', lambda m: f'<li><a href="{go[m[1]]}/" data-go="{m[1]}">' if m[1] in go else m[0], s)
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(top)
 vs = re.findall(r'(?:src|href)="([\w-]+\.(?:js|css)\?v=\w+)"', s)
-# 検索エンジン向け：robots.txt とサイトマップ（ページはハッシュで切りかえるので、URLはトップの1つ）
+# 検索エンジン向け：単元ごとのページ・robots.txt・サイトマップ
+# トップの index.html は「#」で画面を切りかえるので、検索では1ページとして扱われる。そこで、その単元だけを入れたページを <アドレス>/index.html に作る
 import datetime
-open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: https://chugaku-sim.com/sitemap.xml\n')
-open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://chugaku-sim.com/</loc><lastmod>%s</lastmod></url>\n</urlset>\n' % datetime.date.today().isoformat())
+B0 = 'https://chugaku-sim.com/'; STY = ''.join(re.findall(r'<style>.*?</style>', s, re.S))
+LIB = {'common', 'fields', 'force', 'induction', 'stars', 'space', 'quake', 'chem', 'circuit', 'motion', 'linear'}; nid = {u['id'] for u in NEW}; njs = {os.path.basename(u['_js'])[:-3]: u['id'] for u in NEW}
+for u in U:
+    if u['status'] != '公開': continue
+    slug = SLUG.get(u['id'], u['id']); url = f'{B0}{slug}/'; own = re.search(r'<main data-view="' + u['id'] + r'".*?</main>', s, re.S)[0]; names = [H.unescape(p['name']) for p in u['pages']]
+    title = f'{u["name"]}のシミュレーション（{u["grade"]}{u["subject"]}）｜中学シミュレーション教室'
+    desc = f'{u["grade"]}{u["subject"]}「{u["name"]}」を、図を指で動かしながら学べる無料のシミュレーター。'
+    for i, n in enumerate(names):
+        if len(desc) + len(n) > 105: desc += 'など'; break
+        desc += ('、' if i else '') + n
+    desc += f'の全{len(names)}ページ。iPad・スマホ・パソコン対応。' if not desc.endswith('など') else f'全{len(names)}ページ。iPad・スマホ・パソコン対応。'
+    e = lambda x: H.escape(x, quote=True); h = s[:s.index('</head>')]
+    h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(title)}</title>', h).replace('<html ', f'<html data-solo="{u["start"]}" ', 1).replace(f'rel="canonical" href="{B0}"', f'rel="canonical" href="{url}"')
+    h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(desc), h); h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m[1] + e(desc), h)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(title), h).replace(f'property="og:url" content="{B0}"', f'property="og:url" content="{url}"')
+    ld = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{u["name"]}のシミュレーション', 'description': desc, 'url': url, 'inLanguage': 'ja', 'isAccessibleForFree': True, 'learningResourceType': 'シミュレーション', 'educationalLevel': '中学校' + u['grade'][1:] + '年', 'about': f'{u["subject"]} {u["name"]}', 'isPartOf': {'@type': 'WebSite', 'name': '中学シミュレーション教室', 'url': B0}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '中学シミュレーション教室', 'item': B0}, {'@type': 'ListItem', 'position': 2, 'name': u['name'], 'item': url}]}]
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, flags=re.S)
+    nav = s[s.index('<nav'):s.index('</nav>') + 6].replace('href="#home"', 'href="../"').replace(' hidden', '')
+    js = ''.join(m[0] for m in re.finditer(r'<script src="([\w-]+)\.js\?v=\w+"></script>', s) if (njs.get(m[1]) == u['id'] or m[1] in LIB if u['id'] in nid else m[1] not in njs))
+    body = own.replace(' hidden>', '>', 1); body = re.sub(r'<style>.*?</style>', '', body, flags=re.S)
+    page = h + STY + '</head><body>\n' + nav + '\n' + body + '\n' + js + s[s.index('<script>boot();'):].replace('register("sw.js")', 'register("../sw.js")')
+    page = re.sub(r'(src|href)="((?:[\w-]+\.(?:js|css)(?:\?v=\w+)?)|icon\.png|manifest\.json)"', r'\1="../\2"', page)
+    os.makedirs(os.path.join(ROOT, slug), exist_ok=True); open(os.path.join(ROOT, slug, 'index.html'), 'w', encoding='utf-8').write(page)
+today = datetime.date.today().isoformat()
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {B0}sitemap.xml\n')
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{B0}{p}</loc><lastmod>{today}</lastmod></url>\n' for p in [''] + [SLUG.get(u['id'], u['id']) + '/' for u in U if u['status'] == '公開']) + '</urlset>\n')
 open(os.path.join(ROOT, 'manifest.json'), 'w').write('{"name":"中学シミュレーション教室","short_name":"中学シミュ","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}')
 open(os.path.join(ROOT, 'sw.js'), 'w').write('''// ネットがあるときは最新を読み、ないときは前回保存した分を使う
 const N="chusim";
@@ -120,7 +149,7 @@ for ul in re.findall(r'<ul>.*?</ul>', home, re.S):
     for h, n, g in L:
         i = s.index(f'data-tab="{h}"'); a = s.rindex('<main', 0, i); tab = s[a:i]
         tl = [T(x) for x in re.findall(r'<a href="#[^"]+">(.*?)</a>', tab[tab.index('class="tabs"'):], re.S)]
-        o += f'| [{T(n)}](https://chugaku-sim.com/#{h}) | {T(g)} | {"、".join(tl)} |\n'
+        o += f'| [{T(n)}](https://chugaku-sim.com/{go.get(h, '#' + h)}{'/' if h in go else ''}) | {T(g)} | {"、".join(tl)} |\n'
     o += '\n'
 if wip: o += '準備中：' + '、'.join(wip) + '\n\n'
 o += '## 更新の記録\n\n' + ''.join(f'- {l}' for l in open(os.path.join(S, 'history.txt'), encoding='utf-8')) + '\n'

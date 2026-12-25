@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html data-solo="wsymbol" lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気象とその変化のシミュレーション（中2理科）｜中学シミュレーション教室</title>
+<meta name="description" content="中2理科「気象とその変化」を、図を指で動かしながら学べる無料のシミュレーター。天気図の記号、乾湿計と湿度表、1日の気温と湿度、圧力、大気圧、飽和水蒸気量と湿度、露点を調べる、湿度の計算練習、雲のでき方など全20ページ。iPad・スマホ・パソコン対応。">
+<link rel="canonical" href="https://chugaku-sim.com/weather/">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="中学シミュレーション教室"><meta property="og:title" content="気象とその変化のシミュレーション（中2理科）｜中学シミュレーション教室"><meta property="og:description" content="中2理科「気象とその変化」を、図を指で動かしながら学べる無料のシミュレーター。天気図の記号、乾湿計と湿度表、1日の気温と湿度、圧力、大気圧、飽和水蒸気量と湿度、露点を調べる、湿度の計算練習、雲のでき方など全20ページ。iPad・スマホ・パソコン対応。"><meta property="og:url" content="https://chugaku-sim.com/weather/"><meta property="og:image" content="https://chugaku-sim.com/icon.png"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LearningResource", "name": "気象とその変化のシミュレーション", "description": "中2理科「気象とその変化」を、図を指で動かしながら学べる無料のシミュレーター。天気図の記号、乾湿計と湿度表、1日の気温と湿度、圧力、大気圧、飽和水蒸気量と湿度、露点を調べる、湿度の計算練習、雲のでき方など全20ページ。iPad・スマホ・パソコン対応。", "url": "https://chugaku-sim.com/weather/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "シミュレーション", "educationalLevel": "中学校2年", "about": "理科 気象とその変化", "isPartOf": {"@type": "WebSite", "name": "中学シミュレーション教室", "url": "https://chugaku-sim.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中学シミュレーション教室", "item": "https://chugaku-sim.com/"}, {"@type": "ListItem", "position": 2, "name": "気象とその変化", "item": "https://chugaku-sim.com/weather/"}]}]</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=8b8b456a">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="中学シミュ">
+<style>
+#tally{margin:0;padding:12px 16px;text-align:center;font-size:12px;background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.home{display:grid}@media(min-width:960px){.home{grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(100vh - 62px)}}
+.home>div{background:var(--c);padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+/* 縦向きタブレット：数学と理科を上下に並べる */
+@media(min-width:640px) and (max-width:959px){.home{min-height:calc(100vh - 62px)}.home>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px 32px}.home ul{grid-column:2;grid-row:1/3;align-self:center}}
+.home h1{font-size:clamp(34px,6vw,56px)}.home svg{max-width:420px;margin:0 auto}
+.home ul{list-style:none;padding:0;display:grid;gap:10px}
+.home li>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 18px;border-radius:16px;line-height:1.35}
+.home a{background:var(--bg);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;border:2px solid var(--ink)}
+.home li.fld{font-weight:900;font-size:15px;color:var(--ink);opacity:.8;padding:6px 4px 0;margin-bottom:-4px}
+.home li span{color:var(--ink);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}.home small{font-size:15px;font-weight:700;flex:none}
+</style><style>.vq2,.vq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.vq3{grid-template-columns:repeat(3,minmax(0,1fr))}.vq2 button,.vq3 button{padding:9px 6px}
+.vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
+.vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
+.vqx{font-size:14px;color:#55697a;margin-top:-6px}</style><style>.wq2,.wq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.wq3{grid-template-columns:repeat(3,minmax(0,1fr))}.wq2 button,.wq3 button{padding:9px 6px}
+.wqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.wqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.wqc b{display:block;font-size:20px}
+.wqt{display:grid;gap:6px}.wqt>div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.wqt b{font-size:18px}.wqt span{font-weight:700}</style><style>.yq2,.yq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.yq3{grid-template-columns:repeat(3,minmax(0,1fr))}.yq2 button,.yq3 button{padding:9px 6px}
+.yqt{display:grid;gap:6px}.yqt>div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.yqt b{font-size:17px}.yqt span{font-weight:700}
+.yqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.yqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.yqc b{display:block;font-size:20px}</style><style>
+.v{font-family:"Times New Roman",serif!important;font-style:italic;font-size:1.1em;font-weight:inherit}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.75em;line-height:1.15}.fr i{font-style:normal;padding:0 3px}.fr i+i{border-top:2px solid}
+.lin .jeqn{font-size:26px;line-height:1.5;min-height:59px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}.lin .jeqn.lb{display:block}
+.lin .j3 b{font-size:18px}.lst{background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 16px;display:grid;gap:8px;font-size:18px;min-height:56px;align-content:center}
+.ltb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}.ltb td,.ltb th{border:2px solid var(--line);padding:2px;height:40px;line-height:1.2}.ltb th{background:var(--c);width:24%}
+.rng{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#233b47;border:3px solid var(--r);border-radius:14px;padding:8px 16px;min-height:60px}.rng span{font-weight:900;color:var(--r)}.rng b{font-size:24px;color:var(--r)}.sg{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;background:#fff6dc;color:#233b47;border-left:8px solid var(--r);border-radius:12px;padding:8px 14px;font-size:16px;opacity:.62}.sg.on{opacity:1;outline:3px solid var(--r)}.sg b{font-size:20px;color:var(--r)}.sgs{display:grid;gap:8px}.sgs:not(:has(.on)) .sg{opacity:1}.rng small{font-size:15px;color:#233b47;white-space:nowrap}.rng em{font-style:normal;font-size:14px;background:var(--r);color:#fff;border-radius:10px;padding:3px 9px;margin-left:8px;vertical-align:3px}.rngs{display:grid;gap:8px}.lin label{min-height:30px}.eq2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eq2 button{font-size:19px;padding-inline:8px}.lst p{margin:0}.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(min-width:960px){.lin .ctl{gap:10px}}
+</style><style>.j5{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}.j5 button{padding:6px 2px;min-height:50px}</style><style>.j3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.j4{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.j5w{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.j4 button,.j5w button{padding:8px 4px}</style><style>
+.tabs{display:flex;gap:22px;overflow-x:auto;margin-top:12px;padding:3px 3px 6px}
+.grp{flex:none}.grp>span{display:block;font-weight:900;font-size:15px;line-height:1.3;margin:0 0 4px 6px}.grp>div{display:flex;gap:6px}
+.tabs a{flex:none;min-height:46px;display:flex;align-items:center;padding:6px 14px;border-radius:24px;border:2px solid var(--ink);color:var(--ink);background:var(--bg);font-weight:700;text-decoration:none;line-height:1.3}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);font-weight:900}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.tri div{background:var(--soft);border-radius:14px;padding:8px 4px;font-size:15px;line-height:1.4}.tri b{display:block;font-size:24px}
+.cmp{cursor:grab;touch-action:none}.pole{fill:#fff!important;font-size:38px!important;font-weight:900!important}
+.seg{margin-top:12px}.seg button{flex:0 1 auto}
+.grab{cursor:grab;touch-action:none}#ilm,#il{transition:opacity .3s}
+#if,#ib,#ia,#ig,#gsg,#cf,#ca,#cp,#wo,#gt,#pw,#pt{pointer-events:none}
+.unit .head{padding-block:12px}.unit .head h1{font-size:26px}.tabs{margin-top:4px}
+@media(min-width:700px) and (max-width:959px){.tabs{gap:10px}.grp>div{gap:4px}.tabs a{padding:6px 8px;font-size:15px}}
+@media(min-width:960px){.unit section{padding-top:16px}}
+#gl,#wl,#cl{transition:opacity .3s}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{padding-inline:8px}
+</style><style>
+[data-view=sky] .tabs{gap:10px}[data-view=sky] .grp>div{gap:4px}[data-view=sky] .tabs a{padding-inline:8.5px}
+.w{fill:#fff!important;paint-order:stroke;stroke:#14203a;stroke-width:4px;stroke-linejoin:round}
+.duo{display:grid;gap:14px;margin-top:12px}@media(min-width:640px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.duo{max-width:calc(108vh);margin-inline:auto}}
+.duo canvas{display:block;width:100%;aspect-ratio:520/430;border-radius:4%/5%;touch-action:pan-y;cursor:grab}
+.pan{display:grid;gap:12px 28px;margin-top:14px;align-items:center}@media(min-width:640px){.pan{grid-template-columns:repeat(2,minmax(0,1fr))}.pan>.wide{grid-column:1/-1}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.four div{background:var(--soft);border-radius:14px;padding:6px 2px;font-size:14px;line-height:1.4}.four b{display:block;font-size:clamp(14px,2.1vw,20px)}
+.one button,.two button:only-child{width:100%;grid-column:1/-1}.four.tri2{grid-template-columns:repeat(2,minmax(0,1fr))}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.eight{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.five button,.eight button{padding-inline:3px}@media(max-width:639px){.eight{grid-template-columns:repeat(4,minmax(0,1fr))}.five button{font-size:14px}}
+.four button,.three button{padding-inline:4px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+</style><style>
+.dk{fill:#233b47!important}.grab{cursor:grab;touch-action:none}#g1{touch-action:pan-y;cursor:ew-resize}
+#qtb{width:100%;border-collapse:collapse;text-align:center;line-height:1.35}#qtb th,#qtb td{border:2px solid var(--line);padding:7px 4px}#qtb tr:first-child th{background:var(--c);font-size:15px}
+@media(max-width:600px){#qtb{font-size:14px}#qtb tr:first-child th{font-size:12px}}
+</style><style>.j2,.j3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.j3{grid-template-columns:repeat(3,minmax(0,1fr))}.j3>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.5}.j3 b{display:block;font-size:20px}.j2 button{padding:9px 6px}.jeqn{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:24px;font-weight:700}</style><style>.kec{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.kec div{background:#f3f8fa;border-radius:12px;padding:8px;text-align:center;font-size:14px}.kec b{display:block;font-size:20px}#kwkt table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}#kwkt th,#kwkt td{padding:5px 2px;border-bottom:1.5px solid #d3e0e6}</style><style>
+[data-view=chem] .tabs{gap:14px}[data-view=chem] sup,[data-view=chem] sub{font-size:.68em;line-height:0}[data-view=chem] small{font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:-.04em}[data-view=chem] .eight button{padding:6px 2px;line-height:1.2}
+#xa1,#xm1{cursor:pointer;touch-action:manipulation}.eqn{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-size:clamp(16px,2.4vw,21px)}
+</style><style>.bd2,.bd3,.bd4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.bd3{grid-template-columns:repeat(3,minmax(0,1fr))}.bd4{grid-template-columns:repeat(4,minmax(0,1fr))}.bd2 button,.bd3 button,.bd4 button{padding:9px 6px}
+.bdx1{grid-template-columns:1fr}.bdc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.bdc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.bdc b{display:block;font-size:20px}</style><style>
+.bx2,.bx3,.bx4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.bx3{grid-template-columns:repeat(3,minmax(0,1fr))}.bx3 button,.bx2 button{padding-inline:4px}
+.bx4 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:16px;font-weight:700;line-height:1.4}.bx4 b{display:block;font-size:25px;line-height:1.35}
+.bxq{font-size:19px;font-weight:900;line-height:1.5;background:#fff6dc;color:#233b47;border-radius:14px;padding:12px 18px}.bxq b{color:#c85a00}.bxq small{display:block;font-size:15px;color:#55697a}
+.bx1st{color:light-dark(#1f8a4c,#74d69c)}.bxme{color:light-dark(#1f6fd0,#86bbff)}.bx3rd{color:light-dark(#7433c9,#c3a0ff)}.bxr{color:light-dark(#cf2438,#ff8d98)}
+.bx3 button.ok{opacity:1;background:light-dark(#d5efdf,#1f5236);border-color:#1f8a4c}.bx3 button.ng{opacity:.55;text-decoration:line-through}
+#bxep:disabled{opacity:.4}.bxs{display:grid}.bxs>span{grid-area:1/1}.bxh{visibility:hidden}
+</style><style>.kg2,.kg3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kg3{grid-template-columns:repeat(3,minmax(0,1fr))}.kg2 button,.kg3 button{padding:9px 6px}
+.kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
+.kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
+.kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
+#kgq1 [data-d]{cursor:pointer;touch-action:manipulation}</style><style>
+.cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
+.cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
+.cqr{color:light-dark(#cf2438,#ff8d98)}.cqb{color:light-dark(#1f6fd0,#86bbff)}.cqg{color:light-dark(#1f8a4c,#7fd6a0)}.cqo{color:light-dark(#c85a00,#ff9a3d)}.cqp{color:light-dark(#7433c9,#c39bff)}
+.cqst{display:grid}.cqst>span{grid-area:1/1}.cqh{visibility:hidden}
+.cqq{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.cqq span{white-space:nowrap}.cqq .cqst>span{white-space:normal;align-self:center}#cqbq{min-height:calc(3em + 20px);display:grid;place-content:center}.cqq small{font-size:15px}
+.cqq .cqr{color:#cf2438}.cqq .cqb{color:#1f6fd0}.cqq .cqg{color:#1f8a4c}.cqq .cqo{color:#c85a00}.cqq .cqp{color:#7433c9}
+</style><style>
+.gk1,.gk2,.gk3,.gk4{display:grid;gap:10px}.gk2{grid-template-columns:repeat(2,minmax(0,1fr))}.gk3{grid-template-columns:repeat(3,minmax(0,1fr))}.gk4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gk1{gap:8px}.gk1 button{text-align:left;min-height:46px;padding-block:6px}.gk2 button,.gk3 button,.gk4 button{padding-inline:4px}
+.gk3 div,.gk4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.gk3 div b,.gk4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.gk4 div b{font-size:20px}.gk3 b small,.gk4 b small{font-size:14px}.gk3 div b.gkt{font-size:18px;line-height:1.8}
+.gkr{color:light-dark(#cf2438,#ff8d98)}.gkb{color:light-dark(#1f6fd0,#86bbff)}.gkg{color:light-dark(#1f8a4c,#7fd6a0)}.gko{color:light-dark(#c85a00,#ff9a3d)}.gkp{color:light-dark(#7433c9,#c39bff)}
+.gkst{display:grid}.gkst>span{grid-area:1/1}.gkh{visibility:hidden}
+.gkq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.gkq span{white-space:nowrap}.gkq .gkst>span{white-space:normal}.gkq small{font-size:15px}
+.gkq .gkr{color:#cf2438}.gkq .gkb{color:#1f6fd0}.gkq .gkg{color:#1f8a4c}.gkq .gko{color:#c85a00}.gkq .gkp{color:#7433c9}.gkq s{opacity:.45}.gkq.s{font-size:clamp(17px,1.8vw,20px)}
+.gkf div.on{background:var(--c)}.gkf div{font-size:15px;line-height:1.4;display:grid;align-content:center;min-height:74px}
+.gkw{background:var(--soft);border-radius:14px;padding:10px 16px;font-size:17px;font-weight:700;line-height:1.75}.gkw p{padding-left:1.6em;text-indent:-1.6em}.gkw p.n{padding-left:0;text-indent:0}.gkw span{white-space:nowrap}.gkw u{display:inline-block;max-width:100%;height:1.5em;overflow:hidden;vertical-align:middle;text-indent:0;text-decoration:none;border-radius:8px;border:2px dashed var(--line);padding:0 .6em;color:transparent}.gkw u.on{border:2.5px solid #e0782a}.gkw i{font-style:normal;font-size:15px;color:var(--sub)}.gkw b{color:light-dark(#1f6fd0,#86bbff)}
+</style><style>
+.dtt{border-collapse:separate;border-spacing:0;width:100%;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.dtt th,.dtt td{padding:3px 10px;border-bottom:1.5px solid var(--line);text-align:center}.dtt th{font-size:15px;background:var(--soft)}
+.dtt td:first-child{white-space:nowrap}.dtt td:nth-child(2){width:40%;text-align:left}.dtt td:last-child{font-size:21px;font-weight:900}.dtt tr.on td{background:light-dark(#ffe9d8,#5a3a1f)}.dtt tr:last-child td{border-bottom:0;font-weight:900}
+.dtt svg{display:inline-block;width:24px;height:24px;margin-right:5px;vertical-align:middle;stroke:currentColor}
+.dt3,.dt5{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.dt5{grid-template-columns:repeat(4,minmax(0,1fr))}.dt2 button,.dt3 button,.dt5 button{padding-inline:4px}.dtt.f td:nth-child(n){width:auto;text-align:center;font-size:17px;font-weight:700}.dtt.f td:last-child,.dtt.f tr:last-child td{font-weight:900}.dtt.f th{line-height:1.25}.dt4.m b{font-size:21px}.dtk small{font-size:15px}.dtk.q{font-size:19px;text-align:left;padding:12px 18px}
+.dt4,.dt2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dt4 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:16px;font-weight:700;line-height:1.4}.dt4 b{display:block;font-size:26px;line-height:1.35}
+.dt4 small{font-size:18px}@media(max-width:430px){.dtt th,.dtt td{padding-inline:5px}.dtt td:first-child{font-size:16px}.dtt svg{width:21px;height:21px;margin-right:2px}}
+.dtr{color:light-dark(#cf2438,#ff8d98)}.dtb{color:light-dark(#1f6fd0,#86bbff)}.dtg{color:light-dark(#1f8a4c,#74d69c)}
+.dta{color:light-dark(#7433c9,#c3a0ff)}.dto{color:light-dark(#c85a00,#ff9a3d)}.dtgl{color:#1f8a4c}
+.dtk{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.dtk span{white-space:nowrap}.dtk b{color:#c85a00}
+.dts{display:grid}.dts>span{grid-area:1/1}.dth{visibility:hidden}
+</style><style>.sz2,.sz3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.sz3{grid-template-columns:repeat(3,minmax(0,1fr))}.sz4{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.sz2 button,.sz3 button,.sz4 button{padding:9px 6px}
+.szc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.szc.t{grid-template-columns:repeat(3,minmax(0,1fr))}.szc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.szc b{display:block;font-size:19px}
+.szq button.ok{background:var(--c);border-color:var(--ink);font-weight:900}.szq button.ng{text-decoration:line-through;opacity:.6}</style><style>
+.mj2,.mj3,.mj4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.mj3{grid-template-columns:repeat(3,minmax(0,1fr))}.mj4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mj2 button,.mj3 button,.mj4 button{padding-inline:4px}
+.mjx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.mjeq{overflow-wrap:anywhere;font-size:clamp(20px,2.3vw,25px);font-weight:900;line-height:1.6;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.mjeq>span{white-space:nowrap}.mjeq .mjx{color:#c85a00}
+.mjeq small{font-size:15px;font-weight:700}.mjp{color:#cf2438}.mjn{color:#1f6fd0}.mjg{color:#1f7a44}.mjv{color:#7433c9}.mjo{color:#c85a00}
+.mjf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.mjf>span{display:block;padding:0 .25em}.mjf>span+span{border-top:2.5px solid currentColor}
+.mjst{display:grid}.mjst>span{grid-area:1/1}.mjh{visibility:hidden}
+.mjq{font-weight:900}
+[data-view=expressions] .tabs{gap:14px}
+</style><style>
+.ib2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ib2 button{padding-inline:4px}.ibg{column-gap:20px}
+.ibx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.ibeq{overflow-wrap:anywhere;font-size:clamp(19px,2.1vw,23px);font-weight:900;line-height:1.6;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.ibeq>span{white-space:nowrap}.ibeq .ibx{color:#c85a00}
+.ibeq small{font-size:15px;font-weight:700}.ibp{color:#cf2438}.ibn{color:#1f6fd0}.ibr{color:#1f7a44}
+.ibst{display:grid}.ibst>span{grid-area:1/1}.ibh{visibility:hidden}
+[data-view=factoring] .tabs{gap:14px}
+@media(min-width:960px){[data-view=factoring] .tabs a{padding-inline:11px;font-size:16px}}
+</style><style>
+.hz2,.hz3,.hz4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hz3{grid-template-columns:repeat(3,minmax(0,1fr))}.hz4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hz2 button,.hz3 button,.hz4 button{padding-inline:4px}
+.hz3 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.hz3 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.hz3 b small{font-size:15px}
+.hzr{color:light-dark(#cf2438,#ff8d98)}.hzb{color:light-dark(#1f6fd0,#86bbff)}.hzg{color:light-dark(#1f8a4c,#7fd6a0)}.hzo{color:light-dark(#c85a00,#ff9a3d)}
+.hzst{display:grid}.hzst>span{grid-area:1/1}.hzh{visibility:hidden}
+.hzq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}
+.hzc{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.hzc div{background:var(--soft);border-radius:14px;padding:8px 2px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.hzc div b{display:block;font-size:21px;line-height:1.4;white-space:nowrap}.hzc b small{font-size:14px}
+.hzfr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.hzfr span{display:block;padding:0 .2em}.hzfr span+span{border-top:2px solid currentColor}
+.hzw{background:var(--soft);border-radius:14px;padding:8px 16px;display:grid;gap:6px}.hzw p{display:flex;align-items:center;flex-wrap:wrap;min-height:50px;font-size:18px;font-weight:700}.hzw p>span:first-child{flex:none;width:5.6em}.hzw p+p{border-top:2px solid var(--line);padding-top:6px}.hzw b{font-size:21px}
+.hzq u{text-decoration-color:#e0782a;text-decoration-thickness:4px;text-underline-offset:4px}.hzq small{font-size:15px}
+</style><style>.hr1,.hr2,.hr3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hr1{grid-template-columns:1fr}.hr3{grid-template-columns:repeat(3,minmax(0,1fr))}.hr1 button,.hr2 button,.hr3 button{padding:9px 6px}
+.hrc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.hrc.hrt{grid-template-columns:repeat(3,minmax(0,1fr))}.hrc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.hrc b{display:block;font-size:20px}</style><style>
+.he2,.he3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.he3{grid-template-columns:repeat(3,minmax(0,1fr))}.he2 button,.he3 button{padding-inline:6px}
+.heeq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.55;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.heeq span{display:block}.heeq small{font-size:15px}
+.hest{display:grid}.hest>span{grid-area:1/1}.heh{visibility:hidden}
+</style><style>.lv2,.lv3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.lv3{grid-template-columns:repeat(3,minmax(0,1fr))}.lv2 button,.lv3 button{padding:9px 6px}#lvmsay{min-height:11em}</style><style>.pq2,.pq3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.pq3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq2 button,.pq3 button{padding:9px 6px}
+.pqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.pqc b{display:block;font-size:20px}.pqa{display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));gap:6px;align-items:center;margin-top:6px}.pqa button{padding:8px 2px;font-size:13px}.pqa button.ok{background:var(--c);border-color:var(--ink);font-weight:900}.pqa button.ng,.pq2 button.ng{text-decoration:line-through;opacity:.6}.pq2 button.ok{background:var(--c);border-color:var(--ink)}</style><style>
+.tk2,.tk3,.tk4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.tk3{grid-template-columns:repeat(3,minmax(0,1fr))}.tk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tk2 button,.tk3 button,.tk4 button{padding-inline:4px}.tkb{column-gap:20px}
+.tkx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900;color:light-dark(#c85a00,#ff9a3d)}
+.tkeq{font-size:clamp(19px,2.2vw,24px);font-weight:900;line-height:1.65;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.tkeq span{white-space:nowrap}.tkeq .tkx{color:#c85a00}
+.tkf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .12em}.tkf>span{display:block;padding:0 .25em}.tkf>span+span{border-top:2.5px solid currentColor}
+.tkst{display:grid}.tkst>span{grid-area:1/1}.tkh{visibility:hidden}
+</style><style>
+.kk2,.kk3,.kk4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kk3{grid-template-columns:repeat(3,minmax(0,1fr))}.kk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kk2 button,.kk3 button,.kk4 button{padding-inline:4px}
+.kkk{font-size:clamp(18px,1.9vw,22px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.kkk b{color:#c85a00}.kkk span{white-space:nowrap}
+.kkk small{font-size:16px;display:block}
+.kkf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}.kkf i{display:block;font-style:normal;padding:0 5px}.kkf i+i{border-top:2.5px solid currentColor}.say .kkf{font-size:15px}
+.kks{display:grid}.kks>span{grid-area:1/1}.kkh{visibility:hidden}
+.kkr{color:light-dark(#cf2438,#ff8d98)}.kkb{color:light-dark(#1f6fd0,#86bbff)}.kko{color:light-dark(#c85a00,#ff9a3d)}
+.kkq{font-weight:700;margin-bottom:6px}
+</style><style>
+.pr2,.pr3,.pr4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.pr3{grid-template-columns:repeat(3,minmax(0,1fr))}.pr4{grid-template-columns:repeat(4,minmax(0,1fr))}.pr2 button,.pr3 button,.pr4 button{padding-inline:6px}
+.prv{font-family:"Times New Roman",serif!important;font-style:italic;font-size:1.12em;font-weight:inherit}
+.prf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.74em;line-height:1.12;margin:0 .08em}.prf>span{padding:0 4px}.prf>span+span{border-top:2.5px solid}
+.preq{background:#fff6dc;color:#233b47;border-radius:14px;padding:8px 10px;font-size:clamp(23px,2.6vw,28px);font-weight:900;line-height:1.4;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}.preq.s{font-size:18px;line-height:1.55}
+.prx{color:light-dark(#c85a00,#ff9a3d)}.pry{color:light-dark(#7433c9,#b98aff)}.pra{color:light-dark(#cf2438,#ff8d98)}.preq .prx,.prs .prx{color:#c85a00}.preq .pry,.prs .pry{color:#7433c9}.preq .pra,.prs .pra{color:#cf2438}
+.prt{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700;font-size:17px}.prt td,.prt th{border:2px solid var(--line);padding:2px 0;height:42px;line-height:1.15}.prt th{background:var(--c);font-weight:900}.prt .on{background:#ffe9a8;color:#233b47;font-weight:900}
+.prs{display:grid;gap:8px}.prs>div{display:flex;align-items:center;gap:10px;min-height:56px;background:#fff6dc;color:#233b47;border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.45}.prs>div>b{flex:none;width:28px;height:28px;border-radius:50%;background:#233b47;color:#fff;text-align:center;line-height:28px;font-size:16px}.prs>div>span>strong{font-size:21px;font-weight:900;white-space:nowrap}.prs>.off{background:var(--soft)}.prs>.off>b{background:var(--field)}.prs>.off>span{visibility:hidden}
+#prd1,#pre1,#pri1,#prm1{overflow:visible}
+.prt td>span{display:block;line-height:1.3}.prt td.tall{height:92px}
+.prk{display:grid}.prk>span{grid-area:1/1}.prh{visibility:hidden}
+</style><style>
+.py2,.py3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.py3{grid-template-columns:repeat(3,minmax(0,1fr))}.py2 button,.py3 button{padding-inline:4px}.pysl{column-gap:20px}.pyg{display:grid;gap:14px}
+.pyq{font-weight:900;margin-bottom:6px}
+.pyc div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.pyc div b{display:block;font-size:23px;line-height:1.55;white-space:nowrap}
+.pyb3 button{font-size:15px;padding:8px 2px}.pyb3 button b{display:block;font-size:23px;line-height:1.5}
+.pyeq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.75;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px;overflow-wrap:anywhere}.pyeq>span{white-space:nowrap}.pyeq small{font-size:16px;font-weight:700}
+.pyca{color:light-dark(#1f6fd0,#86bbff)}.pycb{color:light-dark(#1f8a4c,#7fd6a0)}.pycc{color:light-dark(#cf2438,#ff8d98)}.pycx{color:light-dark(#c85a00,#ffae66)}
+.pyeq .pyca{color:#1f6fd0}.pyeq .pycb{color:#1f8a4c}.pyeq .pycc{color:#cf2438}.pyeq .pycx{color:#c85a00}.pyeq .pycv{color:#7433c9}
+.pyrt{display:inline-block;position:relative;padding-left:.56em;line-height:1.12;white-space:nowrap;margin-inline:.05em}.pyrt>svg{position:absolute;left:0;top:0;width:.58em;height:100%;overflow:visible}.pyrt>svg path{fill:none;stroke:currentColor;stroke-width:.095em;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.pyrt>span{display:block;border-top:.095em solid currentColor;padding:.05em .1em 0 .06em}
+.pyrt0{margin-right:.12em}.pyrt0>span{width:.42em}
+.pyfr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.pyfr>span{display:block;padding:0 .2em}.pyfr>span+span{border-top:2px solid currentColor}
+.pyit{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.pyst{display:grid}.pyst>span{grid-area:1/1}.pyh{visibility:hidden}.say small{color:var(--sub);font-size:15px}
+.pyv{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.pyv:active{cursor:grabbing}
+#pydcell div,#pyjcell div{min-height:92px}#pylk button,#pyok button{font-size:16px}#pyneq,#pyoeq{display:grid;align-content:center;min-height:164px}
+[data-view=pythagorean] .tabs{gap:14px}
+</style><style>
+.qd2,.qd3,.qd4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.qd3{grid-template-columns:repeat(3,minmax(0,1fr))}.qd4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qd2 button,.qd3 button,.qd4 button{padding-inline:4px}
+.qdc>div{background:var(--soft);border:2px solid transparent;border-radius:14px;padding:6px 2px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.qdc>div b{display:block;font-size:22px;line-height:1.35;white-space:nowrap}.qd4.qdc>div b{font-size:20px}.qdc b small{font-size:14px}.qdc>div.qdon{border-color:light-dark(#1f8a4c,#7fd6a0);background:light-dark(#e2f5e8,#1f3f2c)}
+.qdr{color:light-dark(#cf2438,#ff8d98)}.qdb{color:light-dark(#1f6fd0,#86bbff)}.qdg{color:light-dark(#1f8a4c,#7fd6a0)}.qdo{color:light-dark(#c85a00,#ff9a3d)}.qdp{color:light-dark(#7433c9,#b98aff)}.qdn{color:var(--sub)}
+.qdst{display:grid}.qdst>span{grid-area:1/1}.qdh{visibility:hidden}
+.qdq{font-size:20px;font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}
+.qdw{background:var(--soft);border-radius:14px;padding:6px 16px}.qdw p{display:flex;align-items:center;flex-wrap:wrap;min-height:42px;font-size:17px;font-weight:700}.qdw p>span:first-child{flex:none;width:5.4em}.qdw p+p{border-top:2px solid var(--line)}.qdw b{font-size:20px}
+.qdt{font-weight:700;margin-bottom:6px}
+</style><style>
+.nj2,.nj3,.nj4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.nj3{grid-template-columns:repeat(3,minmax(0,1fr))}.nj4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nj2 button,.nj3 button,.nj4 button{padding-inline:4px}.nj3 button{white-space:nowrap;font-size:clamp(14px,3.7vw,17px)}
+.njq{font-weight:900;margin-bottom:6px}
+.njeq{font-size:clamp(19px,2.1vw,23px);font-weight:900;line-height:1.7;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.njeq>span{display:block;white-space:nowrap}.njeq small{font-size:15px;font-weight:700}
+.njx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.njr{display:inline-block;position:relative;padding-left:.56em;line-height:1.12;white-space:nowrap;margin-inline:.05em}.njr>svg{position:absolute;left:0;top:0;width:.58em;height:100%;overflow:visible}.njr>svg path{fill:none;stroke:currentColor;stroke-width:.095em;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.njr>span{display:block;border-top:.095em solid currentColor;padding:.05em .1em 0 .06em}
+.njf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.86em}.njf>span{display:block;padding:0 .25em}.njf>span+span{border-top:2px solid currentColor}
+.njst{display:grid}.njst>span{grid-area:1/1}.njh{visibility:hidden}
+.njc1{color:#7433c9}.njc2{color:#c85a00}.njc3{color:#1f6fd0}.njc4{color:#1f7a44}.njc5{color:#cf2438}
+.njno{color:#6d7f89}.njno small{color:#cf2438}
+.njeq .njf{margin-block:.22em}.nj4 button{white-space:nowrap;font-size:clamp(13px,3.4vw,16px)}
+</style><style>
+.rt2,.rt3,.rt4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.rt4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rt2 button,.rt3 button,.rt4 button{padding-inline:4px}
+.rtq{font-weight:900;margin-bottom:6px}
+.rteq{font-size:clamp(20px,2.3vw,25px);font-weight:900;line-height:1.75;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px;overflow-wrap:anywhere}.rteq>span{white-space:nowrap}.rteq small{font-size:16px;font-weight:700}
+.rtr{display:inline-block;position:relative;padding-left:.56em;line-height:1.12;white-space:nowrap;margin-inline:.05em}.rtr>svg{position:absolute;left:0;top:0;width:.58em;height:100%;overflow:visible}.rtr>svg path{fill:none;stroke:currentColor;stroke-width:.095em;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.rtr>span{display:block;border-top:.095em solid currentColor;padding:.05em .1em 0 .06em}
+.rt0{margin-right:.12em}.rt0>span{width:.42em}
+.rteq .rtr{margin-block:.12em}
+.rt6{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}.rt6 button{padding-inline:2px}
+.rtx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.rtf{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.rtf>span{display:block;padding:0 .25em}.rtf>span+span{border-top:2px solid currentColor}
+[data-view=roots] sup{font-size:.62em;line-height:0;vertical-align:.62em}
+.rtst{display:grid}.rtst>span{grid-area:1/1}.rth{visibility:hidden}
+.rtred{color:#cf2438}.rtblu{color:#1f6fd0}.rtgrn{color:#1f7a44}.rtorg{color:#c85a00}.rtvio{color:#7433c9}
+[data-view=roots] .tabs{gap:14px}
+</style><style>
+.hyx{font-family:"Times New Roman",serif;font-style:italic;font-size:1.12em;line-height:0;font-weight:900}
+.hy2,.hy3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hy3{grid-template-columns:repeat(3,minmax(0,1fr))}.hy2 button,.hy3 button{padding-inline:4px}
+.hyk{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.hyk span{white-space:nowrap}.hyk b{color:#c85a00}.hyk small{font-size:15px;display:block}.hyk .r{color:#cf2438}
+.hyf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 4px}.hyf i{font-style:normal;padding:0 5px}.hyf i:first-child{border-bottom:2.5px solid currentColor}
+.hys{display:grid}.hys>span{grid-area:1/1}.hyh{visibility:hidden}
+.hyo{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style><style>
+.ng2,.ng3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.ng3{grid-template-columns:repeat(3,minmax(0,1fr))}.ng2 button{padding-inline:6px}
+.ng3 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.ng3 b{display:block;font-size:26px;line-height:1.35}
+.ngeq{overflow-wrap:anywhere;font-size:clamp(22px,2.5vw,27px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.ngeq span{white-space:nowrap}
+.ngp{color:light-dark(#cf2438,#ff8d98)}.ngn{color:light-dark(#1f6fd0,#86bbff)}.ngeq .ngp{color:#cf2438}.ngeq .ngn{color:#1f6fd0}
+.ngeq small{font-size:15px}.ngeq sup{font-size:.62em;line-height:0;vertical-align:.7em}.ngeq.s{font-size:clamp(19px,2vw,22px)}
+.ng4{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.ng4 button{font-size:22px;padding-inline:4px}.nghi{background:var(--soft);border-radius:14px;padding:8px 18px;font-weight:900}.nghi::before{content:"ためした順番";font-size:15px;font-weight:700}
+.ngst{display:grid}.ngst>span{grid-area:1/1}.ngh{visibility:hidden}.ngl{display:block;font-size:.8em}
+.ngm{display:inline-block;margin:0 .14em;min-width:1.15em;border-radius:8px;border:2.5px solid #e0782a;line-height:1.15;color:#c85a00}.ngm.on{background:#e0782a;color:#fff}.ngeq .ngm.on{color:#fff}
+</style><style>
+.sj2,.sj3,.sj4,.sj5{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.sj3{grid-template-columns:repeat(3,minmax(0,1fr))}.sj4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sj5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sj2 button,.sj3 button,.sj4 button,.sj5 button{padding-inline:4px}
+.sjc>div{background:var(--soft);border:2px solid transparent;border-radius:14px;padding:6px 2px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.sjc>div b{display:block;font-size:22px;line-height:1.35;white-space:nowrap}.sjc b small{font-size:14px}.sjc>div.sjon{border-color:light-dark(#1f8a4c,#7fd6a0);background:light-dark(#e2f5e8,#1f3f2c)}
+.sjr{color:light-dark(#cf2438,#ff8d98)}.sjb{color:light-dark(#1f6fd0,#86bbff)}.sjg{color:light-dark(#1f8a4c,#7fd6a0)}.sjo{color:light-dark(#c85a00,#ff9a3d)}.sjp{color:light-dark(#7433c9,#b98aff)}.sjn{color:var(--sub)}
+.sjst{display:grid}.sjst>span{grid-area:1/1}.sjh{visibility:hidden}
+#sjpc .sjf{font-size:18px}#sjpc b{height:46px;display:flex;align-items:center;justify-content:center;gap:2px}
+.sjq{font-size:20px;font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}
+.sjt{font-weight:700;margin-bottom:6px}
+.sjw{background:var(--soft);border-radius:14px;padding:4px 14px}.sjw>p{display:grid;grid-template-columns:var(--g,1fr 1fr 1fr);align-items:center;min-height:40px;font-size:17px;font-weight:700;text-align:center;white-space:nowrap}.sjw>p+p{border-top:2px solid var(--line)}.sjw>p:first-child.sjhd{font-size:15px;min-height:32px;color:var(--sub)}.sjw b{font-size:20px}
+.sjf{display:inline-block;vertical-align:middle;text-align:center;font-style:normal;line-height:1.15;margin:0 .15em}.sjf>i{display:block;font-style:normal;padding:0 .25em}.sjf>i+i{border-top:2px solid currentColor}
+</style><style>
+.rz2,.rz3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.rz3{grid-template-columns:repeat(3,minmax(0,1fr))}.rz2 button,.rz3 button{padding-inline:4px}.rz2>div{display:grid;gap:8px;align-content:start}
+.rzt{font-weight:700;margin-bottom:6px}.rzx{color:light-dark(#7433c9,#c9a4ff)}.rzy{color:light-dark(#c85a00,#ff9a3d)}
+.rzeq{font-size:clamp(18px,2vw,21px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.rzeq>span{display:block}.rzeq .rzx{color:#7433c9}.rzeq .rzy{color:#c85a00}.rzeq small{font-size:15px;color:#55697a;margin-right:6px}
+.rzst{display:grid}.rzst>span{grid-area:1/1}.rzh{visibility:hidden}
+.rzf{display:inline-grid;vertical-align:middle;font-size:.78em;line-height:1.15;margin:0 2px}.rzf i{font-style:normal}.rzf i+i{border-top:2px solid currentColor}
+.rzc>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.4}.rzc b{display:block;font-size:19px}
+</style><style>
+.kz2,.kz3,.kz4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kz3{grid-template-columns:repeat(3,minmax(0,1fr))}.kz4{grid-template-columns:repeat(4,minmax(0,1fr))}.kz2 button,.kz3 button,.kz4 button{padding-inline:4px}
+.kzc div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.kzc b{display:block;font-size:24px;line-height:1.35}
+.kzeq{font-size:clamp(20px,2.3vw,25px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}
+.kzr{color:light-dark(#cf2438,#ff8d98)}.kzb{color:light-dark(#1f6fd0,#86bbff)}.kzg{color:light-dark(#1f8a4c,#74d69b)}.kzo{color:light-dark(#c85a00,#ffae66)}
+.kzeq .kzr{color:#cf2438}.kzeq .kzb{color:#1f6fd0}.kzeq .kzg{color:#1f8a4c}.kzeq .kzo{color:#c85a00}
+.kzst{display:grid}.kzst>span{grid-area:1/1}.kzh{visibility:hidden}
+.kzv{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.kzv:active{cursor:grabbing}
+.kzeq small{font-size:15px;display:inline-block;line-height:1.5}.kzeq.s{font-size:clamp(17px,1.75vw,19px);line-height:1.9;text-align:left;padding:8px 14px}.kzeq b{white-space:nowrap}
+.kzfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.82em;margin-inline:2px}.kzfr span:first-child{border-bottom:2px solid currentColor;padding-inline:3px}
+.kzcb button{padding:8px 4px;font-size:15px;line-height:1.35}.kzcb b{display:block;font-size:26px;line-height:1.3}.kzcb small{font-size:13px;font-weight:700}.kzcb button:disabled{opacity:.6}
+.kzs button{padding-inline:4px;font-size:16px}
+</style><style>.gj2,.gj3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.gj3{grid-template-columns:repeat(3,minmax(0,1fr))}.gj2 button,.gj3 button{padding:9px 6px}
+.gjc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.gjc.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gjc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.gjc b{display:block;font-size:20px}
+.gjt{width:100%;border-collapse:collapse;text-align:center;font-size:15px;line-height:1.4;table-layout:fixed}.gjt th,.gjt td{padding:6px 2px;border-bottom:1.5px solid var(--line)}.gjt td b{font-size:17px}
+.gja{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-top:6px}.gja b{text-align:center}.gja button{padding:8px 2px;font-size:15px;min-height:46px}.gja button.ok{background:var(--c);border-color:var(--ink);font-weight:900}.gja button.ng{text-decoration:line-through;opacity:.6}</style><style>.kt2,.kt3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kt3{grid-template-columns:repeat(3,minmax(0,1fr))}.kt2 button,.kt3 button{padding:9px 6px}
+.ktc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.ktc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.ktc b{display:block;font-size:20px}.kt2 button.ok{background:var(--c);border-color:var(--ink);font-weight:900}.kt2 button.ng{text-decoration:line-through;opacity:.6}</style></head><body>
+<nav><a href="../" style="gap:8px;white-space:nowrap" aria-label="中学シミュレーション教室 ホーム"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true" style="flex:none;width:22px;height:28px"><defs><clipPath id="logofl"><path d="M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2Z"/></clipPath></defs><g clip-path="url(#logofl)"><rect width="24" height="30" fill="#fff"/><rect y="17" width="12" height="13" fill="#8fd3ee"/><rect x="12" y="17" width="12" height="13" fill="#b9e07a"/></g><path d="M7 2h10M9 2v9L2 24a3 3 0 0 0 3 4h14a3 3 0 0 0 3-4L15 11V2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="22" r="1.6" fill="#fff"/><circle cx="15" cy="19.5" r="1.2" fill="#fff"/></svg>中学シミュレーション教室</a><a href="../" id="back">単元をえらぶ</a></nav>
+<main data-view="weather" class="sci unit">
+
+<div class="head"><h1>気象とその変化</h1><div class="tabs"><div class="grp"><span>気象観測</span><div><a href="#wsymbol">天気図の記号</a><a href="#hygro">乾湿計と湿度表</a><a href="#daytemp">1日の気温と湿度</a></div></div><div class="grp"><span>圧力と大気圧</span><div><a href="#pressure">圧力</a><a href="#airpress">大気圧</a></div></div><div class="grp"><span>水蒸気と雲</span><div><a href="#humid">飽和水蒸気量と湿度</a><a href="#dewpoint">露点を調べる</a><a href="#humcalc">湿度の計算練習</a><a href="#cloudrise">雲のでき方</a><a href="#cloudlab">雲をつくる実験</a></div></div><div class="grp"><span>大気の動き</span><div><a href="#isobar">等圧線と風</a><a href="#highlow">高気圧と低気圧</a><a href="#frontform">前線のでき方</a><a href="#frontpush">寒気と暖気のおし合い</a><a href="#frontcut">前線のつくりと雲</a><a href="#frontpass">前線の通過と天気</a></div></div><div class="grp"><span>日本の天気</span><div><a href="#seabreeze">海陸風</a><a href="#monsoon">季節風と冬の雪</a><a href="#airmass">気団と四季の天気</a><a href="#westerly">偏西風と台風</a></div></div></div></div>
+
+<!-- 気象観測 -->
+<section data-tab="wsymbol"><h2 data-reset="wsymbol">天気図の記号は、天気・風向・風力を表す</h2><p>オレンジ色の印をつかんで回し、風向を変えよう。下のボタンとバーで、天気と風力も変えられます。</p>
+<div class="lab"><svg id="kte1" viewBox="0 0 620 450" role="img" aria-label="天気図の記号"></svg>
+<div class="ctl"><div class="wide"><p><b>天気</b></p><div class="kt3" id="ktew"></div></div><div class="wide"><label for="ktef">風力 <output id="ktefo"></output></label><input type="range" id="ktef" min="0" max="12" step="1" value="3"></div><div class="kt2 wide"><button id="ktequiz" class="main">問題を出す</button><button id="kteend">問題をやめる</button></div><p class="say wide" id="ktesay"></p></div></div></section>
+
+<section data-tab="hygro" hidden><h2 data-reset="hygro">乾球と湿球の温度の差から、湿度が分かる</h2><p>赤と青の印を上下に動かして、2つの温度計の示す温度を変えよう。</p>
+<div class="lab"><svg id="ktf1" viewBox="0 0 620 450" role="img" aria-label="乾湿計と湿度表"></svg>
+<div class="ctl"><div class="wide"><label for="ktft">乾球の温度（気温） <output id="ktfto"></output></label><input type="range" id="ktft" min="10" max="30" step="1" value="20"></div><div class="wide"><label for="ktfd">乾球と湿球の差 <output id="ktfdo"></output></label><input type="range" id="ktfd" min="0" max="6" step="1" value="3"></div><div class="kt2 wide"><button id="ktfask" class="main">問題を出す</button><button id="ktfans">答えを見る</button></div><div class="wide" id="ktfqb" hidden><p><b>湿度は何％？</b></p><div class="kt2" id="ktfop"></div></div><div class="ktc wide" id="ktfcell"></div><p class="say wide" id="ktfsay"></p></div></div></section>
+
+<section data-tab="daytemp" hidden><h2 data-reset="daytemp">晴れの日は、気温と湿度が逆の動きになる</h2><p>グラフの縦の線を左右に動かして、時刻を変えよう。晴れの日と雨の日をくらべよう。</p>
+<div class="lab"><svg id="ktg1" viewBox="0 0 620 450" role="img" aria-label="1日の気温と湿度のグラフ"></svg>
+<div class="ctl"><div class="wide"><p><b>天気</b></p><div class="kt2" id="ktgd"></div></div><div class="wide"><label for="ktgt">時刻 <output id="ktgto"></output></label><input type="range" id="ktgt" min="0" max="24" step="0.5" value="9"></div><div class="wide"><button id="ktggo" class="main" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktgcell"></div><p class="say wide" id="ktgsay"></p></div></div></section>
+
+<!-- 圧力と大気圧 -->
+<section data-tab="pressure" hidden><h2 data-reset="pressure">同じ力でも、面積が小さいほど圧力は大きい</h2><p>びんを持ち上げて、スポンジの上に落としてみよう。力と面積を変えると、へこみ方はどう変わるかな？</p>
+<div class="lab"><svg id="kth1" viewBox="0 0 620 450" role="img" aria-label="スポンジにびんをのせる実験"></svg>
+<div class="ctl"><div class="wide"><label for="kthf">スポンジをおす力 <output id="kthfo"></output></label><input type="range" id="kthf" min="2" max="20" step="1" value="10"></div><div class="wide"><label for="ktha">板の面積 <output id="kthao"></output></label><input type="range" id="ktha" min="25" max="200" step="25" value="100"></div><div class="ktc wide" id="kthcell"></div><p class="say wide" id="kthsay"></p></div></div></section>
+
+<section data-tab="airpress" hidden><h2 data-reset="airpress">高い所ほど、上にある空気が少なく気圧が低い</h2><p>菓子ぶくろを持って、山に登ろう。ふくろの形はどう変わるかな？</p>
+<div class="lab"><svg id="kti1" viewBox="0 0 620 450" role="img" aria-label="大気圧のはたらき"></svg>
+<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2" id="ktim"></div></div><div class="wide" id="ktib"><div><label for="ktih">高さ <output id="ktiho"></output></label><input type="range" id="ktih" min="0" max="3700" step="100" value="0"></div></div><div class="wide" id="ktin" hidden><button id="ktigo" class="main" style="width:100%">次へ</button></div><p class="say wide" id="ktisay"></p></div></div></section>
+
+<!-- 水蒸気と雲 -->
+<section data-tab="humid" hidden><h2 data-reset="humid">冷やすと、ふくみきれない水蒸気が水滴になる</h2><p>棒グラフを左右に動かして、気温を変えよう。棒が曲線より上に出た分が、水滴になって出てきます。</p>
+<div class="lab"><svg id="kta1" viewBox="0 0 620 450" role="img" aria-label="飽和水蒸気量の曲線と、空気1立方メートルにふくまれる水蒸気"></svg>
+<div class="ctl"><div class="wide"><label for="ktat">気温 <output id="ktato"></output></label><input type="range" id="ktat" min="0" max="35" step="1" value="25"></div><div class="wide"><label for="ktaw">空気1m³にふくまれる水の量 <output id="ktawo"></output></label><input type="range" id="ktaw" min="2" max="30" step="0.5" value="13"></div><div class="kt2 wide"><button id="ktago" class="main">冷やしていく</button><button id="ktare">25℃にもどす</button></div><div class="ktc wide" id="ktacell"></div><p class="say wide" id="ktasay"></p></div></div></section>
+
+<section data-tab="dewpoint" hidden><h2 data-reset="dewpoint">空気を冷やして、水蒸気の量を調べる</h2><p>氷でコップの水を冷やすと、コップにふれた空気も冷えます。右の「入れ物」がいっぱいになるのは、何℃のときかな？</p>
+<div class="lab"><svg id="ktb1" viewBox="0 0 620 450" role="img" aria-label="金属のコップを冷やして露点を調べる実験"></svg>
+<div class="ctl"><div class="wide"><button id="ktbgo" class="main" style="width:100%">氷を入れて冷やす</button></div><div class="kt2 wide"><button id="ktbre">はじめから</button><button id="ktbnew">別の日の部屋で調べる</button></div><div class="ktc wide" id="ktbcell"></div><p class="say wide" id="ktbsay"></p></div></div></section>
+
+<section data-tab="humcalc" hidden><h2 data-reset="humcalc">「入れ物」を思いうかべて、計算してみよう</h2><p>表を使って、湿度・露点・水滴の量を求めよう。答えると、入れ物が動いて確かめられます。</p>
+<div class="lab"><svg id="ktu1" viewBox="0 0 620 450" role="img" aria-label="飽和水蒸気量の表と、湿度や露点の計算問題"></svg>
+<div class="ctl"><div class="wide"><p><b>問題の種類</b></p><div class="kt2" id="ktuk"></div></div><div class="wide"><p><b>答え</b></p><div class="kt2" id="ktuop"></div></div><div class="kt2 wide"><button id="ktunext" class="main">次の問題</button><button id="ktuhint">ヒント</button></div><div class="ktc wide" id="ktucell"></div><p class="say wide" id="ktusay"></p></div></div></section>
+
+<section data-tab="cloudrise" hidden><h2 data-reset="cloudrise">空気が上昇すると、膨張して冷え、雲ができる</h2><p>空気のかたまりを指で持ち上げよう。どの高さから雲ができ始めるかな？</p>
+<div class="lab"><svg id="ktc1" viewBox="0 0 620 450" role="img" aria-label="上昇する空気のかたまりと、高さと温度のグラフ"></svg>
+<div class="ctl"><div class="wide"><p><b>空気が上昇する理由</b></p><div class="kt3" id="ktcw"></div></div><div class="kt2 wide"><button id="ktcgo" class="main">上昇させる</button><button id="ktcre">地上にもどす</button></div><div class="wide"><label for="ktct">地上の気温 <output id="ktcto"></output></label><input type="range" id="ktct" min="20" max="30" step="1" value="25"></div><div class="wide"><label for="ktcd">地上の空気の露点 <output id="ktcdo"></output></label><input type="range" id="ktcd" min="5" max="30" step="1" value="15"><div class="ends"><span>水蒸気が少ない</span><span>多い</span></div></div><div class="ktc wide" id="ktccell"></div><p class="say wide" id="ktcsay"></p></div></div></section>
+
+<section data-tab="cloudlab" hidden><h2 data-reset="cloudlab">ピストンを引くと、フラスコの中に雲ができる</h2><p>ピストンの取っ手を、右へすばやく引いてみよう。押しもどすと、どうなるかな？</p>
+<div class="lab"><svg id="ktd1" viewBox="0 0 620 450" role="img" aria-label="フラスコと注射器で雲をつくる実験"></svg>
+<div class="ctl"><div class="kt2 wide"><button id="ktdpull" class="main">ピストンを引く</button><button id="ktdpush">押しもどす</button></div><div class="wide"><p><b>見る速さ</b></p><div class="kt2" id="ktdv"></div></div><div class="wide"><p><b>フラスコの中のぬるま湯</b></p><div class="kt2" id="ktdw"></div></div><div class="wide"><p><b>線香のけむり</b></p><div class="kt2" id="ktds"></div></div><div class="ktc wide" id="ktdcell"></div><p class="say wide" id="ktdsay"></p></div></div></section>
+
+<!-- 大気の動き -->
+<section data-tab="isobar" hidden><h2 data-reset="isobar">等圧線の間かくがせまいほど、強い風がふく</h2><p>オレンジ色の観測地点を動かして、風の向きと強さを調べよう。</p>
+<div class="lab"><svg id="ktj1" viewBox="0 0 620 450" role="img" aria-label="等圧線と風"></svg>
+<div class="ctl"><div class="wide"><label for="ktja">高気圧と低気圧の気圧の差 <output id="ktjao"></output></label><input type="range" id="ktja" min="4" max="24" step="1" value="14"></div><div class="wide"><p><b>地球の自転のえいきょう</b></p><div class="kt2" id="ktjr"></div></div><div class="wide"><button id="ktjgo" class="main" style="width:100%">風をふかせる</button></div><div class="kt2 wide"><button id="ktjask">気圧を読む問題</button><button id="ktjans">答えを見る</button></div><div class="wide" id="ktjqb" hidden><p><b>A地点の気圧は？</b></p><div class="kt2" id="ktjop"></div></div><div class="ktc wide" id="ktjcell"></div><p class="say wide" id="ktjsay"></p></div></div></section>
+
+<section data-tab="highlow" hidden><h2 data-reset="highlow">高気圧はふき出し、低気圧はふきこむ</h2><p>バーを動かして、オレンジ色の空気のつぶを追いかけよう。上の図と下の図は、同じつぶを別の方向から見たものです。</p>
+<div class="lab"><svg id="ktk1" viewBox="0 0 620 450" role="img" aria-label="高気圧と低気圧の空気の流れ"></svg>
+<div class="ctl"><div class="wide"><label for="ktks">空気の動き </label><input type="range" id="ktks" min="0" max="100" step="1" value="35"></div><div class="wide"><button id="ktkgo" class="main" style="width:100%">空気を動かす</button></div><p class="say wide" id="ktksay"></p></div></div></section>
+
+<section data-tab="frontform" hidden><h2 data-reset="frontform">冷たい空気は、暖かい空気の下にもぐりこむ</h2><p>水そうの仕切りを、上へ引いてみよう。</p>
+<div class="lab"><svg id="ktl1" viewBox="0 0 620 450" role="img" aria-label="寒気と暖気がふれ合う実験"></svg>
+<div class="ctl"><div class="kt2 wide"><button id="ktlgo" class="main">仕切りを上げる</button><button id="ktlre">はじめから</button></div><p class="say wide" id="ktlsay"></p></div></div></section>
+
+<section data-tab="frontpush" hidden><h2 data-reset="frontpush">強くおすほうへ、前線が動く</h2><p>青と赤の矢印の先を引っぱって、寒気と暖気がおす力を変えよう。前線はどちらへ動くかな？</p>
+<div class="lab"><svg id="kts1" viewBox="0 0 620 450" role="img" aria-label="寒気と暖気がおし合うようすと前線"></svg>
+<div class="ctl"><div class="wide"><label for="ktsc">寒気がおす力 <output id="ktsco"></output></label><input type="range" id="ktsc" min="1" max="5" step="1" value="3"></div><div class="wide"><label for="ktsw">暖気がおす力 <output id="ktswo"></output></label><input type="range" id="ktsw" min="1" max="5" step="1" value="3"></div><div class="wide"><button id="ktsre" style="width:100%">前線をまん中にもどす</button></div><div class="ktc wide" id="ktscell"></div><p class="say wide" id="ktssay"></p></div></div></section>
+
+<section data-tab="frontcut" hidden><h2 data-reset="frontcut">寒冷前線と温暖前線では、雲と雨がちがう</h2><p>点線を上下に動かして、天気図を切る位置を変えよう。下に、横から見た断面が出ます。</p>
+<div class="lab"><svg id="ktm1" viewBox="0 0 620 450" role="img" aria-label="前線の天気図と断面"></svg>
+<div class="ctl"><div class="wide"><p><b>前線</b></p><div class="kt3" id="ktmm"></div></div><p class="say wide" id="ktmsay"></p></div></div></section>
+
+<section data-tab="frontpass" hidden><h2 data-reset="frontpass">前線が通ると、気温と風向が変わる</h2><p>低気圧を西から東へ動かそう。観測地点の気温・天気・風が、下のグラフにかかれます。</p>
+<div class="lab"><svg id="ktn1" viewBox="0 0 620 450" role="img" aria-label="前線の通過と気温のグラフ"></svg>
+<div class="ctl"><div class="wide"><label for="ktnt">時刻 <output id="ktnto"></output></label><input type="range" id="ktnt" min="0" max="24" step="0.5" value="5"></div><div class="wide"><button id="ktngo" class="main" style="width:100%">時間を進める</button></div><div class="ktc wide" id="ktncell"></div><p class="say wide" id="ktnsay"></p></div></div></section>
+
+<!-- 日本の天気 -->
+<section data-tab="seabreeze" hidden><h2 data-reset="seabreeze">昼は海から、夜は陸から風がふく</h2><p>太陽やグラフを左右に動かして、時刻を変えよう。風の向きはいつ変わるかな？</p>
+<div class="lab"><svg id="kto1" viewBox="0 0 620 450" role="img" aria-label="海風と陸風"></svg>
+<div class="ctl"><div class="wide"><label for="ktot">時刻 <output id="ktoto"></output></label><input type="range" id="ktot" min="0" max="24" step="0.5" value="13"></div><div class="wide"><button id="ktogo" class="main" style="width:100%">時間を進める</button></div><p class="say wide" id="ktosay"></p></div></div></section>
+
+<section data-tab="monsoon" hidden><h2 data-reset="monsoon">冬の季節風が、日本海側に雪をふらせる</h2><p>空気のかたまりを動かして、ふくまれる水蒸気の量の変わり方を見よう。</p>
+<div class="lab"><svg id="ktp1" viewBox="0 0 620 450" role="img" aria-label="季節風と日本の断面"></svg>
+<div class="ctl"><div class="wide"><p><b>季節</b></p><div class="kt2" id="ktpm"></div></div><div class="kt2 wide"><button id="ktpgo" class="main">風をふかせる</button><button id="ktpre">はじめから</button></div><div class="ktc wide" id="ktpcell"></div><p class="say wide" id="ktpsay"></p></div></div></section>
+
+<section data-tab="airmass" hidden><h2 data-reset="airmass">季節ごとに、強くなる気団が変わる</h2><p>月を動かして、どの気団が強くなるか、天気図がどう変わるかを見よう。</p>
+<div class="lab"><svg id="ktq1" viewBox="0 0 620 450" role="img" aria-label="日本のまわりの気団と天気図"></svg>
+<div class="ctl"><div class="wide"><label for="ktqm">月 <output id="ktqmo"></output></label><input type="range" id="ktqm" min="1" max="12" step="1" value="1"></div><div class="wide"><button id="ktqgo" class="main" style="width:100%">1年を自動で進める</button></div><div class="wide"><p><b>季節</b></p><div class="kt3" id="ktqb"></div></div><div class="ktc wide" style="grid-template-columns:1fr" id="ktqcell"></div><p class="say wide" id="ktqsay"></p></div></div></section>
+
+<section data-tab="westerly" hidden><h2 data-reset="westerly">天気は西から東へ変わっていく</h2><p>天気図を左右に動かして、日にちを進めよう。台風の進む道も見てみよう。</p>
+<div class="lab"><svg id="ktr1" viewBox="0 0 620 450" role="img" aria-label="偏西風と天気の移り変わり"></svg>
+<div class="ctl"><div class="wide"><p><b>見るもの</b></p><div class="kt2" id="ktrv"></div></div><div class="wide" id="ktra"><label for="ktrt">日にち <output id="ktrto"></output></label><input type="range" id="ktrt" min="0" max="6" step="0.25" value="0"></div><div class="wide" id="ktrb" hidden><p><b>時期</b></p><div class="kt3" id="ktrm"></div></div><div class="wide" id="ktrc2" hidden><label for="ktrs">台風の動き </label><input type="range" id="ktrs" min="0" max="100" step="1" value="0"></div><div class="wide"><button id="ktrgo" class="main" style="width:100%">日にちを進める</button></div><p class="say wide" id="ktrsay"></p></div></div></section>
+</main>
+<script src="../common.js?v=3ef6d6e0"></script><script src="../fields.js?v=a227ca03"></script><script src="../force.js?v=46d1385f"></script><script src="../induction.js?v=b16aebbc"></script><script src="../stars.js?v=28667fcc"></script><script src="../space.js?v=89c7d0a2"></script><script src="../quake.js?v=fc5e9f08"></script><script src="../chem.js?v=bf11971c"></script><script src="../circuit.js?v=58bbd2a7"></script><script src="../motion.js?v=c518a17d"></script><script src="../linear.js?v=efb5dc4e"></script><script src="../weather.js?v=2fbe4a94"></script><script>boot();if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("../sw.js")</script>
+</body></html>
