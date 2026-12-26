@@ -8,19 +8,15 @@
 .rzf{display:inline-grid;vertical-align:middle;font-size:.78em;line-height:1.15;margin:0 2px}.rzf i{font-style:normal}.rzf i+i{border-top:2px solid currentColor}
 .rzc>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.4}.rzc b{display:block;font-size:19px}
 </style>
-<div class="head"><h1>連立方程式</h1><div class="tabs"><div class="grp"><span>解と解き方</span><div><a href="#simtry">解をさがす</a><a href="#elimsub">加減法</a><a href="#elimmul">そろえてから消す</a><a href="#substit">代入法</a></div></div><div class="grp"><span>食塩水</span><div><a href="#saltmix">食塩水をまぜる</a><a href="#saltask">何gずつまぜる？</a></div></div><div class="grp"><span>いろいろな利用</span><div><a href="#twowalk">歩きと走り</a><a href="#pondlap">池のまわり</a><a href="#traintun">列車とトンネル</a><a href="#percyear">去年と今年</a></div></div></div></div>
+<div class="head"><h1>連立方程式</h1><div class="tabs"><div class="grp"><span>解と解き方</span><div><a href="#simtry">解をさがす</a><a href="#elimsub">加減法</a><a href="#substit">代入法</a></div></div><div class="grp"><span>食塩水</span><div><a href="#saltmix">食塩水をまぜる</a></div></div><div class="grp"><span>いろいろな利用</span><div><a href="#twowalk">歩きと走り</a><a href="#pondlap">池のまわり</a><a href="#traintun">列車とトンネル</a></div></div></div></div>
 
 <section data-tab="simtry"><h2 data-reset="simtry">2つの式に、両方とも合う組をさがす</h2><p>つるとかめの数を変えて、頭の数と足の数を、どちらも問題に合わせよう。</p>
 <div class="lab"><svg id="rza1" viewBox="0 0 620 450" role="img" aria-label="つるとかめの絵と、頭と足の数の棒、組の表"></svg>
 <div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rzaq"></div></div><div class="wide"><label for="rzax">つるの数 <b class="rzx">x</b> <output id="rzaxo"></output></label><input type="range" id="rzax" min="0" max="10" step="1" value="1"></div><div class="wide"><label for="rzay">かめの数 <b class="rzy">y</b> <output id="rzayo"></output></label><input type="range" id="rzay" min="0" max="10" step="1" value="1"></div><p class="rzeq wide" id="rzaeq"></p><p class="say wide" id="rzasay"></p></div></div></section>
 
-<section data-tab="elimsub" hidden><h2 data-reset="elimsub">2つの式をたすかひくと、文字が1つ消える</h2><p>「①＋②」と「①−②」のどちらなら、1種類だけが残るかな？</p>
+<section data-tab="elimsub" hidden><h2 data-reset="elimsub">数をそろえてたすかひくと、文字が1つ消える</h2><p>「①＋②」と「①−②」のどちらなら、1種類だけが残るかな？ 数がちがうときは、何倍かしてそろえよう。</p>
 <div class="lab"><svg id="rzb1" viewBox="0 0 620 450" role="img" aria-label="2つの式の文字を1つずつ並べ、たしたりひいたりして消すようす"></svg>
-<div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz2" id="rzbq"></div></div><div class="rz2 wide"><button id="rzbp" class="go">① ＋ ②</button><button id="rzbm" class="go">① − ②</button></div><p class="rzeq wide" id="rzbeq"></p><button id="rzbgo" class="go wide"></button><p class="say wide" id="rzbsay"></p></div></div></section>
-
-<section data-tab="elimmul" hidden><h2 data-reset="elimmul">数がちがうときは、何倍かしてそろえる</h2><p>①と②をそれぞれ何倍かして、どちらかの文字の数をそろえよう。</p>
-<div class="lab"><svg id="rzc1" viewBox="0 0 620 450" role="img" aria-label="2つの式を何倍かして、文字の数をくらべる図"></svg>
-<div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rzcq"></div></div><div class="rz2 wide"><div ><label for="rzcm">①を何倍？ <output id="rzcmo"></output></label><input type="range" id="rzcm" min="1" max="4" step="1" value="1"></div><div ><label for="rzcn">②を何倍？ <output id="rzcno"></output></label><input type="range" id="rzcn" min="1" max="4" step="1" value="1"></div></div><p class="rzeq wide" id="rzceq"></p><button id="rzcgo" class="go wide"></button><p class="say wide" id="rzcsay"></p></div></div></section>
+<div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rzbq"></div></div><div class="rz2 wide" style="column-gap:20px"><div><label for="rzbx">①を何倍？ <output id="rzbxo"></output></label><input type="range" id="rzbx" min="1" max="3" step="1" value="1"></div><div><label for="rzby">②を何倍？ <output id="rzbyo"></output></label><input type="range" id="rzby" min="1" max="3" step="1" value="1"></div></div><div class="rz2 wide"><button id="rzbp" class="go">① ＋ ②</button><button id="rzbm" class="go">① − ②</button></div><p class="rzeq wide" id="rzbeq"></p><button id="rzbgo" class="wide"></button><p class="say wide" id="rzbsay"></p></div></div></section>
 
 <section data-tab="substit" hidden><h2 data-reset="substit">同じ重さのものと入れかえて、1種類にする</h2><p id="rzdp"></p>
 <div class="lab"><svg id="rzd1" viewBox="0 0 620 450" role="img" aria-label="つり合ったてんびんの上で、片方の文字を入れかえるようす"></svg>
@@ -29,10 +25,6 @@
 <section data-tab="saltmix" hidden><h2 data-reset="saltmix">まぜても、食塩の量の合計は変わらない</h2><p>2つの食塩水の量と濃度を決めて、まぜてみよう。濃度はどうなる？</p>
 <div class="lab"><svg id="rze1" viewBox="0 0 620 450" role="img" aria-label="2つの食塩水のビーカーと、量と濃度の面積図"></svg>
 <div class="ctl"><div class="rz2 wide"><div><div class="wide"><label for="rzea">Aの量 <output id="rzeao"></output></label><input type="range" id="rzea" min="50" max="300" step="50" value="200"></div><div class="wide"><label for="rzep">Aの濃度 <output id="rzepo"></output></label><input type="range" id="rzep" min="0" max="20" step="1" value="5"></div></div><div><div class="wide"><label for="rzeb">Bの量 <output id="rzebo"></output></label><input type="range" id="rzeb" min="50" max="300" step="50" value="300"></div><div class="wide"><label for="rzeq">Bの濃度 <output id="rzeqo"></output></label><input type="range" id="rzeq" min="0" max="20" step="1" value="10"></div></div></div><button id="rzego" class="go wide"></button><div class="rz3 rzc wide" id="rzec"></div><p class="say wide" id="rzesay"></p></div></div></section>
-
-<section data-tab="saltask" hidden><h2 data-reset="saltask">食塩水の量と、食塩の量で、式を2つ作る</h2><p id="rzfp"></p>
-<div class="lab"><svg id="rzf1" viewBox="0 0 620 450" role="img" aria-label="まぜる食塩水の面積図と、めざす量と濃度のわく"></svg>
-<div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rzfq"></div></div><div class="wide"><label for="rzfx">Aの量 <b class="rzx">x</b> <output id="rzfxo"></output></label><input type="range" id="rzfx" min="0" max="300" step="20" value="60"></div><div class="wide"><label for="rzfy">Bの量 <b class="rzy">y</b> <output id="rzfyo"></output></label><input type="range" id="rzfy" min="0" max="300" step="20" value="60"></div><p class="rzeq wide" id="rzfeq"></p><button id="rzfgo" class="go wide"></button><p class="say wide" id="rzfsay"></p></div></div></section>
 
 <section data-tab="twowalk" hidden><h2 data-reset="twowalk">道のりの合計と、時間の合計で、式を2つ作る</h2><p id="rzgp"></p>
 <div class="lab"><svg id="rzg1" viewBox="0 0 620 450" role="img" aria-label="歩いた道のりと走った道のり、かかった時間の図"></svg>
@@ -46,7 +38,4 @@
 <div class="lab"><svg id="rzi1" viewBox="0 0 620 450" role="img" aria-label="列車が鉄橋をわたるようすと、トンネルにかくれるようす"></svg>
 <div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rziq"></div></div><div class="rz2 wide modes"><button id="rzid0">鉄橋をわたる</button><button id="rzid1">トンネルにかくれる</button></div><div class="wide"><label for="rzix">時間 <output id="rzixo"></output></label><input type="range" id="rzix" min="0" max="50" step="1" value="0"></div><button id="rzipl" class="go wide"></button><p class="rzeq wide" id="rzieq"></p><button id="rzigo" class="wide"></button><p class="say wide" id="rzisay"></p></div></div></section>
 
-<section data-tab="percyear" hidden><h2 data-reset="percyear">去年の人数を文字にすると、式が作りやすい</h2><p id="rzjp"></p>
-<div class="lab"><svg id="rzj1" viewBox="0 0 620 450" role="img" aria-label="去年と今年の男子と女子の人数の棒"></svg>
-<div class="ctl"><div class="wide"><p class="rzt">問題をえらぶ</p><div class="rz3" id="rzjq"></div></div><div class="wide"><label for="rzjx">去年の男子 <b class="rzx">x</b> <output id="rzjxo"></output></label><input type="range" id="rzjx" min="0" max="300" step="20" value="100"></div><div class="wide"><label for="rzjy">去年の女子 <b class="rzy">y</b> <output id="rzjyo"></output></label><input type="range" id="rzjy" min="0" max="300" step="20" value="100"></div><p class="rzeq wide" id="rzjeq"></p><button id="rzjgo" class="go wide"></button><p class="say wide" id="rzjsay"></p></div></div></section>
 </main>

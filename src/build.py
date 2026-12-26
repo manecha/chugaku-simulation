@@ -99,6 +99,10 @@ s = s.replace('@@COUNT@@', f'{sum(bool(u["pages"]) for u in U)}単元・{sum(len
 
 for f in glob.glob(os.path.join(S, 'js', '*.js')) + [u['_js'] for u in NEW] + [os.path.join(S, 'style.css'), os.path.join(S, 'icon.png')]:
     shutil.copy(f, os.path.join(ROOT, os.path.basename(f)))
+# ふりがなの一覧（src/yomi.txt）を yomi.js に入れる。一覧にない漢字があれば知らせる
+YO = rd(os.path.join(S, 'yomi.txt')).split(); yp = os.path.join(ROOT, 'yomi.js'); yj = rd(yp).replace('@@YOMI@@', ' '.join(YO)); open(yp, 'w', encoding='utf-8').write(yj)
+kan = set(re.findall('[一-龥々]', T(re.sub(r'(?s)<(script|style).*?</\1>', '', s)) + ''.join(re.sub(r'(?m)(^|[ ;])//.*$|/\*.*?\*/', '', rd(u['_js'])) for u in NEW))); nk = sorted(kan - set(''.join(x.split('=')[0] for x in YO)))
+if nk: print('ふりがなの一覧（src/yomi.txt）にない漢字：' + ''.join(nk))
 s = re.sub(r'<meta name="claude:search"[^>]*>\n', '', s)  # 説明文は index.src の description を使う
 s = s.replace('<link rel="stylesheet" href="style.css">', '''<link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">

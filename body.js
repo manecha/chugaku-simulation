@@ -326,20 +326,21 @@ parts.saliva={get:()=>({t:M.t}),start:d=>{if(d)M.t=d.t;again();step(0)}};
 
 /* ---- 柔毛と吸収（平らな壁と、同じ数の養分を流してくらべる） ---- */
 {
-const NP=40,H=80,X0=16,W0=276,BA=[196,392],M={n:5,V:5,go:false,t:0,k:0,A:[[],[]],c:[0,0],out:[0,0],key:''};
-const clr=()=>{M.go=false;M.t=0;M.k=0;M.A=[[],[]];M.c=[0,0];M.out=[0,0];M.key=''};
+const NP=40,H=80,X0=16,W0=276,BA=[196,392],M={n:5,V:5,go:false,t:0,r:0,k:0,A:[[],[]],c:[0,0],out:[0,0],key:''};
+const clr=()=>{M.go=false;M.t=0;M.r=0;M.k=0;M.A=[[],[]];M.c=[0,0];M.out=[0,0];M.key=''};
 inp('bdjn',v=>{if(v!==M.n)clr();M.n=v});$('bdjgo').onclick=()=>{if(M.go){M.go=false;M.key='';return}if(M.k>=NP&&!M.A[0].length&&!M.A[1].length)clr();M.go=true;M.key=''};
 const ratio=n=>(W0+2*H*n)/W0;
 const vil=(n,V)=>{const w=W0/Math.max(1,n),bw=w*.56;return Array.from({length:n},(_,i)=>[X0+w*i+(w-bw)/2,bw])};
 const adv=(p,q,dt)=>{const base=BA[q],n=q?M.n:0,h=base-p.y,deep=n&&h<H;
  if(p.in!=null){p.in+=dt;p.y+=p.iy*dt;p.x+=p.ix*dt;return p.in<.9}
- p.x+=(deep?7:60)*dt+(Math.random()-.5)*Math.sqrt(dt)*(deep?34:26);p.y+=(Math.random()-.47)*Math.sqrt(dt)*44;if(p.y<base-H-26)p.y=2*(base-H-26)-p.y;if(p.x<X0+4)p.x=X0+4;
+ // 位置を直接ゆらすとブルブルふるえるので、速さのほうを少しずつ変える（1.2秒くらいかけて向きが変わる）。柔毛の間では流れがおそい
+ const sp=deep?7:60,g=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;p.vx??=sp;p.vy??=11+9*g();p.vx+=(sp-p.vx)*Math.min(1,dt*4);p.vy+=(11-p.vy)*dt/1.2+9*Math.sqrt(dt/.6)*g();p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y<base-H-26){p.y=base-H-26;p.vy=Math.abs(p.vy)}
  const eat=(ix,iy)=>{p.in=0;p.ix=ix;p.iy=iy;M.c[q]++};
  if(p.y>=base-5){p.y=base-5;eat(0,20)}else if(n)for(const[x,bw]of vil(n)){if(p.y>base-H-4&&p.x>x-4&&p.x<x+bw+4){const top=p.y<base-H+5;eat(top?0:p.x<x+bw/2?bw*.5:-bw*.5,top?20:12);break}}
  if(p.x>X0+W0){M.out[q]++;return false}return true};
 const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go){M.t+=dt;const d=Math.min(dt,.04);while(M.k<NP&&M.t>M.k*.2){const y=Math.random()*94,x=X0+6+Math.random()*30,c=M.k%3;for(const q of[0,1])M.A[q].push({x,y:BA[q]-8-y*.98,c});M.k++}
   for(const q of[0,1])M.A[q]=M.A[q].filter(p=>adv(p,q,d));if(M.k>=NP&&!M.A[0].length&&!M.A[1].length){M.go=false;M.key=''}}
- const k=[M.V.toFixed(3),M.V%1===0,M.n,M.go,M.t].join();if(k===M.key)return;M.key=k;const n=M.n,end=M.k>=NP&&!M.go&&!M.A[0].length&&!M.A[1].length,CL=[BL,OR,'#d9a51c'];
+ if(M.go||M.k>=NP&&!M.A[0].length&&!M.A[1].length)M.r+=dt;const k=[M.V.toFixed(3),M.V%1===0,M.n,M.go,M.t,M.r].join();if(k===M.key)return;M.key=k;const n=M.n,end=M.k>=NP&&!M.go&&!M.A[0].length&&!M.A[1].length,CL=[BL,OR,'#d9a51c'];
  let o=card();
  [0,1].forEach(q=>{const b=BA[q],hh=H*clamp(M.V/Math.max(.001,n),0,1);let d=`M${X0} ${b}`;if(q)for(const[x,bw]of vil(n)){const r=Math.min(bw/2,12);d+=`H${f1(x)}V${f1(b-H+r)}Q${f1(x)} ${b-H} ${f1(x+r)} ${b-H}H${f1(x+bw-r)}Q${f1(x+bw)} ${b-H} ${f1(x+bw)} ${f1(b-H+r)}V${b}`}d+=`H${X0+W0}`;
   o+=`<rect x="${X0}" y="${b-H-34}" width="${W0}" height="${H+34}" fill="#fff" opacity=".8"/><path d="${d}V${b+22}H${X0}Z" fill="#f7b9ae"/><path d="${d}" fill="none" stroke="${RC}" stroke-width="4" stroke-linejoin="round"/>`+tx(X0+4,b-H-42,q?'柔毛のある壁':'平らな壁',INK,16,'start');
@@ -351,9 +352,16 @@ const step=dt=>{M.V=ease(M.V,M.n,dt,9);if(M.go){M.t+=dt;const d=Math.min(dt,.04)
  o+=`<path d="M446 420V176Q446 156 462 156Q478 156 478 176V420" fill="#fdf0b8" stroke="#c9a227" stroke-width="3"/>`;
  o+=`<path d="M424 424V170Q424 122 462 122Q500 122 500 170V424" fill="none" stroke="${ART}" stroke-width="7"/><path d="M424 190H446M424 240H446M424 290H446M424 340H446M478 190H500M478 240H500M478 290H500M478 340H500" stroke="${ART}" stroke-width="4"/>`;
  o+=ln(560,210,504,226,INK,2)+tx(604,204,'毛細血管',ART,15,'end')+ln(560,300,474,300,INK,2)+tx(604,290,'リンパ管','#9a7a10',15,'end');
- const A=[[352,150,'g'],[346,220,'a'],[352,290,'f'],[346,350,'g'],[572,140,'a'],[580,250,'f'],[574,350,'g'],[400,84,'a'],[520,84,'f']];
- A.forEach(([x,y,t],i)=>{const L0=x<vx,yy=clamp(y,150,360),P=t==='f'?[[x,y],[L0?424:500,yy],[vx,yy],[vx,426]]:[[x,y],[L0?424:500,yy],[L0?424:500,426]],q=M.t?(M.t*.22+i*.11)%1:0,[a,b]=calm&&M.go?P[P.length-2]:along(P,q);
-  const inn=t==='f'&&q>.45;o+=t==='g'?`<path d="M${f1(a-9)} ${f1(b)}l4.5 -8h9l4.5 8l-4.5 8h-9Z" fill="${BL}" stroke="#fff" stroke-width="2"/>`:t==='a'?`<rect x="${f1(a-8)}" y="${f1(b-8)}" width="16" height="16" rx="4" fill="${OR}" stroke="#fff" stroke-width="2"/>`:dot(a,b,inn?10:7,'#d9a51c','#fff',2)});
+ // 養分の道すじ：左はブドウ糖とアミノ酸（毛細血管へ）、右は脂肪酸とモノグリセリド（1つの脂肪になってリンパ管へ）。1つずつ順番に入る
+ // 拡大図の時計 M.r は、左の流れが終わったあとも進める（ずっと見くらべられるように）。動きが説明そのものなので calm でも動かす
+ // [y,種類,出発の時こく]　TC：1周の時間　VS：管の中を流れる速さ
+ const TC=5.4,VS=85,seg=(P,t)=>{for(let i=1;i<P.length;i++)if(t<=P[i][0]){const u=(t-P[i-1][0])/(P[i][0]-P[i-1][0]);return[P[i-1][1]+(P[i][1]-P[i-1][1])*u,P[i-1][2]+(P[i][2]-P[i-1][2])*u]}return P[P.length-1].slice(1)};
+ const run=(P,p,draw,cl,w)=>{const end=P[P.length-1][0];let t=M.r-p,o1=1;if(t>0){t%=TC;if(t>end){o1=clamp((t-end)/.3,0,1);t=0}}else t=0;const[x,y]=seg(P,t),q=t>0?clamp((end-t)/.35,0,1):o1;
+  if(t>.05){const T=[];for(let i=0;i<=6;i++)T.push(seg(P,Math.max(P[0][0],t-i*.09)).map(f1).join(' '));o+=`<path d="M${T.join('L')}" fill="none" stroke="${cl}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${(.38*q).toFixed(2)}"/>`}
+  o+=`<g opacity="${q.toFixed(2)}">${draw(x,y,t)}</g>`};
+ o+=tx(374,430,'肝臓へ',ART,15);
+ [[165,'g',0],[225,'a',1.35],[285,'g',2.7],[345,'a',4.05]].forEach(([y,k,p])=>run([[0,350,y],[1.3,424,y],[1.3+(424-y)/VS,424,424]],p,(x,y)=>k==='g'?`<path d="M${f1(x-10)} ${f1(y)}l5 -9h10l5 9l-5 9h-10Z" fill="${BL}" stroke="#fff" stroke-width="2"/>`:`<rect x="${f1(x-9)}" y="${f1(y-9)}" width="18" height="18" rx="4" fill="${OR}" stroke="#fff" stroke-width="2"/>`,k==='g'?BL:OR,9));
+ [[150,185,0],[247,247,1.8],[345,345,3.6]].forEach(([y,y2,p])=>{const m=1.2;run([[0,582,y],[m,514,y],[m+.8,462,y2],[m+.8+(424-y2)/VS,462,424]],p,(x,yy,t)=>{const e=clamp((t-.5)/(m-.5),0,1),g=13*(1-e*e*(3-2*e));return g>1?dot(x,yy-g,7,'#d9a51c','#fff',2)+dot(x,yy+g,7,'#d9a51c','#fff',2):dot(x,yy,11,'#d9a51c','#fff',2.5)},'#d9a51c',9)});
  $('bdj1').innerHTML=o;$('bdjno').textContent=n+' 本';$('bdjgo').textContent=M.go?'止める':end?'もう一度流す':M.k?'続ける':`養分を${NP}個ずつ流す`;
  const pc=q=>M.k?`${M.c[q]}個 / ${NP}個`:'？';cellsV('bdjcell',[['平らな壁が吸収',pc(0)],['柔毛の壁が吸収',pc(1)],['表面の長さ（平らな壁の）',`約${ratio(n).toFixed(1)}倍`]]);
  put('bdjsay',(end?`同じ数の養分を流したのに、柔毛のある壁は<b>${M.c[1]}個</b>、平らな壁は<b>${M.c[0]}個</b>を吸収しました。`:'2つの壁に、同じ数の養分を流します。どちらがたくさん吸収できるかな？<br>')+`柔毛があると<b>表面積がとても大きく</b>なり、養分が壁にふれやすいので、効率よく吸収できます。<br><b style="color:${BL}">⬢ ブドウ糖</b>・<b style="color:${OR}">■ アミノ酸</b> → <b>毛細血管</b>へ（肝臓に運ばれる）<br><b style="color:#9a7a10">● 脂肪酸・モノグリセリド</b> → 柔毛の中で再び<b>脂肪</b>になり、<b>リンパ管</b>へ`)};

@@ -1,0 +1,52 @@
+// ふりがな。メニューの「ふりがな」を押したときだけ読みこむ。読みの一覧は src/yomi.txt（組み立てのとき、下の一覧の所に入る）
+// 長いことばから順に当てはめる。前後で読みが変わる1字の漢字は、R の決まりで読み分ける
+(()=>{
+const HIT={},KJ=/[一-龥々]/,add=(w,r)=>(HIT[w[0]]??=[]).push([w,r]);
+`@@YOMI@@`.trim().split(/\s+/).forEach(x=>{const[w,r]=x.split('=');if(w&&r)add(w,r)});
+for(const k in HIT)HIT[k].sort((a,b)=>b[0].length-a[0].length);
+// p：前の文字、n：後ろの文字。dg：前の数の最後の1けた（数でなければ -1）
+const dg=p=>{const m=p.match(/([0-9]+)$/);return m?+m[1].slice(-1):-1},only0=p=>/(^|[^0-9.])0$/.test(p),kan=p=>/[一-龥々]$/.test(p),
+ pon=(a,b,c)=>p=>{const d=dg(p);return d<0||only0(p)?a:[1,6,8,0].includes(d)?c:d===3?b:a};
+const R={
+ 本:pon('ほん','ぼん','ぽん'),杯:pon('はい','ばい','ぱい'),匹:pon('ひき','びき','ぴき'),
+ 分:(p,n)=>dg(p)<0||n[0]==='の'?'ぶん':[1,3,4,6,8,0].includes(dg(p))&&!only0(p)?'ぷん':'ふん',
+ 方:p=>/(の|た|きい|さい|ない|高い|低い|長い|短い|多い|近い|遠い|速い|する|どちら)$/.test(p)?'ほう':'かた',
+ 後:p=>/[間秒分年月日過食回後0-9]$/.test(p)?'ご':'あと',間:p=>/[年日月分秒週]$/.test(p)?'かん':'あいだ',
+ 中:(p,n)=>/(1日|1年)$/.test(p)?'じゅう':kan(p)||/^[1-3]/.test(n)?'ちゅう':'なか',
+ 月:p=>dg(p)<0?'つき':'がつ',日:p=>dg(p)<0?'ひ':'にち',時:p=>dg(p)<0?'とき':'じ',人:p=>dg(p)<0?'ひと':'にん',位:p=>dg(p)<0?'くらい':'い',
+ 上:p=>kan(p)?'じょう':'うえ',下:p=>kan(p)?'か':'した',色:()=>'いろ',数:(p,n)=>/^の項/.test(n)||kan(p)?'すう':'かず',角:()=>'かく',
+ 板:p=>kan(p)?'ばん':'いた',管:p=>/(まき|[ァ-ヶー])$/.test(p)||kan(p)?'かん':'くだ',紙:p=>/リトマス$/.test(p)||kan(p)?'し':'かみ',石:p=>kan(p)?'せき':'いし',
+ 球:(p,n)=>/^(を(はな|止|投|手|落|打|転)|が(落|転|飛))/.test(n)?'たま':'きゅう',実:(p,n)=>/^は、/.test(n)?'じつ':'み',
+ 表:(p,n)=>/(葉の|枚とも|枚は)$/.test(p)||/^(と裏|が[0-9]+枚|が出|で色)/.test(n)?'おもて':'ひょう',
+ 塩:(p,n)=>/^（えん）/.test(n)?'':'しお',岩:p=>/[ぁ-ん]$/.test(p)||kan(p)?'がん':'いわ',他:p=>/その$/.test(p)?'た':'ほか',体:p=>kan(p)?'たい':'からだ',
+ 波:p=>/[PSＰＳ]$/.test(p)?'は':'なみ',何:(p,n)=>/^[がをもかにはへ]/.test(n)&&!/^(もの|かい|かしょ)/.test(n)?'なに':'なん',物:p=>kan(p)?'ぶつ':'もの',生:()=>'なま',行:()=>'ぎょう',問:()=>'もん',
+ 羽:p=>dg(p)<0?'はね':'わ',卵:(p,n)=>/^(や精子|の核)/.test(n)?'らん':'たまご',底:()=>'そこ',星:p=>kan(p)?'せい':'ほし',鏡:p=>kan(p)?'きょう':'かがみ',葉:()=>'は',花:p=>kan(p)?'か':'はな',手:()=>'て',力:p=>kan(p)?'りょく':'ちから',風:p=>kan(p)?'ふう':'かぜ',値:p=>kan(p)?'ち':'あたい',
+ 光:p=>kan(p)?'こう':'ひかり',水:p=>kan(p)?'すい':'みず',極:()=>'きょく',湖:p=>kan(p)?'こ':'みずうみ',山:p=>kan(p)?'さん':'やま',海:p=>kan(p)?'かい':'うみ',南:()=>'みなみ',高:()=>'こう',低:()=>'てい',音:()=>'おと',道:()=>'みち',形:p=>kan(p)?'けい':'かたち',枚:()=>'まい',入:()=>'い',側:p=>/[ぁ-ん極]$/.test(p)?'がわ':'がわ',家:()=>'いえ',種:()=>'しゅ',石灰:()=>'せっかい'};
+// 送りがなを分けて、漢字の上だけに読みを付ける
+const H=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),memo={};
+const split=(w,r)=>memo[w+r]??=(()=>{const P=w.match(/[一-龥々]+|[^一-龥々]+/g),m=H(r).match(new RegExp('^'+P.map(x=>KJ.test(x)?'(.+?)':'('+H(x).replace(/[（）.]/g,'\\$&')+')').join('')+'$'));return m?P.map((x,i)=>KJ.test(x)?[x,m[i+1]]:[x]):[[w,r]]})();
+// 文を [文字, 読み] の一覧に分ける
+const parse=t=>{const o=[];let i=0,b='';const put=L=>{if(b)o.push([b]);b='';o.push(...L)};
+ while(i<t.length){const m=/^(1人|2人)/.exec(t.slice(i,i+2));if(m&&!/[0-9.]$/.test(t.slice(0,i))){put([[m[0],m[0]==='1人'?'ひとり':'ふたり']]);i+=2;continue}
+  if(t.startsWith('何分',i)){put([['何分',t[i+2]==='の'?'なんぶん':'なんぷん']]);i+=2;continue}
+  const h=HIT[t[i]]?.find(([w])=>t.startsWith(w,i)),f=R[t[i]];
+  if(h&&(h[0].length>1||!f)){put(split(...h));i+=h[0].length;continue}
+  if(f){const r=f(t.slice(0,i),t.slice(i+1));if(r){put([[t[i],r]]);i++;continue}}
+  b+=t[i++]}
+ if(b)o.push([b]);return o};
+globalThis.YOMI=parse;if(!globalThis.document)return;
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cache=new Map(),html=t=>{let h=cache.get(t);if(h===undefined){h=parse(t).map(([a,r])=>r?`<ruby>${esc(a)}<rt>${r}</rt></ruby>`:esc(a)).join('');if(cache.size>4000)cache.clear();cache.set(t,h)}return h};
+const SKIP='nav>a,svg,script,style,y-o,ruby,select,textarea,.yz';
+const mark=n=>{if(n.nodeType===3){if(!KJ.test(n.data)||!n.parentElement||n.parentElement.closest(SKIP))return;const e=document.createElement('y-o');e.innerHTML=html(n.data);e.t=n.data;n.replaceWith(e)}
+ else if(n.nodeType===1&&!n.matches(SKIP)&&!n.closest(SKIP)){const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(mark)}};
+const ob=new MutationObserver(R=>{for(const r of R)if(!(r.target instanceof SVGElement))for(const n of r.addedNodes)if(n.isConnected)mark(n)});
+// 図の中の文字には直接付けられないので、図の下に読み方をならべる
+let tm=0,last='';const under=()=>{const S=[...document.querySelectorAll('[data-tab]')].find(e=>!e.hidden&&e.offsetParent);if(!S)return;const f=S.querySelector('.lab,.duo');if(!f)return;
+ const W=new Map();f.querySelectorAll('svg text').forEach(t=>{const s=t.textContent;if(!KJ.test(s))return;let a='',y='',g=false;const end=()=>{if(g&&!W.has(a))W.set(a,y);a=y='';g=false};
+  parse(s).forEach(([x,r])=>{if(r){a+=x;y+=r;g=true}else for(const c of x)if(g&&/[ぁ-ん]/.test(c)&&a.length<8){end()}else end()});end()});
+ let e=S.querySelector(':scope>.yz');const h=[...W].slice(0,28).map(([a,y])=>`<ruby>${esc(a)}<rt>${y}</rt></ruby>`).join('');
+ if(!h){e?.remove();return}if(!e){e=document.createElement('p');e.className='yz';f.after(e)}if(e.dataset.h!==h){e.innerHTML='<b>'+html('図のことば')+'</b>'+h;e.dataset.h=h}};
+globalThis.yomiOn=v=>{clearInterval(tm);if(v){mark(document.body);ob.observe(document.body,{childList:true,subtree:true});under();tm=setInterval(under,500)}
+ else{ob.disconnect();document.querySelectorAll('.yz').forEach(e=>e.remove());document.querySelectorAll('y-o').forEach(e=>{const p=e.parentNode;e.replaceWith(e.t);p.normalize()})}};
+})();

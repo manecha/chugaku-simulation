@@ -1,7 +1,9 @@
 // 理科：磁石・導線・コイルのまわりの磁界と、方位磁石
 // 座標は図の中心が(0,0)、右が+x、下が+y
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 「視差効果を減らす」の設定でも、図の動きは省かない（動きを見て理解する教材なので）。設定に合わせるのは style.css の画面の飾りだけ。
+// 各単元の calm は、動きを省く書き方が残してある所。true にすると、動きを止める・短くする
+const calm=false;
 
 // 開いているページの図だけを毎フレーム動かす（図が画面の外に出ていても、バーの数値は変わるようにページ単位で見る）
 const loops=[];

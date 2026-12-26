@@ -57,50 +57,38 @@ const fruit=(l,x,y,s=1,o=1)=>{const n=s<0,t=`<text y="7" text-anchor="middle" st
 
 /* ---- 2. 加減法 ---- */
 {
-// [a,b,c, a2,b2,c2, 消える操作, x, y, くだものか]
-const Q=[[3,2,460,1,2,220,-1,120,50,1],[2,3,390,2,1,290,-1,120,50,1],[2,3,16,4,-3,14,1,5,2,0],[3,-2,11,1,-2,1,-1,5,2,0]],M={q:0,op:0,t:0,s:0,key:''},XS=70,YS=296,D=36,U='円';
-pics('rzbq',Q.map(q=>`${E(q[0],q[1])}＝${q[2]}<br>${E(q[3],q[4])}＝${q[5]}`),i=>{M.q=i;M.op=0;M.t=0;M.s=0});
-const res=()=>{const q=Q[M.q],p=M.op||1;return[q[0]+p*q[3],q[1]+p*q[4],q[2]+p*q[5]]},good=()=>M.op===Q[M.q][6];
-const sol=()=>{const q=Q[M.q],r=res(),l=r[0]?'x':'y',k=r[0]||r[1],v=l==='x'?q[7]:q[8],w=l==='x'?q[8]:q[7],m=l==='x'?'y':'x',u=[q[0],q[1],q[2]],u2=[q[3],q[4],q[5]],e2=Math.abs(m==='y'?u2[1]:u2[0])<=Math.abs(m==='y'?u[1]:u[0])?1:0,e=e2?u2:u,kn=l==='x'?e[0]*v:e[1]*v,km=l==='x'?e[1]:e[0];
- return[C(`${E(r[0],r[1])}＝${r[2]}`),C(`${l}＝${v}`),sm(e2?'②に入れる':'①に入れる')+(l==='x'?`${kn}${C(T(km,'y'))}`:`${C(T(km,'x',1))}${kn<0?'−':'＋'}${Math.abs(kn)}`)+`＝${e[2]}`,C(`${m}＝${w}`)]};
-const step=dt=>{if(M.op&&M.t<1)M.t=calm?1:Math.min(1,M.t+dt/2.8);const k=[M.q,M.op,M.t.toFixed(3),M.t===1,M.s].join();if(k===M.key)return;M.key=k;const q=Q[M.q],P=q[9]?fruit:tile,r=res(),fin=M.op&&M.t===1,sp=(a,b)=>clamp((M.t-a)/(b-a),0,1),em=v=>v*v*(3-2*v),u=q[9]?U:'';
- let o=card();const Y=[78,184,312],row=(i,a,b,c)=>{o+=tx(28,Y[i]+7,i?'②':'①',INK,24)+tx(300,Y[i]-34,S(`${E(a,b)}＝${c}`),INK,24);[['x',a,XS],['y',b,YS]].forEach(([l,n,s])=>{for(let j=0;j<Math.abs(n);j++)o+=P(l,s+j*D,Y[i],Math.sign(n))});o+=tx(520,Y[i]+8,'＝',INK,24)+tx(570,Y[i]+8,c+u,INK,22)};
- row(0,q[0],q[1],q[2]);row(1,q[3],q[4],q[5]);o+=ln(16,226,604,226,INK,3)+(M.op?tx(28,238,M.op>0?'＋':'−',RE,34):'');
+// [a,b,c, a2,b2,c2, x, y, くだものか]　m,n：①と②を何倍するか　op：1 たす、−1 ひく
+const Q=[[3,2,460,1,2,220,120,50,1],[2,3,16,4,-3,14,5,2],[3,-2,11,1,-2,1,5,2],[2,1,11,3,2,18,4,3],[3,2,16,2,3,14,4,2],[2,3,12,1,-1,1,3,2]],M={q:0,m:1,n:1,op:0,t:0,s:0,key:''},P={},g=glide(),XS=66,YS=296,WD=204,Y=[84,192,318];
+const z0=()=>{M.op=M.t=M.s=0};pics('rzbq',Q.map(q=>`${E(q[0],q[1])}＝${q[2]}<br>${E(q[3],q[4])}＝${q[5]}`),i=>{if(i!==M.q)for(const k in P)delete P[k];M.q=i;M.m=M.n=1;z0();setv('rzbx',1,1);setv('rzby',1,1)});
+const st=()=>{const q=Q[M.q],A=[0,1,2].map(i=>q[i]*M.m),B=[3,4,5].map(i=>q[i]*M.n),p=M.op||1,e=Math.abs(A[1])===Math.abs(B[1])?1:Math.abs(A[0])===Math.abs(B[0])?0:-1;return{q,A,B,R:A.map((v,i)=>v+p*B[i]),e}},good=R=>!!M.op&&!R[0]!==!R[1];
+const sol=({q,R})=>{const l=R[0]?'x':'y',k=R[0]||R[1],v=l==='x'?q[6]:q[7],w=l==='x'?q[7]:q[6],m=l==='x'?'y':'x',i=l==='x'?1:0,b=Math.abs(q[3+i])<=Math.abs(q[i])?3:0,e=[q[b],q[b+1],q[b+2]],kn=e[1-i]*v,km=e[i];
+ return[C(`${E(R[0],R[1])}＝${mn(R[2])}`),...(k===1?[]:[C(`${l}＝${v}`)]),sm(b?'②に入れる':'①に入れる')+(l==='x'?`${mn(kn)}${C(T(km,'y'))}`:`${C(T(km,'x',1))}${kn<0?'−':'＋'}${Math.abs(kn)}`)+`＝${e[2]}`,C(`${m}＝${w}`)]};
+const step=dt=>{const S0=st(),{q,A,B,R,e}=S0;if(M.op&&M.t<1)M.t=calm?1:Math.min(1,M.t+dt/2.8);
+ // 段ごとの札の間かく。数が多いときは小さくしてつめる
+ const D=n=>Math.min(36,WD/Math.max(1,n)),gk=g.step({a:D(Math.max(Math.abs(A[0]),Math.abs(B[0]))),b:D(Math.max(Math.abs(A[1]),Math.abs(B[1])))},dt);let mvk='';
+ [[0,q[0],q[1],M.m],[1,q[3],q[4],M.n]].forEach(([r,a,b,m])=>[a,b].forEach((n,c)=>{for(let j=0;j<Math.abs(n)*3;j++){const id=r+'_'+c+'_'+j,on=+(j<Math.abs(n)*m);P[id]=calm?on:ease(P[id]??+(j<Math.abs(n)),on,dt,9);mvk+=P[id].toFixed(2)}}));
+ const k=[gk,mvk,M.q,M.m,M.n,M.op,M.t.toFixed(3),M.t===1,M.s].join();if(k===M.key)return;M.key=k;
+ const pic=(l,x,y,s,o,d)=>{const z=Math.min(1,d/36*1.02);return o<.02?'':q[8]?`<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(z)})">${fruit(l,0,0,s,o)}</g>`:tile(l,x,y,s,o,16*z)},fin=M.op&&M.t===1,ok1=good(R),sp=(a,b)=>clamp((M.t-a)/(b-a),0,1),em=v=>v*v*(3-2*v),u=q[8]?'円':'',dd=[g.V.a,g.V.b],ss=[XS,YS],lt=['x','y'],at0=(s,j,d)=>s+(j+.5)*d-16;
+ let o=card();if(e>=0&&!M.op)o+=[0,1].map(r=>box(ss[e]-24,Y[r]-24,WD+12,50,'#d3f0dd',GR,12)).join('');
+ [[0,A,M.m,[q[0],q[1]]],[1,B,M.n,[q[3],q[4]]]].forEach(([r,V,m,b])=>{o+=tx(14,Y[r]-35,(r?'②':'①')+(m>1?`×${m}`:''),INK,24,'start')+tx(300,Y[r]-35,S(`${E(V[0],V[1])}＝${V[2]}`),INK,24);
+  b.forEach((n,c)=>{const N=Math.abs(n);for(let j=0;j<N*3;j++){const p=P[r+'_'+c+'_'+j],x1=at0(ss[c],j,dd[c]),x0=at0(ss[c],j%N,dd[c]);o+=pic(lt[c],x0+(x1-x0)*p,Y[r],Math.sign(n),p,dd[c])}});o+=tx(514,Y[r]+8,'＝',INK,24)+tx(566,Y[r]+8,V[2]+u,INK,22)});
+ o+=ln(16,236,604,236,INK,3)+(M.op?tx(27,227,M.op>0?'＋':'−',RE,32):'');
  if(M.op){const m=em(sp(0,.4)),c=em(sp(.45,.68)),z=em(sp(.7,1));
-  [['x',q[0],q[3],XS],['y',q[1],q[4],YS]].forEach(([l,a,b0,s])=>{const b=M.op*b0,na=Math.abs(a),nb=Math.abs(b),kk=a*b<0?Math.min(na,nb):0;let w=0;
-   for(let i=0;i<na+nb;i++){const A=i<na,j=A?i:i-na,ov=s+j*D,oy=A?Y[0]:Y[1],sg=A?Math.sign(a):m>.5?Math.sign(b):Math.sign(b0),dead=j<kk,sl=dead?i:w++,tx1=s+i*D+(dead?0:(sl-i)*D*z),mid=dead&&c?(s+(j+(na-0)/2)*D-(s+i*D))*c:0;const op=dead?1-c:1;if(op>.02)o+=P(l,ov+(tx1-ov)*m+mid,oy+(Y[2]-oy)*m,sg,op)}});
-  if(M.t>.4)o+=tx(520,Y[2]+8,'＝',INK,24)+tx(570,Y[2]+8,mn(r[2])+u,INK,22);
-  if(fin)o+=tx(300,274,S(`${E(r[0],r[1])}＝${mn(r[2])}`),INK,24)+(good()?ok(310,398,`${r[0]?'y':'x'} が消えた`):ok(310,398,'どちらも残った',SB))}
- else o+=tx(300,316,'？',GY,40);
- $('rzb1').innerHTML=o;sel('rzbq',4,M.q);press($('rzbp'),M.op>0);press($('rzbm'),M.op<0);const L=sol(),g=fin&&good();lines('rzbeq',g?L:Q[M.q]&&L.map(()=>'　'),g?M.s:-1);$('rzbgo').disabled=!g;golab('rzbgo',M.s,3);
- const w=q[9]?'ぶどう1房が x 円、みかん1個が y 円の買い物です。':'白い札は、−x や −y を表します。';
- stk('rzbsay',[C(w)+'2つの式をたすか、ひくかして、文字を1つ消そう。','左辺どうし、右辺どうしを計算しています。',`${C(r[0]?'y':'x')} の数が同じで、${q[6]>0?'符号が反対なので<b>たす</b>':'符号も同じなので<b>ひく</b>'}と消えます。この解き方を<b>加減法</b>といいます。`,'文字が2種類とも残ったので、まだ解けません。もう一方もためしてみよう。'],!M.op?0:!fin?1:good()?2:3)};
-$('rzbp').onclick=()=>{M.op=1;M.t=0;M.s=0};$('rzbm').onclick=()=>{M.op=-1;M.t=0;M.s=0};$('rzbgo').onclick=()=>M.s=M.s<3?M.s+1:0;
+  [0,1].forEach(h=>{const a=A[h],b0=B[h],b=M.op*b0,na=Math.abs(a),nb=Math.abs(b),kk=a*b<0?Math.min(na,nb):0,s=ss[h],d1=D(na+nb),d2=D(na+nb-2*kk);let w=0;
+   for(let i=0;i<na+nb;i++){const up=i<na,j=up?i:i-na,sg=up?Math.sign(a):m>.5?Math.sign(b):Math.sign(b0),dead=j<kk,sl=dead?i:w++,p1=at0(s,i,d1),p2=dead?p1:at0(s,sl,d2),mid=dead?at0(s,j+na/2,d1):p1,d=dead?d1:d1+(d2-d1)*z,xx=dead?p1+(mid-p1)*c:p1+(p2-p1)*z,x=at0(s,j,dd[h]);
+    o+=pic(lt[h],x+(xx-x)*m,(up?Y[0]:Y[1])+(Y[2]-(up?Y[0]:Y[1]))*m,sg,dead?1-c:1,dd[h]+(d-dd[h])*m)}});
+  if(M.t>.4)o+=tx(514,Y[2]+8,'＝',INK,24)+tx(566,Y[2]+8,mn(R[2])+u,INK,22);
+  if(fin)o+=tx(300,282,S(`${E(R[0],R[1])}＝${mn(R[2])}`),INK,24)+(ok1?ok(310,410,`${R[0]?'y':'x'} が消えた`):ok(310,410,'どちらも残った',SB))}
+ else o+=tx(300,336,'？',GY,40);
+ $('rzb1').innerHTML=o;sel('rzbq',Q.length,M.q);press($('rzbp'),M.op>0);press($('rzbm'),M.op<0);$('rzbxo').textContent=M.m+'倍';$('rzbyo').textContent=M.n+'倍';const L=sol(ok1?S0:{q,R:[2,0,2]}),y=fin&&ok1;M.l=L.length-1;while(L.length<4)L.push('　');lines('rzbeq',y?L:L.map(()=>'　'),y?M.s:-1);$('rzbgo').disabled=!y;golab('rzbgo',M.s,M.l);
+ const l=C(e?'y':'x'),w=q[8]?'ぶどう1房が x 円、みかん1個が y 円の買い物です。':A[1]<0||B[1]<0?'白い札は、−y を表します。':'';
+ stk('rzbsay',['どちらの文字の数もそろっていないので、このままたしても、ひいても消えません。<b>①や②を何倍かして、数をそろえよう</b>。右辺も同じ数だけ倍になります。',`${C(w)}緑のわくの ${l} は、数がそろっています。たすか、ひくかして、${l} を消そう。`,'左辺どうし、右辺どうしを計算しています。',`${C(R[0]?'y':'x')} の数が同じで、${M.op>0?'符号が反対なので<b>たす</b>':'符号も同じなので<b>ひく</b>'}と消えます。この解き方を<b>加減法</b>といいます。`,e<0?'文字の数がそろっていないので、2種類とも残りました。先に①や②を何倍かして、数をそろえよう。':'文字が2種類とも残ったので、まだ解けません。もう一方もためしてみよう。'],!M.op?e<0?0:1:!fin?2:ok1?3:4)};
+const go=p=>{M.op=p;M.t=0;M.s=0},set=(k,v)=>{if(M[k]!==v){M[k]=v;z0()}};$('rzbp').onclick=()=>go(1);$('rzbm').onclick=()=>go(-1);$('rzbgo').onclick=()=>M.s=M.s<M.l?M.s+1:0;inp('rzbx',v=>set('m',v));inp('rzby',v=>set('n',v));
 animate($('rzb1'),step);
-parts.elimsub={get:()=>({q:M.q,op:M.op,stage:M.s}),start:d=>{if(d){M.q=d.q;M.op=d.op;M.s=d.stage}M.t=M.op?1:0;M.key='';step(0)}};
+parts.elimsub={get:()=>({q:M.q,vm:M.m,vn:M.n,op:M.op,stage:M.s}),start:d=>{if(d){M.q=d.q;M.m=d.vm;M.n=d.vn;M.op=d.op;M.s=d.stage}for(const k in P)delete P[k];g.clear();M.t=M.op?1:0;M.key='';setv('rzbx',M.m,1);setv('rzby',M.n,1);step(0)}};
 }
 
-/* ---- 3. そろえてから消す ---- */
-{
-const Q=[[2,1,11,3,2,18,4,3],[3,2,16,2,3,14,4,2],[4,3,23,3,-2,13,5,1]],M={q:0,m:1,n:1,s:-1,key:''},P={};
-pics('rzcq',Q.map(q=>`${E(q[0],q[1])}＝${q[2]}<br>${E(q[3],q[4])}＝${q[5]}`),i=>{M.q=i;M.m=M.n=1;M.s=-1;setv('rzcm',1,1);setv('rzcn',1,1)});
-const st=()=>{const q=Q[M.q],A=[q[0]*M.m,q[1]*M.m,q[2]*M.m],B=[q[3]*M.n,q[4]*M.n,q[5]*M.n],e=Math.abs(A[1])===Math.abs(B[1])?1:Math.abs(A[0])===Math.abs(B[0])?0:-1;return{q,A,B,e}};
-const sol=({q,A,B,e})=>{if(e<0)return['　','　','　','　','　'];const add=A[e]*B[e]<0,l=e?'x':'y',m=e?'y':'x',i=1-e,sw=!add&&A[i]<B[i],k=add?A[i]+B[i]:Math.abs(A[i]-B[i]),v=q[7-e]===undefined?0:e?q[6]:q[7],w=e?q[7]:q[6],R=k*v,n1=M.m>1?`①×${M.m}`:'①',n2=M.n>1?`②×${M.n}`:'②';
- return[sm(n1)+C(`${E(A[0],A[1])}＝${A[2]}`),sm(n2)+C(`${E(B[0],B[1])}＝${B[2]}`),sm(add?'たす':sw?'下から上をひく':'上から下をひく')+C(`${T(k,l,1)}＝${R}`),...(k>1?[C(`${l}＝${v}`)]:[]),sm('①に入れる')+C(`${m}＝${w}`)]};
-const step=dt=>{let mv='';const z=st(),{q,A,B,e}=z;for(const r of[0,1])for(let i=0;i<4;i++){const id=r+'_'+i,on=i<(r?M.n:M.m);P[id]=calm?+on:ease(P[id]??+on,+on,dt,10);mv+=P[id].toFixed(2)}
- const k=[mv,M.q,M.m,M.n,M.s].join();if(k===M.key)return;M.key=k;let o=card();const X=130,Y=316,d=24;
- if(e>=0){const x=e?Y:X,n=Math.max(Math.abs(q[e]),Math.abs(q[3+e]));for(const y of[66,236])o+=box(x-18,y-4,n*d+12,104,'#d3f0dd',GR,12);o+=ln(x-12+n*d/2,164,x-12+n*d/2,230,GR,5)}
- [[0,q[0],q[1],q[2],M.m,A,66],[1,q[3],q[4],q[5],M.n,B,236]].forEach(([r,a,b,c,m,R,y0])=>{o+=tx(20,y0-16,(r?'②':'①')+(m>1?`×${m}`:''),INK,24,'start')+tx(480,y0-16,S(`${E(R[0],R[1])}＝${R[2]}`),INK,26);
-  for(let i=0;i<4;i++){const p=P[r+'_'+i];if(p<.03)continue;const y=y0+12+i*d-(1-p)*d;[['x',a,X],['y',b,Y]].forEach(([l,n,s])=>{for(let j=0;j<Math.abs(n);j++)o+=tile(l,s+j*d,y,Math.sign(n),p,10)});o+=`<g opacity="${f2(p)}">${tx(500,y+7,'＝',INK,18)+tx(550,y+7,c,INK,18)}</g>`}});
- o+=ln(16,350,604,350,LN,2);[['x',0],['y',1]].forEach(([l,i])=>{const g=Math.abs(A[i])===Math.abs(B[i]);o+=tx(i?465:155,392,S(`${l} の数　`)+`${Math.abs(A[i])} と ${Math.abs(B[i])}`,g?GR:INK,22)});if(e>=0)o+=ok(e?465:155,432,'そろった');
- $('rzc1').innerHTML=o;$('rzcmo').textContent=M.m+'倍';$('rzcno').textContent=M.n+'倍';sel('rzcq',3,M.q);const L=sol(z);M.l=L.length-1;lines('rzceq',L,e<0?-1:M.s);$('rzcgo').disabled=e<0;$('rzcgo').textContent=M.s>=M.l?'解き方をかくす':'1行ずつ解く';
- const add=e>=0&&A[e]*B[e]<0,l=e?'y':'x';stk('rzcsay',['どちらの文字の数もそろっていないので、このままたしても、ひいても消えません。',C(`${l||'x'} の数がそろいました。`)+(add?'符号が反対なので、<b>たす</b>と消えます。':'符号も同じなので、<b>ひく</b>と消えます。')+'右辺も同じ数だけ倍にするのを忘れないように。'],e<0?0:1)};
-const set=(k,v)=>{if(M[k]!==v){M[k]=v;M.s=-1}};inp('rzcm',v=>set('m',v));inp('rzcn',v=>set('n',v));$('rzcgo').onclick=()=>M.s=M.s<M.l?M.s+1:-1;
-animate($('rzc1'),step);
-parts.elimmul={get:()=>({q:M.q,vm:M.m,vn:M.n,stage:M.s}),start:d=>{if(d){M.q=d.q;M.m=d.vm;M.n=d.vn;M.s=d.stage}for(const k in P)delete P[k];M.key='';setv('rzcm',M.m,1);setv('rzcn',M.n,1);step(0)}};
-}
-
-/* ---- 4. 代入法 ---- */
+/* ---- 3. 代入法 ---- */
 {
 // r：入れかえる文字　k,c：r＝k×もう一方＋c　R,O：②の中の数　v：右辺
 const Q=[{r:'x',k:1,c:2,R:2,O:1,v:13},{r:'y',k:2,c:0,R:1,O:1,v:9},{r:'y',k:1,c:1,R:2,O:3,v:17}],oth=q=>q.r==='x'?'y':'x',ex=(q,l=oth(q))=>T(q.k,l,1)+(q.c?'＋'+q.c:''),two=q=>q.r==='x'?E(q.R,q.O):E(q.O,q.R);
@@ -135,7 +123,7 @@ animate($('rzd1'),step);
 parts.substit={get:()=>({q:M.q,num:M.n,stage:M.s}),start:d=>{if(d){M.q=d.q;M.n=d.num;M.s=d.stage}for(const k in P)delete P[k];M.key='';step(0)}};
 }
 
-/* ---- 5. 食塩水をまぜる ---- */
+/* ---- 4. 食塩水をまぜる ---- */
 {
 const M={a:200,p:5,b:300,q:10,on:false,m:0,key:''},g=glide(),n1=v=>v%1?(+v.toFixed(1)).toString():''+v,mix=c=>`rgb(${Math.round(214-c*3.2)},${Math.round(238-c*2)},${Math.round(250-c*.6)})`;
 // 食塩の粒の置き場所（0〜1）
@@ -168,30 +156,7 @@ animate($('rze1'),step);
 parts.saltmix={get:()=>({va:M.a,vp:M.p,vb:M.b,vq:M.q,on:M.on}),start:d=>{if(d){M.a=d.va;M.p=d.vp;M.b=d.vb;M.q=d.vq;M.on=d.on}M.m=+M.on;g.clear();M.key='';setv('rzea',M.a,1);setv('rzep',M.p,1);setv('rzeb',M.b,1);setv('rzeq',M.q,1);step(0)}};
 }
 
-/* ---- 6. 何gずつまぜる？ ---- */
-{
-// [Aの濃度, Bの濃度, 作る濃度, 作る量]
-const Q=[[5,10,8,300],[3,8,5,400],[6,12,10,600]],M={q:0,x:60,y:60,s:0,key:''},g=glide(),n1=v=>''+ +v.toFixed(1);$('rzf1').innerHTML='<g></g>'+grab('rzfh0',48,200)+grab('rzfh1',48,200);
-pics('rzfq',Q.map(q=>`${q[2]}%を<br>${q[3]}g`),i=>{M.q=i;M.x=M.y=60;M.s=0;g.clear();lim()});const lim=()=>{for(const i of['rzfx','rzfy'])$(i).max=Q[M.q][3];setv('rzfx',M.x,1);setv('rzfy',M.y,1)};
-const X0=66,sc=()=>270/Q[M.q][3],B0=388,z=14;
-const step=dt=>{const gk=g.step({x:M.x,y:M.y},dt),k=[gk,M.q,M.x,M.y,M.s].join();if(k===M.key)return;M.key=k;const[p,q,r,N]=Q[M.q],{x,y}=M,S0=sc(),u=g.V.x*S0,v=g.V.y*S0,need=N*r/100,salt=(x*p+y*q)/100,o1=x+y===N,o2=Math.abs(salt-need)<1e-9,win=o1&&o2,av=x+y?(g.V.x*p+g.V.y*q)/Math.max(1,g.V.x+g.V.y):0;let o=card();
- // 上の2本：食塩水の量と食塩の量
- const bar=(yy,n,a,b,G,good,t)=>{const w=200/G;o+=tx(14,yy+21,n,good?GR:INK,17,'start')+box(130,yy,a*w,28,XC,'none',3)+box(130+a*w,yy,b*w,28,YC,'none',3)+ln(330,yy-6,330,yy+34,good?GR:RE,4)+tx(330,yy-11,`${G}g`,good?GR:RE,17)+tx(608,yy+21,t,good?GR:INK,18,'end')};
- bar(34,'食塩水',g.V.x,g.V.y,N,o1,(x+y)+'g');bar(110,'食塩',g.V.x*p/100,g.V.y*q/100,need,o2,n1(salt)+'g');
- o+=ln(X0,B0,X0,206,GY,2)+tx(12,206,'濃度',SB,15,'start');for(const c of[p,q,r])o+=tx(X0-8,B0-c*z+6,c+'%',c===r?GR:SB,15,'end');
- o+=box(X0,B0-p*z,u,p*z,XC,'none',0,'opacity=".85"')+box(X0+u,B0-q*z,v,q*z,YC,'none',0,'opacity=".85"')+box(X0,B0-r*z,N*S0,r*z,'none',win?GR:RE,0,dh)+ln(X0,B0,606,B0,INK,3);
- if(u>42)o+=tw(X0+u/2,B0-12,'A',20)+tx(X0+u/2,B0+24,x+'g',XC,18);if(v>42)o+=tw(X0+u+v/2,B0-12,'B',20)+tx(X0+u+v/2,B0+24,y+'g',YC,18);
- if(x+y&&!win)o+=ln(X0,B0-av*z,X0+u+v,B0-av*z,INK,4)+tx(606,204,(Math.abs(av*10-Math.round(av*10))<.02?'まぜると ':'まぜると 約')+n1(av)+'%',INK,18,'end');if(win)o+=ok(X0+N*S0+110,B0-r*z/2+8,'ぴったり');
- $('rzf1').firstChild.innerHTML=o;at('rzfh0',X0+u,B0-80);at('rzfh1',X0+u+v+(v<44?30:0),B0-80);$('rzfxo').textContent=x+'g';$('rzfyo').textContent=y+'g';sel('rzfq',3,M.q);
- put('rzfp',`${p}%の食塩水Aと、${q}%の食塩水Bをまぜて、${r}%の食塩水を${N}g作ります。何gずつまぜる？`);
- const L=[sm('食塩水')+C(`x＋y＝${N}`),sm('食塩')+`${fr(p,100)}${C('x')}＋${fr(q,100)}${C('y')}＝${need}`,sm('②×100')+C(`${E(p,q)}＝${need*100}`),...solve(N,p,q,need*100)];lines('rzfeq',L,M.s+1);golab('rzfgo',M.s,L.length-2);M.n=L.length-2;
- stk('rzfsay',['点線のわくが、作りたい食塩水です。<b>食塩水の量</b>と<b>食塩の量</b>の、両方を合わせよう。','食塩水の量は合いました。合計を変えないで、AとBの割合を変えてみよう。','食塩の量は合いましたが、食塩水の量がちがいます。',`Aを${x}g、Bを${y}g でぴったりです。わくからはみ出した所と、足りない所の<b>面積が等しく</b>なっています。`],win?3:o1?1:o2?2:0)};
-inp('rzfx',v=>M.x=v,g.live('x'));inp('rzfy',v=>M.y=v,g.live('y'));const dg=(id,k,off)=>dragOn('rzf1',id,p=>{const v=clamp((p.x-off())/sc(),0,Q[M.q][3]);g.hold(k,v);M[k]=Math.round(v/20)*20;setv('rzf'+k,v,1)},null,()=>{g.free(k);setv('rzf'+k,M[k],1)});dg('rzfh0','x',()=>X0);dg('rzfh1','y',()=>X0+g.V.x*sc());
-$('rzfgo').onclick=()=>M.s=M.s<M.n?M.s+1:0;animate($('rzf1'),step);
-parts.saltask={get:()=>({q:M.q,vx:M.x,vy:M.y,stage:M.s}),start:d=>{if(d){M.q=d.q;M.x=d.vx;M.y=d.vy;M.s=d.stage}g.clear();M.key='';lim();step(0)}};
-}
-
-/* ---- 7. 歩きと走り ---- */
+/* ---- 5. 歩きと走り ---- */
 {
 // [歩く分速, 走る分速, 道のり, 時間, 歩いた時間]
 const Q=[[60,160,1400,15,10],[50,200,1300,17,14],[80,180,1380,11,6]],M={q:0,x:4,kd:0,s:0,t:0,run:false,key:''},g=glide(),X0=60,W=500;$('rzg1').innerHTML='<g></g>'+grab('rzgh',60,110);
@@ -216,7 +181,7 @@ $('rzgpl').onclick=()=>{const all=M.x+(Q[M.q][2]-Q[M.q][0]*M.x)/Q[M.q][1];if(!M.
 parts.twowalk={get:()=>({q:M.q,vx:M.x,kd:M.kd,stage:M.s}),start:d=>{if(d){M.q=d.q;M.x=d.vx;M.kd=d.kd;M.s=d.stage}M.t=0;M.run=false;g.clear();M.key='';lim();step(0)}};
 }
 
-/* ---- 8. 池のまわり ---- */
+/* ---- 6. 池のまわり ---- */
 {
 // [1周, 出会うまで, 追いつくまで]
 const Q=[[1800,10,30],[2400,10,40],[3000,12,60]],M={q:0,x:100,y:80,d:0,t:0,run:false,rec:[null,null],s:0,key:''},CX=176,CY=160,RX=128,RY=98;
@@ -242,7 +207,7 @@ inp('rzhx',v=>{if(v!==M.x){M.x=v;clr()}});inp('rzhy',v=>{if(v!==M.y){M.y=v;clr()
 parts.pondlap={get:()=>({q:M.q,vx:M.x,vy:M.y,dir:M.d,stage:M.s}),start:d=>{if(d){M.q=d.q;M.x=d.vx;M.y=d.vy;M.d=d.dir;M.s=d.stage}clr();M.key='';setv('rzhx',M.x,1);setv('rzhy',M.y,1);step(0)}};
 }
 
-/* ---- 9. 列車とトンネル ---- */
+/* ---- 7. 列車とトンネル ---- */
 {
 // [鉄橋, 秒, トンネル, 秒, 列車の長さ, 秒速]
 const Q=[[900,50,1500,70,100,20],[840,40,1660,60,160,25],[700,30,1400,40,200,30]],M={q:0,d:0,t:0,run:false,done:[0,0],s:0,key:''};let hold=false;$('rzi1').innerHTML='<g></g>'+grab('rzih',130,70);
@@ -268,24 +233,4 @@ $('rzipl').onclick=()=>{if(!M.run&&M.t>=end())M.t=0;M.run=!M.run};for(const i of
 parts.traintun={get:()=>({q:M.q,dir:M.d,val:Math.round(M.t),done:[...M.done],stage:M.s}),start:d=>{if(d){M.q=d.q;M.d=d.dir;M.t=d.val;M.done=[...d.done];M.s=d.stage}M.run=false;hold=false;M.key='';$('rzix').max=end();setv('rzix',M.t,1);step(0)}};
 }
 
-/* ---- 10. 去年と今年 ---- */
-{
-// [男子の増減%, 女子の増減%, 去年の合計, 今年の合計]
-const Q=[[10,-5,300,309],[5,-10,500,495],[20,10,200,228]],M={q:0,x:100,y:100,s:0,key:''},g=glide(),X0=70,sc=()=>400/Q[M.q][2],n1=v=>''+ +v.toFixed(1),pc=p=>`${Math.abs(p)}%${p<0?'減':'増'}`;$('rzj1').innerHTML='<g></g>'+grab('rzjh0',44,70)+grab('rzjh1',44,70);
-const lim=()=>{for(const i of['rzjx','rzjy'])$(i).max=Q[M.q][2];setv('rzjx',M.x,1);setv('rzjy',M.y,1)};pics('rzjq',Q.map(q=>`男${pc(q[0])}<br>女${pc(q[1])}`),i=>{M.q=i;M.x=M.y=i===2?60:100;M.s=0;g.clear();lim()});
-const step=dt=>{const gk=g.step({x:M.x,y:M.y},dt),k=[gk,M.q,M.x,M.y,M.s].join();if(k===M.key)return;M.key=k;const[p,q,N,K]=Q[M.q],{x,y}=M,z=sc(),u=g.V.x,v=g.V.y,x2=x*(100+p)/100,y2=y*(100+q)/100,o1=x+y===N,o2=Math.abs(x2+y2-K)<1e-9,win=o1&&o2;let o=card();
- const row=(yy,n,a,b,la,lb,G,good,sum)=>{o+=tx(12,yy+32,n,INK,19,'start')+box(X0,yy,Math.min(a*z,540),48,XC,'none',3)+box(X0+a*z,yy,Math.max(0,Math.min(b*z,540-a*z)),48,YC,'none',3);if(a*z>66)o+=tw(X0+a*z/2,yy+31,la,17);if(b*z>66&&a*z<480)o+=tw(X0+a*z+Math.min(b*z,540-a*z)/2,yy+31,lb,17);o+=ln(X0+G*z,yy-8,X0+G*z,yy+58,good?GR:RE,4)+tx(X0+G*z,yy-14,`めざす ${G}人`,good?GR:RE,17)+tx(X0,yy+74,`合計 ${sum}人`,good?GR:INK,19,'start')};
- row(50,'去年',u,v,`男 ${x}人`,`女 ${y}人`,N,o1,x+y);row(196,'今年',u*(100+p)/100,v*(100+q)/100,`男 ${n1(x2)}人`,`女 ${n1(y2)}人`,K,o2,n1(x2+y2));
- // 増えた分・減った分
- const cy=350,dz=Math.min(8,190/Math.max(N*Math.max(Math.abs(p),Math.abs(q))/100,1)),dx=x*p/100,dy=y*q/100,sg=w=>(w<0?'−':'＋')+n1(Math.abs(w));o+=tx(12,cy-16,'変わった分',INK,17,'start');const bar=(yy,w,wa,c,n)=>{const l=Math.abs(wa)*dz;o+=box(wa<0?310-l:310,yy,l,30,c,'none',3)+tx(wa<0?310-l-8:310+l+8,yy+22,`${n} ${sg(w)}人`,c===YC?'#c85a00':c,17,wa<0?'end':'start')};
- bar(cy-14,dx,u*p/100,XC,'男子');bar(cy+24,dy,v*q/100,YC,'女子');o+=ln(310,cy-24,310,cy+64,INK,3)+tx(310,436,`合わせて ${sg(dx+dy)}人　（めざす ${sg(K-N)}人）`,Math.abs(dx+dy-(K-N))<1e-9?GR:INK,18);if(win)o+=ok(500,284,'ぴったり');
- $('rzj1').firstChild.innerHTML=o;at('rzjh0',X0+u*z,74);at('rzjh1',X0+Math.min((u+v)*z,520)+(v*z<40?26:0),74);$('rzjxo').textContent=x+'人';$('rzjyo').textContent=y+'人';sel('rzjq',3,M.q);
- put('rzjp',`去年の生徒は${N}人でした。今年は、男子が${Math.abs(p)}%${p<0?'減り':'増え'}、女子が${Math.abs(q)}%${q<0?'減って':'増えて'}、${K}人になりました。去年の人数は？`);
- const c=K-N,L=[sm('去年')+C(`x＋y＝${N}`),sm('増減')+(p<0?'−':'')+fr(Math.abs(p),100)+C('x')+(q<0?'−':'＋')+fr(Math.abs(q),100)+C('y')+`＝${mn(c)}`,sm('②×100')+C(`${E(p,q)}＝${mn(c*100)}`),...solve2(N,p,q,c*100)];M.n=L.length-2;lines('rzjeq',L,M.s+1);golab('rzjgo',M.s,M.n);
- stk('rzjsay',['今年の人数は<b>去年の人数をもとに</b>増減しています。だから、去年の男子を '+C('x')+'人、女子を '+C('y')+'人とします。去年と今年の合計を、両方合わせよう。','去年の合計は合いました。合計を変えないで、男子と女子の人数を変えてみよう。','今年の合計は合いましたが、去年の合計がちがいます。',`去年は男子${x}人、女子${y}人。<b>増減した分だけの式</b>にすると、計算が簡単になります。答えが「今年の人数」かどうかも確かめよう。`],win?3:o1?1:o2?2:0)};
-const solve2=(t,a,b,c)=>solve(t,a,b,c).map(s=>s.replace(/＝-/g,'＝−'));
-inp('rzjx',v=>M.x=v,g.live('x'));inp('rzjy',v=>M.y=v,g.live('y'));const dg=(id,k,off)=>dragOn('rzj1',id,p=>{const v=clamp((p.x-off())/sc(),0,Q[M.q][2]);g.hold(k,v);M[k]=Math.round(v/20)*20;setv('rzj'+k,v,1)},null,()=>{g.free(k);setv('rzj'+k,M[k],1)});dg('rzjh0','x',()=>X0);dg('rzjh1','y',()=>X0+g.V.x*sc());
-$('rzjgo').onclick=()=>M.s=M.s<M.n?M.s+1:0;animate($('rzj1'),step);
-parts.percyear={get:()=>({q:M.q,vx:M.x,vy:M.y,stage:M.s}),start:d=>{if(d){M.q=d.q;M.x=d.vx;M.y=d.vy;M.s=d.stage}g.clear();M.key='';lim();step(0)}};
-}
 }

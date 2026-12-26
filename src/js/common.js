@@ -28,6 +28,14 @@ addEventListener('hashchange',show);
 // トップ画面の単元のボタンは、単元ごとのページへのリンク。ふつうに押したときは、単元の一覧（#list-〇〇）へ、ページを読みこみ直さずに切りかえる
 addEventListener('click',e=>{const a=e.target.closest?.('a[data-go]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.hash=a.dataset.go});
 
+// ふりがな。押したときだけ yomi.js を読みこむ。選んだことは、その端末にだけ覚えておく
+const yomi0=(()=>{const b=$('Myo');let on=false,ld=null;const save=v=>{try{localStorage.setItem('yomi',v?'1':'0')}catch{}},get=()=>{try{return localStorage.getItem('yomi')==='1'}catch{return false}};
+ const set=v=>{on=v;press(b,v);b.textContent=v?'ふりがなを消す':'ふりがなをつける';if(!v)return globalThis.yomiOn?.(false);
+  ld??=new Promise((ok,ng)=>{const s=document.createElement('script');s.src=b.dataset.src;s.onload=ok;s.onerror=ng;document.head.append(s)});ld.then(()=>{if(on)yomiOn(true)},()=>{ld=null;set(false)})};
+ b.onclick=()=>{set(!on);save(on)};return()=>{if(get())set(true)}})();
+// ふりがなをのぞいた文字
+const plain=e=>{const c=e.cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());return c.textContent};
+
 // アクセス数の記録（GoatCounter）。どのページが開かれたかだけを送り、Cookie は使わない。
 // 公開サイト以外（確認用ページや点検中）と、「数えない」にした端末では送らない。送れなくても教材の動きには影響しない
 const off=()=>{try{return localStorage.getItem('nocount')==='1'}catch{return false}};
@@ -36,7 +44,7 @@ function tally(v,h){
  const p='/'+(h||(v==='home'?'':v));if(p===sent)return;const r=sent===undefined?document.referrer:'';sent=p;const o=!h&&v!=='home'&&document.querySelector(`[data-view="${v}"] h1`);
  if(location.hostname!=='chugaku-sim.com'||navigator.webdriver||off())return;
  try{const a=h&&document.querySelector(`.tabs a[href="#${h}"]`),n=h&&a?.closest('main')?.querySelector('h1');
-  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${n.textContent}：${a.textContent}`:o?o.closest('.info')?o.textContent:`${o.textContent}：一覧`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
+  navigator.sendBeacon('https://chugaku-sim.goatcounter.com/count?'+new URLSearchParams({p,t:n?`${plain(n)}：${plain(a)}`:o?o.closest('.info')?plain(o):`${plain(o)}：一覧`:'トップ画面',r,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}
 }
 // 「アクセス数の記録」のページのいちばん下の文を続けて25回タップすると、その端末を数えない（もう一度25回で、数える）。生徒がうっかり切りかえないよう、多めにしてある
 {const e=$('tally');let n=0,z=0;const say=()=>e.textContent=off()?'この端末は、アクセス数に入れていません':'アクセス数を、個人を特定しない形で記録しています';
@@ -77,6 +85,6 @@ function boot(){
  hot?.snapshot?.(()=>Object.fromEntries(Object.entries(parts).map(([k,p])=>[k,p.get()])));
  for(const p of Object.values(parts)){p.init=structuredClone(p.get());delete p.init.c} // c（方位磁石）は各単元の最初の配置を使う
  all('[data-reset]').forEach(h=>{const b=document.createElement('button');b.textContent='リセット';b.className='reset';b.onclick=()=>reset(h.dataset.reset);h.after(b);const w=document.createElement('div');w.className='ttl';h.before(w);w.append(h,b)});
- const go=d=>{for(const[k,p]of Object.entries(parts))p.start(d?.[k]);arrange();show()};
+ const go=d=>{for(const[k,p]of Object.entries(parts))p.start(d?.[k]);arrange();show();yomi0()};
  hot?.ready?hot.ready(go):go(hot?.data);
 }

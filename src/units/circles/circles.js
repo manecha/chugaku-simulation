@@ -59,7 +59,7 @@ const step=dt=>{M.q=walk(M.q,M.to,dt,1.5);const gk=g.step({c:M.c,u0:M.U[0],u1:M.
  $('cqago').textContent=M.to?'もとに戻す':'円周角2つを、中心角に重ねる';$('cqaco').textContent=M.c+'°';setv('cqac',M.c);
  stk('cqasay',['Pを動かしても、∠APBの大きさは<b>変わりません</b>。弧ABを動かすと、中心角と円周角がいっしょに変わります。','<b>1つの弧に対する円周角</b>は、P、Q、Rがどこにあっても、<b>すべて等しい</b>です。3つとも、オレンジの弧ABに対する円周角です。','円周角2つ分で、中心角にぴったり重なりました。<b>円周角は、同じ弧に対する中心角の半分</b>です。'],M.to&&M.q>=1?2:M.n>1?1:0)};
 inp('cqac',v=>{M.c=v;fit()},g.live('c'));pick('cqan',k=>{M.n=k;fit()});$('cqago').onclick=()=>M.to=+!M.to;
-for(const h of['cqaha','cqahb'])dragOn('cqa1',h,p=>{const v=clamp(2*Math.abs(w18(dir(O,[p.x,p.y])+90)),40,240);g.hold('c',v);M.c=Math.round(v/10)*10;fit()},null,()=>g.free('c'));
+for(const h of['cqaha','cqahb'])dragOn('cqa1',h,p=>{const v=clamp(2*Math.abs(w18(dir(O,[p.x,p.y])+90)),20,300);g.hold('c',v);M.c=Math.round(v/2)*2;fit()},null,()=>g.free('c'));
 [0,1,2].forEach(i=>dragOn('cqa1','cqah'+i,p=>{const L=lim(),U=M.U,hi=M.n>1&&i>0?U[i-1]-16:L,lo=M.n>1&&i<2?U[i+1]+16:-L;const v=clamp(near(O,p,90+U[i])-90,lo,hi);g.hold('u'+i,v);U[i]=v},null,()=>g.free('u'+i)));
 animate($('cqa1'),step);
 parts.inscribed={get:()=>({ce:M.c,n:M.n,U:[...M.U]}),start:d=>{if(d){M.c=d.ce;M.n=d.n;M.U=[...d.U]}M.q=M.to=0;g.clear();M.key='';setv('cqac',M.c,1);step(0)}};
@@ -130,18 +130,35 @@ pick('cqck',k=>{M.k=k});inp('cqcw',v=>M.w=v,g.live('w'));$('cqcgo').onclick=()=>
 dragOn('cqc1','cqchb',p=>{const v=near(O,p,M.t);g.hold('t',v);M.t=v},null,()=>g.free('t'));
 dragOn('cqc1','cqchp',p=>{let v=w18(dir(O,[p.x,p.y])-M.t);v=(v<0?-1:1)*clamp(Math.abs(v),12,168);if(v*M.u<0){g.free('u');g.V.u=v}g.hold('u',v);M.u=v},null,()=>g.free('u'));
 dragOn('cqc1','cqchv',p=>{const v=near(O,p,M.h);g.hold('h',v);M.h=v},null,()=>g.free('h'));
-dragOn('cqc1','cqchr',p=>{const v=clamp(w18(dir(pol(O,r,M.h),[p.x,p.y])-M.h-180),-30,30);g.hold('w',v);M.w=Math.round(v/5)*5},null,()=>g.free('w'));
+dragOn('cqc1','cqchr',p=>{const v=clamp(w18(dir(pol(O,r,M.h),[p.x,p.y])-M.h-180),-40,40);g.hold('w',v);M.w=Math.round(v/5)*5},null,()=>g.free('w'));
 animate($('cqc1'),step);
 parts.semicircle={get:()=>({k:M.k,di:M.t,pu:M.u,he:M.h,wi:M.w}),start:d=>{if(d){M.k=d.k;M.t=d.di;M.u=d.pu;M.h=d.he;M.w=d.wi}M.L=[];g.clear();M.key='';setv('cqcw',M.w,1);step(0)}};
 }
 
 /* ---- 4. 弧と円周角 ---- */
 {
-const O=[310,224],R=164,M={n:12,I:[4,7,12],key:''},g=glide(),D0={6:[2,3,6],9:[3,5,9],10:[3,5,10],12:[4,7,12]};
-$('cqd1').innerHTML='<g></g>'+hit('cqdh0')+hit('cqdh1')+hit('cqdh2');
+const O=[310,224],R=164,M={md:0,n:12,I:[4,7,12],m:3,T:[20,40,60],a:210,p:450,eq:true,key:''},g=glide(),D0={5:[2,3,5],6:[2,3,6],9:[3,5,9],10:[3,5,10],12:[4,7,12]};
+$('cqd1').innerHTML='<g></g>'+hit('cqdh0')+hit('cqdh1')+hit('cqdh2')+[1,2,3,4,5].map(i=>hit('cqdt'+i,24)).join('')+hit('cqdta')+hit('cqdtp');
 // 点の番号は、いちばん上が0で反時計回り。A＜B＜P＜A＋n の順をくずさない
 const an=i=>90+360/M.n*i,rng=i=>{const[a,b,p]=M.I;return[[p-M.n+1,b-1],[a+1,p-1],[b+1,a+M.n-1]][i]};
-const step=dt=>{const gk=g.step({a:an(M.I[0]),b:an(M.I[1]),p:an(M.I[2])},dt),k=[gk,M.n,M.I].join();if(k===M.key)return;M.key=k;
+// 弧ABを分ける：T は、Aから各点までの弧に対する円周角（最後がB）。a は点A、p は点Pの場所（度）。eq：等しく分けている
+const gcd=(a,b)=>b?gcd(b,a%b):a,NM=['C','D','E','F'],SN=m=>[1,10,15,20,5][m-1],LO=m=>Math.max(10,5*m,SN(m)),MX=m=>Math.floor(150/SN(m))*SN(m),tot=()=>M.T[M.m-1],fitP=()=>{const l=M.a+2*tot()+14,h=M.a+346;M.p=clamp(M.p,l,h)};
+const even=v=>{v=clamp(Math.round(v/SN(M.m))*SN(M.m),LO(M.m),MX(M.m));M.T=Array.from({length:M.m},(_,i)=>v*(i+1)/M.m);M.eq=true;fitP()};
+const split=dt=>{const T0={sa:M.a,sp:M.p};M.T.forEach((v,i)=>T0['t'+(i+1)]=v);const gk=g.step(T0,dt),m=M.m,k=['B',gk,m,M.T,M.eq].join();if(k===M.key)return;M.key=k;
+ const V=g.V,a=V.sa,ct=[0,...M.T.map((_,i)=>V['t'+(i+1)])],P=pol(O,R,V.sp),pt=ct.map(v=>pol(O,R,a+2*v)),pa=dir(P,pt[0]),D=M.T.map((v,i)=>v-(i?M.T[i-1]:0)),rt=M.eq?D.map(()=>1):(q=>D.map(v=>v/q))(D.reduce(gcd)),CO=[OR,'#f6b26b'],CP=['#f6c3c9','#fbe0e3'];let o=card()+circ(O,R,BL,4,BF);
+ for(let i=0;i<m;i++)o+=poly([P,...Array.from({length:9},(_,j)=>pol(O,R,a+2*(ct[i]+(ct[i+1]-ct[i])*j/8)))],CP[i%2],'none','opacity=".75"');
+ for(let i=0;i<m;i++)o+=arc(O,R,a+2*ct[i],a+2*ct[i+1],CO[i%2],11,'style="stroke-linecap:butt"');
+ for(let i=1;i<m;i++)o+=ln(P,pt[i],RE,2.5,'stroke-dasharray="5 6"');o+=ln(P,pt[0],RE,4)+ln(P,pt[m],RE,4);
+ for(let i=0;i<m;i++){const u=pa+ct[i],w=pa+ct[i+1];o+=sec(P,46,u,w,RE,i%2?.2:.45,4);if(D[i]>=12||m===1)o+=lab(P,70,u,w,D[i]+'°',RE,D[i]<20?17:21);
+  if(m>1){const c=pol(O,R-22,a+ct[i]+ct[i+1]);o+=`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="12" fill="#fff" stroke="${OR}" stroke-width="2.5"/>`+`<text x="${f1(c[0])}" y="${f1(c[1]+6)}" text-anchor="middle" style="fill:#a84a00;font-size:16px;font-weight:900">${rt[i]}</text>`}}
+ for(let i=1;i<m;i++)o+=`<circle cx="${f1(pt[i][0])}" cy="${f1(pt[i][1])}" r="9" fill="#fff" stroke="${OR}" stroke-width="4"/>`+nm(O,R,a+2*ct[i],NM[i-1],INK,25);
+ o+=dot(O,GY,4)+knob(pt[0],OR)+knob(pt[m],OR)+knob(P,RE)+nm(O,R,a,'A')+nm(O,R,a+2*ct[m],'B')+nm(O,R,V.sp,'P',RE);$('cqd1').firstChild.innerHTML=o;
+ at('cqdta',pt[0]);at('cqdtp',P);for(let i=1;i<6;i++){hide('cqdt'+i,i>m);if(i<=m)at('cqdt'+i,pt[i])}
+ picked('cqdm',M.eq?m:0);const all=tot();cells('cqdcell2',[['∠APB（全体）',all+'°','cqr'],[M.eq?'1つ分の円周角':'いちばん小さい角',Math.min(...D)+'°']]);
+ put('cqdq',m===1?`弧ABに対する円周角 ${sp('cqr',all+'°')}`:M.eq?`${all}° ÷ ${m} ＝ ${sp('cqr',D[0]+'°')}`:`<small>弧の長さの比</small> ${sp('cqo',rt.join('：'))}<br><small>円周角</small> ${sp('cqr',D.map(v=>v+'°').join('：'))}`);
+ stk('cqdsay',['弧ABを、いくつに分けるかをえらぼう。Pの角も、いっしょに分かれます。',`弧ABを<b>${m}等分</b>すると、∠APBも<b>${m}等分</b>されます。<b>等しい弧に対する円周角は等しい</b>からです。${m>1?'分けた点を動かして、長さを変えてみよう。':''}`,`弧の長さの比が <b>${rt.join('：')}</b> のとき、円周角の比も <b>${rt.join('：')}</b> になります。円周角は、<b>弧の長さに比例</b>します。`],m===1?0:M.eq?1:2)};
+const face=()=>{picked('cqdk',M.md);$('cqdA').hidden=!!M.md;$('cqdA2').hidden=!!M.md;$('cqdcell').hidden=!!M.md;$('cqdB').hidden=!M.md;$('cqdcell2').hidden=!M.md;for(const h of['cqdh0','cqdh1','cqdh2'])hide(h,!!M.md);for(const h of[1,2,3,4,5,'a','p'])hide('cqdt'+h,!M.md);put('cqdlead',M.md?'弧ABを分けて、角の分かれ方を見よう。A、B、Pと、分けた点は指で動かせます。':'円周を同じ長さに分けました。A、B、Pを指で動かして、弧の長さと円周角をくらべよう。');g.clear();M.key=''};
+const step=dt=>{if(M.md)return split(dt);const gk=g.step({a:an(M.I[0]),b:an(M.I[1]),p:an(M.I[2])},dt),k=[gk,M.n,M.I].join();if(k===M.key)return;M.key=k;
  const{a,b,p}=g.V,P=pol(O,R,p),A=pol(O,R,a),B=pol(O,R,b),st=360/M.n,n=M.I[1]-M.I[0],one=180/M.n;let o=card()+circ(O,R,BL,4,BF);
  // 弧と角を、1つ分ずつ色を変えて見せる
  const cut=[a];for(let i=Math.floor(a/st-90/st+.02)+1;90+i*st<b-1;i++)if(90+i*st>a+1)cut.push(90+i*st);cut.push(b);
@@ -157,8 +174,14 @@ const step=dt=>{const gk=g.step({a:an(M.I[0]),b:an(M.I[1]),p:an(M.I[2])},dt),k=[
  stk('cqdsay',[`円周全体の中心角は360°なので、円周角で考えると<b>180°分</b>です。${M.n}等分した弧1つ分の円周角は、180°÷${M.n}＝<b>${one}°</b>です。`,`弧が<b>${n}倍</b>になると、円周角も<b>${n}倍</b>です。等しい弧に対する円周角は等しいので、小さい角はどれも<b>${one}°</b>です。`],n>1?1:0)};
 pick('cqdn',k=>{M.n=k;M.I=[...D0[k]]});const len=d=>{const I=M.I,k=clamp(I[1]-I[0]+d,1,M.n-2);I[1]=I[0]+k;if(I[2]<=I[1]){if(d>0&&I[2]+1<=I[0]+M.n-1)I[2]=I[1]+1;else{I[0]--;I[1]--}}};$('cqdup').onclick=()=>len(1);$('cqddn').onclick=()=>len(-1);
 ['a','b','p'].forEach((k,i)=>dragOn('cqd1','cqdh'+i,p=>{const[lo,hi]=rng(i),v=clamp(near(O,p,an(M.I[i])),an(lo),an(hi));g.hold(k,v);M.I[i]=clamp(Math.round((v-90)*M.n/360),lo,hi)},null,()=>g.free(k)));
+pick('cqdk',k=>{if(k!==M.md){M.md=k;face()}});pick('cqdm',k=>{const v=tot();M.m=k;even(v)});
+const grid=()=>{if(!M.eq)return;M.eq=false;M.T=M.T.map(v=>Math.round(v/5)*5)};
+[1,2,3,4,5].forEach(i=>dragOn('cqd1','cqdt'+i,p=>{const v=(near(O,p,M.a+2*(g.V['t'+i]??M.T[i-1]))-M.a)/2;if(i===M.m){if(M.eq){const w=clamp(v,LO(M.m),MX(M.m));even(w);for(let j=1;j<=M.m;j++)g.hold('t'+j,w*j/M.m)}else{const w=clamp(v,M.T[i-2]+5,150);g.hold('t'+i,w);M.T[i-1]=Math.round(w/5)*5;fitP()}return}
+ grid();const w=clamp(v,(i>1?M.T[i-2]:0)+5,M.T[i]-5);g.hold('t'+i,w);M.T[i-1]=Math.round(w/5)*5},null,()=>{for(let j=1;j<6;j++)g.free('t'+j)}));
+dragOn('cqd1','cqdta',p=>{const v=near(O,p,M.a);g.hold('sa',v);const d=v-M.a;M.a=v;M.p+=d;g.hold('sp',M.p)},null,()=>g.free('sa','sp'));
+dragOn('cqd1','cqdtp',p=>{const v=clamp(near(O,p,M.p),M.a+2*tot()+14,M.a+346);g.hold('sp',v);M.p=v},null,()=>g.free('sp'));
 animate($('cqd1'),step);
-parts.arcratio={get:()=>({n:M.n,I:[...M.I]}),start:d=>{if(d){M.n=d.n;M.I=[...d.I]}g.clear();M.key='';step(0)}};
+parts.arcratio={get:()=>({md:M.md,n:M.n,I:[...M.I],m:M.m,T:[...M.T],sa:M.a,sp:M.p,eq:M.eq}),start:d=>{if(d){M.md=d.md;M.n=d.n;M.I=[...d.I];M.m=d.m;M.T=[...d.T];M.a=d.sa;M.p=d.sp;M.eq=d.eq}face();step(0)}};
 }
 
 /* ---- 5. 角度を求める ---- */

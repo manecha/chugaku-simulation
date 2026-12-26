@@ -183,52 +183,7 @@ animate($('dte1'),step);
 parts.classmean={get:()=>({F:[...M.F],m:M.m}),start:d=>{if(d){M.F=[...d.F];M.m=d.m}g.clear();M.key='';step(0)}};
 }
 
-/* ---- 6. 代表値の使い分け ---- */
-{
-// 場面1：売れたくつ（サイズと足数）　場面2：自分以外の20人の点数　場面3：2つの班の、1人ずつの冊数
-const SH=[[23,5],[23.5,9],[24,6],[24.5,2],[25,1],[25.5,3],[26,6],[26.5,5],[27,3]],TS=[10,20,30,40,60,65,65,75,75,75,75,80,80,85,90,90,90,90,90,90],BK=[[0,1,2,8,9],[1,2,3,3,3,3,4,5]];
-const M={sc:0,ch:-1,me:70,key:''},g=glide(),Y=372,NM=['平均値','中央値','最頻値'],CL=[RC,BC,GR],avg=a=>sum(a)/a.length,med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return(s[(n-1)>>1]+s[n>>1])/2};
-const mode=a=>{const c={};for(const v of a)c[v]=(c[v]||0)+1;return+Object.keys(c).sort((p,q)=>c[q]-c[p])[0]},S1=SH.flatMap(([v,n])=>Array(n).fill(v)),val=a=>[avg(a),med(a),mode(a)];
-const XS=v=>62+(v-22.5)*99,XT=v=>50+v*5.2;$('dti1').innerHTML='<g></g>'+hit0('dtih',32);
-// 選んだ代表値の線と名前
-const mark=(x,s,y2=Y)=>{const c=CL[M.ch],lx=clamp(x,120,500);return ln(x,96,x,y2,c,5,'stroke-dasharray="1 10"')+tx(lx,84,`${NM[M.ch]} ${s}`,c,24)};
-const step=dt=>{const all=[...TS,M.me],T={me:M.me,lv:M.sc===2&&M.ch===0?1:0};if(M.ch>=0&&M.sc<2)T.v=val(M.sc?all:S1)[M.ch];else delete g.V.v;
- const k=[g.step(T,dt),M.sc,M.ch,M.me].join();if(k===M.key)return;M.key=k;let o=card(),L,q;const ch=M.ch;
- if(M.sc===0){
-  o+=tx(24,36,'先月売れた40足のサイズ（1つの箱が1足）',INK,19,'start');const near=v=>ch===0&&v===25||ch===2&&v===23.5;
-  for(const[v,n]of SH)for(let j=0;j<n;j++)o+=`<rect x="${f1(XS(v)-20)}" y="${Y-26-j*27}" width="40" height="23" rx="5" fill="${near(v)?ch?GR:OR:'#a9d5ef'}" stroke="${near(v)?'#fff':'#5f9dc0'}" stroke-width="2"/>`;
-  o+=ln(40,Y,590,Y,INK,3);for(let v=22.5;v<=27.5;v+=.5)o+=tx(XS(v),Y+28,v.toFixed(1),near(v)?ch?GR:'#b04f00':INK,near(v)?19:16);o+=tx(604,Y+54,'サイズ（cm）',SB,16,'end');
-  if(ch>=0)o+=mark(XS(g.V.v),['約24.8cm','24.25cm','23.5cm'][ch],ch===2?Y-252:Y);
-  q='くつ屋の店長です。<b>いちばん多く仕入れる</b>サイズを決めたい。';
-  L=['先月売れたくつのサイズを見て決めます。どの代表値を見ればよいかな？','平均値は約24.8cmです。でも、近いサイズの25.0cmは<b>1足しか売れていません</b>。平均値が、よく売れるサイズとはかぎりません。','中央値は24.25cmです。小さい順に並べたときの真ん中ですが、<b>そのサイズのくつはありません</b>。','<b class="dtg">正解！</b> 最頻値は23.5cmで、9足売れています。<b>いちばん多い値</b>を知りたいときは、最頻値を使います。'];
- }else if(M.sc===1){
-  const V=val(all),me=M.me,rk=1+all.filter(v=>v>me).length,h={};o+=tx(24,36,'21人のテストの点数',INK,19,'start');
-  if(ch===1){const x=XT(g.V.v);o+=`<rect x="${f1(x)}" y="104" width="${f1(588-x)}" height="${Y-104}" fill="#d6e6fa"/>`+tx((x+588)/2,128,'上位半分',BC,18)}
-  for(const v of TS){h[v]=(h[v]??-1)+1;o+=dot(XT(v),Y-15-h[v]*25,12.5,ch===2&&v===V[2]?GR:'#7f939f')}
-  const x=XT(g.V.me),y=Y-15-((h[me]??-1)+1)*25;o+=ln(40,Y,588,Y,INK,3);for(let v=0;v<=100;v+=10)o+=ln(XT(v),Y,XT(v),Y+7,INK,2.5)+tx(XT(v),Y+28,v,INK,17);o+=tx(604,Y+54,'点数（点）',SB,16,'end');
-  if(ch>=0)o+=mark(XT(g.V.v),ab(V[ch],1)+'点',ch===2?Y-160:Y);
-  {const lx=clamp(x,84,536),tp=Math.max(...[-10,-5,0,5,10].map(d=>(h[me+d]??-1)+1)),ly=Math.min(y-34,Y-24-tp*25);o+=ln(x,ly+8,x,y-12,OR,4)+dot(x,y,14,OR)+tx(lx,ly,`自分 ${me}点`,'#c85a00',20)+[-1,1].map(j=>`<path d="M${f1(lx+j*56)} ${f1(ly-16)}l${j*12} 9l${-j*12} 9Z" fill="${OR}" stroke="#fff" stroke-width="3" paint-order="stroke"/>`).join('')}at0('dtih',x,y);
-  q='21人のクラスです。自分の点数が<b>上位半分</b>に入るか知りたい。';const a=ab(V[0],1),up=me>V[1],eq=me===V[1];
-  L=['オレンジの点が自分です。指で左右に動かせます。どの代表値とくらべればよいかな？',me>V[0]&&me<V[1]?`平均値は${a}点です。自分は<b>平均値より高い</b>のに、上から${rk}番目で、上位半分に入っていません。低い点数の人が、平均値を引き下げています。`:`平均値は${a}点、自分は上から${rk}番目です。自分を70点にすると、平均値より高いのに上位半分に入りません。平均値では、はっきり分かりません。`,`<b class="dtg">正解！</b> 中央値は${V[1]}点です。自分は${me}点なので、${eq?'<b>ちょうど真ん中</b>の人と同じ点数です':`上位半分に<b>入って${up?'います':'いません'}</b>`}（上から${rk}番目）。<b>真ん中より上か下か</b>を知りたいときは、中央値を使います。`,`最頻値は${V[2]}点です。いちばん多い点数ですが、そこが<b>真ん中とはかぎりません</b>。上位半分に入るかどうかは分かりません。`];
- }else{
-  const U=25,lv=g.V.lv,s=lv*lv*(3-2*lv);o+=tx(24,36,'1か月に読んだ本の冊数（1本の柱が1人）',INK,19,'start');
-  BK.forEach((B,b)=>{const x0=b?286:36,n=B.length,m=avg(B),N=n*40;B.forEach((v,i)=>{const h=(v+(m-v)*s)*U,x=x0+i*40+3,hi=ch===1&&(b?i===3||i===4:i===2)||ch===2&&b&&v===3,c=hi?CL[ch]:b?'#f3bf98':'#c3a9ea';
-    if(h>.5){o+=`<rect x="${x}" y="${f1(Y-h)}" width="34" height="${f1(h)}" fill="${c}"/>`;for(let j=1;j*U<h-1;j++)o+=ln(x+1,Y-j*U,x+33,Y-j*U,'#fff',2)}
-    o+=tx(x+17,Y-h-8,Math.abs(s-Math.round(s))<.01?(s>.5?m:v):'',hi?CL[ch]:INK,19)});
-   o+=ln(x0-4,Y,x0+N+4,Y,INK,3)+tx(x0+N/2,Y+28,`${b?'B':'A'}班（${n}人）`,b?'#c85a00':PU,20)+tx(x0+N/2,Y+54,`合計 ${sum(B)}冊`,INK,18);
-   if(ch>=0)o+=tx(x0+N/2,84,ch===2&&!b?'最頻値 決まらない':`${NM[ch]} ${[m,med(B),3][ch]}冊`,CL[ch],b||ch<2?24:20)});
-  q='A班とB班で、<b>1人あたり</b>の冊数が多いのはどちらか、くらべたい。';
-  L=['合計はA班が20冊、B班が24冊です。でも、人数がちがいます。どの代表値でくらべればよいかな？','<b class="dtg">正解！</b> 合計を全員に<b>同じ数ずつ分ける</b>と、A班は4冊、B班は3冊で、A班のほうが多いと分かります。<b>1人あたり</b>をくらべたいときは、平均値を使います。','中央値はA班が2冊、B班が3冊です。真ん中の人だけの冊数なので、8冊や9冊読んだ人の<b>多さが入っていません</b>。','A班は、同じ冊数の人が1人もいないので、最頻値が<b>1つに決まりません</b>。これではくらべられません。'];
- }
- $('dti1').firstChild.innerHTML=o;$('dtih').style.display=M.sc===1?'':'none';[0,1,2].forEach(i=>{press($('dtis'+i),i===M.sc);press($('dtic'+i),i===ch)});
- put('dtiq',q);stk('dtisay',L,ch+1)};
-[0,1,2].forEach(i=>{$('dtis'+i).onclick=()=>{if(i===M.sc)return;M.sc=i;M.ch=-1;M.me=70;g.clear()};$('dtic'+i).onclick=()=>M.ch=i});
-{let off=0;dragOn('dti1','dtih',p=>{const v=clamp((p.x+off-50)/5.2,0,100);g.hold('me',v);M.me=Math.round(v/5)*5},p=>off=XT(M.me)-p.x,()=>g.free('me'))}
-animate($('dti1'),step);
-parts.whichavg={get:()=>({sc:M.sc,ch:M.ch,me:M.me}),start:d=>{if(d){M.sc=d.sc;M.ch=d.ch;M.me=d.me}g.clear();M.key='';step(0)}};
-}
-
-/* ---- 7. 相対度数 ---- */
+/* ---- 6. 相対度数 ---- */
 {
 const A=[2,8,6,3,1],B1=[5,10,15,13,7],AC=PU,BB='#c85a00',M={m:0,n:50,k:1,key:''},g=glide(),Y=386,H=290,X=v=>66+(v+5)*9;
 $('dtf1').innerHTML=`<g></g><rect x="${X(0)}" y="80" width="450" height="${Y-80}" fill="transparent" style="cursor:pointer" id="dtfh"/>`;
@@ -249,7 +204,7 @@ animate($('dtf1'),step);
 parts.relfreq={get:()=>({m:M.m,n:M.n,k:M.k}),start:d=>{if(d){M.m=d.m;M.n=d.n;M.k=d.k}g.clear();M.key='';setv('dtfn',M.n,1);step(0)}};
 }
 
-/* ---- 8. 累積度数 ---- */
+/* ---- 7. 累積度数 ---- */
 {
 const F=[4,10,14,8,4],N=40,CU=F.map((_,i)=>sum(F.slice(0,i+1))),M={k:2,run:false,kf:0,key:''},g=glide(),Y=392,U=7.4,W=90,X=i=>74+i*W;
 $('dtg1').innerHTML='<g></g>'+hit0('dtgh',36);
@@ -275,7 +230,7 @@ animate($('dtg1'),step);
 parts.cumfreq={get:()=>({k:M.k}),start:d=>{if(d)M.k=d.k;M.run=false;g.clear();M.key='';step(0)}};
 }
 
-/* ---- 9. 相対度数と確率 ---- */
+/* ---- 8. 相対度数と確率 ---- */
 {
 // p は当たりの割合。画びょうの 0.6 は、この図のために決めた値（本物は形によってちがう）
 const IT=[{n:'画びょう',e:'上向き',s:'上向きになる',p:.6},{n:'コイン',e:'表',s:'表が出る',p:.5},{n:'さいころ',e:'1の目',s:'1の目が出る',p:1/6}],MAX=5000,M={it:0,C:[0],L:[],left:0,rate:0,acc:0,fly:-1,next:null,old:[],key:''},g=glide(),X0=70,X1=590,Y=394,H=206;

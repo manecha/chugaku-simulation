@@ -10,12 +10,12 @@
 </style>
 <div class="head"><h1>式の計算</h1><div class="tabs"><div class="grp"><span>式の計算</span><div><a href="#sameterm">同類項</a><a href="#monomial">単項式の乗除</a></div></div><div class="grp"><span>文字式の利用</span><div><a href="#oddeven">偶数と奇数</a><a href="#consec">連続する整数</a><a href="#twodigit">2けたの数</a><a href="#calendar">カレンダー</a><a href="#lanes">円周の差</a><a href="#cylvol">円柱の体積</a></div></div></div></div>
 
-<section data-tab="sameterm"><h2 data-reset="sameterm">まとめられるのは、文字の部分が同じ項だけ</h2><p>ボタンで項をまとめたら、バーで文字の長さを変えてみよう。いっしょに変わるのは、どれとどれかな。</p>
-<div class="lab"><svg id="tka1" viewBox="0 0 620 450" role="img" aria-label="項を棒や正方形で表し、同じ種類どうしをまとめる図"></svg>
+<section data-tab="sameterm"><h2 data-reset="sameterm">まとめられるのは、文字の部分が同じ項だけ</h2><p>バーか、図の棒を引っぱって、文字の長さを変えよう。いつも同じ大きさなのは、どれとどれかな？</p>
+<div class="lab"><svg id="tka1" viewBox="0 0 620 450" role="img" aria-label="項を棒や正方形で表し、文字の長さを変えて大きさをくらべる図"></svg>
 <div class="ctl"><div class="tk2 wide" id="tkab"></div>
+<div class="tk2 tkb wide"><div><label for="tkax"><i class="tkx">x</i> の長さ <output id="tkaxo"></output></label><input type="range" id="tkax" min="1" max="1.9" step="0.05" value="1"></div><div id="tkayb"><label for="tkay"><i class="tkx">y</i> の長さ <output id="tkayo"></output></label><input type="range" id="tkay" min="1" max="1.9" step="0.05" value="1"></div></div>
 <p class="tkeq wide" id="tkaeq"></p>
-<div class="tk2 wide"><button id="tkago" class="go"></button><button id="tkare">別の式にする</button></div>
-<div class="tk2 tkb wide"><div><label for="tkax"><i class="tkx">x</i> の長さ</label><input type="range" id="tkax" min="40" max="80" step="0.5" value="70"></div><div id="tkayb"><label for="tkay"><i class="tkx">y</i> の長さ</label><input type="range" id="tkay" min="40" max="80" step="0.5" value="48"></div></div>
+<div class="tk2 wide"><button id="tkago" class="main"></button><button id="tkare">別の式にする</button></div>
 <p class="say wide" id="tkasay"></p></div></div></section>
 
 <section data-tab="monomial" hidden><h2 data-reset="monomial">係数どうし、文字どうしを計算する</h2><p id="tkcp"></p>

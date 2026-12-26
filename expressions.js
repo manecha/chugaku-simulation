@@ -106,20 +106,37 @@ const U1=25,tile=(x,y,w,s,l,a=1,sx=1)=>a<.02?'':`<g opacity="${a.toFixed(2)}" tr
 
 /* ---- 4. 項をまとめる ---- */
 {
+// 項を1つずつ指で動かして、仲間の項に重ねる。種類がちがう項に重ねると、はね返る
 const T=[[[3,'x'],[2,''],[2,'x'],[1,'']],[[5,'x'],[-3,''],[-2,'x'],[4,'']],[[4,'x'],[1,''],[-1,'x'],[-5,'']],[[2,'x'],[3,''],[-5,'x'],[-1,'']]];
-const M={i:0,s:0,f:0,len:2.6,key:''};
-const step=dt=>{M.f=calm?M.s:M.s>M.f?Math.min(M.s,M.f+dt*1.1):M.s;const k=[M.i,M.s,M.f.toFixed(3),M.f%1===0,M.len].join();if(k===M.key)return;M.key=k;const L=T[M.i],w=M.len*U1,X0=132,q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1));let o=card(),c={};
- const sum=l=>L.filter(t=>t[1]===l).reduce((a,t)=>a+t[0],0),sx=sum('x'),s1=sum(''),pos=l=>L.filter(t=>t[1]===l&&t[0]>0).reduce((a,t)=>a+t[0],0),neg=l=>pos(l)-sum(l);
- if(q1>0)o+=`<g opacity="${q1.toFixed(2)}">`+rc(16,34,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+rc(16,186,588,132,'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(70,96,'文字',INK,21)+tx(70,122,'の項',INK,21)+tx(70,248,'数の項',INK,21)+'</g>';
- let tl='';L.forEach(([n,l],r)=>{const y0=66+r*82;o+=`<g opacity="${(1-q1).toFixed(2)}">${tx(108,y0+9,term(n,l,false),col(n),30,'end')}</g>`;for(let j=0;j<Math.abs(n);j++){const sg=Math.sign(n),id=l+sg,m=c[id]=(c[id]??-1)+1,W=l?w:U1,pair=Math.min(pos(l),neg(l)),both=pair>0,gy=l?100:252,y1=gy+(both?(sg>0?-24:24):0),x1=X0+m*(W+3),gone=m<pair,x2=gone?x1:X0+(m-pair)*(W+3),y2=gone?gy:gy;
-  tl+=tile(mix(mix(X0+j*(W+3),x1,q1),x2,q2),mix(mix(y0,y1,q1),y2,q2),W,sg,l,gone?1-q2:1)}});
- const ans=term(sx,'x',true)+term(s1,'',!sx);o+=tl;if(M.f===2)o+=tx(310,392,`答え ${ans}`,INK,44);else if(M.f===1)o+=tx(310,384,pos('x')&&neg('x')||pos('')&&neg('')?'赤と青は、1つずつ打ち消し合う':'同じ種類どうしなら、たせる',SB,24);
- $('mjf1').innerHTML=o;const X=L.filter(t=>t[1]),O=L.filter(t=>!t[1]),S=[...X,...O];
- put('mjfeq',`<span>${hL(L.map((t,i)=>term(...t,!i)).join(''))}</span><br><span${M.s>0?'':' class="mjh"'}>＝ ${hL(S.map((t,i)=>term(...t,!i)).join(''))}</span><br><span${M.s>1?'':' class="mjh"'}>＝ ${hL(ans)}</span>`);
- $('mjfgo').textContent=['① 文字の項と数の項に分ける','② 種類ごとにまとめる','もとの式に戻す'][M.s];
- stk('mjfsay',[`文字の部分が同じ項（3<i class="mjx">x</i> と 2<i class="mjx">x</i> など）を、<b>同類項</b>といいます。赤が正の項、青が負の項です。`,`項を動かすときは、<b>前についている符号もいっしょに</b>動かします。`,`<b>${hL(ans)} は、これ以上まとめられません</b>。棒の長さを変えてみよう。棒と小さい四角は大きさがちがうので、1つにはなりません。<b>3<i class="mjx">x</i>＋2 を 5<i class="mjx">x</i> とするのはまちがい</b>です。`],M.s)};
-$('mjfgo').onclick=()=>M.s=(M.s+1)%3;$('mjfrd').onclick=()=>{M.i=(M.i+1)%T.length;M.s=0;M.f=0};inp('mjfl',v=>M.len=v);animate($('mjf1'),step);
-parts.liketerm={get:()=>({ex:M.i,stage:M.s,len:M.len}),start:d=>{if(d){M.i=d.ex;M.s=d.stage;M.len=d.len}M.f=M.s;M.key='';setv('mjfl',M.len,1);step(0)}};
+// C：今ある項（n：係数　l：文字　x：左はし　y：中心）　log：式の移り変わり　say：0 はじめ、1 仲間、2 打ち消し、3 ちがう種類
+const M={i:0,C:[],log:[],say:0,len:2.6,key:''},LB=74,GP=3,HH=58;let an=null,hold=null,back=null;
+$('mjf1').innerHTML='<g></g>'+rep(4,i=>`<rect id="mjfh${i}" height="${HH}" fill="transparent" class="grab"/>`).join('');
+const W=l=>(l?M.len*U1:U1)+GP,wide=c=>LB+Math.abs(c.n)*W(c.l)+12,fit=c=>{c.x=clamp(c.x,8,Math.max(8,612-wide(c)));c.y=clamp(c.y,40,344);return c};
+const fresh=()=>{M.C=T[M.i].map(([n,l],r)=>fit({n,l,x:r%2?150:24,y:54+r*82}));M.log=[T[M.i].map(t=>[...t])];M.say=0;an=hold=back=null};
+const frame=(c,s,o=1,up=0,bad=0)=>o<.02?'':`<g opacity="${o.toFixed(2)}">${up?rc(c.x+3,c.y-HH/2+7,wide(c),HH,INK,'opacity=".16"',13):''}${rc(c.x,c.y-HH/2,wide(c),HH,'#fff',`stroke="${bad?'#e0782a':'#b9cbd5'}" stroke-width="${bad?4:3}"`,13)}${s?tx(c.x+LB-8,c.y+9,s,col(c.n),28,'end'):''}</g>`;
+const at1=(c,k)=>[c.x+LB+k*W(c.l),c.y],TP=.2,T0=.2;
+const end=()=>M.C.length<=2&&!an&&new Set(M.C.map(c=>c.l)).size===M.C.length;
+const join=(p,q)=>{const n=p.n*q.n<0?Math.min(Math.abs(p.n),Math.abs(q.n)):0,m=fit({n:p.n+q.n,l:q.l,x:q.x,y:q.y}),dy=p.y<q.y?-1:1;let y=q.y+dy*(HH+4);if(y<40||y>344)y=q.y-dy*(HH+4);an={p,q,n,m,from:[p.x,p.y],to:[Math.min(q.x,612-wide(p)),y],qx:q.x,t:0,t1:T0+(n?n*TP+.25:.1)};hold=null;M.say=n?2:1;if(calm)done()};
+const done=()=>{const{p,q,m}=an;an=null;const i=Math.min(M.C.indexOf(p),M.C.indexOf(q)),L=M.C.filter(c=>c!==p&&c!==q);L.splice(i,0,m);M.C=L;M.log.push(L.map(c=>[c.n,c.l]))};
+const over=c=>{let b=null,a0=0;for(const q of M.C){if(q===c)continue;const w=Math.min(c.x+wide(c),q.x+wide(q))-Math.max(c.x,q.x),h=HH-Math.abs(c.y-q.y);if(w>20&&h>16&&w*h>a0){a0=w*h;b=q}}return b};
+const step=dt=>{if(an){an.t+=dt;if(an.t>=an.t1+.45)done()}if(back){back.t=Math.min(1,back.t+dt/.45);const q=calm?1:back.t,e=1-(1-q)**3;back.c.x=mix(back.x0,back.x1,e);back.c.y=mix(back.y0,back.y1,e);if(q>=1)back=null}
+ const k=[M.i,M.log.length,M.len,M.say,M.C.map(c=>[c.n,f1(c.x),f1(c.y)]),an?an.t.toFixed(3):'',!!hold,back?back.t:''].join();if(k===M.key)return;M.key=k;let o=card();
+ const row=(c,up,bad)=>frame(c,term(c.n,c.l,false),1,up,bad)+rep(Math.abs(c.n),j=>tile(...at1(c,j),W(c.l)-GP,Math.sign(c.n),c.l,1)).join(''),near=hold&&over(hold.c);
+ for(const c of M.C){if(an&&(c===an.p||c===an.q)||hold?.c===c||back?.c===c)continue;fit(c);o+=row(c,0,near===c&&near.l!==hold.c.l||back?.q===c)}
+ if(back)o+=row(back.c,1,1);if(hold)o+=row(hold.c,1,near&&near.l!==hold.c.l);
+ if(an){const{p,q,n,m,t}=an,e=sm(clamp(t/T0,0,1));p.x=mix(an.from[0],an.to[0],e);p.y=mix(an.from[1],an.to[1],e);q.x=mix(an.qx,an.to[0],e);const gone=i=>clamp((t-T0-i*TP)/.3,0,1),z=sm(clamp((t-an.t1)/.4,0,1)),cut=rep(n,i=>gone(i)>=1?1:0).reduce((a,b)=>a+b,0),left=c=>term(Math.sign(c.n)*(Math.abs(c.n)-cut),c.l,false);
+  o+=frame(q,left(q),1-z)+frame(p,left(p),1-z)+(m.n?frame(m,term(m.n,m.l,false),z):'');let pop='';
+  for(const c of[q,p]){const N=Math.abs(c.n),w=W(c.l)-GP,sg=Math.sign(c.n);for(let j=0;j<N;j++){const[x,y]=at1(c,j);
+   if(j<n){const g=gone(j),u=sm(Math.min(1,g*1.25));o+=tile(x,mix(y,(p.y+q.y)/2,u),w,sg,c.l,1-clamp((g-.75)/.25,0,1))}else{const[X,Y]=at1(m,n?j-n:c===q?j:Math.abs(q.n)+j);o+=tile(mix(x,X,z),mix(y,Y,z),w,sg,c.l,1)}}
+   if(c===q)for(let j=0;j<n;j++){const g=clamp((t-T0-j*TP-.22)/.25,0,1);if(g>0&&g<1)pop+=`<circle cx="${f1(at1(q,j)[0]+w/2)}" cy="${f1((p.y+q.y)/2)}" r="${f1(12+g*24)}" fill="none" stroke="#e0a52a" stroke-width="${f1(6*(1-g))}"/>`}}o+=pop}
+ const E=L=>hL(L.map((t,i)=>term(...t,!i)).join('')),fin=end(),a=M.C.map((c,i)=>term(c.n,c.l,!i)).join('');if(fin)o+=tx(310,420,`答え ${a}`,INK,40);
+ $('mjf1').firstChild.innerHTML=o;for(let i=0;i<4;i++){const c=M.C[i],h=$('mjfh'+i);h.setAttribute('width',c&&!an&&!back?f1(wide(c)):0);if(c){h.setAttribute('x',f1(c.x));h.setAttribute('y',f1(c.y-HH/2))}}
+ put('mjfeq',rep(3,i=>`<span${M.log[i]?'':' class="mjh"'}>${i?'＝ ':''}${E(M.log[i]||M.log[0])}</span>`).join('<br>'));$('mjfre').disabled=M.log.length<2;
+ stk('mjfsay',['文字の部分が同じ項を、<b>同類項</b>といいます。項は、前についている<b>符号もいっしょに</b>動きます。どれとどれが仲間かな？','同じ種類で符号も同じなので、<b>そのまま集まって</b>1つの項になりました。','同じ種類で符号が反対なので、赤と青が<b>1つずつ打ち消し合って</b>、残りが1つの項になりました。','<b>はね返りました</b>。棒 <i class="mjx">x</i> と小さい四角 1 は、大きさがちがいます。種類のちがう項は、1つにまとめられません。',`<b>${hL(a)} は、これ以上まとめられません</b>。棒の長さを変えても、小さい四角は変わらないからです。<b>3<i class="mjx">x</i>＋2 を 5<i class="mjx">x</i> とするのはまちがい</b>です。`],M.say===3?3:fin?4:M.say)};
+rep(4,i=>dragOn('mjf1','mjfh'+i,p=>{if(!hold||an)return;const c=hold.c;c.x=p.x-hold.dx;c.y=p.y-hold.dy;fit(c);const q=M.C.find(q=>q!==c&&q.l===c.l);
+ if(q&&HH-Math.abs(c.y-q.y)>18&&Math.min(c.x+wide(c),q.x+wide(q))-Math.max(c.x,q.x)>40)join(c,q)},p=>{const c=M.C[i];if(c&&!an&&!back){hold={c,dx:p.x-c.x,dy:p.y-c.y,x:c.x,y:c.y};if(M.say===3)M.say=0}},()=>{if(hold){const{c,x,y}=hold,q=over(c);if(q){M.say=3;back={c,q,x0:c.x,y0:c.y,x1:x,y1:y,t:0}}}hold=null;M.key=''}));
+$('mjfre').onclick=fresh;$('mjfrd').onclick=()=>{M.i=(M.i+1)%T.length;fresh()};inp('mjfl',v=>M.len=v);fresh();animate($('mjf1'),step);
+parts.liketerm={get:()=>({ex:M.i,len:M.len,say:M.say,list:M.C.map(c=>[c.n,c.l,c.x,c.y]),log:M.log.map(L=>L.map(t=>[...t]))}),start:d=>{if(d){M.i=d.ex;M.len=d.len;fresh();M.say=d.say;M.C=d.list.map(([n,l,x,y])=>({n,l,x,y}));M.log=d.log.map(L=>L.map(t=>[...t]))}M.key='';setv('mjfl',M.len,1);step(0)}};
 }
 
 /* ---- 5. かっこをはずす ---- */

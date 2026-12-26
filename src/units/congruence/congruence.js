@@ -72,7 +72,7 @@ const step=dt=>{const gk=g.step({l:M.l,m:M.m,n:M.n},dt),z=M.z,k=[gk,M.s,M.k,z&&[
 $('gka1').addEventListener('pointerdown',e=>{const i=e.target.dataset?.i;if(i===undefined)return;const z=M.z;if(!z)M.s=+i;else if(!z.ok){z.p=+i;z.ok=z.p===z.a}});
 pick('gkak',k=>M.k=k);$('gkago').onclick=ask;$('gkaend').onclick=()=>M.z=null;inp('gkan',v=>M.n=v,g.live('n'));
 for(const[h,k,y]of[['gkahl','l',140],['gkahm','m',310]])dragOn('gka1',h,p=>{const d=85/Math.tan(M.n*RD),x=k==='l'?310+d:310-d,v=clamp(Math.atan2(y-p.y,560-x)/RD,-15,15);g.hold(k,v);M[k]=Math.round(v)||0},null,()=>g.free(k));
-dragOn('gka1','gkahn',p=>{const v=clamp(Math.atan2(189,p.x-310)/RD,50,130);g.hold('n',v);M.n=Math.round(v/5)*5},null,()=>g.free('n'));
+dragOn('gka1','gkahn',p=>{const v=clamp(Math.atan2(189,p.x-310)/RD,35,145);g.hold('n',v);M.n=Math.round(v/5)*5},null,()=>g.free('n'));
 animate($('gka1'),step);
 parts.anglename={get:()=>({l:M.l,m:M.m,n:M.n,s:M.s,k:M.k}),start:d=>{if(d){M.l=d.l;M.m=d.m;M.n=d.n;M.s=d.s;M.k=d.k}M.z=null;g.clear();M.key='';setv('gkan',M.n,1);step(0)}};
 }
@@ -97,7 +97,7 @@ const step=dt=>{M.p=walk(M.p,M.to,dt,1.1);const gk=g.step({m:M.m,n:M.n},dt),k=[g
  const w=k=>[`ℓ と m が平行でないので、${k}の大きさは<b>ちがいます</b>。mを動かして、ぴったり重なる所をさがそう。`,`<b>ℓ // m ならば、${k}は等しい</b>。<br>逆に、<b>${k}が等しければ、ℓ // m</b> といえます。`];stk('gkbsay',[...w('同位角'),...w('錯角')],M.k*2+(M.m?0:1))};
 inp('gkbm',v=>M.m=v,g.live('m'));inp('gkbn',v=>M.n=v,g.live('n'));pick('gkbk',k=>{if(k!==M.k){M.k=k;M.p=M.to=0}});$('gkbgo').onclick=()=>M.to=+!M.to;
 dragOn('gkb1','gkbhm',p=>{const x=310-85/Math.tan(M.n*RD),v=clamp(Math.atan2(310-p.y,556-x)/RD,-15,15);g.hold('m',v);M.m=Math.round(v)||0},null,()=>g.free('m'));
-dragOn('gkb1','gkbhn',p=>{const v=clamp(Math.atan2(189,p.x-310)/RD,50,130);g.hold('n',v);M.n=Math.round(v/5)*5},null,()=>g.free('n'));
+dragOn('gkb1','gkbhn',p=>{const v=clamp(Math.atan2(189,p.x-310)/RD,35,145);g.hold('n',v);M.n=Math.round(v/5)*5},null,()=>g.free('n'));
 animate($('gkb1'),step);
 parts.parangle={get:()=>({m:M.m,n:M.n,k:M.k}),start:d=>{if(d){M.m=d.m;M.n=d.n;M.k=d.k}M.p=M.to=0;g.clear();M.key='';setv('gkbm',M.m,1);setv('gkbn',M.n,1);step(0)}};
 }
@@ -106,7 +106,7 @@ parts.parangle={get:()=>({m:M.m,n:M.n,k:M.k}),start:d=>{if(d){M.m=d.m;M.n=d.n;M.
 {
 const L=85,N=365,M={k:1,s:0,v:0,P:[345,210],Q:[240,285],D:[],key:''},A0={1:[150,L],2:[170,L]},B0={1:[150,N],2:[400,N]};$('gkc1').innerHTML='<g></g>'+hit('gkch1',36)+hit('gkch2',36);
 const an=(P=M.P,Q=M.Q)=>M.k===1?{a:-dir(A0[1],P),b:dir(B0[1],P)}:{a:-dir(A0[2],P),m:dir(Q,P),b:-dir(Q,B0[2])};
-const ok=(P,Q)=>{const r=an(P,Q);return Object.values(r).every(v=>v>=16&&v<=74)&&P[0]<=560&&(M.k===1||P[1]>=125&&Q[1]<=325&&Q[0]>=60)};
+const ok=(P,Q)=>{const r=an(P,Q);return Object.values(r).every(v=>v>=12&&v<=82)&&P[0]<=560&&(M.k===1||P[1]>=125&&Q[1]<=325&&Q[0]>=60)};
 const step=dt=>{M.v=walk(M.v,M.s,dt,1);const[P,Q]=follow(M.D,[M.P,M.Q],dt),k=[M.k,M.s,M.v,...P,...Q].join();if(k===M.key)return;M.key=k;
  const A=A0[M.k],B=B0[M.k],r=an(P,Q),two=M.k===2,l=part(M.v,0),R=44,T=68,wh=x=>[x,0];let o=card();
  const a=Math.round(r.a),b=Math.round(r.b),m=two?Math.round(r.m):0,hl=(p,w)=>w>.01?ln([p[0]-(p[0]-40)*w,p[1]],[p[0]+(580-p[0])*w,p[1]],PU,3.5,'stroke-dasharray="10 9"'):'';
@@ -162,7 +162,7 @@ const step=dt=>{if(M.run){M.v=calm?(M.run>0?180:0):clamp(M.v+M.run*dt*130,0,180)
  const F1=sp('gkr',M.f+'°'),F2=sp('gkb',M.f+'°');put('gkdq',s<3?`${sp('gko','∠x')} は何度？`:`${sp('gko','∠x')} ＝ 180° − ${F1} − ${F2} ＝ ${180-2*M.f}°`);
  stk('gkdsay',['バーかボタンで、紙テープを折ってみよう。赤い角が、紙といっしょに動きます。','折る前と折ったあとで、<b>赤い角の大きさは同じ</b>です。折ってできた図では、同じ大きさの角が2つ並びます。','紙テープの上の辺と下の辺は<b>平行</b>です。だから、赤い角の<b>錯角</b>（青い角）も、同じ大きさです。','三角形の<b>内角の和は180°</b>なので、∠x が求められます。折り目を動かして、∠x の変わり方も見てみよう。'],s)};
 $('gkdv').oninput=()=>{M.run=0;M.v=+$('gkdv').value};inp('gkdf',v=>M.f=v,g.live('f'));$('gkdgo').onclick=()=>{if(M.s===0)M.run=1;else if(M.s===3)M.run=-1;else M.s++};
-dragOn('gkd1','gkdh',p=>{const v=clamp(Math.atan2(B-T,p.x-F[0])/RD,35,72);g.hold('f',v);M.f=Math.round(v)},null,()=>g.free('f'));
+dragOn('gkd1','gkdh',p=>{const v=clamp(Math.atan2(B-T,p.x-F[0])/RD,30,75);g.hold('f',v);M.f=Math.round(v)},null,()=>g.free('f'));
 animate($('gkd1'),step);
 parts.foldtape={get:()=>({f:M.f}),start:d=>{if(d)M.f=d.f;M.v=M.s=M.run=0;g.clear();M.key='';setv('gkdv',0,1);setv('gkdf',M.f,1);step(0)}};
 }
@@ -199,7 +199,7 @@ const Y=372,M={a:60,b:70,k:0,s:0,v:0,key:''},g=glide(),si=d=>Math.sin(d*RD),co=d
 // 底辺BCの長さを1としたときの、頂点Aと交点の場所（Bが原点、上が正）
 const unit=(a,b,k)=>{const c=180-a-b,r=si(c)/si(a),t=k?co(c/2)/si(a/2):si(c/2)/si(90+a/2);return{A:[r*co(b),r*si(b)],I:[t*co(b/2),t*si(b/2)]}};
 const lay=(a,b,k)=>{const{A,I}=unit(a,b,k),P=[A,...(k?[I]:[]),[0,0],[k?1.35:1,0]],x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),h=Math.max(...P.map(p=>p[1])),L=Math.min(400,500/(x1-x0),296/h);return{L,x:310-(x0+x1)/2*L}};
-const ok=(a,b)=>a>=36&&a<=96&&b>=30&&180-a-b>=30;
+const ok=(a,b)=>a>=30&&a<=100&&b>=24&&180-a-b>=24;
 const step=dt=>{M.v=walk(M.v,M.s,dt,.7);const l=hold||lay(M.a,M.b,M.k),gk=g.step({a:M.a,b:M.b,x:l.x,L:l.L},dt),k=[gk,M.a,M.b,M.k,M.s,M.v].join();if(k===M.key)return;M.key=k;
  const{a,b,x,L}=g.V,c=180-a-b,U=unit(a,b,M.k),pt=p=>[x+p[0]*L,Y-p[1]*L],A=pt(U.A),I=pt(U.I),B=[x,Y],C=[x+L,Y],ex=M.k===1,s=M.s,X=ex?a/2:90+a/2,R=40;let o=card();
  o+=poly([A,B,C],s===1?'#fff0b0':BF);if(s>=2)o+=poly([I,B,C],'#fff0b0');
@@ -219,10 +219,10 @@ const step=dt=>{M.v=walk(M.v,M.s,dt,.7);const l=hold||lay(M.a,M.b,M.k),gk=g.step
  $('gklao').textContent=M.a+'°';$('gklbo').textContent=M.b+'°';setv('gkla',M.a);setv('gklb',M.b);
  const t='<b>∠Bのバー</b>を動かしてみよう。∠Aが同じなら、三角形の形が変わっても、∠x は<b>変わりません</b>。';
  stk('gklsay',['∠Bと∠Cの二等分線をひきました。∠Bも∠Cも分からなくても、∠x は求められます。','三角形の<b>内角の和</b>から、●2つと○2つの和が分かります。半分にすると、<b>●＋○</b> です。','∠Bの二等分線と、∠Cの<b>外角</b>の二等分線をひきました。∠Bが分からなくても、∠x は求められます。','三角形ABCの<b>外角</b>は、∠Aと∠Bの和です。全体を半分にすると、○が表せます。',t],s===2?4:M.k*2+s)};
-inp('gkla',v=>{M.a=v;M.b=clamp(M.b,30,150-v)},g.live('a'));inp('gklb',v=>{M.b=Math.min(v,150-M.a)},v=>g.live('b')(v===null?null:Math.min(v,150-M.a)));
+inp('gkla',v=>{M.a=v;M.b=clamp(M.b,24,156-v)},g.live('a'));inp('gklb',v=>{M.b=Math.min(v,156-M.a)},v=>g.live('b')(v===null?null:Math.min(v,156-M.a)));
 pick('gklk',k=>{if(k!==M.k){M.k=k;M.s=M.v=0}});$('gklgo').onclick=()=>M.s=Math.min(2,M.s+1);$('gklbk').onclick=()=>M.s=Math.max(0,M.s-1);
 // 点Aを動かしている間は、底辺BCを動かさない
-dragOn('gkl1','gklh',p=>{const B=[hold.x,Y],C=[hold.x+hold.L,Y],an=q=>[ang(q,B,C),ang(B,q,C)],U=unit(g.V.a,g.V.b,0).A,now=[B[0]+U[0]*hold.L,Y-U[1]*hold.L],q=toward(now,[p.x,p.y],q=>{if(q[1]>Y-40||q[1]<44||q[0]<30||q[0]>590)return false;const[a,b]=an(q);if(M.k){const I=unit(a,b,1).I;if(B[0]+I[0]*hold.L>590||Y-I[1]*hold.L<24)return false}return ok(a,b)}),[a,b]=an(q);g.hold('a',a);g.hold('b',b);M.a=clamp(Math.round(a/2)*2,36,96);M.b=clamp(Math.round(b/2)*2,30,150-M.a)},()=>{hold={x:g.V.x,L:g.V.L}},()=>{hold=null;g.free('a','b')});
+dragOn('gkl1','gklh',p=>{const B=[hold.x,Y],C=[hold.x+hold.L,Y],an=q=>[ang(q,B,C),ang(B,q,C)],U=unit(g.V.a,g.V.b,0).A,now=[B[0]+U[0]*hold.L,Y-U[1]*hold.L],q=toward(now,[p.x,p.y],q=>{if(q[1]>Y-40||q[1]<44||q[0]<30||q[0]>590)return false;const[a,b]=an(q);if(M.k){const I=unit(a,b,1).I;if(B[0]+I[0]*hold.L>590||Y-I[1]*hold.L<24)return false}return ok(a,b)}),[a,b]=an(q);g.hold('a',a);g.hold('b',b);M.a=clamp(Math.round(a/2)*2,30,100);M.b=clamp(Math.round(b/2)*2,24,156-M.a)},()=>{hold={x:g.V.x,L:g.V.L}},()=>{hold=null;g.free('a','b')});
 animate($('gkl1'),step);
 parts.bisectang={get:()=>({a:M.a,b:M.b,k:M.k}),start:d=>{if(d){M.a=d.a;M.b=d.b;M.k=d.k}M.s=M.v=0;hold=null;g.clear();M.key='';setv('gkla',M.a,1);setv('gklb',M.b,1);step(0)}};
 }

@@ -5,7 +5,7 @@
 .heeq{font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.55;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.heeq span{display:block}.heeq small{font-size:15px}
 .hest{display:grid}.hest>span{grid-area:1/1}.heh{visibility:hidden}
 </style>
-<div class="head"><h1>一次方程式</h1><div class="tabs"><div class="grp"><span>方程式とその解き方</span><div><a href="#eqsol">方程式と解</a><a href="#eqbal">等式の性質</a><a href="#eqmove">移項</a><a href="#eqfrac">かっこ・小数・分数</a></div></div><div class="grp"><span>一次方程式の利用</span><div><a href="#eqshare">過不足</a><a href="#eqspeed">速さ</a><a href="#eqratio">比例式</a></div></div></div></div>
+<div class="head"><h1>一次方程式</h1><div class="tabs"><div class="grp"><span>方程式とその解き方</span><div><a href="#eqsol">方程式と解</a><a href="#eqbal">等式の性質</a><a href="#eqmove">移項</a></div></div><div class="grp"><span>一次方程式の利用</span><div><a href="#eqshare">過不足</a><a href="#eqspeed">速さ</a><a href="#eqratio">比例式</a></div></div></div></div>
 
 <section data-tab="eqsol"><h2 data-reset="eqsol">左辺と右辺が等しくなる x が、解</h2><p>○を左右に動かして、2本の棒の長さがそろう所をさがそう。</p>
 <div class="lab"><svg id="hea1" viewBox="0 0 620 450" role="img" aria-label="左辺と右辺の大きさを表す2本の棒と、x に数を入れた結果の表"></svg>
@@ -25,14 +25,6 @@
 <div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">方程式をえらぶ</p><div class="he2" id="hecq"></div></div>
 <button id="hecw" class="go wide"></button>
 <p class="say wide" id="hecsay"></p></div></div></section>
-
-<section data-tab="eqfrac" hidden><h2 data-reset="eqfrac">かける数は、すべての項にかける</h2><p>3つの形からえらんで、バーで数を変えてみよう。</p>
-<div class="lab"><svg id="hee1" viewBox="0 0 620 450" role="img" aria-label="かっこや小数、分数のある方程式を、整数だけの形に直すようす"></svg>
-<div class="ctl"><div class="he3 wide modes"><button id="heet0">かっこ</button><button id="heet1">小数</button><button id="heet2">分数</button></div>
-<div class="wide" id="heew0"><label for="heek">かっこの外の数 <output id="heeko"></output></label><input type="range" id="heek" min="2" max="5" step="1" value="3"></div>
-<div class="wide" id="heew1" hidden><label for="heem">両辺にかける数 <output id="heemo"></output></label><input type="range" id="heem" min="1" max="12" step="1" value="1"></div>
-<button id="heef" class="go wide"></button><button id="heerd" class="wide">別の方程式にする</button>
-<p class="say wide" id="heesay"></p></div></div></section>
 
 <section data-tab="eqshare" hidden><h2 data-reset="eqshare">あめの数を、2通りの式で表す</h2><p id="hegp"></p>
 <div class="lab"><svg id="heg1" viewBox="0 0 620 450" role="img" aria-label="あめを配ったときの余りと不足をくらべる図"></svg>

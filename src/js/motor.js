@@ -9,7 +9,7 @@ const sym=(x,y,r,d,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" st
 const dirI=i=>i>0?'手前向き':i<0?'奥向き':'なし';
 
 /* ---- 2. モーター ---- */
-const M={th:30*Math.PI/180,w:0,comm:1,pole:1,front:0,play:!matchMedia('(prefers-reduced-motion:reduce)').matches,ph:0};
+const M={th:30*Math.PI/180,w:0,comm:1,pole:1,front:0,play:true,ph:0};
 const raw=()=>({I:+$('i2').value,B:+$('b2').value*M.pole}),val=()=>({I:M.ei??raw().I,B:M.eb??raw().B}); // ei, eb：なめらかに近づく電流と磁石の強さ
 // 辺Aの電流（+:手前 / -:奥）。整流子ありなら、右側にある辺がいつも -I になる
 const iA=I=>{const c=Math.cos(M.th);return M.comm?(Math.abs(c)<.07?0:-I*Math.sign(c)):-I};

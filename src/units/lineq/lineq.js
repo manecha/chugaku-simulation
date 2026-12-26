@@ -16,7 +16,7 @@ const stk=(id,L,k)=>put(id,`<span class="hest">${L.map((t,i)=>`<span${i===k?'':'
 // 解き方を1行ずつ出す（まだの行も場所をとっておく）
 const lines=(id,L,n)=>put(id,L.map((e,i)=>`<span${i<=n?'':' class="heh" aria-hidden="true"'}>${e}</span>`).join(''));
 const golab=(id,s,n)=>$(id).textContent=s<n?'1行ずつ解く':'解き方をかくす';
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=L=>L[rnd(0,L.length-1)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const ok=(x,y,s,c=GR)=>`<rect x="${f1(x-s.length*11-16)}" y="${f1(y-25)}" width="${s.length*22+32}" height="36" rx="18" fill="${c}"/><text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:900">${s}</text>`;
 
@@ -126,32 +126,7 @@ animate($('hec1'),step);
 parts.eqmove={get:()=>({q:M.q,why:M.why,T:structuredClone(M.T),n:M.n,last:structuredClone(M.last)}),start:d=>{if(d){M.q=d.q;M.why=d.why;M.T=structuredClone(d.T);M.n=d.n;M.last=structuredClone(d.last)}M.dr=-1;P.length=0;M.key='';step(0)}};
 }
 
-/* ---- 4. かっこ・小数・分数 ---- */
-{
-// 左辺 [xの係数, 数]、右辺 [xの係数, 数] を分数 [分子, 分母] で表す。最後は解
-const D=[[[[3,10],[1,1],[1,10],[2,1]],5],[[[4,10],[-1,1],[2,10],[1,1]],10],[[[7,10],[2,1],[4,10],[5,1]],10]],F=[[[[1,2],[-1,1],[1,3],[1,1]],12],[[[3,4],[-2,1],[1,2],[1,1]],12],[[[1,2],[3,1],[1,5],[6,1]],10]],BR=[[2,4],[1,5],[3,2]];
-const M={ty:0,k:3,m:1,fg:false,n:0,key:''},g=glide(),BX=[88,226,394,532],red=([n,d])=>{const q=gcd(n,d);return[n/q,d/q]};
-// 分数・小数の項をかく
-const num=(x,y,[n,d],isx,first,c,z=30)=>{const s=n<0?'−':first?'':'＋',a=Math.abs(n);if(d===1||M.ty===1){const v=+(a/d).toFixed(2);return tx(x,y+z*.36,(s?s+' ':'')+(isx&&v===1?'x':v+(isx?'x':'')),c,z)}
- const w=Math.max((''+a).length,(''+d).length)*z*.56+6,W=(s?z*1.05:0)+w+(isx?z*.6:0),l=x-W/2,m=l+(s?z*1.05:0)+w/2;return(s?tx(l+z*.45,y+z*.36,s,c,z):'')+tx(m,y-7,a,c,z*.86)+ln(m-w/2,y,m+w/2,y,c,3.5)+tx(m,y+z*.8,d,c,z*.86)+(isx?tx(m+w/2+z*.32,y+z*.36,'x',c,z):'')};
-const step=dt=>{const gk=g.step({k:M.k,f:M.fg?1:0},dt),k=[gk,M.ty,M.k,M.m,M.fg,M.n].join();if(k===M.key)return;M.key=k;let o=card(),s=0,S=['','','','',''];
- if(!M.ty){const[p,sol]=BR[M.n],K=M.k,q=K*p+(K-1)*sol,H=g.V.k*30,WX=230,WP=70+p*18,X0=150,Y0=126,f=g.V.f,ph=H+(30-H)*f;
-  o+=tx(310,58,`${K}(x ＋ ${p}) ＝ x ＋ ${q}`,INK,34)+box(X0,Y0,WX,H,'#e9dcfa',XC,4)+(f>.02?box(X0+WX,Y0,WP,H,'none',GY,4,'stroke-dasharray="6 7"'):'')+box(X0+WX,Y0,WP,ph,'#ffe2cc',OR,4)+tx(X0+WX/2,Y0-12,'x',XC,26)+tx(X0+WX+WP/2,Y0-12,p,OR,26)+tx(X0-26,Y0+H/2+9,K,INK,28);
-  o+=tx(X0+WX/2,Y0+H/2+8,`${K}×x ＝ ${K}x`,XC,22)+tx(X0+WX+WP/2,Y0+(M.fg?22:H/2+8),M.fg?p:`${K}×${p}＝${K*p}`,'#b85410',M.fg?22:19);
-  const pp=M.fg?p:K*p,xx=(q-pp)/(K-1);o+=tx(310,340,`${K}x ＋ ${pp} ＝ x ＋ ${q}`,M.fg?PC:INK,32)+(M.fg?tx(310,400,`x ＝ ${xx} になって、正しい解とちがう`,PC,23):ok(310,400,`x ＝ ${sol}`));
-  S=[`かっこの外の ${K} は、x にも ${p} にもかけます。長方形の面積で見ると、<b>左と右の両方</b>をたさないと全体になりません。`,`${p} に ${K} をかけ忘れると、点線の部分がぬけてしまいます。答えが <b>x＝${xx}</b> になり、正しい解 x＝${sol} と合いません。`,'','',''];s=+M.fg}
- else{const[E,sol]=(M.ty===1?D:F)[M.n],K=M.m,R=E.map(([n,d])=>M.fg&&d===1?[n,d]:red([n*K,d])),allint=R.every(r=>r[1]===1),nm=M.ty===1?'小数':'分数',best=M.ty===1?10:E.reduce((a,[,d])=>a*d/gcd(a,d),1);
-  o+=tx(310,102,'＝',INK,34)+tx(310,284,'＝',INK,34);
-  E.forEach((e,i)=>{const x=BX[i],r=R[i],it=r[1]===1,sk=M.fg&&e[1]===1&&K>1,isx=i%2===0;o+=box(x-62,48,124,88,'#fff','#b9cbd5',14)+num(x,92,e,isx,isx,INK)+`<path d="M${x} 146v48" stroke="${sk?PC:GY}" stroke-width="5" ${sk?'stroke-dasharray="5 7"':''}/><path d="M${x} 214l-12 -20h24Z" fill="${sk?PC:GY}"/>`+(sk?tx(x+12,178,'かけ忘れ',PC,16,'start'):tx(x+12,180,`×${K}`,INK,23,'start'))+box(x-62,230,124,88,it?sk?'#fce3e6':'#e4f6ea':'#ffeedd',it?sk?PC:GR:OR,14)+num(x,274,r,isx,isx,it?sk?PC:GR:'#b85410')});
-  o+=!allint?tx(310,386,`まだ${nm}がのこっている`,'#b85410',26):M.fg&&K>1?tx(310,386,`x ＝ ${sol} が解ではなくなってしまう`,PC,24):ok(310,384,`x ＝ ${sol}`);
-  S=[`${nm}がなくなるように、<b>両辺に同じ数</b>をかけます。バーを動かして、4つの項がすべて整数になる数をさがそう。`,`${K} をかけると、<b>4つの項がすべて整数</b>になりました。あとは、いつもの手順で解けます。解はもとの方程式と同じです。`,`整数にはなりますが、数が大きくなります。分母の<b>最小公倍数の ${best}</b> をかけると、計算が楽です。`,'整数の項に<b>かけ忘れる</b>と、両辺に同じことをしていないので、別の方程式になってしまいます。よくあるまちがいです。'];s=M.fg&&K>1?3:!allint?0:K<=best?1:2}
- $('hee1').innerHTML=o;stk('heesay',S,s);$('heew0').hidden=!!M.ty;$('heew1').hidden=!M.ty;[0,1,2].forEach(i=>press($('heet'+i),i===M.ty));press($('heef'),M.fg);$('heef').textContent=M.fg?'正しくかける':'かけ忘れると、どうなる？';$('heeko').textContent=M.k;$('heemo').textContent='×'+M.m;setv('heek',M.k);setv('heem',M.m)};
-inp('heek',v=>M.k=v,g.live('k'));inp('heem',v=>M.m=v);[0,1,2].forEach(i=>$('heet'+i).onclick=()=>{M.ty=i;M.n=0;M.m=1;M.fg=false;setv('heem',1,1)});$('heef').onclick=()=>{M.fg=!M.fg;if(M.fg&&M.ty&&M.m===1){M.m=M.ty===1?10:F[M.n][0].reduce((a,[,d])=>a*d/gcd(a,d),1);setv('heem',M.m,1)}};$('heerd').onclick=()=>{M.n=(M.n+1)%3;M.fg=false;if(M.ty){M.m=1;setv('heem',1,1)}};
-animate($('hee1'),step);
-parts.eqfrac={get:()=>({ty:M.ty,kk:M.k,mm:M.m,fg:M.fg,no:M.n}),start:d=>{if(d){M.ty=d.ty;M.k=d.kk;M.m=d.mm;M.fg=d.fg;M.n=d.no}g.clear();M.key='';setv('heek',M.k,1);setv('heem',M.m,1);step(0)}};
-}
-
-/* ---- 5. 過不足 ---- */
+/* ---- 4. 過不足 ---- */
 {
 // [1つ目の配り方, 余り, 2つ目の配り方, 不足, 人数]
 const M={p:[4,9,6,5,7],x:3,s:0,key:''},g=glide(),X0=40;$('heg1').innerHTML='<g></g>'+hit('hegh');
@@ -175,7 +150,7 @@ animate($('heg1'),step);
 parts.eqshare={get:()=>({pr:[...M.p],val:M.x,stage:M.s}),start:d=>{if(d){M.p=[...d.pr];M.x=d.val;M.s=d.stage}g.clear();M.key='';setv('hegx',M.x,1);step(0)}};
 }
 
-/* ---- 6. 速さ ---- */
+/* ---- 5. 速さ ---- */
 {
 // 追いつく：[弟の分速, 兄の分速, 何分後に出発, 答え]　出会う：[弟の分速, 兄の分速, 道のり, 答え]
 const M={ty:0,p:[[60,100,8,12],[70,90,2400,15]],x:0,t:0,run:false,s:0,key:''},X0=92,W=480,LC=LNF.L1C,HC=LNF.L2C,MC=PC;let hold=false;$('heh1').innerHTML='<g></g>'+hit('hehh',36);
@@ -209,7 +184,7 @@ animate($('heh1'),step);
 parts.eqspeed={get:()=>({ty:M.ty,pr:M.p.map(v=>[...v]),val:M.x,stage:M.s}),start:d=>{if(d){M.ty=d.ty;M.p=d.pr.map(v=>[...v]);M.x=d.val;M.s=d.stage}M.run=false;hold=false;M.t=M.x;M.key='';$('hehx').max=mx();setv('hehx',M.x,1);step(0)}};
 }
 
-/* ---- 7. 比例式 ---- */
+/* ---- 6. 比例式 ---- */
 {
 // 縦 a : 横 b ＝ 縦 p : 横 x
 const M={p:[3,4,9],x:6,s:0,key:''},g=glide(),U=20,X0=70,YB=330;$('hei1').innerHTML='<g></g>'+hit('heih',36);

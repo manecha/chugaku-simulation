@@ -26,34 +26,42 @@ const term=(c,l,first)=>!c?'':(c<0?'−':first?'':'＋')+(l&&Math.abs(c)===1?'':
 
 /* ---- 1. 同類項 ---- */
 {
+// はじめは x＝1（または x＝y）なので、ちがう種類の項も同じ大きさに見える。長さを変えると、いっしょに変わる仲間が分かる
 const T=[[[[2,'x²'],[3,'x'],[1,'x²'],[-1,'x']],[[3,'x²'],[-2,'x'],[-1,'x²'],[4,'x']],[[1,'x²'],[-4,'x'],[-3,'x²'],[1,'x']]],
- [[[3,'x'],[2,'y'],[2,'x'],[-1,'y']],[[4,'x'],[-3,'y'],[-2,'x'],[5,'y']],[[2,'x'],[-4,'y'],[-5,'x'],[1,'y']]]];
-const M={m:0,i:0,s:0,f:0,x:70,y:48,key:''},H=42;
-const tile=(x,y,w,h,s,l,a=1)=>a<.02?'':`<g opacity="${a.toFixed(2)}">${rc(x+1,y-h/2,w-2,h,s>0?PC:NC,l==='y'?'stroke="#fff" stroke-width="2"':'',l==='y'?H/2:5)}${tw(x+w/2,y+8,(s<0?'−':'')+l,23)}</g>`;
-const step=dt=>{M.f=mv(M.f,M.s,dt,1.1);const k=[M.m,M.i,M.s,M.f.toFixed(3),M.f%1===0,M.x,M.y].join();if(k===M.key)return;M.key=k;
- const L=T[M.m][M.i],A=M.m?['x','y']:['x²','x'],sz={x:[M.x,H],y:[M.y,H],'x²':[M.x,M.x]},q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1)),X0=130,c={};
+ [[[3,'x'],[2,'y'],[2,'x'],[-1,'y']],[[4,'x'],[-3,'y'],[-2,'x'],[4,'y']],[[2,'x'],[-4,'y'],[-4,'x'],[1,'y']]]];
+// U：長さ1の大きさ　ROW：今かいてある段（図を直接のばすときに使う）
+const M={m:0,i:0,s:0,f:0,x:1,y:1,key:''},U=48,X0=112,g=glide();let ROW=[],pull=null;
+const base=m=>m?1.4:1,d2=v=>(+v.toFixed(2)).toString();
+$('tka1').innerHTML=`<g></g><rect id="tkah" x="${X0-6}" y="0" width="400" height="390" fill="transparent" class="grab" style="cursor:ew-resize"/>`;
+const tile=(x,y,w,h,s,l,a=1)=>a<.02?'':`<g opacity="${a.toFixed(2)}">${rc(x+1,y-h/2,w-2,h,s>0?PC:NC,'',5)}${tw(x+w/2,y+8,(s<0?'−':'')+l,23)}</g>`;
+const step=dt=>{M.f=mv(M.f,M.s,dt,1.1);const gk=g.step({x:M.x,y:M.y},dt),k=[gk,M.m,M.i,M.s,M.f.toFixed(3),M.f%1===0,M.x,M.y].join();if(k===M.key)return;M.key=k;
+ const lx=g.V.x,ly=g.V.y,L=T[M.m][M.i],A=M.m?['x','y']:['x²','x'],sz={x:[lx*U,U],y:[ly*U,U],'x²':[lx*U,lx*U]},val={x:M.x,y:M.y,'x²':M.x*M.x},q1=sm(clamp(M.f,0,1)),q2=sm(clamp(M.f-1,0,1)),c={};
  const P=l=>L.filter(t=>t[1]===l&&t[0]>0).reduce((a,t)=>a+t[0],0),N=l=>L.filter(t=>t[1]===l&&t[0]<0).reduce((a,t)=>a-t[0],0),sum=l=>P(l)-N(l);
  // はじめ：式の順に1行ずつ
- const hs=L.map(t=>sz[t[1]][1]+16),H0=hs.reduce((a,b)=>a+b,0);let y=210-H0/2;const R=hs.map(h=>{const v=y+h/2;y+=h;return v});
+ const hs=L.map(t=>sz[t[1]][1]+14),H0=hs.reduce((a,b)=>a+b,0);let y=196-H0/2;const R=hs.map(h=>{const v=y+h/2;y+=h;return v});
  // 種類ごとの枠
- const bh=A.map(l=>(P(l)&&N(l)?2:1)*(sz[l][1]+6)+22),B0=186-(bh[0]+bh[1]+16)/2,C=[B0+bh[0]/2,B0+bh[0]+16+bh[1]/2];
- let o=card()+G(q1,A.map((l,j)=>rc(16,C[j]-bh[j]/2,588,bh[j],'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(68,C[j]+8,l+' の項',INK,22)).join(''));
- L.forEach(([n,l],r)=>{const[w,h]=sz[l],sg=Math.sign(n),both=P(l)&&N(l),cy=C[A.indexOf(l)],pr=Math.min(P(l),N(l));o+=G(1-q1,tx(108,R[r]+10,term(n,l,false),sg>0?PC:NC,30,'end'));
+ const bh=A.map(l=>(P(l)&&N(l)?2:1)*(sz[l][1]+6)+20),B0=190-(bh[0]+bh[1]+14)/2,C=[B0+bh[0]/2,B0+bh[0]+14+bh[1]/2];
+ const siz=(l,y,o)=>G(o,tx(594,y-5,'1つ分',SB,16,'end')+tx(594,y+20,d2(val[l]),INK,24,'end'));
+ let o=card()+G(q1,A.map((l,j)=>rc(12,C[j]-bh[j]/2,596,bh[j],'#fff','stroke="#d6e2e8" stroke-width="3"',14)+tx(60,C[j]+8,l+' の項',INK,21)).join(''));ROW=q1<.5?L.map((t,r)=>[R[r],hs[r]/2,t[1]]):A.map((l,j)=>[C[j],bh[j]/2,l]);
+ L.forEach(([n,l],r)=>{const[w,h]=sz[l],sg=Math.sign(n),both=P(l)&&N(l),cy=C[A.indexOf(l)],pr=Math.min(P(l),N(l));o+=G(1-q1,tx(X0-16,R[r]+10,term(n,l,false),sg>0?PC:NC,30,'end'))+siz(l,R[r],1-q1);
   for(let j=0;j<Math.abs(n);j++){const id=l+sg,m=c[id]=(c[id]??-1)+1,y1=cy+(both?sg*-(h/2+3):0),x1=X0+m*(w+3),gone=m<pr;o+=tile(mix(mix(X0+j*(w+3),x1,q1),gone?x1:X0+(m-pr)*(w+3),q2),mix(mix(R[r],y1,q1),cy,q2),w,h,sg,l,gone?1-q2:1)}});
- const ans=term(sum(A[0]),A[0],true)+term(sum(A[1]),A[1],false);
- o+=M.f===2?tx(310,418,`答え ${ans}`,INK,42):M.f===1?tx(310,412,'赤と青は、1つずつ打ち消し合う',SB,24):'';
- $('tka1').innerHTML=o;const S=[...L.filter(t=>t[1]===A[0]),...L.filter(t=>t[1]===A[1])],ex=L=>hL(L.map((t,i)=>term(...t,!i)).join(''));
- eqs('tkaeq',[[ex(L)],['＝ '+ex(S),M.s>0],['＝ '+hL(ans),M.s>1]]);sel('tkab',M.m);$('tkayb').style.visibility=M.m?'':'hidden';
- $('tkago').textContent=['① 同じ種類を集める','② まとめる','もとの式に戻す'][M.s];
- const near=!!M.m&&Math.abs(M.x-M.y)<4;
- stk('tkasay',['文字の部分が同じ項を<b>同類項</b>といいます。同類項どうしは、いつも同じ大きさなので、まとめられます。赤が正の項、青が負の項です。',
+ A.forEach((l,j)=>o+=siz(l,C[j],q1));
+ const ans=term(sum(A[0]),A[0],true)+term(sum(A[1]),A[1],false),same=Math.abs(val[A[0]]-val[A[1]])<.005;
+ o+=M.f===2?tx(310,430,`答え ${ans}`,INK,38):M.f===1?tx(310,424,'赤と青は、1つずつ打ち消し合う',SB,23):M.f===0?tx(310,424,same?'全部、同じ大きさに見えるけれど…':'大きさがちがう！',same?SB:LT,24):'';
+ $('tka1').firstChild.innerHTML=o;const S=[...L.filter(t=>t[1]===A[0]),...L.filter(t=>t[1]===A[1])],ex=L=>hL(L.map((t,i)=>term(...t,!i)).join(''));
+ eqs('tkaeq',[[ex(L)],['＝ '+ex(S),M.s>0],['＝ '+hL(ans),M.s>1]]);sel('tkab',M.m);$('tkayb').style.visibility=M.m?'':'hidden';$('tkaxo').textContent=d2(M.x);$('tkayo').textContent=d2(M.y);setv('tkax',M.x);setv('tkay',M.y);
+ $('tkago').textContent=['① 同じ種類を集める','② まとめる','もとの式に戻す'][M.s];const X='<i class="tkx">x</i>',Y='<i class="tkx">y</i>';
+ stk('tkasay',[M.m?`今は、棒の長さが全部同じです。1つにまとめてもいいのかな？ ${X} や ${Y} の長さを変えてみよう。`:`今は、${X} の長さが1なので、全部同じ大きさです。1つにまとめてもいいのかな？ ${X} の長さを変えてみよう。`,
+  M.m?`${X} と ${Y} の長さは、べつべつに変わります。いつでも同じ大きさなのは、${X} どうし、${Y} どうしだけ。文字の部分が同じ項を<b>同類項</b>といい、まとめられるのは同類項だけです。`:`${X}² は<b>正方形の面積</b>なので、縦と横の両方が変わります。いつでも同じ大きさなのは、${X}² どうし、${X} どうしだけ。文字の部分が同じ項を<b>同類項</b>といい、まとめられるのは同類項だけです。`,
   '項を動かすときは、<b>前についている符号もいっしょに</b>動かします。',
-  `<i class="tkx">x</i> と <i class="tkx">y</i> の長さは、べつべつに変わります。だから <b>${hL(ans)} は、これ以上まとめられません</b>。`,
-  `今は同じ長さに見えますが、<b>たまたま</b>です。<i class="tkx">x</i> と <i class="tkx">y</i> は別の数なので、バーを動かすとまたずれます。まとめてはいけません。`,
-  `<i class="tkx">x</i>² は<b>正方形の面積</b>、<i class="tkx">x</i> は棒です。<i class="tkx">x</i> をのばすと、<i class="tkx">x</i>² のほうが大きくふえます。同じ文字でも、<b><i class="tkx">x</i>² と <i class="tkx">x</i> は同類項ではありません</b>。`],M.s<2?M.s:!M.m?4:near?3:2)};
-pick('tkab',['<i class="tkx">x</i>² と <i class="tkx">x</i> の式','<i class="tkx">x</i> と <i class="tkx">y</i> の式'],i=>{M.m=i;M.i=0;M.s=M.f=0});
-$('tkago').onclick=()=>M.s=(M.s+1)%3;$('tkare').onclick=()=>{M.i=(M.i+1)%3;M.s=M.f=0};inp('tkax',v=>M.x=v);inp('tkay',v=>M.y=v);animate($('tka1'),step);
-parts.sameterm={get:()=>({mode:M.m,ex:M.i,stage:M.s,lx:M.x,ly:M.y}),start:d=>{if(d){M.m=d.mode;M.i=d.ex;M.s=d.stage;M.x=d.lx;M.y=d.ly}M.f=M.s;M.key='';setv('tkax',M.x,1);setv('tkay',M.y,1);step(0)}};
+  `<b>${hL(ans)} は、これ以上まとめられません</b>。長さを変えると、${hL(A[0])} と ${hL(A[1])} の大きさがちがってくるからです。`,
+  `今は同じ大きさに見えますが、<b>たまたま</b>です。長さを変えると、またちがってきます。<b>${hL(ans)}</b> を1つにまとめてはいけません。`],M.s===1?2:M.s===2?(same?4:3):same?0:1)};
+const len=(k,v)=>M[k]=v;
+pick('tkab',['<i class="tkx">x</i>² と <i class="tkx">x</i> の式','<i class="tkx">x</i> と <i class="tkx">y</i> の式'],i=>{if(i===M.m)return;M.m=i;M.i=0;M.s=M.f=0;M.x=M.y=base(i);g.free('x','y');setv('tkax',M.x,1);setv('tkay',M.y,1)});
+// 図の棒や正方形を横に引っぱると、同じ文字の長さが全部いっしょに変わる
+dragOn('tka1','tkah',p=>{if(!pull)return;const v=clamp((p.x-X0-pull.j*3)/(pull.j+pull.r)/U,1,1.9);g.hold(pull.k,v);len(pull.k,Math.round(v*20)/20);setv('tka'+pull.k,v,1)},p=>{const r=ROW.find(r=>Math.abs(p.y-r[0])<r[1]);pull=null;if(!r)return;const k=r[2][0],w=M[k]*U+3,q=Math.max(0,p.x-X0),j=Math.min(4,Math.floor(q/w));pull={k,j,r:clamp((p.x-X0-j*3)/U/M[k]-j,.4,1)}},()=>{if(pull){g.free(pull.k);setv('tka'+pull.k,M[pull.k],1)}pull=null});
+$('tkago').onclick=()=>M.s=(M.s+1)%3;$('tkare').onclick=()=>{M.i=(M.i+1)%3;M.s=M.f=0};inp('tkax',v=>len('x',v),g.live('x'));inp('tkay',v=>len('y',v),g.live('y'));animate($('tka1'),step);
+parts.sameterm={get:()=>({mode:M.m,ex:M.i,stage:M.s,lx:M.x,ly:M.y}),start:d=>{if(d){M.m=d.mode;M.i=d.ex;M.s=d.stage;M.x=d.lx;M.y=d.ly}g.clear();M.f=M.s;M.key='';setv('tkax',M.x,1);setv('tkay',M.y,1);step(0)}};
 }
 
 /* ---- 2. 単項式の乗法・除法 ---- */

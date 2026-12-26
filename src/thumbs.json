@@ -239,5 +239,7 @@
  },
  "villi": {"click": ["#bdjgo"], "wait": 4000},
  "power": {"click": ["#zpgo"], "wait": 6000},
- "digest": {"click": ["#bddgo"], "wait": 700}
+ "digest": {"click": ["#bddgo"], "wait": 700},
+ "sameterm": {"set": {"tkax": 1.6}, "wait": 900},
+ "elimsub": {"click": ["#rzbm"], "wait": 1000}
 }

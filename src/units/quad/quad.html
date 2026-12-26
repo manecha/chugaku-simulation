@@ -16,14 +16,14 @@
 <div class="lab"><svg id="qda1" viewBox="0 0 620 450" role="img" aria-label="二等辺三角形ABCを、頂点Aを通る線で折る図"></svg>
 <div class="ctl"><button id="qdago" class="go wide"></button>
 <div class="qdw wide" id="qdaw"></div>
-<div class="qd2 wide" style="column-gap:20px"><div><label for="qdat">頂角 <output id="qdato"></output></label><input type="range" id="qdat" min="20" max="120" step="10" value="50"></div><div><label for="qdaf">折る角度 <output id="qdafo"></output></label><input type="range" id="qdaf" min="0" max="180" step="1" value="0"></div></div>
+<div class="qd2 wide" style="column-gap:20px"><div><label for="qdat">頂角 <output id="qdato"></output></label><input type="range" id="qdat" min="20" max="130" step="10" value="50"></div><div><label for="qdaf">折る角度 <output id="qdafo"></output></label><input type="range" id="qdaf" min="0" max="180" step="1" value="0"></div></div>
 <p class="say wide" id="qdasay"></p></div></div></section>
 
 <section data-tab="isocond" hidden><h2 data-reset="isocond">2つの角が等しいと、二等辺三角形になる</h2><p>点Aを指で動かして、2つの角をそろえてみよう。下の4つを全部見つけられるかな？</p>
 <div class="lab"><svg id="qdb1" viewBox="0 0 620 450" role="img" aria-label="底辺BCの上で点Aを動かせる三角形"></svg>
 <div class="ctl"><div class="qd3 qdc wide" id="qdbang"></div><div class="qd3 qdc wide" id="qdblen"></div>
 <button id="qdbgo" class="go wide"></button>
-<div class="qd2 wide" style="column-gap:20px"><div><label for="qdbb">∠B <output id="qdbbo"></output></label><input type="range" id="qdbb" min="20" max="120" step="5" value="45"></div><div><label for="qdbc">∠C <output id="qdbco"></output></label><input type="range" id="qdbc" min="20" max="120" step="5" value="65"></div></div>
+<div class="qd2 wide" style="column-gap:20px"><div><label for="qdbb">∠B <output id="qdbbo"></output></label><input type="range" id="qdbb" min="20" max="135" step="5" value="45"></div><div><label for="qdbc">∠C <output id="qdbco"></output></label><input type="range" id="qdbc" min="20" max="135" step="5" value="65"></div></div>
 <div class="qd4 qdc wide" id="qdbf"></div>
 <p class="say wide" id="qdbsay"></p></div></div></section>
 
@@ -45,7 +45,7 @@
 <div class="lab"><svg id="qde1" viewBox="0 0 620 450" role="img" aria-label="決めた長さや角だけで三角形を作る図"></svg>
 <div class="ctl"><div class="qd3 wide modes" id="qdek"><button data-k="0">斜辺と<br>他の1辺</button><button data-k="1">斜辺と<br>1つの鋭角</button><button data-k="2">直角で<br>ないとき</button></div>
 <button id="qdego" class="go wide"></button>
-<div class="qd2 wide" style="column-gap:20px"><div id="qdeb1"><label for="qdeb">AC <output id="qdebo"></output></label><input type="range" id="qdeb" min="4" max="8" step="0.5" value="6"></div><div id="qdea1"><label for="qdea">∠B <output id="qdeao"></output></label><input type="range" id="qdea" min="25" max="65" step="5" value="40"></div><div><label for="qdec"><span id="qdecn"></span> <output id="qdeco"></output></label><input type="range" id="qdec" min="4" max="9" step="0.5" value="8"></div></div>
+<div class="qd2 wide" style="column-gap:20px"><div id="qdeb1"><label for="qdeb">AC <output id="qdebo"></output></label><input type="range" id="qdeb" min="4" max="8" step="0.5" value="6"></div><div id="qdea1"><label for="qdea">∠B <output id="qdeao"></output></label><input type="range" id="qdea" min="15" max="75" step="5" value="40"></div><div><label for="qdec"><span id="qdecn"></span> <output id="qdeco"></output></label><input type="range" id="qdec" min="4" max="9" step="0.5" value="8"></div></div>
 <p class="say wide" id="qdesay"></p></div></div></section>
 
 <section data-tab="rightiso" hidden><h2 data-reset="rightiso">2本の垂線の長さは、ℓの上に移せる</h2><p>∠A＝90°、AB＝ACの三角形を、BかCの○を指で動かして、点Aを中心に回してみよう。</p>
@@ -85,7 +85,7 @@
 <div class="qd3 wide" id="qdls"><button data-i="1"></button><button data-i="2">錯角</button><button data-i="3">だから</button></div>
 <div class="qd3 qdc wide" id="qdlcell"></div>
 <div class="qd2 wide" id="qdlr0" style="column-gap:20px"><div><label for="qdlh">たて <output id="qdlho"></output></label><input type="range" id="qdlh" min="4" max="8" step="1" value="6"></div><div><label for="qdlw">横 <output id="qdlwo"></output></label><input type="range" id="qdlw" min="9" max="14" step="1" value="12"></div></div>
-<div class="qd3 wide" id="qdlr1" style="column-gap:22px"><div><label for="qdla">AB <output id="qdlao"></output></label><input type="range" id="qdla" min="4" max="7" step="1" value="6"></div><div><label for="qdlb">BC <output id="qdlbo"></output></label><input type="range" id="qdlb" min="8" max="12" step="1" value="10"></div><div><label for="qdlc">∠B <output id="qdlco"></output></label><input type="range" id="qdlc" min="50" max="130" step="10" value="70"></div></div>
+<div class="qd3 wide" id="qdlr1" style="column-gap:22px"><div><label for="qdla">AB <output id="qdlao"></output></label><input type="range" id="qdla" min="4" max="7" step="1" value="6"></div><div><label for="qdlb">BC <output id="qdlbo"></output></label><input type="range" id="qdlb" min="8" max="12" step="1" value="10"></div><div><label for="qdlc">∠B <output id="qdlco"></output></label><input type="range" id="qdlc" min="40" max="140" step="10" value="70"></div></div>
 <p class="say wide" id="qdlsay"></p></div></div></section>
 
 <section data-tab="eqarea" hidden><h2 data-reset="eqarea">平行線の上なら、頂点を動かしても面積は同じ</h2><p id="qdilead"></p>

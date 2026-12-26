@@ -156,13 +156,13 @@ $('pyc1').innerHTML='<g></g>'+hit('pych',40);pick('pycm',['角を開く','3辺�
 const step=dt=>{const q=Q[M.q],T=M.m?{a:q[1],b:q[0],th:Math.acos((q[0]**2+q[1]**2-q[2]**2)/(2*q[0]*q[1]))/RD}:{a:M.a,b:M.b,th:M.th},gk=g.step(T,dt),k=[gk,M.m,M.a,M.b,M.th,M.q,M.an,FV].join();if(k===M.key)return;M.key=k;
  const{a,b,th}=g.V,show=!M.m||M.an!==null,u=Math.min(222/Math.max(b,a*.6),470/(a+b*.94)),C=[62+b*u*(M.m?.35:.94),276],A=[C[0]+a*u,C[1]],B=[C[0]+b*u*Math.cos(th*RD),C[1]-b*u*Math.sin(th*RD)],G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3],s2=a*a+b*b,c2=s2-2*a*b*Math.cos(th*RD);
  const r90=Math.abs(th-90)<.3,c0=M.m?q[2]**2:M.a**2+M.b**2-2*M.a*M.b*Math.cos(M.th*RD),d=M.m?Math.sign(Math.round((c0-T.a**2-T.b**2)*1e6)):Math.sign(M.th-90);let o=card;
- if(!M.m){const R=b*u;o+=`<path d="M${f1(C[0]+R*Math.cos(20*RD))} ${f1(C[1]-R*Math.sin(20*RD))}A${f1(R)} ${f1(R)} 0 0 0 ${f1(C[0]+R*Math.cos(150*RD))} ${f1(C[1]-R*Math.sin(150*RD))}" fill="none" stroke="${GY}" stroke-width="2.5" ${dash}/>`}
+ if(!M.m){const R=b*u;o+=`<path d="M${f1(C[0]+R*Math.cos(10*RD))} ${f1(C[1]-R*Math.sin(10*RD))}A${f1(R)} ${f1(R)} 0 0 0 ${f1(C[0]+R*Math.cos(170*RD))} ${f1(C[1]-R*Math.sin(170*RD))}" fill="none" stroke="${GY}" stroke-width="2.5" ${dash}/>`}
  o+=pg([C,A,B],r90&&show?YL:'#fff')+ln(A,B,CC,6)+ln(C,A,AC,8)+ln(C,B,BC,8)+spot(C,INK,7);
  if(show){if(r90)o+=sq(C,A,B,22,CC);else{const w=30,e=[C[0]+w*Math.cos(th*RD),C[1]-w*Math.sin(th*RD)];o+=`<path d="M${C[0]+w} ${C[1]}A${w} ${w} 0 0 0 ${f1(e[0])} ${f1(e[1])}" fill="none" stroke="${INK}" stroke-width="3"/>`}
-  const w=r90?46:52,h=th/2*RD;o+=tx(C[0]+(w+10)*Math.cos(h),C[1]-w*Math.sin(h)+8,Math.round(th)+'°',r90?CC:INK,22)}
+  const w=r90?46:52,h=th/2*RD;o+=tx(...(th<28?[C[0]-32,C[1]+6]:[C[0]+(w+10)*Math.cos(h),C[1]-w*Math.sin(h)+8]),Math.round(th)+'°',r90?CC:INK,22)}
  o+=lab(C,A,G,M.m?q[4]:'@a',AC,24,18)+lab(C,B,G,M.m?q[3]:'@b',BC,24,16)+lab(A,B,G,M.m?q[5]:'@c',CC,24,16);
  // 下：2乗の大きさを帯でくらべる
- const X=112,W=478,K=W/(M.m?Math.max(s2,c2)*1.08:s2+2*a*b*Math.cos(30*RD)),bar=(x,y,w,c,s,f)=>`<rect x="${f1(x)}" y="${y}" width="${f1(Math.max(0,w))}" height="38" rx="5" fill="${f}" stroke="${c}" stroke-width="3"/>`+(w>34?tx(x+w/2,y+27,s,c,21):'');
+ const X=112,W=478,K=W/(M.m?Math.max(s2,c2)*1.08:s2+2*a*b*Math.cos(10*RD)),bar=(x,y,w,c,s,f)=>`<rect x="${f1(x)}" y="${y}" width="${f1(Math.max(0,w))}" height="38" rx="5" fill="${f}" stroke="${c}" stroke-width="3"/>`+(w>34?tx(x+w/2,y+27,s,c,21):'');
  if(show){o+=tx(X-10,348,M.m?'短い2辺':'@a²＋@b²',INK,M.m?18:20,'end')+bar(X,322,a*a*K,AC,M.m?Math.round(a*a):M.a**2,AL)+bar(X+a*a*K,322,b*b*K,BC,M.m?Math.round(b*b):M.b**2,BL)+tx(X-10,402,M.m?'長い辺':'@c²',CC,M.m?18:20,'end')+bar(X,376,c2*K,CC,M.m?Math.round(q[2]**2):r90?M.a**2+M.b**2:'約'+ap(c2),CL)+ln([X+s2*K,314],[X+s2*K,424],INK,2.5,'stroke-dasharray="5 6"')}
  else o+=tx(310,376,'この三角形は、直角三角形かな？',SB,21);
  if(!M.m)o+=knob4(...B);$('pyc1').firstChild.innerHTML=o;at('pych',M.m?null:B);sel('pycm',M.m);
@@ -175,7 +175,7 @@ const step=dt=>{const q=Q[M.q],T=M.m?{a:q[1],b:q[0],th:Math.acos((q[0]**2+q[1]**
   '見た目では、なかなか分かりません。<b>いちばん長い辺の2乗</b>と、残りの2辺の2乗の和をくらべてみよう。まず、予想を選ぼう。',...[0,1,2].map(i=>`${ok?'正解！':'おしい！'}　2乗の和とくらべて、いちばん長い辺の2乗は${['<b>小さい</b>ので、鋭角三角形','<b>等しい</b>ので、直角三角形','<b>大きい</b>ので、鈍角三角形'][i]}です。いちばん大きい角は、約${Math.round(T.th)}°です。`.replace(i===1?'約':'\u0000',''))],M.m?(M.an===null?3:5+d):1+d)};
 $('pyc90').onclick=()=>M.th=90;$('pycnx').onclick=()=>{M.q=(M.q+1)%Q.length;M.an=null};
 inp('pycth',v=>{M.th=v},g.live('th'));inp('pyca',v=>M.a=v,g.live('a'));inp('pycb',v=>M.b=v,g.live('b'));
-dragOn('pyc1','pych',p=>{const{a,b}=g.V,u=Math.min(222/Math.max(b,a*.6),470/(a+b*.94)),x=p.x-62-b*u*.94,y=276-p.y;let t=clamp(Math.atan2(y,x)/RD,20,150);if(y<0)t=x<0?150:20;if(Math.abs(t-90)<3)t=90;g.hold('th',t);M.th=Math.round(t/5)*5},null,()=>g.free('th'));
+dragOn('pyc1','pych',p=>{const{a,b}=g.V,u=Math.min(222/Math.max(b,a*.6),470/(a+b*.94)),x=p.x-62-b*u*.94,y=276-p.y;let t=clamp(Math.atan2(y,x)/RD,10,170);if(y<0)t=x<0?170:10;if(Math.abs(t-90)<3)t=90;g.hold('th',t);M.th=Math.round(t/5)*5},null,()=>g.free('th'));
 animate($('pyc1'),step);
 parts.pyconv={get:()=>({mode:M.m,la:M.a,lb:M.b,deg:M.th,q:M.q,an:M.an}),start:d=>{if(d){M.m=d.mode;M.a=d.la;M.b=d.lb;M.th=d.deg;M.q=d.q;M.an=d.an}g.clear();M.key='';setv('pycth',M.th,1);setv('pyca',M.a,1);setv('pycb',M.b,1);step(0)}};
 }

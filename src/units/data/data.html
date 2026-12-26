@@ -14,7 +14,7 @@
 .dtk{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.dtk span{white-space:nowrap}.dtk b{color:#c85a00}
 .dts{display:grid}.dts>span{grid-area:1/1}.dth{visibility:hidden}
 </style>
-<div class="head"><h1>データの活用</h1><div class="tabs"><div class="grp"><span>度数分布</span><div><a href="#bins">階級と度数</a><a href="#histogram">ヒストグラム</a></div></div><div class="grp"><span>代表値</span><div><a href="#averages">3つの代表値</a><a href="#median">中央値</a><a href="#classmean">表から求める</a><a href="#whichavg">使い分け</a></div></div><div class="grp"><span>相対度数</span><div><a href="#relfreq">相対度数</a><a href="#cumfreq">累積度数</a></div></div><div class="grp"><span>起こりやすさ</span><div><a href="#toss">回数と確率</a></div></div></div></div>
+<div class="head"><h1>データの活用</h1><div class="tabs"><div class="grp"><span>度数分布</span><div><a href="#bins">階級と度数</a><a href="#histogram">ヒストグラム</a></div></div><div class="grp"><span>代表値</span><div><a href="#averages">3つの代表値</a><a href="#median">中央値</a><a href="#classmean">表から求める</a></div></div><div class="grp"><span>相対度数</span><div><a href="#relfreq">相対度数</a><a href="#cumfreq">累積度数</a></div></div><div class="grp"><span>起こりやすさ</span><div><a href="#toss">回数と確率</a></div></div></div></div>
 
 <section data-tab="bins"><h2 data-reset="bins">データを階級に分けて、数える</h2><p>オレンジの点を10分ちょうどに合わせてみよう。どちらの階級に入るかな？</p>
 <div class="lab"><svg id="dta1" viewBox="0 0 620 450" role="img" aria-label="20人の通学時間を表す点と、5分ごとに区切った階級"></svg>
@@ -48,13 +48,6 @@
 <div class="ctl"><div class="dt3 wide"><button id="dtem0">最頻値</button><button id="dtem1">中央値</button><button id="dtem2">平均値</button></div>
 <p class="dtk wide" id="dtek"></p><div class="wide" id="dtetb"></div>
 <p class="say wide" id="dtesay"></p></div></div></section>
-
-<section data-tab="whichavg" hidden><h2 data-reset="whichavg">知りたいことに合わせて、代表値を選ぶ</h2><p>それぞれの場面で、どの代表値を使えばよいか選んでみよう。合わないものも、ためしてみよう。</p>
-<div class="lab"><svg id="dti1" viewBox="0 0 620 450" role="img" aria-label="場面ごとのデータと、選んだ代表値の位置"></svg>
-<div class="ctl"><div class="dt3 wide modes"><button id="dtis0">くつ屋</button><button id="dtis1">テスト</button><button id="dtis2">読書</button></div>
-<p class="dtk q wide" id="dtiq"></p>
-<div class="dt3 wide"><button id="dtic0">平均値</button><button id="dtic1">中央値</button><button id="dtic2">最頻値</button></div>
-<p class="say wide" id="dtisay"></p></div></div></section>
 
 <section data-tab="relfreq" hidden><h2 data-reset="relfreq">人数がちがうときは、割合でくらべる</h2><p>10分以上20分未満の人の割合が大きいのは、A中とB中のどちらかな？</p>
 <div class="lab"><svg id="dtf1" viewBox="0 0 620 450" role="img" aria-label="人数のちがう2つの学校の通学時間を重ねたグラフ"></svg>

@@ -379,11 +379,12 @@ parts.ionrank={get:()=>({m:M.m,s:M.s,go:M.go,seen:{...M.seen}}),start:d=>{if(d){
 const CB={zc:['Zn','Cu',1],mc:['Mg','Cu',1.6],mz:['Mg','Zn',.6]},SF={Mg:'硫酸マグネシウム',Zn:'硫酸亜鉛',Cu:'硫酸銅'};
 const M={cb:'zc',on:false,sep:true,L:[],dep:[],bad:[],eat:0,i:0,ph:0,z:.1,rot:0,cd:0,cb2:0,alt:0,n:0,key:''},NP=8,RI=13,XN=104,XP=416,TOP=196,BOT=396,MID=260;
 const build=()=>{const[a,b]=CB[M.cb];M.L=[...scatter([...rep(a,3),...rep('SO',3)],[130,TOP,MID-6,BOT]).map(p=>({...p,s:0})),...scatter([...rep(b,NP),...rep('SO',NP)],[MID+6,TOP,478,BOT]).map((p,i)=>({...p,s:1,z:i%3>0}))];for(const p of M.L)p.r=p.k==='SO'?14:RI;M.z=.1;M.dep=[];M.bad=[];M.eat=M.n=M.i=M.cd=0;M.cb2=1;M.alt=0;M.key=''};
-const bx=p=>p.cr?null:M.sep?(p.s?[MID+4,TOP,478,BOT]:[42,TOP,MID-4,BOT]):[42,TOP,478,BOT];
+// p.cr：セロハンを通っている途中。左右はビーカー全体、上下はいつも TOP〜BOT
+const bx=p=>p.cr?[42,TOP,478,BOT]:M.sep?(p.s?[MID+4,TOP,478,BOT]:[42,TOP,MID-4,BOT]):[42,TOP,478,BOT];
 const wall=p=>{const to=p.k!==CB[M.cb][1]?0:!M.sep&&(p.z||!M.on)?XN:XP;for(const x of[XN,XP])if(p.y<372+p.r&&(!to||x===to)){const d=p.x-x,m=13+p.r-Math.abs(d);if(m>0)p.x+=(d<0?-1:1)*m}};
 const step=dt=>{const[a,b,pw]=CB[M.cb],left=cnt(M.L,b),cov=M.sep?0:M.bad.length/3,P=left>0?pw*Math.max(0,1-cov):0;M.i=ease(M.i,M.on?P:0,dt,4);M.ph+=M.i*dt*60;M.rot+=M.i*dt*420;if(M.i>.04)M.z=(M.z+dt*.26)%1;
  swim(M.L,dt,bx,p=>{if(p.cr)return[p.cr*75,0];if(p.k!==b)return[0,0];if(!M.sep&&(p.z||P<.05))return pull(p,XN,55);return M.on&&P>.05?pull(p,XP,26*Math.sqrt(pw)):[0,0]},1);
- for(const p of M.L)if(p.cr&&(p.cr<0?p.x<MID-26:p.x>MID+26)){p.s=p.cr<0?0:1;p.cr=0}M.L.forEach(wall);
+ for(const p of M.L)if(p.cr&&(p.cr<0?p.x<MID-26:p.x>MID+26)){p.s=p.cr<0?0:1;p.cr=0}M.L.forEach(wall);for(const p of M.L)p.y=clamp(p.y,TOP+p.r,BOT-p.r);
  const born=()=>{M.eat++;const y=215+(M.eat*67)%140;M.L.push(mk(a,XN+32,y,{s:0,vx:60,r:RI}));M.fl=.6};
  M.cd-=dt;if(M.on&&P>.05&&M.cd<=0){const[p,d]=near(M.L.filter(p=>p.k===b&&p.y<368&&!p.cr&&(M.sep||!p.z)),p=>Math.abs(p.x-XP)-13-p.r);if(p&&d<4){M.L.splice(M.L.indexOf(p),1);const sd=p.x<XP?-1:1,n=M.dep.filter(q=>q.s===sd).length;M.dep.push({s:sd,x:XP+sd*20,y:356-(n%7)*22});M.n++;M.cd=1.5/P;born();
   // 電気のかたよりをなくすように、セロハンを通ってイオンが動く

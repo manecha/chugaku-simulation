@@ -1,7 +1,7 @@
 <!-- 数学：円（中3） -->
 <main data-view="circles" class="math unit" hidden>
 <style>
-.cq2,.cq3,.cq4{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cq2,.cq3,.cq4,.cq5{display:grid;gap:10px}.cq2{grid-template-columns:repeat(2,minmax(0,1fr))}.cq3{grid-template-columns:repeat(3,minmax(0,1fr))}.cq4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cq5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .cq2 button,.cq3 button,.cq4 button{padding-inline:4px}
 .cq2 div,.cq3 div,.cq4 div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.cq2 div b,.cq3 div b,.cq4 div b{display:block;font-size:24px;line-height:1.35;white-space:nowrap}.cq4 div b{font-size:20px}.cq2 b small,.cq3 b small,.cq4 b small{font-size:14px}.cq3 div b.cqt{font-size:18px;line-height:1.8}
 .cqr{color:light-dark(#cf2438,#ff8d98)}.cqb{color:light-dark(#1f6fd0,#86bbff)}.cqg{color:light-dark(#1f8a4c,#7fd6a0)}.cqo{color:light-dark(#c85a00,#ff9a3d)}.cqp{color:light-dark(#7433c9,#c39bff)}
@@ -16,7 +16,7 @@
 <div class="ctl"><div class="cq2 wide" id="cqan"><button data-k="1">円周角を1つ</button><button data-k="3">円周角を3つ</button></div>
 <div class="cq2 wide" id="cqacell"></div>
 <button id="cqago" class="go wide"></button>
-<div class="wide"><label for="cqac">弧ABに対する中心角 <output id="cqaco"></output></label><input type="range" id="cqac" min="40" max="240" step="10" value="100"></div>
+<div class="wide"><label for="cqac">弧ABに対する中心角 <output id="cqaco"></output></label><input type="range" id="cqac" min="20" max="300" step="2" value="100"></div>
 <p class="say wide" id="cqasay"></p></div></div></section>
 
 <section data-tab="whyhalf" hidden><h2 data-reset="whyhalf">半径で、二等辺三角形が2つできる</h2><p>ボタンで1つずつ進めよう。点Pを動かして、中心Oの場所が変わっても成り立つか確かめよう。</p>
@@ -33,14 +33,16 @@
 <div class="cq2 wide" id="cqccell"></div>
 <p class="cqq wide" id="cqcq"></p>
 <div class="cq2 wide" id="cqcbt"><button id="cqcgo" class="go">線をひく</button><button id="cqcre">線を消す</button></div>
-<div class="wide" id="cqcwb"><label for="cqcw">定規のかたむき <output id="cqcwo"></output></label><input type="range" id="cqcw" min="-30" max="30" step="5" value="10"></div>
+<div class="wide" id="cqcwb"><label for="cqcw">定規のかたむき <output id="cqcwo"></output></label><input type="range" id="cqcw" min="-40" max="40" step="5" value="10"></div>
 <p class="say wide" id="cqcsay"></p></div></div></section>
 
-<section data-tab="arcratio" hidden><h2 data-reset="arcratio">弧が2倍、3倍になると、円周角も2倍、3倍</h2><p>円周を同じ長さに分けました。A、B、Pを指で動かして、弧の長さと円周角をくらべよう。</p>
+<section data-tab="arcratio" hidden><h2 data-reset="arcratio">弧が2倍、3倍になると、円周角も2倍、3倍</h2><p id="cqdlead"></p>
 <div class="lab"><svg id="cqd1" viewBox="0 0 620 450" role="img" aria-label="円周を等分した点と、弧ABに対する円周角"></svg>
-<div class="ctl"><div class="wide"><p style="font-weight:700;margin-bottom:6px">円周をいくつに分ける？</p><div class="cq4" id="cqdn"><button data-k="6">6等分</button><button data-k="9">9等分</button><button data-k="10">10等分</button><button data-k="12">12等分</button></div></div>
-<div class="cq2 wide"><button id="cqdup" class="main">弧を1つ分のばす</button><button id="cqddn">1つ分ちぢめる</button></div>
-<div class="cq3 wide" id="cqdcell"></div>
+<div class="ctl"><div class="cq2 wide modes" id="cqdk"><button data-k="0">円周を等分する</button><button data-k="1">弧ABを分ける</button></div>
+<div class="wide" id="cqdA"><p style="font-weight:700;margin-bottom:6px">円周を何等分する？</p><div class="cq5" id="cqdn"><button data-k="5">5</button><button data-k="6">6</button><button data-k="9">9</button><button data-k="10">10</button><button data-k="12">12</button></div></div>
+<div class="wide" id="cqdB"><p style="font-weight:700;margin-bottom:6px">弧ABを何等分する？</p><div class="cq5" id="cqdm"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button></div></div>
+<div class="cq2 wide" id="cqdA2"><button id="cqdup" class="main">弧を1つ分のばす</button><button id="cqddn">1つ分ちぢめる</button></div>
+<div class="cq3 wide" id="cqdcell"></div><div class="cq2 wide" id="cqdcell2"></div>
 <p class="cqq wide" id="cqdq"></p>
 <p class="say wide" id="cqdsay"></p></div></div></section>
 
@@ -74,7 +76,7 @@
 <div class="ctl"><div class="cq3 wide" id="cqgcell"></div>
 <p class="cqq wide" id="cqgq"></p>
 <button id="cqggo" class="go wide"></button>
-<div class="wide"><label for="cqgw">∠ACB <output id="cqgwo"></output></label><input type="range" id="cqgw" min="40" max="90" step="5" value="55"></div>
+<div class="wide"><label for="cqgw">∠ACB <output id="cqgwo"></output></label><input type="range" id="cqgw" min="35" max="120" step="5" value="55"></div>
 <p class="say wide" id="cqgsay"></p></div></div></section>
 
 <section data-tab="hidcircle" hidden><h2 data-reset="hidcircle">等しい角を見つけると、円がかける</h2><p>図に円はありません。∠<i>x</i> を考えてから、ボタンで1つずつ確かめよう。○を動かすと、角度が変わります。</p>

@@ -68,7 +68,7 @@ const step=dt=>{if(M.to!==null){const d=dt*120;M.f=calm?M.to:M.to>M.f?Math.min(M
  $('qdago').textContent=f>90&&M.to===null||M.to===0?'開いて、くわしく見る':'まん中の線で折る';$('qdago').disabled=M.to!==null;$('qdato').textContent=M.t+'°';$('qdafo').textContent=Math.round(f)+'°';setv('qdat',M.t);
  const q='<b>？</b>';rows('qdaw',[['底角',M.seen?`(180°−${M.t}°)÷2＝&nbsp;<b class="qdb">${bs}°</b>`:q,'qdb'],['頂角',M.seen?`ADで<b class="qdg">&nbsp;${M.t/2}°&nbsp;</b>ずつに分かれる`:q,'qdg'],['底辺',M.seen?'BD＝CD、AD⊥BC':q,'qdr']]);
  stk('qdasay',['<b>AB＝AC</b>の二等辺三角形です。まん中の線で折ると、BとCはどうなるか予想してみよう。','<b>ぴったり重なりました。</b>だから、∠Bと∠C、BDとCDは等しいといえます。','<b>底角は等しい</b>。頂角の二等分線ADは、<b>底辺を垂直に2等分</b>します。頂角を変えても、いつも同じです。'],done?1:M.seen?2:0)};
-const go=()=>{M.to=null},lift=()=>g.free('t'),turn=t=>{t=clamp(t,20,120);g.hold('t',t);M.t=Math.round(t/10)*10};
+const go=()=>{M.to=null},lift=()=>g.free('t'),turn=t=>{t=clamp(t,20,130);g.hold('t',t);M.t=Math.round(t/10)*10};
 inp('qdat',v=>M.t=v,g.live('t'));inp('qdaf',v=>{go();M.f=v});$('qdago').onclick=()=>M.to=M.f>90?0:180;
 dragOn('qda1','qdah1',p=>turn(2*Math.acos(clamp((Y-p.y)/L,0,1))/RD),go,lift);for(const h of['qdah2','qdah3'])dragOn('qda1',h,p=>turn(2*Math.asin(clamp(Math.abs(p.x-X)/L,0,1))/RD),go,lift);
 animate($('qda1'),step);
@@ -78,7 +78,7 @@ parts.isofold={get:()=>({top:M.t}),start:d=>{if(d)M.t=d.top;g.clear();go();M.f=0
 /* ---- 2. 二等辺三角形になる条件 ---- */
 {
 const M={b:45,c:65,got:[0,0,0,0],f:0,to:null,key:''},g=glide(),B=[200,378],C=[420,378],U=220/6,cot=a=>1/Math.tan(a*RD),NMS=['∠B＝∠C','∠A＝∠B','∠A＝∠C','正三角形'];setup('qdb1','qdbh');
-const top=(b,c)=>{const h=220/(cot(b)+cot(c));return[B[0]+h*cot(b),B[1]-h]},okk=(b,c)=>{if(b<20||c<20||b>120||c>120||b+c>160)return false;const p=top(b,c);return p[1]>=48&&p[0]>=36&&p[0]<=584};
+const top=(b,c)=>{const h=220/(cot(b)+cot(c));return[B[0]+h*cot(b),B[1]-h]},okk=(b,c)=>{if(b<20||c<20||b>135||c>135||b+c>160)return false;const p=top(b,c);return p[1]>=48&&p[0]>=36&&p[0]<=584};
 const flat=()=>{M.f=0;M.to=null},fix=(b,c,keepB)=>{flat();while(!okk(b,c)&&(keepB?c:b)>20)keepB?c-=5:b-=5;while(!okk(b,c)&&(keepB?b:c)>20)keepB?b-=5:c-=5;M.b=b;M.c=c};
 const step=dt=>{turnTo(M,'f','to',130,dt);const gk=g.step({b:M.b,c:M.c},dt),a=180-M.b-M.c,b=M.b,c=M.c,e=[b===c,a===b,a===c,a===60&&b===60];
  if(!('b'in g.R)&&!('c'in g.R)&&Math.abs(g.V.b-b)+Math.abs(g.V.c-c)<1.2)if(e[3])M.got[3]=1;else for(let i=0;i<3;i++)if(e[i])M.got[i]=1;
@@ -103,7 +103,7 @@ const step=dt=>{turnTo(M,'f','to',130,dt);const gk=g.step({b:M.b,c:M.c},dt),a=18
  $('qdbgo').textContent=M.f>90&&M.to===null||M.to===0?'開く':`${bp[2]}が${bp[3]}に重なるように折ってみる`;$('qdbgo').disabled=M.to!==null;const all=M.got.every(Boolean),T=(p,q,r,s)=>`${p}＝${q}になると、向かい合う辺も<b>${r}＝${s}</b>になりました。`;
  stk('qdbsay',['角を2つ選んで、大きさをそろえてみよう。角がそろうと、辺の長さはどうなるかな？',T('∠B','∠C','CA','AB'),T('∠A','∠B','BC','CA'),T('∠A','∠C','BC','AB'),'3つの角が全部60°になると、3つの辺も等しくなります。<b>正三角形</b>は、二等辺三角形の特別な形です。','全部見つけました！ <b>2つの角が等しい三角形は、二等辺三角形</b>です。','<b>角の大きさが等しい</b>ので、折ると辺の向きがぴったり重なります。だから、辺の長さも等しくなります。','角の大きさがちがうので、折っても<b>辺が重なりません</b>。角をそろえてから、もう一度折ってみよう。'],done?any?6:7:eq&&!all?4:all?5:e[0]?1:e[1]?2:e[2]?3:0)};
 inp('qdbb',v=>fix(v,M.c,true),g.live('b'));inp('qdbc',v=>fix(M.b,v,false),g.live('c'));
-let off=[0,0];dragOn('qdb1','qdbh',p=>{const x=clamp(p.x-off[0],36,584),y=clamp(p.y-off[1],48,334),b=dir(B,[x,y]),c=180-dir(C,[x,y]);if(b<20||c<20||b>120||c>120)return;g.hold('b',b);g.hold('c',c);const rb=Math.round(b/5)*5,rc=Math.round(c/5)*5;if(okk(rb,rc)){M.b=rb;M.c=rc}},p=>{flat();const A=top(g.V.b,g.V.c);off=[p.x-A[0],p.y-A[1]]},()=>g.free('b','c'));
+let off=[0,0];dragOn('qdb1','qdbh',p=>{const x=clamp(p.x-off[0],36,584),y=clamp(p.y-off[1],48,334),b=dir(B,[x,y]),c=180-dir(C,[x,y]);if(b<20||c<20||b>135||c>135)return;g.hold('b',b);g.hold('c',c);const rb=Math.round(b/5)*5,rc=Math.round(c/5)*5;if(okk(rb,rc)){M.b=rb;M.c=rc}},p=>{flat();const A=top(g.V.b,g.V.c);off=[p.x-A[0],p.y-A[1]]},()=>g.free('b','c'));
 $('qdbgo').onclick=()=>M.to=M.f>90?0:180;
 animate($('qdb1'),step);
 parts.isocond={get:()=>({bb:M.b,cc:M.c}),start:d=>{if(d){M.b=d.bb;M.c=d.cc}g.clear();flat();M.got=[0,0,0,0];M.key='';setv('qdbb',M.b,1);setv('qdbc',M.c,1);step(0)}};
@@ -413,7 +413,7 @@ for(const[id,q]of[['qdlh','h'],['qdlw','w'],['qdla','a'],['qdlb','b'],['qdlc','c
 // つまんだ角を、折り目からの距離で折る
 const nd=p=>{const[,B,C,D]=rect(g.V.w,g.V.h),u=axis(B,D),n=q=>crs(u,sub(q,B));return n(p)/n(C)};
 dragOn('qdl1','qdlh1',p=>{M.f=Math.acos(clamp(nd([p.x-off[0],p.y-off[1]]),-1,1))/RD},p=>{M.to=null;const[,B,C,D]=rect(g.V.w,g.V.h),q=foldU(C,B,axis(B,D),M.f);off=[p.x-q[0],p.y-q[1]]},()=>M.to=M.f>90?180:0);
-dragOn('qdl1','qdlh2',p=>{const v=[2*(p.x-310)+g.V.b*Z1,2*(p.y-222)];if(v[1]>-10)return;const a=clamp(Math.hypot(...v)/Z1,4,7),c=clamp(Math.atan2(-v[1],v[0])/RD,50,130);g.hold('a',a);g.hold('c',c);M.a=Math.round(a);M.c=Math.round(c/10)*10},null,()=>g.free('a','c'));
+dragOn('qdl1','qdlh2',p=>{const v=[2*(p.x-310)+g.V.b*Z1,2*(p.y-222)];if(v[1]>-10)return;const a=clamp(Math.hypot(...v)/Z1,4,7),c=clamp(Math.atan2(-v[1],v[0])/RD,40,140);g.hold('a',a);g.hold('c',c);M.a=Math.round(a);M.c=Math.round(c/10)*10},null,()=>g.free('a','c'));
 animate($('qdl1'),step);
 parts.paperfold={get:()=>({kind:M.k,h:M.h,w:M.w,ab:M.a,bc:M.b,deg:M.c}),start:d=>{if(d){M.k=d.kind;M.h=d.h;M.w=d.w;M.a=d.ab;M.b=d.bc;M.c=d.deg}g.clear();M.f=0;M.to=null;M.s=0;M.key='';for(const[id,q]of[['qdlh','h'],['qdlw','w'],['qdla','a'],['qdlb','b'],['qdlc','c']])setv(id,M[q],1);step(0)}};
 }

@@ -67,6 +67,10 @@ button:disabled{opacity:.45;cursor:default}
 .nr{display:flex;align-items:center;gap:16px;flex:none}#back{white-space:nowrap}
 #Mb{display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 14px;border:2px solid var(--ink);border-radius:21px;background:var(--bg);color:var(--ink);font-weight:900;white-space:nowrap}#Mb svg{width:20px;height:16px}
 #Mp{display:none;position:absolute;top:calc(100% + 6px);right:max(12px,calc((100vw - 1120px)/2));width:min(290px,calc(100vw - 24px));background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:8px;box-shadow:0 10px 26px #0003}#Mp.open{display:block}
+#Myo{width:100%;min-height:50px;font-weight:900}
+/* ふりがな（src/js/yomi.js） */
+y-o{pointer-events:none}ruby{ruby-align:center}rt{font-size:max(.52em,10.5px);font-weight:700;line-height:1.15;letter-spacing:0;user-select:none;-webkit-user-select:none}
+.yz{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:end;margin-top:14px;padding:8px 16px 10px;border-radius:14px;background:var(--soft)}.yz b{font-size:15px;color:var(--sub)}
 #Mp a{padding:0 14px;min-height:46px;border-radius:12px;font-weight:700}#Mp a:hover{background:var(--panel,#f3f8fa)}#Mp hr{border:0;border-top:2px solid var(--line);margin:6px 8px}
 .sns svg{width:20px;height:20px;margin-right:9px;flex:none}
 footer{border-top:2px solid var(--line);margin-top:28px;padding:18px max(20px,calc((100vw - 1120px)/2)) 26px;display:grid;gap:8px}
