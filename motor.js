@@ -74,14 +74,12 @@ $('view').onclick=()=>{M.front^=1;drawMotor()};
 all('[data-c]').forEach(e=>e.onclick=()=>{M.comm=+e.dataset.c;drawMotor()});
 $('th').oninput=()=>{stop();M.th=$('th').value*Math.PI/180;drawMotor()};
 $('i2').oninput=$('b2').oninput=drawMotor;$('flip2').onclick=()=>{M.pole*=-1;drawMotor()};
-let seen=true,last=0;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('ms').closest('section'));
-function tick(t){const dt=Math.min(.04,(t-last)/1000);last=t;{const w=raw(),i=M.ei??w.I,b=M.eb??w.B;M.ei=ease(i,w.I,dt,10);M.eb=ease(b,w.B,dt,10);if(seen&&!M.play&&(i!==M.ei||b!==M.eb))drawMotor()}
- if(M.play&&seen){for(let n=0;n<4;n++){const h=dt/4,{I,B}=val();if(M.comm&&I&&Math.abs(M.w)<.3&&Math.abs(Math.cos(M.th))<.1)M.w=-.5*Math.sign(I*B);M.w+=(torque()*.55-M.w*1.3)*h;M.th+=M.w*h}
-  M.ph=(M.ph+dt*Math.abs(val().I)*.5)%3;drawMotor()}
- requestAnimationFrame(tick)}
+animate($('ms'),dt=>{{const w=raw(),i=M.ei??w.I,b=M.eb??w.B;M.ei=ease(i,w.I,dt,10);M.eb=ease(b,w.B,dt,10);if(!M.play&&(i!==M.ei||b!==M.eb))drawMotor()}
+ if(M.play){for(let n=0;n<4;n++){const h=dt/4,{I,B}=val();if(M.comm&&I&&Math.abs(M.w)<.3&&Math.abs(Math.cos(M.th))<.1)M.w=-.5*Math.sign(I*B);M.w+=(torque()*.55-M.w*1.3)*h;M.th+=M.w*h}
+  M.ph=(M.ph+dt*Math.abs(val().I)*.5)%3;drawMotor()}});
 
 const ids=['i2','b2'];
 parts.motor={get:()=>({v:ids.map(i=>$(i).value),M:{...M,s:''}}),start:d=>{
  if(d){ids.forEach((i,n)=>$(i).value=d.v[n]);Object.assign(M,d.M)}M.ei=raw().I;M.eb=raw().B;
- drawMotor();if(!last)requestAnimationFrame(t=>{last=t;tick(t)})}};
+ drawMotor()}};
 }

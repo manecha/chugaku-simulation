@@ -9,22 +9,33 @@ const $=i=>document.getElementById(i)||(SOLO&&i!=='tally'?ghost[i]??=mkGhost():n
 const press=(e,v)=>e.setAttribute('aria-pressed',v);
 
 // ページの切りかえ（#magnet などで画面を選ぶ。#list-em なら、その単元のシミュレーターの一覧）
-let now,key;const pos={};if('scrollRestoration'in history)history.scrollRestoration='manual';
+let now,key,tab='';const pos={}; // tab：いま開いているシミュレーターの id
+if('scrollRestoration'in history)history.scrollRestoration='manual';
 function show(){
  if(key!==undefined)pos[key]=scrollY; // 一覧に戻ったとき、前に見ていた高さにする
  const h=location.hash.slice(1)||(SOLO?'list-'+SOLO:''),li=h.startsWith('list-')&&document.querySelector(`[data-view="${CSS.escape(h.slice(5))}"]`),t=document.querySelector(`[data-tab="${CSS.escape(h)}"]`);
  const v=li?li.dataset.view:t?t.closest('[data-view]').dataset.view:document.querySelector(`[data-view="${CSS.escape(h)}"]`)?h:'home';
  if(SOLO&&!t&&!li){location.replace('../#'+h);return} // ほかの単元やトップ画面へ
+ if(v!=='home')redo(v);if(t)used.add(v);
  if(t){all('[data-tab]').forEach(e=>e.hidden=e!==t);all('.tabs a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');setTimeout(()=>{const b=a.closest('.tabs');b.scrollLeft+=a.getBoundingClientRect().left-b.getBoundingClientRect().left-60})}else a.removeAttribute('aria-current')})}
  if(li)all('[data-tab]').forEach(e=>e.hidden=true);
  all('.ov').forEach(e=>e.hidden=!li||e.closest('[data-view]')!==li);all('.tabs').forEach(e=>e.hidden=!!li);all('.tolist').forEach(e=>e.hidden=!!li);all('.top small').forEach(e=>e.hidden=!li);
  all('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
- // 単元をえらぶ画面に戻ったら、すべての設定を最初に戻す
- if(v==='home'&&now&&now!=='home')for(const k in parts){parts[k].home?.();reset(k)}
- now=v;
+ // 単元をえらぶ画面に戻ったら、開いた単元の設定を最初に戻す
+ if(v==='home'&&now&&now!=='home'){used.forEach(u=>todo.add(u));used.clear();clearTimeout(rt);rt=setTimeout(rest,500)}
+ now=v;tab=t?h:'';wake();
  $('back').hidden=v==='home';key=v==='home'?v:li?h:undefined;scrollTo(0,key===undefined?0:pos[key]||0);tally(v,t&&h);
 }
 addEventListener('hashchange',show);
+// 開いた単元（used）だけを最初に戻す。全部をいちどに戻すと、ホームに戻るたびに画面が固まるので、ホームを見ている間に少しずつ戻す（todo）。
+// 戻し終わる前にその単元を開いたときは、開く直前に戻す（redo）
+const used=new Set(),todo=new Set();let rt=0,own,left=[];
+const again=k=>{parts[k].home?.();reset(k)};
+const mine=v=>{if(!own){own={};for(const k in parts){const e=document.querySelector(`[data-tab="${k==='wire2'?'wire':k}"]`);(own[e?.closest('[data-view]').dataset.view]??=[]).push(k)}}return own[v]||[]};
+const redo=v=>{if(left.v===v){const L=left;left=[];L.forEach(again)}if(todo.delete(v))mine(v).forEach(again)};
+const rest=()=>{if(now!=='home')return;const s=performance.now();
+ while(performance.now()-s<6){if(!left.length){const v=todo.values().next().value;if(v===undefined)return;todo.delete(v);left=[...mine(v)];left.v=v}if(left.length)again(left.shift())}
+ rt=setTimeout(rest,30)};
 // 右上のメニュー
 {const b=$('Mb'),p=$('Mp'),set=v=>{p.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};
  b.onclick=()=>set(!p.classList.contains('open'));addEventListener('click',e=>{if(!b.contains(e.target))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus()}})}

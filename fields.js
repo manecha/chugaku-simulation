@@ -5,10 +5,12 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 // 各単元の calm は、動きを省く書き方が残してある所。true にすると、動きを止める・短くする
 const calm=false;
 
-// 開いているページの図だけを毎フレーム動かす（図が画面の外に出ていても、バーの数値は変わるようにページ単位で見る）
-const loops=[];
-function animate(svg,step){const o={step,on:false};new IntersectionObserver(e=>o.on=e.at(-1).isIntersecting).observe(svg.closest('section')||svg);loops.push(o)}
-{let last=0;const f=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;for(const o of loops)if(o.on)o.step(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
+// 開いているページの図だけを毎フレーム動かす（図が画面の外に出ていても、バーの数値は変わるようにページ単位で見る）。
+// ホームや一覧を見ている間は、何も動かさずに止めておく。ページを開いたとき、show() が wake() で動かし始める
+const loops={};let going=false;
+function animate(svg,step){(loops[svg.closest('[data-tab]')?.dataset.tab]??=[]).push(step)}
+function wake(){if(going||!loops[tab])return;going=true;let last=performance.now();
+ const f=t=>{const L=loops[tab];if(!L){going=false;return}const dt=Math.max(0,Math.min(.04,(t-last)/1000));last=t;for(const s of L)s(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
 // 目標の値へなめらかに近づける
 const ease=(v,to,dt,s=9)=>Math.abs(to-v)<.002?to:v+(to-v)*(1-Math.exp(-dt*s));
 

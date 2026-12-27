@@ -56,7 +56,9 @@ const WK={日:'にち',月:'げつ',火:'か',水:'すい',木:'もく',金:'き
  let e=S.querySelector(':scope>.yz');const h=[...W].slice(0,28).map(([a,y])=>`<ruby>${esc(a)}<rt>${y}</rt></ruby>`).join('');
  if(!h){e?.remove();return}if(!e){e=document.createElement('p');e.className='yz';f.after(e)}if(e.dataset.h!==h){e.innerHTML='<b>'+html('図のことば')+'</b>'+h;e.dataset.h=h}};
 // ページを開くたびに、そのページに付けて、そのページの変化だけを見はる
-const page=()=>{ob.disconnect();const V=document.querySelector('[data-view]:not([hidden])');S=V?.querySelector('[data-tab]:not([hidden])');f=S?.querySelector('.lab,.duo');was=undefined;mark(document.body);if(V)ob.observe(S||V,{childList:true,subtree:true});under()};
+// 見終わったページからは外しておく（付けたままだと、見たページの数だけ画面の部品がふえて、重くなる）
+const strip=B=>{B.querySelectorAll('.yz').forEach(e=>e.remove());B.querySelectorAll('y-o').forEach(e=>{const p=e.parentNode,n=document.createTextNode(e.t);e.replaceWith(n);if(p.lastC===e)p.lastC=n})};
+const page=()=>{ob.disconnect();const V=document.querySelector('[data-view]:not([hidden])'),S0=S;S=V?.querySelector('[data-tab]:not([hidden])');if(S0&&S0!==S)strip(S0);f=S?.querySelector('.lab,.duo');was=undefined;mark(document.body);if(V)ob.observe(S||V,{childList:true,subtree:true});under()};
 globalThis.yomiOn=v=>{clearInterval(tm);removeEventListener('hashchange',page);if(v){page();addEventListener('hashchange',page);tm=setInterval(under,500)}
- else{ob.disconnect();f=null;document.querySelectorAll('.yz').forEach(e=>e.remove());document.querySelectorAll('y-o').forEach(e=>{const p=e.parentNode;e.replaceWith(e.t);p.normalize()})}};
+ else{ob.disconnect();f=S=null;strip(document)}};
 })();
