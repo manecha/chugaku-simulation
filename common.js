@@ -36,6 +36,8 @@ const yomi0=(()=>{const b=$('Myo');let on=false,ld=null;const save=v=>{try{local
  const set=v=>{on=v;press(b,v);b.textContent=v?'ふりがなを消す':'ふりがなをつける';if(!v)return globalThis.yomiOn?.(false);
   ld??=new Promise((ok,ng)=>{const s=document.createElement('script');s.src=b.dataset.src;s.onload=ok;s.onerror=ng;document.head.append(s)});ld.then(()=>{if(on)yomiOn(true)},()=>{ld=null;set(false)})};
  b.onclick=()=>{set(!on);save(on)};return()=>{if(get())set(true)}})();
+// 画面の色。選んだことは、その端末にだけ覚えておく（開いたときに色を決めるのは index.src の head の中）
+{const b=$('Mco'),r=document.documentElement.dataset;b.onclick=()=>{const d=r.color!=='dark';if(d)r.color='dark';else delete r.color;try{localStorage.setItem('color',d?'dark':'light')}catch{}}}
 // ふりがなをのぞいた文字
 const plain=e=>{const c=e.cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());return c.textContent};
 

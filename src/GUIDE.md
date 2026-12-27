@@ -10,7 +10,7 @@ HTML・CSS・JavaScriptだけで作った静的なサイトです。`index.html`
 
 ```
 （リポジトリの一番上）   ← GitHub Pages で公開されるフォルダー。ここのファイルは src/build.py が作る
-  index.html, *.js, style.css, sw.js, manifest.json, icon.png, README.md, CNAME
+  index.html, *.js, style.css, sw.js, manifest.json, icon.png, og.png, README.md, CNAME
   thumbs/<タブ>.webp      一覧に出す小さな画像。src/thumbs.py が作る
   <アドレス>/index.html   単元ごとのページ（検索から来た人の入口）。これも src/build.py が作る
 src/
@@ -60,7 +60,7 @@ src/
 
 - `src/index.src`（トップ画面）、`src/units.json`、`src/parts/`、`src/js/`（共通の部品・ほかの単元）
 - `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/GUIDE.md`
-- 単元ごとのページ（`pythagorean-theorem/index.html` など）と、一番上の公開ファイル（`index.html`、`*.js`、`style.css`、`sw.js`、`manifest.json`、`icon.png`、`README.md`、`CNAME`）
+- 単元ごとのページ（`pythagorean-theorem/index.html` など）と、一番上の公開ファイル（`index.html`、`*.js`、`style.css`、`sw.js`、`manifest.json`、`icon.png`、`og.png`、`README.md`、`CNAME`）
 - ほかの単元のフォルダー
 
 共通の部品に足りないものがあるときは、自分の `<id>.js` の中に書く。共通にしたほうがよいものは、まとめ役に伝える。
@@ -187,4 +187,6 @@ parts.flower={get:()=>({a:M.a}),start:d=>{if(d){M.a=d.a}M.run=false;M.key='';set
 ## メニューと案内のページ
 
 - 案内のページ（この教材について・使い方・ご意見・アクセス数の記録）と、画面のいちばん下のリンクは `src/parts/info.html`。右上のメニューは `src/index.src`
+- 画面の色は、いつもパステルの明るい色。`light-dark(明, 暗)` の暗いほうは、「使い方」のページで「暗い画面にする」を選んだとき（`html` に `data-color="dark"` が付く）だけ使われます。端末のダークモードには合わせません
+- サイトのアイコンは `src/icon.png`（512×512）、リンクを貼ったときに出る画像は `src/og.png`（1200×630）。同じ名前と大きさの画像に置きかえて組み立てれば替わります
 - X・YouTube・Instagram・ご意見フォームのアドレスは `src/links.json`。フォームは、空のままだと「準備中」と出ます
