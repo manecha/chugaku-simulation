@@ -3,9 +3,12 @@
 --math:light-dark(#c9e9f8,#1d4558);--sci:light-dark(#dff0b4,#3c4d1c);
 --bg:light-dark(#fff,#172126);--ink:light-dark(#233b47,#eef5f7);--sub:light-dark(#55697a,#b3c3cb);
 --line:light-dark(#b9cbd5,#4b616c);--soft:light-dark(#f3f8fa,#22323a);
---n:#d7263d;--s:#1f5fc4;--field:light-dark(#8094a1,#849aa6);--a:light-dark(#c85a00,#ff9a3d);--b:light-dark(#7433c9,#b98aff);--f:#ffd21f}
+--n:#d7263d;--s:#1f5fc4;--field:light-dark(#8094a1,#849aa6);--a:light-dark(#c85a00,#ff9a3d);--b:light-dark(#7433c9,#b98aff);--tr:light-dark(#cf2438,#ff8f98);--tb:light-dark(#1f6fd0,#7db6ff);--tg:light-dark(#1f7a44,#6fd49a);--f:#ffd21f}
 /* いつもはパステルの明るい色。「使い方」のページで「暗い画面にする」を選んだときだけ暗い色（端末のダークモードには合わせない） */
-:root[data-color=dark]{color-scheme:only dark}:root:not([data-color=dark]) .tolight,:root[data-color=dark] .todark{display:none}
+:root[data-color=dark]{color-scheme:only dark}
+/* 暗い画面のとき、説明の中の色つきの文字を明るめにする。明るい箱（color-scheme:light）の中は、もとの色のまま */
+[style*="color:#c85a00"]{color:var(--a)!important}[style*="color:#d1480a"]{color:var(--a)!important}[style*="color:#e0782a"]{color:light-dark(#e0782a,#ff9a3d)!important}[style*="color:#1f5fc4"]{color:light-dark(#1f5fc4,#7db6ff)!important}[style*="color:#8a5f2e"]{color:light-dark(#8a5f2e,#dfb584)!important}[style*="color:#7433c9"]{color:var(--b)!important}[style*="color:#7a48c9"]{color:var(--b)!important}[style*="color:#cf2438"]{color:var(--tr)!important}[style*="color:#b3005e"]{color:light-dark(#b3005e,#ff8fc4)!important}[style*="color:#1f6fd0"]{color:var(--tb)!important}[style*="color:#1373a8"]{color:light-dark(#1373a8,#6cc0ee)!important}[style*="color:#1f8a4c"]{color:light-dark(#1f8a4c,#6fd49a)!important}[style*="color:#1f7a44"]{color:var(--tg)!important}[style*="color:#1b7a4b"]{color:light-dark(#1b7a4b,#6fd49a)!important}[style*="color:#12806f"]{color:light-dark(#12806f,#52cdb9)!important}[style*="color:#9a7a10"]{color:light-dark(#9a7a10,#e2c04a)!important}
+:root:not([data-color=dark]) .tolight,:root[data-color=dark] .todark{display:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:900;line-height:1.3}b{font-weight:900}

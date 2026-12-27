@@ -3,12 +3,12 @@
 <style>
 .ng2,.ng3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.ng3{grid-template-columns:repeat(3,minmax(0,1fr))}.ng2 button{padding-inline:6px}
 .ng3 div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:15px;font-weight:700;line-height:1.4}.ng3 b{display:block;font-size:26px;line-height:1.35}
-.ngeq{overflow-wrap:anywhere;font-size:clamp(22px,2.5vw,27px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;border-radius:14px;padding:10px 8px}.ngeq span{white-space:nowrap}
-.ngp{color:light-dark(#cf2438,#ff8d98)}.ngn{color:light-dark(#1f6fd0,#86bbff)}.ngeq .ngp{color:#cf2438}.ngeq .ngn{color:#1f6fd0}
+.ngeq{overflow-wrap:anywhere;font-size:clamp(22px,2.5vw,27px);font-weight:900;line-height:1.5;text-align:center;background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px 8px}.ngeq span{white-space:nowrap}
+.ngp{color:light-dark(#cf2438,#ff8d98)}.ngn{color:light-dark(#1f6fd0,#86bbff)}.ngeq .ngp{color:var(--tr)}.ngeq .ngn{color:var(--tb)}
 .ngeq small{font-size:15px}.ngeq sup{font-size:.62em;line-height:0;vertical-align:.7em}.ngeq.s{font-size:clamp(19px,2vw,22px)}
 .ng4{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.ng4 button{font-size:22px;padding-inline:4px}.nghi{background:var(--soft);border-radius:14px;padding:8px 18px;font-weight:900}.nghi::before{content:"ためした順番";font-size:15px;font-weight:700}
 .ngst{display:grid}.ngst>span{grid-area:1/1}.ngh{visibility:hidden}.ngl{display:block;font-size:.8em}
-.ngm{display:inline-block;margin:0 .14em;min-width:1.15em;border-radius:8px;border:2.5px solid #e0782a;line-height:1.15;color:#c85a00}.ngm.on{background:#e0782a;color:#fff}.ngeq .ngm.on{color:#fff}
+.ngm{display:inline-block;margin:0 .14em;min-width:1.15em;border-radius:8px;border:2.5px solid #e0782a;line-height:1.15;color:var(--a)}.ngm.on{background:#e0782a;color:#fff}.ngeq .ngm.on{color:#fff}
 </style>
 <div class="head"><h1>正負の数</h1><div class="tabs"><div class="grp"><span>正負の数</span><div><a href="#abs">符号と絶対値</a><a href="#compare">数の大小</a></div></div><div class="grp"><span>加法と減法</span><div><a href="#plus">加法</a><a href="#minus">減法</a><a href="#terms">項</a></div></div><div class="grp"><span>乗法</span><div><a href="#times">乗法</a></div></div><div class="grp"><span>利用</span><div><a href="#kmean">仮平均</a></div></div><div class="grp"><span>素数</span><div><a href="#prime">素数</a><a href="#factor">素因数分解</a></div></div></div></div>
 

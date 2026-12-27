@@ -2,7 +2,7 @@
 <main data-view="change" class="sci unit" hidden>
 <style>.kg2,.kg3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kg3{grid-template-columns:repeat(3,minmax(0,1fr))}.kg2 button,.kg3 button{padding:9px 6px}
 .kgc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.kgc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.kgc b{display:block;font-size:20px}
-.kge{background:#fff6dc;color:#233b47;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
+.kge{background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px;text-align:center;font-weight:900;line-height:1.6}[data-view=change] sub{font-size:.68em;line-height:0}
 .kg3 button small{display:block;font-size:12px;line-height:1.3}.kg3 button.done{background:var(--c);border-color:var(--ink)}.kgk{display:flex;flex-wrap:wrap;gap:8px}
 #kgq1 [data-d]{cursor:pointer;touch-action:manipulation}.kgs button{font-size:13px;padding-left:2px;padding-right:2px;white-space:nowrap;letter-spacing:-.03em}</style>
 <div class="head"><h1>化学変化と原子・分子</h1><div class="tabs"><div class="grp"><span>物質の成り立ち</span><div><a href="#bakesoda">炭酸水素ナトリウムの分解</a><a href="#silver">酸化銀の分解</a><a href="#watersplit">水の電気分解</a><a href="#molecule">原子・分子と化学式</a></div></div><div class="grp"><span>化学変化</span><div><a href="#equation">化学反応式</a><a href="#ironsulfur">鉄と硫黄</a></div></div><div class="grp"><span>酸化と還元</span><div><a href="#oxidation">酸化と燃焼</a><a href="#reduction">酸化銅の還元</a></div></div><div class="grp"><span>化学変化と熱</span><div><a href="#heatchem">発熱と吸熱</a></div></div><div class="grp"><span>化学変化と質量</span><div><a href="#massconserve">質量保存の法則</a><a href="#massratio">結びつく質量の割合</a><a href="#leftover">反応で余る物質</a></div></div></div></div>
@@ -33,7 +33,7 @@
 <section data-tab="molecule" hidden><h2 data-reset="molecule">原子が結びついて、分子ができる</h2><p id="kgmlead"></p>
 <div class="lab"><svg id="kgm1" viewBox="0 0 620 450" role="img" aria-label="原子を組み合わせて分子を作る図"></svg>
 <div class="ctl"><div class="kg2 wide modes" id="kgmv"></div>
-<div class="wide" id="kgmaw"><p><b>作れる分子</b>（押すと、お手本が出ます）</p><div class="kg3" id="kgml"></div></div><div class="wide" id="kgmdw"><p><b>高校で習う分子の例</b>（押すと、お手本が出ます）</p><div class="kg3 kgs" id="kgma"></div></div><button class="wide" id="kgmre">作業台を空にする</button>
+<div class="wide" id="kgmaw"><p><b>作れる分子</b>（押すと、お手本が出ます）</p><div class="kg3" id="kgml"></div></div><div class="wide" id="kgmbo"><p><b>つなぐ手の数</b>　<span id="kgmbt"></span></p><div class="kg3" id="kgmbn"></div></div><div class="wide" id="kgmdw" style="order:1"><p><b>高校で習う分子の例</b>（押すと、お手本が出ます）</p><div class="kg3 kgs" id="kgma"></div></div><button class="wide" id="kgmre">作業台を空にする</button>
 <div class="wide" id="kgmbw"><p><b>物質</b></p><div class="kg2" id="kgms"></div><label for="kgmn" style="margin-top:12px">数える組の数 <output id="kgmno"></output></label><input type="range" id="kgmn" min="1" max="8" step="1" value="1"></div>
 <div class="kgc wide" id="kgmcell"></div><p class="say wide" id="kgmsay"></p></div></div></section>
 

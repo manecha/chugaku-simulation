@@ -25,9 +25,13 @@ const R={
 // 送りがなを分けて、漢字の上だけに読みを付ける
 const H=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),memo={};
 const split=(w,r)=>memo[w+r]??=(()=>{const P=w.match(/[一-龥々]+|[^一-龥々]+/g),m=H(r).match(new RegExp('^'+P.map(x=>KJ.test(x)?'(.+?)':'('+H(x).replace(/[（）.]/g,'\\$&')+')').join('')+'$'));return m?P.map((x,i)=>KJ.test(x)?[x,m[i+1]]:[x]):[[w,r]]})();
+// 日にちの読み。1日は「いちにち」で、「1日の曜日」と「○月1日」だけ「ついたち」
+const DAY={2:'ふつか',3:'みっか',4:'よっか',5:'いつか',6:'むいか',7:'なのか',8:'ようか',9:'ここのか',10:'とおか',14:'じゅうよっか',20:'はつか',24:'にじゅうよっか'};
 // 文を [文字, 読み] の一覧に分ける
 const parse=t=>{const o=[];let i=0,b='';const put=L=>{if(b)o.push([b]);b='';o.push(...L)};
- while(i<t.length){const m=/^(1人|2人)/.exec(t.slice(i,i+2));if(m&&!/[0-9.]$/.test(t.slice(0,i))){put([[m[0],m[0]==='1人'?'ひとり':'ふたり']]);i+=2;continue}
+ while(i<t.length){const dm=/^([0-9]+)日(の曜日)?/.exec(t.slice(i,i+8));if(dm&&!/[0-9.]$/.test(t.slice(0,i))){if(t.startsWith('1日中',i)){put([['1日中','いちにちじゅう']]);i+=3;continue}
+   const r=dm[1]==='1'&&(dm[2]||t[i-1]==='月')?'ついたち':DAY[dm[1]];if(r){put([[dm[1]+'日',r]]);i+=dm[1].length+1;continue}}
+  const m=/^(1人|2人)/.exec(t.slice(i,i+2));if(m&&!/[0-9.]$/.test(t.slice(0,i))){put([[m[0],m[0]==='1人'?'ひとり':'ふたり']]);i+=2;continue}
   if(t.startsWith('何分',i)){put([['何分',t[i+2]==='の'?'なんぶん':'なんぷん']]);i+=2;continue}
   const h=HIT[t[i]]?.find(([w])=>t.startsWith(w,i)),f=R[t[i]];
   if(h&&(h[0].length>1||!f)){put(split(...h));i+=h[0].length;continue}
@@ -44,9 +48,10 @@ const mark=n=>{if(n.nodeType===3){if(KJ.test(n.data)&&n.parentElement&&!n.parent
  else if(n.nodeType===1&&!n.closest(NO)){const w=document.createTreeWalker(n,5,e=>e.nodeType===1?e.matches(NO)?2:3:KJ.test(e.data)?1:3),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(put)}};
 const ob=new MutationObserver(R=>{for(const r of R)if(!(r.target instanceof SVGElement))for(const n of r.addedNodes)if(n.isConnected)mark(n)});
 // 図の中の文字には直接付けられないので、図の下に読み方をならべる。図の文字が前と同じなら何もしない
-let tm=0,S,f,was;const under=()=>{if(!f||document.hidden)return;const T=[];for(const t of f.querySelectorAll('svg text')){const s=t.textContent;if(KJ.test(s))T.push(s)}
+const WK={日:'にち',月:'げつ',火:'か',水:'すい',木:'もく',金:'きん',土:'ど'};let tm=0,S,f,was;const under=()=>{if(!f||document.hidden)return;const T=[];for(const t of f.querySelectorAll('svg text')){const s=t.textContent;if(KJ.test(s))T.push(s)}
  const k=T.join('\n');if(k===was)return;was=k;
- const W=new Map();for(const s of new Set(T)){let a='',y='',g=false;const end=()=>{if(g&&!W.has(a))W.set(a,y);a=y='';g=false};
+ const W=new Map(),wk=T.includes('木')&&T.includes('土'),one=s=>wk&&WK[s]||(s==='時'?'じ':s==='卵'&&T.includes('精子')?'らん':'');
+  for(const s0 of new Set(T)){if(one(s0)){W.set(s0,one(s0));continue}const s=s0.replace(/([0-9][個回枚本匹人])(?=[余残引足受])|(1日中)/g,'$1$2 ');let a='',y='',g=false;const end=()=>{if(g&&!W.has(a))W.set(a,y);a=y='';g=false};
   parse(s).forEach(([x,r])=>{if(r){a+=x;y+=r;g=true}else for(const c of x)if(g&&/[ぁ-ん]/.test(c)&&a.length<8){end()}else end()});end()}
  let e=S.querySelector(':scope>.yz');const h=[...W].slice(0,28).map(([a,y])=>`<ruby>${esc(a)}<rt>${y}</rt></ruby>`).join('');
  if(!h){e?.remove();return}if(!e){e=document.createElement('p');e.className='yz';f.after(e)}if(e.dataset.h!==h){e.innerHTML='<b>'+html('図のことば')+'</b>'+h;e.dataset.h=h}};

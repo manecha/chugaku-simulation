@@ -241,9 +241,154 @@ const el=t=>t.match(/Cl|[HCON]/g),fillH=(E,B)=>{const S=[...E],L=B.map(b=>[...b]
 const sig=(S,L)=>{let c=S.slice();for(let r=0;r<6;r++){const q=c.map((v,i)=>v+'('+L.filter(b=>b[0]===i||b[1]===i).map(b=>b[2]+c[b[0]===i?b[1]:b[0]]).sort().join()+')'),u=[...new Set(q)].sort();if(r<5)c=q.map((v,i)=>S[i]+u.indexOf(v));else return S.slice().sort().join('')+'|'+q.map((v,i)=>v).sort().join()}};
 const LIB={};for(const v of AD){const[S,L]=fillH(el(v[2]),v[3]);LIB[sig(S,L)]=v}
 for(const[n,f,e,b]of[['水素','H2','HH',[[0,1,1]]],['酸素','O2','OO',[[0,1,2]]],['窒素','N2','NN',[[0,1,3]]],['塩素','Cl2','ClCl',[[0,1,1]]],['水','H2O','O',[]],['二酸化炭素','CO2','COO',[[0,1,2],[0,2,2]]],['アンモニア','NH3','N',[]],['メタン','CH4','C',[]],['塩化水素','HCl','ClH',[[0,1,1]]]]){const[S,L]=fillH(el(e),b);LIB[sig(S,L)]=[n,f,e,b,'中学で習う分子です']}
-const Z={A:[],B:[],d:-1,sel:null,done:{},msg:'',ms:0},used=i=>Z.B.reduce((n,b)=>n+(b[0]===i||b[1]===i?b[2]:0),0),left=i=>VL[Z.A[i].s]-used(i);
+// [名前|示性式|H以外の原子|手のつなぎ方（ijn の3文字ずつ。ベンゼンの輪は、二重結合の位置が2通りある）|説明]。表には出さず、できたときに名前と説明を出す
+const MR=`ブタン|CH3CH2CH2CH3|CCCC|011121231|ライターやカセットコンロの燃料
+2-メチルプロパン|(CH3)3CH|CCCC|011121131|ブタンと原子の数は同じで、枝分かれした形。冷蔵庫を冷やすのに使う
+ペンタン|CH3(CH2)3CH3|CCCCC|011121231341|ガソリンにふくまれる、蒸発しやすい液体
+2-メチルブタン|(CH3)2CHCH2CH3|CCCCC|011121231241|ペンタンと原子の数は同じで、枝分かれが1つある
+2,2-ジメチルプロパン|C(CH3)4|CCCCC|011121131141|ペンタンと原子の数は同じで、まん中の炭素から4つに枝分かれしている
+ヘキサン|CH3(CH2)4CH3|CCCCCC|011121231341451|ガソリンにふくまれる。油をよくとかす
+シクロプロパン|C3H6|CCC|011121201|炭素3個が、三角形の輪になった分子
+シクロブタン|C4H8|CCCC|011121231301|炭素4個が、輪になった分子
+シクロペンタン|C5H10|CCCCC|011121231341401|炭素5個が、輪になった分子
+シクロヘキサン|C6H12|CCCCCC|011121231341451501|炭素6個が、輪になった分子。ナイロンの原料を作るのに使う
+プロピレン|CH2=CHCH3|CCC|011122|ポリプロピレンの原料
+1-ブテン|CH2=CHCH2CH3|CCCC|011121232|ブテンの仲間。二重結合が、はしにある
+2-ブテン|CH3CH=CHCH3|CCCC|011122231|ブテンの仲間。二重結合が、まん中にある。本物には、シス形とトランス形の2種類がある
+2-メチルプロペン|CH2=C(CH3)2|CCCC|011121132|枝分かれした、ブテンの仲間。ゴムの原料
+1,3-ブタジエン|CH2=CHCH=CH2|CCCC|012121232|タイヤなどに使う、合成ゴムの原料
+イソプレン|CH2=C(CH3)CH=CH2|CCCCC|011122131342|天然ゴムは、この分子がたくさんつながった形をしている
+アレン|CH2=C=CH2|CCC|012122|二重結合が2つ続いている。プロピンと原子の数は同じ
+プロピン|CH3C≡CH|CCC|011123|三重結合が1つある
+シクロヘキセン|C6H10|CCCCCC|011121231341452501|炭素6個の輪に、二重結合が1つある
+ビニルアセチレン|CH2=CHC≡CH|CCCC|012121233|二重結合と三重結合を、1つずつもつ
+トルエン|C6H5CH3|CCCCCCC|011121232341452561612/011122231342451562611|塗料をうすめる液の成分
+o-キシレン|C6H4(CH3)2|CCCCCCCC|011121232341452561671612/011122231342451562671611|ベンゼンの輪に、炭素の枝が2つ、となりどうしについた形
+m-キシレン|C6H4(CH3)2|CCCCCCCC|011121232341452561571712/011122231342451561572711|ベンゼンの輪に、炭素の枝が2つ、1つおきについた形
+p-キシレン|C6H4(CH3)2|CCCCCCCC|011121232341451462671712/011122231342451461672711|ベンゼンの輪に、炭素の枝が2つ、向かい合わせについた形。ペットボトルの原料を作るのに使う
+エチルベンゼン|C6H5C2H5|CCCCCCCC|011121231342451562671722/011121232341452561672721|スチレンの原料
+スチレン|C6H5CH=CH2|CCCCCCCC|012121231342451562671722/012121232341452561672721|発泡スチロールなどに使う、ポリスチレンの原料
+ナフタレン|C10H8|CCCCCCCCCC|011122231341452561672781891902832/011122231342451562671782891902831/012121232341452561672781892901831|ベンゼンの輪が、2つくっついた形。防虫剤に使われてきた
+フェノール|C6H5OH|OCCCCCC|011121232341452561612/011122231342451562611|プラスチックや薬の原料。昔は消毒に使われた
+o-クレゾール|C6H4(OH)CH3|CCCCCCCO|011121232341452561671612/011122231342451562671611|消毒液に使われるクレゾールの1つ。枝が、となりどうしについた形
+m-クレゾール|C6H4(OH)CH3|CCCCCCOC|011121232341452561571712/011122231342451561572711|消毒液に使われるクレゾールの1つ。枝が、1つおきについた形
+p-クレゾール|C6H4(OH)CH3|CCCCCOCC|011121232341451462671712/011122231342451461672711|消毒液に使われるクレゾールの1つ。枝が、向かい合わせについた形
+ベンジルアルコール|C6H5CH2OH|OCCCCCCC|011121231342451562671722/011121232341452561672721|ジャスミンなどの、花の香りにふくまれる
+ベンズアルデヒド|C6H5CHO|OCCCCCCC|012121231342451562671722/012121232341452561672721|アーモンドのような香りの成分
+安息香酸|C6H5COOH|OCOCCCCCC|012121131341452561672781832/012121131342451562671782831|食品の保存料に使われる
+サリチル酸|C6H4(OH)COOH|OCOCCCCCCO|012121131341452561672781891832/012121131342451562671782891831|アスピリンや湿布薬の原料
+フタル酸|C6H4(COOH)2|OCOCCCCCCCOO|0121211313414525616727818919a29b1832/0121211313424515626717828919a29b1831|プラスチックをやわらかくする材料の原料
+テレフタル酸|C6H4(COOH)2|OCOCCCCCOOCC|0121211313414525616717827916a2ab1b32/0121211313424515626717827916a1ab2b31|ペットボトルの原料
+サリチル酸メチル|C6H4(OH)COOCH3|COCOCCCCCCO|0111212322414515626717828919a1942/0111212322414525616727818929a1941|湿布薬の、スーッとするにおいの成分
+アセチルサリチル酸（アスピリン）|C6H4(OCOCH3)COOH|CCOOCCCCCCCOO|0111221313414515626717828919a1ab2ac1942/0111221313414525616727818929a1ab2ac1941|熱や痛みをおさえる薬
+アニリン|C6H5NH2|NCCCCCC|011121232341452561612/011122231342451562611|染料の原料
+アセトアニリド|C6H5NHCOCH3|CCONCCCCCC|011122131341451562671782891942/011122131341452561672781892941|昔、熱を下げる薬に使われた
+アセトアミノフェン|C6H4(OH)NHCOCH3|CCONCCCCOCC|0111221313414515626717817929a1a42/0111221313414525616727817919a2a41|熱や痛みをおさえる薬
+クロロベンゼン|C6H5Cl|ClCCCCCC|011121232341452561612/011122231342451562611|薬品や染料の原料
+p-ジクロロベンゼン|C6H4Cl2|ClCCCCClCC|011121232341451462671712/011122231342451461672711|衣類の防虫剤
+バニリン|C8H8O3|COCCCCOCCCO|0111212313424515624717828919a1922/0111212323414515624727818929a1921|バニラの香りの成分
+1-プロパノール|CH3CH2CH2OH|CCCO|011121231|インクや塗料をとかす液体
+2-プロパノール|CH3CH(OH)CH3|CCCO|011121131|消毒液に使うアルコール。飲むと毒です
+1-ブタノール|CH3(CH2)3OH|CCCCO|011121231341|塗料などをとかす液体。ブタノールの仲間は4種類ある
+2-ブタノール|CH3CH2CH(OH)CH3|CCCCO|011121231241|ブタノールの仲間。OHが、はしから2番目の炭素についている
+2-メチル-1-プロパノール|(CH3)2CHCH2OH|CCCCO|011121131341|枝分かれした、ブタノールの仲間
+2-メチル-2-プロパノール|(CH3)3COH|CCCCO|011121131141|枝分かれした、ブタノールの仲間。約25℃より冷やすと固まる
+エチレングリコール|HOCH2CH2OH|OCCO|011121231|車の冷却水をこおりにくくする液や、ペットボトルの原料。飲むと毒です
+プロピレングリコール|CH3CH(OH)CH2OH|CCOCO|011121131341|食品や化粧品の、うるおいを保つのに使う
+グリセリン|CH2(OH)CH(OH)CH2OH|OCCOCO|011121231241451|脂肪をつくる材料の1つ。化粧品や薬に使う
+キシリトール|C5H12O5|OCCOCOCOCO|011121231241451461671681891|ガムなどに使う甘味料
+エチルメチルエーテル|CH3OC2H5|CCOC|011121231|プロパノールと原子の数は同じで、つながり方がちがう
+ジエチルエーテル|C2H5OC2H5|CCOCC|011121231341|とても燃えやすい液体。昔は麻酔に使われた
+エチレンオキシド|C2H4O|CCO|011121201|医療器具の殺菌に使う気体。毒がある
+アセトアルデヒド|CH3CHO|CCO|011122|お酒を飲んだとき、体の中でエタノールからできる
+プロピオンアルデヒド|C2H5CHO|CCCO|011121232|1-プロパノールを酸化させるとできる
+エチルメチルケトン|C2H5COCH3|CCCCO|011121231242|接着剤や塗料をとかす液体
+アクロレイン|CH2=CHCHO|CCCO|012121232|油を熱しすぎたときの、いやなにおいのもと。毒がある
+グリオキサール|(CHO)2|OCCO|012121232|アルデヒドの形（CHO）を2つもつ、いちばん小さい分子
+ジヒドロキシアセトン|HOCH2COCH2OH|OCCOCO|012121231141451|日焼けしたような色をつける化粧品に使う
+ギ酸|HCOOH|OCO|012121|アリの毒から見つかった酸
+プロピオン酸|C2H5COOH|CCCOO|011121232241|チーズにふくまれる。食品の保存料にも使う
+酪酸|C3H7COOH|CCCCOO|011121231342351|古くなったバターのにおいのもと
+シュウ酸|(COOH)2|OCOCOO|012121131342351|ホウレンソウなどの、あくの成分
+マロン酸|CH2(COOH)2|OCOCCOO|012121131341452461|炭素3個の両はしが、酸の部分（COOH）になっている
+コハク酸|HOOC(CH2)2COOH|OCOCCCOO|012121131341451562571|貝のうま味の成分
+マレイン酸・フマル酸|HOOCCH=CHCOOH|OCOCCCOO|012121131342451562571|シス形がマレイン酸、トランス形がフマル酸。この図では、区別できません
+アジピン酸|HOOC(CH2)4COOH|OCOCCCCCOO|012121131341451561671782791|ナイロンの原料
+乳酸|CH3CH(OH)COOH|CCOCOO|011121131342351|ヨーグルトのすっぱい成分
+ピルビン酸|CH3COCOOH|CCOCOO|011122131342351|細胞の呼吸で、ブドウ糖を分解するとちゅうにできる
+リンゴ酸|HOOCCH(OH)CH2COOH|OCOCCOCOO|012121131341451461672681|リンゴやブドウのすっぱい成分
+酒石酸|HOOCCH(OH)CH(OH)COOH|OCOCOCOCOO|012121131341351561571782791|ブドウにふくまれる、すっぱい成分
+クエン酸|C6H8O7|OCOCCOCCOOCOO|0121211313414514616717827914a1ab2ac1|レモンや梅干しのすっぱい成分
+アクリル酸|CH2=CHCOOH|CCCOO|012121232241|紙おむつに使う、水を吸う材料の原料
+メタクリル酸メチル|CH2=C(CH3)COOCH3|COCOCCC|011121232241451462|水そうなどに使う、アクリル樹脂の原料
+無水酢酸|(CH3CO)2O|CCOOCCO|011122131341451462|酢酸2個から、水1個がとれた形
+無水マレイン酸|C4H2O3|OCCCCOO|012121232341452461611|マレイン酸から水1個がとれて、輪になった形
+ギ酸メチル|HCOOCH3|COCO|011121232|酢酸と原子の数は同じで、つながり方がちがう
+ギ酸エチル|HCOOC2H5|CCOCO|011121231342|ラム酒のような香りがする
+酢酸メチル|CH3COOCH3|COCCO|011121231242|接着剤などをとかす液体
+酢酸エチル|CH3COOC2H5|CCOCCO|011121231341352|果物のような香りがする。接着剤や塗料をとかす
+酢酸ビニル|CH3COOCH=CH2|CCOCCO|012121231341352|木工用ボンドの原料
+酪酸エチル|C3H7COOC2H5|CCCCOOCC|011121231342351561671|パイナップルのような香り。食品の香りづけに使う
+ビタミンC（アスコルビン酸）|C6H8O6|OCCOCOCOCOCO|0111212312414515616726818918a2ab1a41|果物や野菜にふくまれるビタミン
+炭酸|H2CO3|OCOO|012121131|炭酸水の中にある酸。取り出そうとすると、水と二酸化炭素に分かれる
+メチルアミン|CH3NH2|CN|011|アンモニアのHが1個、炭素の枝にかわった形
+ジメチルアミン|(CH3)2NH|CNC|011121|アンモニアのHが2個、炭素の枝にかわった形
+トリメチルアミン|(CH3)3N|CNCC|011121131|古くなった魚のにおいのもと
+エチルアミン|C2H5NH2|CCN|011121|アンモニアに似たにおいがする
+エチレンジアミン|H2N(CH2)2NH2|NCCN|011121231|両はしに窒素がある。薬品の原料
+アセトアミド|CH3CONH2|CCNO|011121132|酢酸とアンモニアから作れる
+ホルムアミド|HCONH2|NCO|011122|ギ酸とアンモニアから作れる
+ジメチルホルムアミド|HCON(CH3)2|CNCCO|011121131342|いろいろな物をよくとかす液体
+アセトニトリル|CH3CN|CCN|011123|物の成分を調べるときに使う液体。毒がある
+アクリロニトリル|CH2=CHCN|CCCN|012121233|セーターなどに使う、アクリル繊維の原料
+カプロラクタム|C6H11NO|OCCCCCCN|012121231341451561671711|ナイロンの原料。7個の原子が輪になっている
+ヒドラジン|N2H4|NN|011|ロケットの燃料に使われる。毒がある
+ヒドロキシルアミン|NH2OH|NO|011|こわれやすい物質。ナイロンの原料を作るのに使う
+亜硝酸|HNO2|ONO|012121|水溶液の中にある、こわれやすい酸
+ピリジン|C5H5N|CCCNCC|011122231342451502/012121232341452501|ベンゼンの輪の炭素1個が、窒素にかわった形
+ピロール|C4H5N|CCCNC|011122231341402|5個の原子の輪。血液のヘモグロビンの中にも、この形がある
+イミダゾール|C3H4N2|CCNCN|012121231342401|5個の原子の輪に、窒素が2個ある
+メラミン|C3H6N6|NCNCNNCNN|011121232341351562671681812/011122231341352561671682811|かたいプラスチックの食器の原料
+ウラシル|C4H4N2O2|OCCCNCON|012121232341451562571711|RNAにふくまれる、遺伝の情報を表す部品の1つ
+シトシン|C4H5N3O|NCCCNCON|011121232341451562571712|DNAの情報を表す、4つの部品の1つ（記号はC）
+チミン|C5H6N2O2|CCCNCONCO|011122231341452461671782711|DNAの情報を表す、4つの部品の1つ（記号はT）
+アデニン|C5H5N5|NCNCNCNCNC|011121232341452561672781891912951/011122231342451561672781891911952|DNAの情報を表す、4つの部品の1つ（記号はA）
+グアニン|C5H5N5O|NCNCNCNCCON|0111222313414525616717818928a1a11732|DNAの情報を表す、4つの部品の1つ（記号はG）
+グリシン|H2NCH2COOH|NCCOO|011121232241|いちばん小さいアミノ酸。タンパク質をつくる部品
+アラニン|CH3CH(NH2)COOH|CCNCOO|011121131342351|タンパク質をつくるアミノ酸の1つ。あまい味がする
+セリン|HOCH2CH(NH2)COOH|NCCOCOO|011121231141452461|タンパク質をつくるアミノ酸の1つ。絹から見つかった
+トレオニン|C4H9NO3|CCOCNCOO|011121131341351562571|タンパク質をつくるアミノ酸の1つ。体の中で作れないので、食べ物からとる
+バリン|(CH3)2CHCH(NH2)COOH|CCCCNCOO|011121131341351562571|タンパク質をつくるアミノ酸の1つ。体の中で作れないので、食べ物からとる
+ロイシン|(CH3)2CHCH2CH(NH2)COOH|CCCCCNCOO|011121131341451461672681|タンパク質をつくるアミノ酸の1つ。肉や牛乳に多い
+イソロイシン|C6H13NO2|CCCCCNCOO|011121231241451461672681|ロイシンと原子の数は同じで、枝分かれの場所がちがうアミノ酸
+アスパラギン酸|C4H7NO4|NCCCOOCOO|011121231342351161672681|タンパク質をつくるアミノ酸の1つ。すっぱい味がする
+グルタミン酸|C5H9NO4|NCCCCOOCOO|011121231341452461171782791|こんぶのうま味の成分
+アスパラギン|C4H8N2O3|NCOCCNCOO|011122131341451461672681|アスパラガスから見つかったアミノ酸
+グルタミン|C5H10N2O3|NCOCCCNCOO|011122131341451561571782791|体の中にたくさんあるアミノ酸
+プロリン|C5H9NO2|OCOCCCCN|012121131341451561671731|輪の形をもつアミノ酸。皮ふのコラーゲンに多い
+GABA（γ-アミノ酪酸）|H2N(CH2)3COOH|NCCCCOO|011121231341452461|脳の中で、興奮をしずめるはたらきをする
+クロロメタン|CH3Cl|CCl|011|メタンのHが1個、塩素にかわった形
+ジクロロメタン|CH2Cl2|ClCCl|011121|メタンのHが2個、塩素にかわった形。物をよくとかす液体
+四塩化炭素|CCl4|ClCClClCl|011121131141|メタンのHが4個とも、塩素にかわった形。昔は消火器に使われた。毒がある
+クロロエタン|C2H5Cl|CCCl|011121|エタンのHが1個、塩素にかわった形
+1,2-ジクロロエタン|CH2ClCH2Cl|ClCCCl|011121231|塩化ビニルの原料
+塩化ビニル|CH2=CHCl|CCCl|012121|水道管などに使う、ポリ塩化ビニルの原料
+塩化ビニリデン|CH2=CCl2|CCClCl|012121131|食品用ラップの原料
+トリクロロエチレン|CHCl=CCl2|ClCCClCl|011122231241|金属の油よごれを落とす液体。毒があり、地下水の汚染が問題になった
+テトラクロロエチレン|CCl2=CCl2|ClCClCClCl|011121132341351|ドライクリーニングに使う液体
+次亜塩素酸|HClO|OCl|011|塩素が水にとけるとできる。殺菌のはたらきがある
+クロロ酢酸|CH2ClCOOH|OCOCCl|012121131341|酢酸のHが1個、塩素にかわった形。酢酸より強い酸
+シアン化水素|HCN|CN|013|とても強い毒がある。青酸ともよばれる
+ホスゲン|COCl2|OCClCl|012121131|とても強い毒がある気体。工場で、プラスチックの原料に使う
+クロラミン|NH2Cl|NCl|011|塩素系の洗剤にアンモニアが混ざるとできる、毒のある物質。洗剤は、混ぜてはいけません`;
+for(const l of MR.split('\n')){const[n,f,e,b,t]=l.split('|');for(const k of b.split('/')){const[S,L]=fillH(el(e),(k.match(/.../g)||[]).map(q=>[parseInt(q[0],36),parseInt(q[1],36),+q[2]]));LIB[sig(S,L)]??=[n,f,e,b,t]}}
+const Z={A:[],B:[],d:-1,sel:null,bs:null,done:{},msg:'',ms:0},used=i=>Z.B.reduce((n,b)=>n+(b[0]===i||b[1]===i?b[2]:0),0),left=i=>VL[Z.A[i].s]-used(i);
+// 名前のない分子の化学式（C、H、あとはアルファベット順）
+const hill=S=>{const c=cnt(S),K=Object.keys(c).sort();return(c.C?['C','H',...K.filter(k=>k!=='C'&&k!=='H')]:K).filter(k=>c[k]).map(k=>k+(c[k]>1?c[k]:'')).join('')};
 const comp=i=>{const q=[i],h=new Set(q);while(q.length){const a=q.pop();for(const b of Z.B)for(const[p,r]of[[b[0],b[1]],[b[1],b[0]]])if(p===a&&!h.has(r)){h.add(r);q.push(r)}}return[...h]};
-const info=i=>{const I=comp(i),m=new Map(I.map((v,k)=>[v,k])),S=I.map(v=>Z.A[v].s),L=Z.B.filter(b=>m.has(b[0])).map(b=>[m.get(b[0]),m.get(b[1]),b[2]]),full=I.length>1&&I.every(v=>left(v)===0);return{I,S,full,lib:full?LIB[sig(S,L)]:null}};
+const info=i=>{const I=comp(i),m=new Map(I.map((v,k)=>[v,k])),S=I.map(v=>Z.A[v].s),L=Z.B.filter(b=>m.has(b[0])).map(b=>[m.get(b[0]),m.get(b[1]),b[2]]),full=I.length>1&&I.every(v=>left(v)===0);return{I,S,full,lib:full?LIB[sig(S,L)]:null,fm:full?hill(S):''}};
+// 選んでいる線（両はしの原子で覚える）。cap は、その線で手を何本までつなげるか
+const zsel=()=>Z.bs?Z.B.find(b=>Z.bs.includes(Z.A[b[0]])&&Z.bs.includes(Z.A[b[1]])):null,pick=b=>{Z.bs=b?[Z.A[b[0]],Z.A[b[1]]]:null},cap=b=>Math.min(3,b[2]+Math.min(left(b[0]),left(b[1])));
 const say=t=>{Z.msg=t;Z.ms=3.2;M.key=''};
 const zap=i=>{Z.A.splice(i,1);Z.B=Z.B.filter(b=>b[0]!==i&&b[1]!==i).map(b=>[b[0]-(b[0]>i),b[1]-(b[1]>i),b[2]])};
 const zadd=(s,x,y,fx,fy)=>{Z.A.push({s,x:fx??x,y:fy??y,vx:0,vy:0,gx:0,gy:-1,hx:x,hy:y});return Z.A.length-1};
@@ -252,31 +397,37 @@ const zdemo=n=>{const v=AD[n],[S,L]=fillH(el(v[2]),v[3]),ring=n===13;Z.A=[];Z.B=
  else{let c=0;S.forEach((s,i)=>{const h=k=>L.filter(b=>(b[0]===k||b[1]===k)&&S[b[0]===k?b[1]:b[0]]!=='H').length;if(s!=='H'&&h(i)>h(c))c=i});P[c]=[310,170];const q=[[c,Math.PI*.92]];
   while(q.length){const[i,back]=q.shift(),nb=L.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]),kid=nb.filter(k=>!P[k]).sort((x,y)=>(S[x]==='H')-(S[y]==='H')),m=i===c?kid.length:kid.length+1,st=S[i]==='O'&&m===2?1.85:2*Math.PI/m;
    kid.forEach((k,j)=>{const t=i===c?back+j*st:back+(j+1)*st*(q.length%2?-1:1),r=S[k]==='H'?52:68;P[k]=[P[i][0]+r*Math.cos(t),P[i][1]+r*Math.sin(t)];q.push([k,t+Math.PI])})}}
- S.forEach((s,i)=>zadd(s,...P[i]));for(let k=0;k<900;k++)relax(.012);const X=Z.A.map(a=>a.x),Y=Z.A.map(a=>a.y),dx=310-(Math.min(...X)+Math.max(...X))/2,dy=178-(Math.min(...Y)+Math.max(...Y))/2;Z.A.forEach(a=>{a.x+=dx;a.y+=dy});Z.d=-1;Z.sel=0;Z.ms=0;M.key=''};
+ S.forEach((s,i)=>zadd(s,...P[i]));for(let k=0;k<900;k++)relax(.012);const X=Z.A.map(a=>a.x),Y=Z.A.map(a=>a.y),dx=310-(Math.min(...X)+Math.max(...X))/2,dy=178-(Math.min(...Y)+Math.max(...Y))/2;Z.A.forEach(a=>{a.x+=dx;a.y+=dy});Z.d=-1;Z.sel=0;Z.ms=0;pick(Z.B.find(b=>b[2]>1));M.key=''};
 const zr=s=>AT[s][3]*.78;
 // 結合の長さを保ち、原子どうしが重ならないように動かす。酸素に2つの原子がつくときは、折れ線の形にする
 const relax=dt=>{const A=Z.A,F=A.map(()=>[0,0]),ad=(i,x,y)=>{F[i][0]+=x;F[i][1]+=y},bd=new Set(Z.B.map(b=>b[0]*99+b[1]));
- for(const[i,j,n]of Z.B){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(zr(a.s)+zr(b.s)+(n>1?17:13)))*9;ad(i,dx/d*f,dy/d*f);ad(j,-dx/d*f,-dy/d*f)}
- for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){if(bd.has(i*99+j)||bd.has(j*99+i))continue;const a=A[i],b=A[j],dx=b.x-a.x||.1,dy=b.y-a.y||.1,d=Math.hypot(dx,dy),R=zr(a.s)+zr(b.s)+46;if(d<R){const f=(R-d)*4.2;ad(i,-dx/d*f,-dy/d*f);ad(j,dx/d*f,dy/d*f)}}
+ for(const[i,j,n]of Z.B){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(zr(a.s)+zr(b.s)+(n>1?23:18)))*9;ad(i,dx/d*f,dy/d*f);ad(j,-dx/d*f,-dy/d*f)}
+ for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){if(bd.has(i*99+j)||bd.has(j*99+i)||(i===Z.d||j===Z.d)&&left(i)>0&&left(j)>0)continue;const a=A[i],b=A[j],dx=b.x-a.x||.1,dy=b.y-a.y||.1,d=Math.hypot(dx,dy),R=zr(a.s)+zr(b.s)+46;if(d<R){const f=(R-d)*4.2;ad(i,-dx/d*f,-dy/d*f);ad(j,dx/d*f,dy/d*f)}}
  for(let i=0;i<A.length;i++){const nb=Z.B.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]);if(A[i].s==='O'&&nb.length===2){const[p,q]=nb.map(k=>A[k]),mx=(p.x+q.x)/2-A[i].x,my=(p.y+q.y)/2-A[i].y,m=Math.hypot(mx,my);let ux=m>4?mx/m:-(q.y-p.y),uy=m>4?my/m:q.x-p.x;const l=Math.hypot(ux,uy)||1;const f=Math.max(0,34-m)*6;for(const k of nb)ad(k,ux/l*f,uy/l*f);ad(i,-ux/l*f*2,-uy/l*f*2)}
   if(A[i].s!=='O'&&nb.length===2&&Z.B.some(b=>(b[0]===i||b[1]===i)&&b[2]===3)||A[i].s==='C'&&nb.length===2&&left(i)===0){const[p,q]=nb.map(k=>A[k]),x=((p.x+q.x)/2-A[i].x)*9,y=((p.y+q.y)/2-A[i].y)*9;ad(i,x,y);for(const k of nb)ad(k,-x/2,-y/2)}
-  if(A[i].y>292)ad(i,0,(292-A[i].y)*9);if(A[i].y<34)ad(i,0,(34-A[i].y)*9);if(A[i].x<34)ad(i,(34-A[i].x)*9,0);if(A[i].x>586)ad(i,(586-A[i].x)*9,0)}
+  if(A[i].y>292)ad(i,0,(292-A[i].y)*9);if(A[i].y<82)ad(i,0,(82-A[i].y)*12);if(A[i].x<34)ad(i,(34-A[i].x)*9,0);if(A[i].x>586)ad(i,(586-A[i].x)*9,0)}
  let mv=0;A.forEach((a,i)=>{if(i===Z.d)return;const x=clamp(F[i][0],-620,620)*dt,y=clamp(F[i][1],-620,620)*dt;if(Math.hypot(x,y)>.02){a.x+=x;a.y+=y;mv+=Math.abs(x)+Math.abs(y)}});return mv};
-const zdrop=()=>{const i=Z.d;Z.d=-1;M.key='';if(i<0)return;const a=Z.A[i];if(a.y>318){if(!a.mv&&a.nw){a.y=170+((Z.A.length*37)%80)-40;a.x=clamp(a.x,80,540)}else{zap(i);Z.sel=null;return}}a.nw=0;
- let L=Z.A.map((b,j)=>[Math.hypot(b.x-a.x,b.y-a.y)-zr(b.s)-zr(a.s),j]).filter(([d,j])=>j!==i&&d<30&&!Z.B.some(b=>b[0]===i&&b[1]===j||b[1]===i&&b[0]===j)).sort((p,q)=>p[0]-q[0]);if(!L.length)return;
- const ok=L.find(([,j])=>left(j)>0);if(left(i)>0&&ok){Z.B.push([i,ok[1],1]);Z.sel=i}else{const j=L[0][1],k=left(i)>0?j:i;say(`${AT[Z.A[k].s][0]}原子の手は${VL[Z.A[k].s]}本。もう全部つながっています`)}};
-const zbond=k=>{const b=Z.B[k];if(!b)return;Z.sel=b[0];if(b[2]<3&&left(b[0])>0&&left(b[1])>0)b[2]++;else if(b[2]>1)b[2]=1;else say('手があまっていないので、2本でつなげません');M.key=''};
+const near2=i=>{const a=Z.A[i];return Z.A.map((b,j)=>[Math.hypot(b.x-a.x,b.y-a.y)-zr(b.s)-zr(a.s),j]).filter(([d,j])=>j!==i&&d<40&&!Z.B.some(b=>b[0]===i&&b[1]===j||b[1]===i&&b[0]===j)).sort((p,q)=>p[0]-q[0])};
+const zdrop=()=>{const i=Z.d;Z.d=-1;M.key='';if(i<0)return;const a=Z.A[i];if(a.y>318){if(!a.mv&&a.nw){a.y=170+((Z.A.length*37)%80)-40;a.x=clamp(a.x,80,540)}else{zap(i);Z.sel=null;return}}
+ // 動かさずに放した（タップした）ら、いちばん近い線の本数を変える
+ if(!a.nw&&Math.hypot(a.ex,a.ey)<8){const D=Z.B.map((b,k)=>[Math.hypot((Z.A[b[0]].x+Z.A[b[1]].x)/2-a.px,(Z.A[b[0]].y+Z.A[b[1]].y)/2-a.py),k]).sort((p,q)=>p[0]-q[0])[0];if(D&&D[0]<36&&D[0]<Math.hypot(a.x-a.px,a.y-a.py)+5)zbond(D[1]);return}a.nw=0;
+ let L=near2(i);if(!L.length)return;
+ const ok=L.find(([,j])=>left(j)>0);if(left(i)>0&&ok){Z.B.push([i,ok[1],1]);Z.sel=i;if(cap(Z.B.at(-1))>1)pick(Z.B.at(-1))}else{const j=L[0][1],k=left(i)>0?j:i;say(`${AT[Z.A[k].s][0]}原子の手は${VL[Z.A[k].s]}本。もう全部つながっています`)}};
+const zbond=k=>{const b=Z.B[k];if(!b)return;Z.sel=b[0];const w=zsel()===b;pick(b);if(b[2]<cap(b))b[2]++;else if(b[2]>1)b[2]=1;else if(w)say('手があまっていないので、2本でつなげません');M.key=''};
 const zinf=()=>{const i=Z.sel;return i!=null&&Z.A[i]?info(i):null};
+const C2=a=>`<circle cx="${f1(a.x)}" cy="${f1(a.y)}" r="${f1(zr(a.s)+20)}" fill="#dff0b4"/>`;
 const adv=()=>{let o=card()+`<rect x="24" y="330" width="572" height="106" rx="16" fill="#fff" stroke="#c8d6de" stroke-width="2.5"/>`;
  PAL.forEach((s,i)=>o+=atom(s,PX(i),PY-10,.85)+tx(PX(i),PY+40,`手は${VL[s]}本`,INK,14));
- if(!Z.A.length)o+=tx(310,150,'下の箱から、原子を引っぱり出そう',OR,19)+tx(310,182,'近づけて放すと、手がつながります',GY,15)+tx(310,206,'つないだ線をタップすると、2本・3本になります',GY,15);
- const f=zinf();if(f&&f.lib){const X=f.I.map(i=>Z.A[i].x),Y=f.I.map(i=>Z.A[i].y);o+=`<rect x="${f1(Math.min(...X)-38)}" y="${f1(Math.min(...Y)-38)}" width="${f1(Math.max(...X)-Math.min(...X)+76)}" height="${f1(Math.max(...Y)-Math.min(...Y)+76)}" rx="34" fill="#dff0b4" opacity=".75"/>`}
+ if(!Z.A.length)o+=tx(310,150,'下の箱から、原子を引っぱり出そう',OR,19)+tx(310,182,'近づけて放すと、手がつながります',GY,15)+tx(310,206,'つないだあと、線をタップすると2本・3本になります',GY,15);
+ const f=zinf();if(f&&f.full){const X=f.I.map(i=>Z.A[i].x),Y=f.I.map(i=>Z.A[i].y);o+=`<rect x="${f1(Math.min(...X)-38)}" y="${f1(Math.min(...Y)-38)}" width="${f1(Math.max(...X)-Math.min(...X)+76)}" height="${f1(Math.max(...Y)-Math.min(...Y)+76)}" rx="34" fill="#dff0b4" opacity=".75"/>`}
+ if(Z.d>=0&&left(Z.d)>0&&Z.A[Z.d].y<=318){const q=near2(Z.d).find(([,j])=>left(j)>0);if(q)o+=C2(Z.A[q[1]])}
+ const sb=zsel();if(sb){const a=Z.A[sb[0]],b=Z.A[sb[1]];o+=ln(a.x,a.y,b.x,b.y,'#ffd9a8',sb[2]*9+13)}
  for(const[i,j,n]of Z.B){const a=Z.A[i],b=Z.A[j],d=Math.hypot(b.x-a.x,b.y-a.y)||1,u=-(b.y-a.y)/d,v=(b.x-a.x)/d;for(let k=0;k<n;k++){const q=(k-(n-1)/2)*9;o+=ln(a.x+u*q,a.y+v*q,b.x+u*q,b.y+v*q,INK,4.5)}}
  // あまっている手
  Z.A.forEach((a,i)=>{const m=left(i);if(!m)return;const used_=Z.B.filter(b=>b[0]===i||b[1]===i).map(b=>{const c=Z.A[b[0]===i?b[1]:b[0]];return Math.atan2(c.y-a.y,c.x-a.x)});const pick=[];for(let k=0;k<m;k++){let best=0,bd=-1;for(let q=0;q<24;q++){const t=-Math.PI/2+q*Math.PI/12,d=Math.min(9,...[...used_,...pick].map(z=>Math.abs(Math.atan2(Math.sin(t-z),Math.cos(t-z)))));if(d>bd+.01){bd=d;best=t}}pick.push(best)}
   for(const t of pick){const r=zr(a.s);o+=ln(a.x+Math.cos(t)*r,a.y+Math.sin(t)*r,a.x+Math.cos(t)*(r+13),a.y+Math.sin(t)*(r+13),OR,5)+`<circle cx="${f1(a.x+Math.cos(t)*(r+15))}" cy="${f1(a.y+Math.sin(t)*(r+15))}" r="4" fill="${OR}"/>`}});
  Z.A.forEach(a=>o+=atom(a.s,a.x,a.y,.78));
- if(Z.ms>0)o+=pill(310,40,Z.msg,RC,15);else if(f&&f.lib)o+=pill(310,40,f.lib[0]+' ができた！',GR,18);
+ if(Z.ms>0)o+=pill(310,40,Z.msg,RC,15);else if(f&&f.lib)o+=pill(310,40,f.lib[0]+' ができた！',GR,18);else if(f&&f.full){const w=(f.fm.length+9)*17+24;o+=`<rect x="${310-w/2}" y="18" width="${w}" height="36" rx="18" fill="#fff" stroke="${GR}" stroke-width="2.5"/>`+tx(310,42,fs(f.fm+' の分子ができた！'),GR,18)}
  return o};
 
 // 1つの集まりの中で、それぞれの原子が入る場所を決める
@@ -288,7 +439,7 @@ const sv=btns('kgmv',[['mol','分子を作る'],['sol','分子をつくらない
 const demo=k=>{let p=free();if(!p||total()+ML[k][1].length>N){M.G=[];p=[310,170]}const g=add(ML[k][1].map(v=>v[0]),p[0],p[1],s=>PX(PAL.indexOf(s)),PY);M.last=g;M.key=''};
 const sl=btns('kgml',KY.map(k=>[k,`${fh(k)}<small>${ML[k][0]}</small>`]),()=>M.last&&M.G.includes(M.last)?full(M.last):'',demo);
 const ss=btns('kgms',Object.entries(SL).map(([k,v])=>[k,v[0]]),()=>M.s,k=>{M.s=k;M.key=''});
-$('kgmre').onclick=()=>{Z.A=[];Z.B=[];Z.sel=null;Z.ms=0;M.G=[];M.last=null;M.no=0;M.key=''};
+$('kgmre').onclick=()=>{Z.A=[];Z.B=[];Z.sel=Z.bs=null;Z.ms=0;M.G=[];M.last=null;M.no=0;M.key=''};
 inp('kgmn',v=>{M.n=v});
 const V=$('kgm1');V.innerHTML='<g></g>'+PAL.map((s,i)=>hit('kgmp'+i,42)).join('')+Array.from({length:N},(_,i)=>hit('kgmq'+i,0)).join('')+Array.from({length:NA+4},(_,i)=>hit('kgmx'+i,0)).join('')+Array.from({length:NA},(_,i)=>hit('kgmw'+i,0)).join('');
 PAL.forEach((s,i)=>at('kgmp'+i,PX(i),PY));
@@ -299,12 +450,13 @@ const drop=()=>{const g=M.d;M.d=null;if(!g)return;
  if(!g.mv&&g.nw){const p=free();if(p){g.x=p[0];g.y=p[1]}}
  g.nw=0;if(g.y>318){M.G=M.G.filter(h=>h!==g);if(M.last===g)M.last=null;return}
  const h=near(g);if(h){const s=[...h.a,...g.a].map(v=>v.s);if(parent(s)){h.a.push(...g.a);M.G=M.G.filter(q=>q!==g);place(h);M.last=h;h.y=Math.min(h.y,290)}else{M.no=1;const a=Math.atan2(g.y-h.y,g.x-h.x);g.x=clamp(h.x+Math.cos(a)*150,60,560);g.y=clamp(h.y+Math.sin(a)*150,50,290)}}};
-const zmove=p=>{const a=Z.A[Z.d];if(!a)return;a.x=clamp(p.x+a.gx,30,590);a.y=clamp(p.y+a.gy,30,PY);a.mv=1;M.key='';
+const zmove=p=>{const a=Z.A[Z.d];if(!a)return;if(Math.hypot(p.x-a.px,p.y-a.py)>Math.hypot(a.ex,a.ey)){a.ex=p.x-a.px;a.ey=p.y-a.py}if(!a.nw&&Math.hypot(a.ex,a.ey)<8)return;a.x=clamp(p.x+a.gx,30,590);a.y=clamp(p.y+a.gy,30,PY);a.mv=1;M.key='';
  // さっと引くと、手がはなれる
  Z.B=Z.B.filter(b=>{if(b[0]!==Z.d&&b[1]!==Z.d)return true;const c=Z.A[b[0]===Z.d?b[1]:b[0]];return Math.hypot(c.x-a.x,c.y-a.y)<150})};
-const zgrab=(i,p)=>{const a=Z.A[i];Z.d=i;Z.sel=i;a.gx=a.x-p.x;a.gy=a.y-p.y;a.mv=0;Z.ms=0};
+const zgrab=(i,p)=>{const a=Z.A[i];Z.d=i;Z.sel=i;a.gx=a.x-p.x;a.gy=a.y-p.y;a.px=p.x;a.py=p.y;a.ex=a.ey=0;a.mv=0;Z.ms=0};
 for(let i=0;i<NA;i++)dragOn('kgm1','kgmw'+i,zmove,p=>{if(Z.A[i])zgrab(i,p)},zdrop);
 for(let i=0;i<NA+4;i++)dragOn('kgm1','kgmx'+i,()=>{},()=>zbond(i));
+const sn=btns('kgmbn',[[1,'1本<small>単結合</small>'],[2,'2本<small>二重結合</small>'],[3,'3本<small>三重結合</small>']],()=>zsel()?.[2],k=>{const b=zsel();if(b&&+k<=cap(b)){b[2]=+k;Z.sel=b[0];Z.ms=0;M.key=''}});
 const sa=btns('kgma',AD.map((v,i)=>[i,`${v[0]}<small>${fh(v[1])}</small>`]),()=>{const f=zinf();return f&&f.lib?String(AD.indexOf(f.lib)):''},k=>zdemo(+k));
 PAL.forEach((s,i)=>dragOn('kgm1','kgmp'+i,p=>M.v==='adv'?zmove(p):move(p),p=>{if(M.v==='adv'){if(Z.A.length>=NA){say('作業台がいっぱいです');return}const n=zadd(s,PX(i),PY);Z.A[n].nw=1;zgrab(n,p);return}if(M.v!=='mol'||total()>=N)return;const g=add([s],PX(i),PY);g.nw=1;g.mv=0;grab(g,p)},()=>M.v==='adv'?zdrop():drop()));
 for(let i=0;i<N;i++)dragOn('kgm1','kgmq'+i,move,p=>{let n=i;for(const g of M.G){if(n<g.a.length){g.mv=0;grab(g,p);return}n-=g.a.length}},drop);
@@ -318,17 +470,17 @@ const mol=()=>{let o=card()+`<rect x="24" y="330" width="572" height="106" rx="1
 const sol=()=>{const S=SL[M.s],u=S[1].length,C=6;let o=card(),L='';for(let r=0;r<4;r++)for(let c=0;c<C;c++){const i=Math.floor(c/u)+r*(C/u),sh=u===2&&r%2?1:0,s=S[1][(c+sh)%u],on=i<M.n,x=130+c*72,y=80+r*74;L+=(on?`<circle cx="${x}" cy="${y}" r="35" fill="none" stroke="${RC}" stroke-width="5"/>`:'')+atom(s,x,y,1,on?1:.45)}
  o+=L;const k=cnt(S[1]);return o+tx(310,400,Object.entries(k).map(([s,n])=>`${s} が ${n*M.n}個`).join('　')+(u>1?`　→　${Object.keys(k).join('：')} ＝ ${Object.values(k).join('：')}`:''),RC,19)+tx(310,430,'赤い丸をつけた原子を数えている',GY,14)};
 const step=dt=>{let mv=0;for(const g of M.G)for(const v of g.a){const X=g.x+v.ox,Y=g.y+v.oy,s=g===M.d?40:9;v.x=calm?X:ease(v.x,X,dt,s);v.y=calm?Y:ease(v.y,Y,dt,s)}
- let zk='';if(M.v==='adv'){const m=relax(Math.min(.03,dt)*.7)+relax(Math.min(.03,dt)*.7);if(Z.ms>0){Z.ms-=dt;if(Z.ms<=0)M.key=''}zk=m>.05||Z.d>=0?Z.A.map(a=>f1(a.x)+f1(a.y)).join():M.zk||'';M.zk=zk;zk+=Z.A.length+'/'+Z.B.join()+Z.sel+(Z.ms>0)}
+ let zk='';if(M.v==='adv'){const m=relax(Math.min(.03,dt)*.7)+relax(Math.min(.03,dt)*.7);if(Z.ms>0){Z.ms-=dt;if(Z.ms<=0)M.key=''}zk=m>.05||Z.d>=0?Z.A.map(a=>f1(a.x)+f1(a.y)).join():M.zk||'';M.zk=zk;zk+=Z.A.length+'/'+Z.B.join()+Z.sel+(Z.ms>0)+(Z.bs?Z.B.indexOf(zsel()):'')}
  const k=[zk,M.v,M.s,M.n,M.no,!!M.d,M.G.map(g=>f1(g.x)+g.a.map(v=>v.s+f1(v.x)+f1(v.y)).join()).join('|')].join();if(k===M.key)return;M.key=k;
  const mo=M.v==='mol',av=M.v==='adv';V.firstChild.innerHTML=mo?mol():av?adv():sol();
  let i=0;if(mo)for(const g of M.G)for(const v of g.a)at('kgmq'+i++,g.x+v.ox,g.y+v.oy,AT[v.s][3]+8);for(;i<N;i++)$('kgmq'+i).setAttribute('r',0);PAL.forEach((s,j)=>$('kgmp'+j).setAttribute('r',mo||av?42:0));
  for(let j=0;j<NA;j++){const a=av&&Z.A[j];if(a)at('kgmw'+j,a.x,a.y,zr(a.s)+4);else $('kgmw'+j).setAttribute('r',0)}for(let j=0;j<NA+4;j++){const b=av&&Z.B[j];if(b)at('kgmx'+j,(Z.A[b[0]].x+Z.A[b[1]].x)/2,(Z.A[b[0]].y+Z.A[b[1]].y)/2,17);else $('kgmx'+j).setAttribute('r',0)}
  for(const g of M.G){const f=full(g);if(f&&g!==M.d)M.done[f]=1}
- sv();sl();ss();sa();$('kgmdw').hidden=!av;$('kgml').querySelectorAll('button').forEach(b=>b.classList.toggle('done',!!M.done[b.dataset.k]));
+ sv();sl();ss();sa();$('kgmdw').hidden=$('kgmbo').hidden=!av;if(av){const b=zsel();sn(k=>!b||+k>cap(b));$('kgmbt').textContent=b?`${AT[Z.A[b[0]].s][0]}と${AT[Z.A[b[1]].s][0]}の線`+(cap(b)<2?'（手があまっていない）':''):'図の線をタップして選ぼう'}$('kgml').querySelectorAll('button').forEach(b=>b.classList.toggle('done',!!M.done[b.dataset.k]));
  $('kgmaw').hidden=!mo;$('kgmre').hidden=!mo&&!av;$('kgmbw').hidden=mo||av;$('kgmno').textContent=M.n+(SL[M.s][1].length>1?'組':'個');
  put('kgmlead',av?'原子には、決まった数の<b>手</b>（オレンジの棒）があります。手が全部つながると、分子の完成です。高校で習う分子も作ってみよう。':mo?'箱から原子を<b>指で引っぱり出し</b>、近づけて分子を作ろう。いらないものは、箱へ戻せます。':'金属や塩化ナトリウムは、原子が<b>たくさん規則正しく並んで</b>できています。バーを動かして、原子の数の比を調べよう。');
- if(av){const f=zinf(),l=f&&f.lib;if(l)Z.done[l[1]]=1;$('kgma').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('done',!!Z.done[AD[i][1]]));cellsV('kgmcell',[['化学式（示性式）',l?fh(l[1]):'—'],['あまっている手',f?f.I.reduce((n,i)=>n+left(i),0)+' 本':'—']]);
-  put('kgmsay',l?`<b>${l[0]}</b>：${l[4]}。`:f&&f.full?'手は全部つながっています。この分子の名前は、このシミュレーターには入っていません。':'手の数は、<b>水素1・塩素1・酸素2・窒素3・炭素4</b>。線をタップすると2本、3本とつなげます（二重結合・三重結合）。いらない原子は、さっと引いてはなし、箱へ戻そう。');return}
+ if(av){const f=zinf(),l=f&&f.lib;if(l)Z.done[l[1]]=1;$('kgma').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('done',!!Z.done[AD[i][1]]));cellsV('kgmcell',[['化学式',l?fh(l[1]):f&&f.full?fh(f.fm):'—'],['あまっている手',f?f.I.reduce((n,i)=>n+left(i),0)+' 本':'—']]);
+  put('kgmsay',l?`<b>${l[0]}</b>：${l[4]}。`:f&&f.full?`手が全部つながって、<b>${fh(f.fm)}</b> の分子ができました。この分子の名前は、登録していません。組み合わせの中には、こわれやすくて、実際には取り出せないものもあります。`:'手の数は、<b>水素1・塩素1・酸素2・窒素3・炭素4</b>。二重結合や三重結合を作るときは、つないだあとに<b>「2本」「3本」</b>を押すか、線をタップします。いらない原子は、さっと引いてはなし、箱へ戻そう。');return}
  if(mo){const g=M.last&&M.G.includes(M.last)?M.last:null,f=g?full(g):'',nk=f?Object.keys(MC[f]).length:0;
   cellsV('kgmcell',[['化学式',f?fh(f):'—'],['種類',f?(nk>1?'化合物':'単体'):'—']]);
   put('kgmsay',M.no?'その組み合わせの分子は、この一覧にはありません。ほかの原子で試そう。':f?`<b>${ML[f][0]}</b>の分子は、${Object.entries(MC[f]).map(([s,n])=>`${AT[s][0]}原子<b>${n}個</b>`).join('と')}でできています。だから化学式は <b>${fh(f)}</b>。右下の小さい数字は<b>原子の数</b>で、1は書きません。`+(nk>1?'2種類以上の元素でできた物質を<b>化合物</b>といいます。':'1種類の元素でできた物質を<b>単体</b>といいます。'):g&&g.a.length>1?'まだ途中です。<b>点線の丸</b>の所に、その原子を持ってこよう。':'<b>原子</b>は、化学変化でそれ以上分けられない、最も小さい粒です。原子がいくつか結びつき、物質の性質を示す最小の粒になったものを<b>分子</b>といいます。')}
@@ -336,7 +488,7 @@ const step=dt=>{let mv=0;for(const g of M.G)for(const v of g.a){const X=g.x+v.ox
   put('kgmsay',n>1?`${S[0]}は、${Object.keys(k).map(s=>AT[s][0]).join('と')}の原子が、いつも <b>${Object.values(k).join('：')}</b> の数の割合で並んでいます。分子というまとまりはないので、<b>いちばん簡単な数の比</b>を使って <b>${fh(S[2])}</b> と表します。`:`${S[0]}は、${AT[S[2]][0]}原子だけがたくさん集まってできています。分子というまとまりはないので、原子1個で代表させて <b>${S[2]}</b> と表します。`)}
 };
 animate(V,step);
-parts.molecule={get:()=>({v:M.v,s:M.s,n:M.n}),start:d=>{if(d){M.v=d.v;M.s=d.s;M.n=d.n}M.G=[];Z.A=[];Z.B=[];Z.d=-1;Z.sel=null;Z.ms=0;Z.done={};M.d=M.last=null;M.done={};M.no=0;M.key='';setv('kgmn',M.n,1);step(0)}};
+parts.molecule={get:()=>({v:M.v,s:M.s,n:M.n}),start:d=>{if(d){M.v=d.v;M.s=d.s;M.n=d.n}M.G=[];Z.A=[];Z.B=[];Z.d=-1;Z.sel=Z.bs=null;Z.ms=0;Z.done={};M.d=M.last=null;M.done={};M.no=0;M.key='';setv('kgmn',M.n,1);step(0)}};
 }
 
 const card2=()=>`<rect width="520" height="430" rx="18" fill="#f3f8fa"/>`;
