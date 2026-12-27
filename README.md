@@ -63,6 +63,7 @@
 
 ## 更新の記録
 
+- 2026-12-27 「この教材について」の下に「更新のお知らせ」を追加（文は src/news.txt。使う人が気づく変化だけを載せる）
 - 2026-12-27 ホームに戻ったときに画面が固まるのを直した（開いた単元だけを、少しずつ最初に戻す）。ホームや一覧を見ている間は、図の計算を止める。ふりがなは、見終わったページから外す
 - 2026-12-27 点検で見つかった22か所を直した。暗い画面で読みにくい文字の色（明るい箱の中は、もとの色のまま）と、ふりがなの読みちがい（日にち、曜日、「10分間」など）
 - 2026-12-27 「原子・分子と化学式」の発展で、二重結合・三重結合を作りやすくした（ボタンで本数を選べる。線を押せる範囲を広げた。ゆっくり近づけても原子がつながる）。表にない分子も、できたときに名前と説明が出るようにした（139種類。ほかの分子は化学式だけ出す）
@@ -156,6 +157,7 @@ src/
   slugs.json      単元ごとのページのアドレス
   thumbs.py       一覧に出す小さな画像（サムネイル）を作る。thumbs.json に、撮る前の操作とトップ画面の単元の絵を書く
   history.txt     更新の記録（README に入る）
+  news.txt        「この教材について」に出る更新のお知らせ。使う人が気づく変化だけを、1件1行で上に足す（最後に #ページ を書くとリンクになる）
   GUIDE.md        この説明（README の後半に入る）
   units/<id>/     ★ 新しい単元はここに置く（1単元1フォルダー）
     unit.json     単元の情報
@@ -191,7 +193,7 @@ src/
 `src/units/<自分の単元>/` 以外はすべて変更しない。特に次のものは共通なので、まとめ役のチャットだけが変更します。
 
 - `src/index.src`（トップ画面）、`src/units.json`、`src/parts/`、`src/js/`（共通の部品・ほかの単元）
-- `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/GUIDE.md`
+- `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/news.txt`、`src/GUIDE.md`
 - 単元ごとのページ（`pythagorean-theorem/index.html` など）と、一番上の公開ファイル（`index.html`、`*.js`、`style.css`、`sw.js`、`manifest.json`、`icon.png`、`og.png`、`README.md`、`CNAME`）
 - ほかの単元のフォルダー
 

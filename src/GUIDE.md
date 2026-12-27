@@ -24,6 +24,7 @@ src/
   slugs.json      単元ごとのページのアドレス
   thumbs.py       一覧に出す小さな画像（サムネイル）を作る。thumbs.json に、撮る前の操作とトップ画面の単元の絵を書く
   history.txt     更新の記録（README に入る）
+  news.txt        「この教材について」に出る更新のお知らせ。使う人が気づく変化だけを、1件1行で上に足す（最後に #ページ を書くとリンクになる）
   GUIDE.md        この説明（README の後半に入る）
   units/<id>/     ★ 新しい単元はここに置く（1単元1フォルダー）
     unit.json     単元の情報
@@ -59,7 +60,7 @@ src/
 `src/units/<自分の単元>/` 以外はすべて変更しない。特に次のものは共通なので、まとめ役のチャットだけが変更します。
 
 - `src/index.src`（トップ画面）、`src/units.json`、`src/parts/`、`src/js/`（共通の部品・ほかの単元）
-- `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/GUIDE.md`
+- `src/slugs.json`、`src/thumbs.json`、`thumbs/`、`src/style.css`、`src/build.py`、`src/check.py`、`src/history.txt`、`src/news.txt`、`src/GUIDE.md`
 - 単元ごとのページ（`pythagorean-theorem/index.html` など）と、一番上の公開ファイル（`index.html`、`*.js`、`style.css`、`sw.js`、`manifest.json`、`icon.png`、`og.png`、`README.md`、`CNAME`）
 - ほかの単元のフォルダー
 
