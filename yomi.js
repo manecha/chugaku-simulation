@@ -37,16 +37,21 @@ const parse=t=>{const o=[];let i=0,b='';const put=L=>{if(b)o.push([b]);b='';o.pu
 globalThis.YOMI=parse;if(!globalThis.document)return;
 
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cache=new Map(),html=t=>{let h=cache.get(t);if(h===undefined){h=parse(t).map(([a,r])=>r?`<ruby>${esc(a)}<rt>${r}</rt></ruby>`:esc(a)).join('');if(cache.size>4000)cache.clear();cache.set(t,h)}return h};
-const SKIP='nav>a,svg,script,style,y-o,ruby,select,textarea,.yz';
-const mark=n=>{if(n.nodeType===3){if(!KJ.test(n.data)||!n.parentElement||n.parentElement.closest(SKIP))return;const e=document.createElement('y-o');e.innerHTML=html(n.data);e.t=n.data;n.replaceWith(e)}
- else if(n.nodeType===1&&!n.matches(SKIP)&&!n.closest(SKIP)){const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(mark)}};
+const SKIP='nav>a,svg,script,style,y-o,ruby,select,textarea,.yz',OFF='[data-view][hidden],[data-tab][hidden],.ov[hidden],.tabs[hidden]',NO=SKIP+','+OFF;
+// 重くならないよう、いま見えているページの文字にだけ付ける。ほかのページは、開いたときに付ける
+const put=n=>{const e=document.createElement('y-o');e.innerHTML=html(n.data);e.t=n.data;const p=n.parentNode;n.replaceWith(e);if(p.lastC===n)p.lastC=e};
+const mark=n=>{if(n.nodeType===3){if(KJ.test(n.data)&&n.parentElement&&!n.parentElement.closest(NO))put(n)}
+ else if(n.nodeType===1&&!n.closest(NO)){const w=document.createTreeWalker(n,5,e=>e.nodeType===1?e.matches(NO)?2:3:KJ.test(e.data)?1:3),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(put)}};
 const ob=new MutationObserver(R=>{for(const r of R)if(!(r.target instanceof SVGElement))for(const n of r.addedNodes)if(n.isConnected)mark(n)});
-// 図の中の文字には直接付けられないので、図の下に読み方をならべる
-let tm=0,last='';const under=()=>{const S=[...document.querySelectorAll('[data-tab]')].find(e=>!e.hidden&&e.offsetParent);if(!S)return;const f=S.querySelector('.lab,.duo');if(!f)return;
- const W=new Map();f.querySelectorAll('svg text').forEach(t=>{const s=t.textContent;if(!KJ.test(s))return;let a='',y='',g=false;const end=()=>{if(g&&!W.has(a))W.set(a,y);a=y='';g=false};
-  parse(s).forEach(([x,r])=>{if(r){a+=x;y+=r;g=true}else for(const c of x)if(g&&/[ぁ-ん]/.test(c)&&a.length<8){end()}else end()});end()});
+// 図の中の文字には直接付けられないので、図の下に読み方をならべる。図の文字が前と同じなら何もしない
+let tm=0,S,f,was;const under=()=>{if(!f||document.hidden)return;const T=[];for(const t of f.querySelectorAll('svg text')){const s=t.textContent;if(KJ.test(s))T.push(s)}
+ const k=T.join('\n');if(k===was)return;was=k;
+ const W=new Map();for(const s of new Set(T)){let a='',y='',g=false;const end=()=>{if(g&&!W.has(a))W.set(a,y);a=y='';g=false};
+  parse(s).forEach(([x,r])=>{if(r){a+=x;y+=r;g=true}else for(const c of x)if(g&&/[ぁ-ん]/.test(c)&&a.length<8){end()}else end()});end()}
  let e=S.querySelector(':scope>.yz');const h=[...W].slice(0,28).map(([a,y])=>`<ruby>${esc(a)}<rt>${y}</rt></ruby>`).join('');
  if(!h){e?.remove();return}if(!e){e=document.createElement('p');e.className='yz';f.after(e)}if(e.dataset.h!==h){e.innerHTML='<b>'+html('図のことば')+'</b>'+h;e.dataset.h=h}};
-globalThis.yomiOn=v=>{clearInterval(tm);if(v){mark(document.body);ob.observe(document.body,{childList:true,subtree:true});under();tm=setInterval(under,500)}
- else{ob.disconnect();document.querySelectorAll('.yz').forEach(e=>e.remove());document.querySelectorAll('y-o').forEach(e=>{const p=e.parentNode;e.replaceWith(e.t);p.normalize()})}};
+// ページを開くたびに、そのページに付けて、そのページの変化だけを見はる
+const page=()=>{ob.disconnect();const V=document.querySelector('[data-view]:not([hidden])');S=V?.querySelector('[data-tab]:not([hidden])');f=S?.querySelector('.lab,.duo');was=undefined;mark(document.body);if(V)ob.observe(S||V,{childList:true,subtree:true});under()};
+globalThis.yomiOn=v=>{clearInterval(tm);removeEventListener('hashchange',page);if(v){page();addEventListener('hashchange',page);tm=setInterval(under,500)}
+ else{ob.disconnect();f=null;document.querySelectorAll('.yz').forEach(e=>e.remove());document.querySelectorAll('y-o').forEach(e=>{const p=e.parentNode;e.replaceWith(e.t);p.normalize()})}};
 })();

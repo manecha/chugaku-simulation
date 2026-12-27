@@ -3,6 +3,9 @@
 const SOLO=document.documentElement.dataset.solo,ghost={},limbo=document.createElement('section');
 const mkGhost=()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.getContext=t=>document.createElement('canvas').getContext(t);limbo.append(g);return g};
 const $=i=>document.getElementById(i)||(SOLO&&i!=='tally'?ghost[i]??=mkGhost():null),all=s=>[...document.querySelectorAll(s)];
+// 動いている間、同じ文字を毎コマ書き直すページが多いので、前と同じ文字なら何もしない（画面が軽くなる。ふりがなも付け直さずにすむ）
+{const P=Node.prototype,d=Object.getOwnPropertyDescriptor(P,'textContent');Object.defineProperty(Element.prototype,'textContent',{configurable:true,enumerable:true,get(){return d.get.call(this)},
+ set(v){v=v==null?'':String(v);const c=this.firstChild;if(c&&this.lastT===v&&this.lastC===c&&!c.nextSibling)return;d.set.call(this,v);this.lastT=v;this.lastC=this.firstChild}})}
 const press=(e,v)=>e.setAttribute('aria-pressed',v);
 
 // ページの切りかえ（#magnet などで画面を選ぶ。#list-em なら、その単元のシミュレーターの一覧）

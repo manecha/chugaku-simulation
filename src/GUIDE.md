@@ -187,4 +187,4 @@ parts.flower={get:()=>({a:M.a}),start:d=>{if(d){M.a=d.a}M.run=false;M.key='';set
 ## メニューと案内のページ
 
 - 案内のページ（この教材について・使い方・ご意見・アクセス数の記録）と、画面のいちばん下のリンクは `src/parts/info.html`。右上のメニューは `src/index.src`
-- X・YouTube・ご意見フォームのアドレスは `src/links.json`。フォームは、空のままだと「準備中」と出ます
+- X・YouTube・Instagram・ご意見フォームのアドレスは `src/links.json`。フォームは、空のままだと「準備中」と出ます

@@ -27,12 +27,13 @@ s = rd(os.path.join(S, 'index.src'))
 PARTS = {'MOTOR': 'motor', 'STRATA': 'strata', 'FORCE1': 'force1', 'LIGHT': 'light', 'LINE': 'line', 'SU': 'squse',
          'SQ': 'square', 'USES': 'uses', 'MOTION': 'motion', 'CIRCUIT': 'circuit', 'CHEM': 'chem'}
 for k, f in PARTS.items(): s = s.replace(f'@@{k}@@', rd(os.path.join(S, 'parts', f + '.html')))
-LK = json.load(open(os.path.join(S, 'links.json'), encoding='utf-8'))  # X・YouTube・ご意見フォームのアドレス
+LK = json.load(open(os.path.join(S, 'links.json'), encoding='utf-8'))  # X・YouTube・Instagram・ご意見フォームのアドレス
 XI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M19.5 4L4.5 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
 YI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6V15.4L15.8 12Z" fill="var(--bg)"/></svg>'
+II = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H7.6L9.4 4.4H14.6L16.4 7H20A2 2 0 0 1 22 9V18A2 2 0 0 1 20 20H4A2 2 0 0 1 2 18V9A2 2 0 0 1 4 7Z" fill="currentColor"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="var(--bg)" stroke-width="2"/></svg>'
 s = s.replace('@@INFO@@', rd(os.path.join(S, 'parts', 'info.html')))
 s = s.replace('@@FORM@@', f'<p><a class="big" href="{H.escape(LK["form"])}" target="_blank" rel="noopener">ご意見フォームを開く</a></p>' if LK['form'] else '<p><span class="big off">ご意見フォーム（準備中）</span></p>')
-for k, v in (('X', LK['x']), ('YT', LK['youtube']), ('XI', XI), ('YI', YI)): s = s.replace(f'@@{k}@@', v)
+for k, v in (('X', LK['x']), ('YT', LK['youtube']), ('IG', LK['instagram']), ('XI', XI), ('YI', YI), ('II', II)): s = s.replace(f'@@{k}@@', v)
 s = s.replace('@@UNITS@@', ''.join(u['_html'].strip() + '\n' for u in NEW))
 s = s.replace('@@UNITJS@@', ''.join(f'<script src="{os.path.basename(u["_js"])}"></script>' for u in NEW))
 
