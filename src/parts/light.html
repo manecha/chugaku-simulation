@@ -4,7 +4,7 @@
 .vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
 .vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
 .vqx{font-size:14px;color:var(--sub);margin-top:-6px}</style>
-<div class="head"><h1>光と音</h1><div class="tabs"><div class="grp"><span>光の進み方</span><div><a href="#straight">直進と影</a><a href="#reflect">光の反射</a><a href="#refract">光の屈折</a><a href="#floaty">浮いて見える</a><a href="#prism">プリズム</a></div></div><div class="grp"><span>凸レンズ</span><div><a href="#lens">凸レンズの像</a><a href="#lensdraw">凸レンズの作図</a><a href="#virtual">虚像とは</a></div></div><div class="grp"><span>音</span><div><a href="#soundair">音の伝わり方</a><a href="#soundspeed">音の速さ</a><a href="#sound">音の大小と高低</a></div></div></div></div>
+<div class="head"><h1>光と音</h1><div class="tabs"><div class="grp"><span>光の進み方</span><div><a href="#straight">直進と影</a><a href="#reflect">光の反射</a><a href="#refract">光の屈折</a><a href="#floaty">浮いて見える</a><a href="#prism">プリズム</a></div></div><div class="grp"><span>凸レンズ</span><div><a href="#lens">凸レンズの像</a><a href="#lensdraw">凸レンズの作図</a><a href="#virtual">虚像とは</a><a href="#peek">レンズをのぞく</a></div></div><div class="grp"><span>音</span><div><a href="#soundair">音の伝わり方</a><a href="#soundspeed">音の速さ</a><a href="#sound">音の大小と高低</a></div></div></div></div>
 
 <section data-tab="straight"><h2 data-reset="straight">光はまっすぐ進み、さえぎられた所に影ができる</h2><p>電球と箱を、指で動かしてみよう。</p>
 <div class="lab"><svg id="vqf1" viewBox="0 0 620 450" role="img" aria-label="電球の光と、箱の影"></svg>
@@ -37,6 +37,10 @@
 <section data-tab="virtual" hidden><h2 data-reset="virtual">虚像は、光が来たように見える場所にある</h2><p>ボタンで1つずつ進めて、虚像の正体をさぐろう。物体（青い矢印）と目は、指で動かせます。</p>
 <div class="lab"><svg id="vqi1" viewBox="0 0 620 450" role="img" aria-label="凸レンズをのぞいて見える虚像"></svg>
 <div class="ctl"><div class="vq2 wide modes"><button id="vqim0">虚像（レンズをのぞく）</button><button id="vqim1">実像（スクリーンにうつす）</button></div><button id="vqigo" class="go wide">光の道すじを見る</button><button id="vqis" class="wide">虚像の位置にスクリーンを置く</button><div class="vqt wide" id="vqitab"></div><p class="say wide" id="vqisay"></p></div></div></section>
+
+<section data-tab="peek" hidden><h2 data-reset="peek">スクリーンにうつる像と、のぞいて見える像</h2><p>ろうそくとスクリーンを、指で左右に動かしてみよう。何もない所をなぞると、見る向きが変わります。</p>
+<div class="lab"><svg id="vqp1" viewBox="0 0 620 450" role="img" aria-label="ろうそくと凸レンズとスクリーン。見る向きを変えて、レンズをのぞける"></svg>
+<div class="ctl"><button id="vqpgo" class="go wide">レンズをのぞく</button><div class="wide"><label for="vqpu">物体の位置 <output id="vqpuo"></output></label><input type="range" id="vqpu" min="4" max="30" step="1" value="24"></div><div class="wide"><label for="vqpv">見る向き <output id="vqpvo"></output></label><input type="range" id="vqpv" min="0" max="100" step="1" value="0"></div><button id="vqpaf" class="wide">スクリーンを、像がはっきりうつる所へ</button><div class="vqt wide" id="vqptab"></div><p class="say wide" id="vqpsay"></p></div></div></section>
 
 <section data-tab="soundair" hidden><h2 data-reset="soundair">音は、物が振動して伝わる</h2><p>ブザーを鳴らして、容器の中の空気をぬいてみよう。</p>
 <div class="lab"><svg id="vqk1" viewBox="0 0 620 450" role="img" aria-label="容器の中のブザーと、空気の粒"></svg>
