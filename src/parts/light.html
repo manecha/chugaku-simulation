@@ -4,7 +4,7 @@
 .vqc{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.vqc>div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.5}.vqc b{display:block;font-size:20px}
 .vqt{display:grid;gap:6px}.vqt>div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}.vqt b{font-size:18px}.vqt span{font-weight:700}
 .vqx{font-size:14px;color:var(--sub);margin-top:-6px}</style>
-<div class="head"><h1>光と音</h1><div class="tabs"><div class="grp"><span>光の進み方</span><div><a href="#straight">直進と影</a><a href="#reflect">光の反射</a><a href="#refract">光の屈折</a><a href="#floaty">浮いて見える</a><a href="#prism">プリズム</a></div></div><div class="grp"><span>凸レンズ</span><div><a href="#lens">凸レンズの像</a><a href="#lensdraw">凸レンズの作図</a><a href="#virtual">虚像とは</a><a href="#peek">レンズをのぞく</a></div></div><div class="grp"><span>音</span><div><a href="#soundair">音の伝わり方</a><a href="#soundspeed">音の速さ</a><a href="#sound">音の大小と高低</a></div></div></div></div>
+<div class="head"><h1>光と音</h1><div class="tabs"><div class="grp"><span>光の進み方</span><div><a href="#straight">直進と影</a><a href="#reflect">光の反射</a><a href="#refract">光の屈折</a><a href="#floaty">浮いて見える</a><a href="#prism">プリズム</a></div></div><div class="grp"><span>凸レンズ</span><div><a href="#lens">凸レンズの像</a><a href="#lensdraw">凸レンズの作図</a><a href="#virtual">虚像とは</a><a href="#peek">レンズをのぞく</a></div></div><div class="grp"><span>音</span><div><a href="#soundair">音の伝わり方</a><a href="#soundspeed">音の速さ</a><a href="#echo">はね返る音</a><a href="#sound">音の大小と高低</a></div></div></div></div>
 
 <section data-tab="straight"><h2 data-reset="straight">光はまっすぐ進み、さえぎられた所に影ができる</h2><p>電球と箱を、指で動かしてみよう。</p>
 <div class="lab"><svg id="vqf1" viewBox="0 0 620 450" role="img" aria-label="電球の光と、箱の影"></svg>
@@ -49,6 +49,11 @@
 <section data-tab="soundspeed" hidden><h2 data-reset="soundspeed">光はすぐ届き、音はおくれて届く</h2><p>人を指で左右に動かして、雷までの距離を変えよう。</p>
 <div class="lab"><svg id="vqj1" viewBox="0 0 620 450" role="img" aria-label="雷の光と音が届くまで"></svg>
 <div class="ctl"><button id="vqjgo" class="go wide">雷を落とす</button><p class="jeqn wide" id="vqjeq" style="background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px;text-align:center;font-size:22px;font-weight:700"></p><div class="vqc wide" id="vqjcell"></div><p class="say wide" id="vqjsay"></p></div></div></section>
+
+<section data-tab="echo" hidden><h2 data-reset="echo">はね返った音は、往復した分だけおくれて届く</h2><p id="vqqp"></p>
+<style>.vqql table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}.vqql th,.vqql td{padding:4px 2px;border-bottom:1.5px solid var(--line)}.vqql tr:last-child td{font-weight:900}#vqqcell.n3{grid-template-columns:repeat(3,minmax(0,1fr))}#vqqcell.n3 div{font-size:14px}</style>
+<div class="lab"><svg id="vqq1" viewBox="0 0 620 450" role="img" aria-label="壁に向かって出した音が、直接届くようすと、はね返って届くようす"></svg>
+<div class="ctl"><div class="vq3 wide modes"><button id="vqqm0">自分で聞く</button><button id="vqqm1">別の人が聞く</button><button id="vqqm2">船の汽笛</button></div><button id="vqqgo" class="go wide"></button><button id="vqqau" class="wide">音も出す</button><div class="wide" id="vqqvb"><p><b>船の速さ</b></p><div class="vq3"><button id="vqqv0">止まっている</button><button id="vqqv1">秒速10m</button><button id="vqqv2">秒速20m</button></div></div><p class="jeqn wide" id="vqqeq" style="background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px;text-align:center;font-size:20px;font-weight:700"></p><div class="vqc wide" id="vqqcell"></div><p class="say wide" id="vqqsay"></p><div class="wide vqql" id="vqqlog"></div></div></div></section>
 
 <section data-tab="sound" hidden><h2 data-reset="sound">音の大きさは振幅、高さは振動数で決まる</h2><p>弦を指でつまんで引き、はなしてみよう。大きく引くほど、強くはじけます。ことじ（三角）は、指で左右に動かせます。</p>
 <div class="lab"><svg id="vqe1" viewBox="0 0 620 450" role="img" aria-label="モノコードの弦と、オシロスコープの波形"></svg>

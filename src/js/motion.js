@@ -79,6 +79,62 @@ animate($('jc1'),step);
 parts.fsplit={get:()=>({F:[...M.F],d1:M.p,d2:M.q,num:M.n}),start:d=>{if(d){M.F=d.F;M.p=d.d1;M.q=d.d2;M.n=d.num}M.r1=M.r2=LR;g.clear();M.key='';step(0)}};
 }
 
+/* ---- 3-2. 2本の糸でつるす（3力のつり合い） ---- */
+{
+// a・b：左と右の糸の、真上からの角度　W：おもりの重さ（N）　f：合力の図の出ぐあい　cut：切れた糸（1左 2右 3両方）　y・vy：落ちるおもり
+const M={a:30,b:30,W:10,sep:false,sum:false,f:0,cut:0,y:0,vy:0,key:''},g=glide(),O=[310,236],S=8,LEN=192,LIM=20,GC='#4a3f9e',r3=v=>Math.round(v*1000)/1000;
+// 左右の糸が引く力。2つの合力が、真上に重さと同じ大きさになる
+const ten=(a,b,W)=>a+b<.01?[W/2,W/2]:[W*Math.sin(b*RAD)/Math.sin((a+b)*RAD),W*Math.sin(a*RAD)/Math.sin((a+b)*RAD)];
+$('kst1').innerHTML='<defs><clipPath id="kstc"><rect width="620" height="450" rx="18"/></clipPath></defs><g></g>'+hitC('ksth1',40)+hitC('ksth2',40);const G=$('kst1').querySelector(':scope>g');
+$('kstq').innerHTML=[0,60,90,120,150].map(v=>`<button data-v="${v}">${v}°</button>`).join('');
+const fix=()=>{M.cut=0;M.y=0;M.vy=0};
+$('kstq').onclick=e=>{const b=e.target.closest('button');if(b){fix();M.a=M.b=+b.dataset.v/2}};
+// ばねばかりと手
+const hand=(x,y,a,t,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><rect x="-9" y="-4" width="18" height="44" rx="6" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-4 ${(4+clamp(t/LIM,0,1)*28).toFixed(1)}h8" stroke="${c}" stroke-width="5"/><circle cy="-12" r="15" fill="#ffe0c2" stroke="${INK}" stroke-width="3"/><path d="M-9 -15q9 -7 18 0M-9 -9q9 -7 18 0" fill="none" stroke="${INK}" stroke-width="2"/></g>`;
+const step=dt=>{M.f=ease(M.f,M.sum&&!M.cut?1:0,dt,8);if(M.cut&&M.y<150){M.vy+=900*dt;M.y=Math.min(150,M.y+M.vy*dt)}
+ const gk=g.step({a:M.a,b:M.b,W:M.W},dt),V=g.V,T=ten(V.a,V.b,V.W),big=T[0]>LIM+1e-6||T[1]>LIM+1e-6;
+ if(!M.cut&&big){M.cut=(T[0]>LIM?1:0)+(T[1]>LIM?2:0);M.y=0;M.vy=0}
+ const k=[gk,M.a,M.b,M.W,M.sep,M.sum,M.f.toFixed(3),M.cut,M.y.toFixed(1)].join();if(k===M.key)return;M.key=k;
+ const{a,b,W}=V,sa=Math.sin(a*RAD),ca=Math.cos(a*RAD),sb=Math.sin(b*RAD),cb=Math.cos(b*RAD),near=clamp(1-(a+b)/34,0,1)*13;
+ const H1=[O[0]-LEN*sa-near,O[1]-LEN*ca],H2=[O[0]+LEN*sb+near,O[1]-LEN*cb],P1=[O[0]-T[0]*S*sa-near*.6,O[1]-T[0]*S*ca],P2=[O[0]+T[1]*S*sb+near*.6,O[1]-T[1]*S*cb],bw=44+W*4,bh=30+W*3,by=O[1]+116;
+ let o=cardW()+'<g clip-path="url(#kstc)"><rect y="430" width="620" height="20" fill="#d9c7a4"/>';
+ // 切れた糸：両方の端がたれる
+ const str=(H,s,c)=>c?`<path d="M${H[0].toFixed(1)} ${H[1].toFixed(1)}q${s*14} 34 ${s*4} 66" fill="none" stroke="#6b5a45" stroke-width="4" stroke-linecap="round"/>`:'';
+ const yo=M.cut?M.y:0;
+ if(M.cut){o+=str([H1[0]+38*sa,H1[1]+38*ca],-1,1)+str([H2[0]-38*sb,H2[1]+38*cb],1,1)}else o+=`<path d="M${H1[0].toFixed(1)} ${H1[1].toFixed(1)}L${O[0]} ${O[1]}L${H2[0].toFixed(1)} ${H2[1].toFixed(1)}" fill="none" stroke="#6b5a45" stroke-width="4" stroke-linejoin="round"/>`;
+ const yb=Math.min(by+yo,430-bh);o+=`<path d="M${O[0]} ${O[1]+yo*(yb-by)/(yo||1)}V${yb.toFixed(1)}" stroke="#6b5a45" stroke-width="4"/><path d="M${O[0]-bw/2} ${(yb+bh).toFixed(1)}L${O[0]-bw/2+6} ${yb.toFixed(1)}H${O[0]+bw/2-6}L${O[0]+bw/2} ${(yb+bh).toFixed(1)}Z" fill="#8a9aa3" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`+oT(O[0],yb+bh/2+7,n1(M.W)+'N',INK,18);
+ const t1=M.cut?0:T[0],t2=M.cut?0:T[1];o+=hand(...H1,-a,t1,F1C)+hand(...H2,b,t2,F2C);
+ if(!M.cut){
+  const f=M.f,R=[O[0],O[1]-W*S];
+  if(f>.01)o+=`<g opacity="${f.toFixed(2)}"><path d="M${O[0]} ${O[1]}L${P1.map(v=>v.toFixed(1))}L${R[0]} ${R[1].toFixed(1)}L${P2.map(v=>v.toFixed(1))}Z" fill="#ffd9dd" opacity=".65"/>`+dsh(...P1,...R,F2C,3)+dsh(...P2,...R,F1C,3)+'</g>';
+  if(a+b>12){const q=38;o+=`<path d="M${(O[0]-q*sa).toFixed(1)} ${(O[1]-q*ca).toFixed(1)}A${q} ${q} 0 0 1 ${(O[0]+q*sb).toFixed(1)} ${(O[1]-q*cb).toFixed(1)}" fill="none" stroke="${INK}" stroke-width="2.5"/>`}
+  o+=vA(O[0]-near*.6,O[1],...P1,F1C,9)+vA(O[0]+near*.6,O[1],...P2,F2C,9)+vA(...O,O[0],O[1]+W*S,GC,9);
+  if(f>.01)o+=`<g opacity="${f.toFixed(2)}">${vA(...O,...R,FRC,9)}</g>`;
+  o+=`<circle cx="${O[0]}" cy="${O[1]}" r="7" fill="${INK}"/>`;
+  o+=oT(H1[0]-54*ca-14,H1[1]+4-42*sa,abn(r3(T[0]))+'N',F1C,19)+oT(H2[0]+54*cb+14,H2[1]+4-42*sb,abn(r3(T[1]))+'N',F2C,19)+oT(O[0]+16,O[1]+W*S*.62+8,`おもりが引く力 ${n1(M.W)}N`,GC,15,'start');
+  if(f>.6){const q=Math.min(a,b)<14?a<=b?-1:1:0;o+=oT(O[0]+q*18,R[1]+(q?6:-12),`合力 ${n1(M.W)}N`,FRC,17,q<0?'end':q?'start':'middle')}}
+ else o+=oT(310,150,'糸が切れた！',FRC,34);
+ o+=`<rect x="16" y="${M.sep?342:366}" width="150" height="${M.sep?76:52}" rx="12" fill="#f3f8fa" stroke="#b9cbd5" stroke-width="2"/>`+oT(91,M.sep?361:385,'糸の間の角','#55697a',14)+oT(91,M.sep?385:409,Math.round(a+b)+'°',INK,21)+(M.sep?oT(91,408,`左 ${Math.round(a)}°　右 ${Math.round(b)}°`,'#55697a',14):'');
+ G.innerHTML=o+'</g>';setC('ksth1',...H1);setC('ksth2',...H2);
+ [0,1].forEach(i=>press($('kstm'+i),+M.sep===i));$('kstqb').hidden=M.sep;$('kstq').querySelectorAll('button').forEach(e=>press(e,!M.cut&&M.a*2===+e.dataset.v));
+ $('kstgo').hidden=!!M.cut;$('kstnew').hidden=!M.cut;$('kstgo').textContent=M.sum?'合力を消す':'合力を見る';$('kstwo').textContent=M.W+'N';
+ const U=ten(M.a,M.b,M.W).map(r3),s=M.a+M.b,w=M.W,c=M.cut;
+ cells('kstcell',[['左の糸の力',c?'？':abn(U[0])+'N'],['右の糸の力',c?'？':abn(U[1])+'N'],['2つの合力',c?'？':M.sum?w+'N':'？']]);
+ put('kstp',M.sep?'左右の手を、指で動かしてみよう。どちらの糸に、大きな力がかかるかな？':'手を指で動かして、2本の糸を広げてみよう。おもりの重さは変えていないのに、力はどうなるかな？');
+ put('kstsay',c?`1本の糸にかかる力が、糸がたえられる<b>${LIM}N</b>をこえました。おもりは${w}Nなのに、広げすぎると切れてしまいます。ぴんと<b>一直線（180°）にしてつるすことはできません</b>。`:
+  M.sep?(M.a===M.b?'左右の角度が同じなら、2本の糸にかかる力も<b>同じ大きさ</b>です。片方だけ動かしてみよう。':Math.min(M.a,M.b)===0?'まっすぐ上に向いた糸が、おもりの重さを<b>全部</b>ささえています。ななめの糸の力は0です。':`<b>真上に近い（${M.a<M.b?'左':'右'}の）糸</b>のほうに、大きな力がかかります。2つの力の合力は、いつも<b>真上に${w}N</b>で、おもりが引く力とつり合います。`):
+  s===0?`2本の糸が平行なら、重さを<b>半分ずつ</b>ささえます。1本に ${n1(w/2)}N ずつです。`:
+  s===120?`120°では、1本の糸の力が、おもりの重さと<b>ちょうど同じ</b> ${w}N になります。合力を見ると、<b>正三角形が2つ</b>できています。`:
+  s>120?`120°より広げると、<b>1本の糸の力が、おもりの重さより大きく</b>なります。真上に${w}N分ささえるには、ななめの力を大きくしないと足りないからです。もっと広げると…？`:
+  `糸を広げるほど、力の向きが横にねるので、同じ<b>真上に${w}N</b>の合力をつくるのに、大きな力がいります。120°まで広げると、1本の力は何Nかな？`)};
+const mv=(h,k,o,sg)=>dragOn('kst1',h,p=>{if(M.cut)return;const v=clamp(Math.atan2(sg*(p.x-O[0]),Math.max(4,O[1]-p.y))/RAD,0,80),q=Math.round(v/5)*5;g.hold(k,v);M[k]=q;if(!M.sep){g.hold(o,v);M[o]=q}},null,()=>g.free('a','b'));mv('ksth1','a','b',-1);mv('ksth2','b','a',1);
+$('kstm0').onclick=()=>{M.sep=false;fix();M.a=M.b=Math.round((M.a+M.b)/10)*5;if(ten(M.a,M.b,M.W)[0]>LIM)M.a=M.b=60};$('kstm1').onclick=()=>{M.sep=true};
+$('kstgo').onclick=()=>{M.sum=!M.sum};$('kstnew').onclick=()=>{fix();M.a=M.b=60;g.clear()};
+inp('kstw',v=>{M.W=v;if(M.cut){fix();M.a=M.b=60}},g.live('W'));
+animate($('kst1'),step);
+parts.twostring={get:()=>({q1:M.a,q2:M.b,W:M.W,sep:M.sep,sum:M.sum}),start:d=>{if(d){M.a=d.q1;M.b=d.q2;M.W=d.W;M.sep=d.sep;M.sum=d.sum}fix();M.f=+M.sum;g.clear();M.key='';setv('kstw',M.W,1);step(0)}};
+}
+
 /* ---- 4. 斜面の上の物体にはたらく力 ---- */
 {
 const M={q:30,sq:30,W:10,sw:10,rq:null,rw:null,u:.45,su:.45,nf:false,key:''},BY=334,K=11,XB=q=>510-Math.max(0,q-30)*2.6,LN=q=>Math.min(440,295/Math.max(sinD(q),.01));

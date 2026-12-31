@@ -433,6 +433,77 @@ animate($('vqj1'),step);
 parts.soundspeed={get:()=>({dist:M.dist}),start:d=>{if(d)M.dist=d.dist;M.t=-1;M.play=false;M.done=false;g.clear();M.key='';step(0)}};
 }
 
+/* ---- はね返る音（直接届く音と、壁ではね返って届く音） ---- */
+{
+// 距離はすべて、壁からの長さ（m）。音は秒速340m。画面の時間は、実際の時間と同じ速さで進む
+// m：0 自分で聞く　1 はなれた人が聞く　2 船の汽笛（音が往復する間に、船も進む。n 秒後に聞こえる所から鳴らす）
+const VS=340,VL=[0,10,20],M={m:1,a:680,b:170,n:3,v:1,t:-1,play:false,done:false,snd:false,log:[],h:0,key:''},g=glide(),WX=572,K=.59,GY=236,X=d=>WX-d*K,Y1=298,Y2=324,TX=t=>62+t*98,TY=411,YC='#fff0a8';
+const D0=()=>(VS+VL[M.v])*M.n/2,src=()=>M.m===2?D0():M.a;
+// 1回目（直接）と2回目（はね返り）が聞こえる時刻
+const T1=()=>M.m===1?Math.abs(M.a-M.b)/VS:0,T2=()=>M.m===0?2*M.a/VS:M.m===1?(M.a+M.b)/VS:M.n;
+let AC=null;const wakeA=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume?.()}catch(e){}};
+const beep=q=>{if(!M.snd||!AC)return;try{const t=AC.currentTime,v=AC.createGain();v.connect(AC.destination);
+ if(M.m===2){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=700;f.connect(v);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.22*q,t+.06);v.gain.setValueAtTime(.22*q,t+.45);v.gain.exponentialRampToValueAtTime(.0001,t+.7);[146,185].forEach(h=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=h;o.connect(f);o.start(t);o.stop(t+.72)})}
+ else{const n=AC.sampleRate*.12|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*9);const s=AC.createBufferSource(),f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;s.buffer=b;v.gain.value=.9*q;s.connect(f);f.connect(v);s.start(t)}}catch(e){}};
+$('vqq1').innerHTML=`<defs><clipPath id="vqqc"><rect width="${WX}" height="${GY}"/></clipPath><clipPath id="vqqk"><rect width="620" height="450" rx="18"/></clipPath></defs><g></g>`+['vqqh1','vqqh2'].map(h=>`<circle id="${h}" r="36" fill="transparent" class="grab"/>`).join('');
+const L=$('vqq1').querySelector(':scope>g');
+const man=(d,c,n,f,cl,dx)=>`<g transform="translate(${f1(X(d))} ${GY})"><path d="M0 -24L-9 0M0 -24L9 0" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M-8 -50H8L6 -22H-6Z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="${cl?`M${f*6} -46L${f*17} -40M${f*6} -36L${f*17} -39`:`M${f*7} -47L${f*12} -30M${f*-7} -47L${f*-12} -30`}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cy="-61" r="11" fill="#ffe0c2" stroke="${INK}" stroke-width="2.5"/></g>`+(n?tx(X(d)+dx,GY-80,n,c,18):'');
+const ship=(x,o=1)=>`<g transform="translate(${f1(x)} ${GY})" opacity="${o}"><path d="M-34 -14H36L26 8H-26Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-22 -14V-30H12V-14" fill="#dfeaf0" stroke="${INK}" stroke-width="3"/><rect x="-12" y="-48" width="12" height="18" fill="${RC}" stroke="${INK}" stroke-width="3"/><circle cx="-12" cy="-22" r="3" fill="${INK}"/><circle cx="0" cy="-22" r="3" fill="${INK}"/></g>`;
+const say=(x,s,c,z)=>{const w=s.length*z+18,q=clamp(x,w/2+8,WX-w/2);return`<rect x="${f1(q-w/2)}" y="${GY-134}" width="${w}" height="30" rx="15" fill="#fff" stroke="${c}" stroke-width="2.5"/><path d="M${f1(clamp(x,q-w/2+16,q+w/2-16)-6)} ${GY-105}h12l-6 9z" fill="${c}"/>`+tx(q,GY-119+z*.36,s,c,z)};
+const stop=()=>{M.t=-1;M.play=false;M.done=false;M.h=0};
+const step=dt=>{const t1=T1(),t2=T2(),v=M.m===2?VL[M.v]:0;
+ if(M.play){M.t+=dt;if(M.h<1&&M.m===1&&M.t>=t1){M.h=1;beep(.9)}if(M.h<2&&M.t>=t2){M.h=2;M.done=true;beep(.35);if(M.m===1){const r=[M.a,M.b,t1,t2],s=r.join();M.log=M.log.filter(q=>q.join()!==s).slice(-3);M.log.push(r)}}if(M.t>t2+.9)M.play=false}
+ const gk=g.step({a:M.a,b:M.b,s:D0()},dt),k=[gk,M.t.toFixed(3),M.play,M.done,M.m,M.v,M.n,M.log.length,M.snd].join();if(k===M.key)return;M.key=k;
+ const t=M.t,run=t>=0,te=run?Math.min(t,t2):0,A=M.m===2?g.V.s:g.V.a,B=g.V.b,now=A-v*te,xs=X(A),R=Math.max(0,t)*VS*K,lis=M.m===1?B:now;
+ let o=`<g clip-path="url(#vqqk)"><rect width="620" height="450" fill="#eef5f9"/>`;
+ // 音の波：もとの波（オレンジ）と、壁ではね返った波（青。壁の向こうの同じ距離の所から広がるように進む）
+ if(run&&M.play){let w='';for(let n=0;n<3;n++){const r=R-n*11;if(r>4)w+=`<circle cx="${f1(xs)}" cy="${GY-46}" r="${f1(r)}" fill="none" stroke="${RC}" stroke-width="${n?2:4}" opacity="${f1(1-n*.3)}"/>`;if(r>WX-xs)w+=`<circle cx="${f1(2*WX-xs)}" cy="${GY-46}" r="${f1(r)}" fill="none" stroke="${BL}" stroke-width="${n?2:4}" opacity="${f1(1-n*.3)}"/>`}o+=`<g clip-path="url(#vqqc)">${w}</g>`}
+ // 地面・海・壁
+ if(M.m===2)o+=`<rect y="${GY}" width="${WX}" height="40" fill="#9fd3ec"/><rect x="${WX}" y="${GY-84}" width="48" height="124" fill="#c3ccd2" stroke="${INK}" stroke-width="3"/>`+tx(596,GY-94,'岸壁','#55697a',16);
+ else{o+=`<rect y="${GY}" width="620" height="40" fill="#cfe3b8"/><rect x="${WX}" y="56" width="34" height="${GY-56}" fill="#e2b48c" stroke="${INK}" stroke-width="3"/>`;for(let y=76,i=0;y<GY;y+=20,i++)o+=ln(WX+2,y,WX+32,y,'#b98a62',2)+ln(WX+(i%2?11:22),y-20,WX+(i%2?11:22),y,'#b98a62',2);o+=tx(WX+17,46,'壁','#55697a',17)}
+ const tk=M.m===2?100:170;for(let m=tk;m<=(M.m===2?800:850);m+=tk)o+=ln(X(m),GY,X(m),GY+9,'#4f6a75',2.5)+tx(X(m),GY+28,m+'m','#4f6a75',13);
+ if(M.m===2){if(run&&v)o+=ship(xs,.3);o+=ship(X(now))}else{o+=man(A,'#e0782a',M.m?'A':'',1,true,M.m&&Math.abs(A-B)<40?(A>=B?-14:14):0);if(M.m)o+=man(B,BL,'B',1,false,Math.abs(A-B)<40?(A>=B?14:-14):0)}
+ const wd=M.m===2?'ボー':'パン！';
+ if(M.play){if(t<.5)o+=say(xs,wd,RC,18);if(M.m===1&&t1>.02&&t>=t1&&t<t1+.55&&t<t2)o+=say(X(B),wd,RC,18);if(t>=t2)o+=say(X(lis),M.m===2?'…ボー':'…パン',BL,16)}
+ o+=`<rect y="${GY+40}" width="620" height="174" fill="#fff"/>`;
+ // 音が進んだ道のり
+ if(run){const s=te*VS,di=M.m===1?Math.min(s,Math.abs(A-B)):0,go=Math.min(s,A),bk=Math.max(0,s-A),N=M.m===1?Math.min(A,B):0;
+  if(M.done&&M.m===1)o+=`<rect x="${f1(X(N))}" y="${Y1-13}" width="${f1(N*K)}" height="${Y2-Y1+26}" rx="8" fill="${YC}"/>`;
+  if(di>0)o+=ln(xs,Y1-9,xs+(A>B?1:-1)*di*K,Y1-9,RC,5);
+  o+=ln(xs,Y1,xs+go*K,Y1,BL,5)+(bk>0?ln(WX,Y2,WX-bk*K,Y2,BL,5)+ln(WX,Y1,WX,Y2,BL,5):'');
+  if(M.m===2&&v&&te>0)o+=ln(xs,Y2,X(now),Y2,GR,5);
+  if(M.done){o+=M.m===1?tx(X(N/2),(Y1+Y2)/2+5,N<130?`${rd(N)}m`:`${rd(N)}mの往復`,INK,15):tx((xs+WX)/2,(Y1+Y2)/2+5,M.m?`${rd(A)}mの往復 ＝ ${rd(2*A)}m`:`${rd(A)}mの往復`,INK,15)}}
+ else o+=tx(310,(Y1+Y2)/2+5,'鳴らすと、音が進んだ道のりが出ます','#8a9aa3',15);
+ // 時間の線
+ o+=ln(20,344,600,344,'#dbe6ec',2)+tx(24,361,M.m===1?'Bに聞こえた時刻':'聞こえた時刻','#55697a',14,'start')+ln(TX(0),TY,TX(5.2),TY,INK,3);for(let i=0;i<=5;i++)o+=ln(TX(i),TY-6,TX(i),TY+6,INK,2.5)+tx(TX(i),TY+25,i+'秒',INK,14);
+ if(run){const mk=(q,c,r)=>`<circle cx="${f1(TX(q))}" cy="${TY}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2.5"/>`;
+  if(M.done){o+=ln(TX(t1),TY-16,TX(t2),TY-16,'#7433c9',4)+ln(TX(t1),TY-23,TX(t1),TY-9,'#7433c9',4)+ln(TX(t2),TY-23,TX(t2),TY-9,'#7433c9',4)+tx((TX(t1)+TX(t2))/2,TY-25,`${n1(t2-t1).toFixed(1)}秒`,'#7433c9',18)}
+  else o+=ln(TX(te),TY-20,TX(te),TY+8,'#8a9aa3',3)+tx(TX(te),TY-25,te.toFixed(1)+'秒','#55697a',15);
+  if(t>=t1)o+=mk(t1,RC,10);if(M.done)o+=mk(t2,BL,8)}
+ L.innerHTML=o+'</g>';at('vqqh1',X(now),GY-36);at('vqqh2',M.m===1?X(B):-99,M.m===1?GY-36:-99);
+ for(let i=0;i<3;i++){press($('vqqm'+i),M.m===i);press($('vqqv'+i),M.v===i)}$('vqqvb').hidden=M.m!==2;press($('vqqau'),M.snd);tx2('vqqau',M.snd?'音を消す':'音も出す');
+ tx2('vqqgo',M.play&&!M.done?'止める':M.done?'もう一度':M.m===2?'汽笛を鳴らす':M.m?'Aが手をたたく':'手をたたく');
+ put('vqqp',['壁の前で手をたたくと、少しおくれて、はね返った音が聞こえます。人を指で動かして、距離を変えよう。','Aが手をたたくと、Bには音が2回聞こえます。AとBを指で動かして、2回の間かくをくらべよう。','船が岸壁に向かって進みながら、汽笛を鳴らします。船を指で動かして、鳴らす場所を変えよう。'][M.m]);
+ const N=Math.min(M.a,M.b),s1=t1.toFixed(2).replace(/0$/,''),s2=t2.toFixed(2).replace(/0$/,''),gap=(t2-t1).toFixed(1),d=M.done;
+ put('vqqeq',M.m===0?(d?`340 × ${s2} ÷ 2 ＝ <b>${M.a}m</b>`:'壁までの距離 ＝ 340 × 時間 ÷ 2'):M.m===1?(d?`340 × ${gap} ÷ 2 ＝ <b>${N}m</b>`:'間かくは、何で決まる？'):d?(v?`340×${M.n} ＋ ${v}×${M.n} ＝ ${D0()}×2`:`340×${M.n} ＝ ${D0()}×2`):v?'音の道のり ＋ 船の道のり ＝ 往復':'音の道のり ＝ 往復');
+ $('vqqcell').classList.toggle('n3',M.m===1);
+ cellsV('vqqcell',M.m===0?[['壁までの距離',M.a+'m'],['聞こえるまで',d?s2+'秒':'？']]:M.m===1?[[`<span style="color:${RC}">●</span> 直接の音`,M.h>0||d?s1+'秒':'？'],[`<span style="color:${BL}">●</span> はね返った音`,d?s2+'秒':'？'],['2回の間かく',d?gap+'秒':'？']]:[['岸壁まで（鳴らした所）',D0()+'m'],['聞こえるまで',d?M.n+'秒':'？']]);
+ put('vqqsay',M.m===0?(d?`音は壁まで行って、もどってきます。進んだ道のりは <b>340 × ${s2} ＝ ${2*M.a}m</b>。これは<b>往復</b>の長さなので、壁までの距離は、<b>2でわって</b> ${M.a}m です。`:'はね返って聞こえる音を、<b>反射した音</b>（やまびこも同じ）といいます。聞こえるまでの時間から、壁までの距離が分かるかな？'):
+  M.m===1?(d?(M.a===M.b?`AとBが同じ所にいるので、1回目はすぐ聞こえます。2回目は、壁までの<b>${N}mを往復</b>した分だけおくれます。`:M.a>M.b?`はね返った音は、直接の音より、<b>Bと壁の間を往復した分</b>だけ長い道のりを進みます。だから間かくは ${gap}秒。<b>Aだけを遠ざけたら</b>、間かくは変わるかな？`:`Aのほうが壁に近いときは、<b>Aと壁の間を往復した分</b>だけおくれます。間かくは ${gap}秒。<b>Bだけを遠ざけたら</b>、間かくは変わるかな？`):'Bには、<b>直接届く音</b>と、<b>壁ではね返って届く音</b>の2つが聞こえます。Aをもっと壁から遠ざけると、2回の間かくはどうなるか、予想してから鳴らそう。'):
+  d?(v?`音が進んだ道のり（${340*M.n}m）と、船が進んだ道のり（${v*M.n}m）を<b>たすと、ちょうど往復</b>になります。はじめの距離を <i>x</i> m とすると、<b>2<i>x</i> ＝ 340×${M.n} ＋ ${v}×${M.n}</b> から、<i>x</i> ＝ ${D0()} です。`:`船が止まっていれば、音だけが往復します。船が進むと、式はどう変わるかな？`):'音が岸壁まで行ってもどる間に、<b>船も前へ進みます</b>。音が進む道のりは、往復より長い？ 短い？');
+
+ put('vqqlog',M.m===1&&M.log.length?`<p><b>記録</b>（下がいちばん新しい）</p><table><tr><th>Aと壁</th><th>Bと壁</th><th>1回目</th><th>2回目</th><th>間かく</th></tr>${M.log.map(q=>`<tr><td>${q[0]}m</td><td>${q[1]}m</td><td>${q[2].toFixed(2).replace(/0$/,"")}秒</td><td>${q[3].toFixed(2).replace(/0$/,"")}秒</td><td>${(q[3]-q[2]).toFixed(1)}秒</td></tr>`).join('')}</table>`:'')};
+
+$('vqqgo').onclick=()=>{if(M.play&&!M.done)return stop();wakeA();stop();M.t=0;M.play=true;beep(M.m===1&&T1()>.02?.5:.9);if(M.m!==1||T1()<=.02)M.h=1};
+for(let i=0;i<3;i++){$('vqqm'+i).onclick=()=>{if(M.m===i)return;M.m=i;stop();g.clear()};$('vqqv'+i).onclick=()=>{M.v=i;stop()}}
+$('vqqau').onclick=()=>{M.snd=!M.snd;wakeA()};
+const sn=d=>clamp(rd(d/85)*85,85,850);
+dragOn('vqq1','vqqh1',p=>{const d=(WX-p.x)/K;stop();if(M.m===2){const u=(VS+VL[M.v])/2;g.hold('s',clamp(d,u,u*4));M.n=clamp(rd(d/u),1,4)}else{g.hold('a',clamp(d,85,850));M.a=sn(d)}},null,()=>g.free('a','s'));
+dragOn('vqq1','vqqh2',p=>{const d=(WX-p.x)/K;stop();g.hold('b',clamp(d,85,850));M.b=sn(d)},null,()=>g.free('b'));
+animate($('vqq1'),step);
+parts.echo={get:()=>({m:M.m,da:M.a,db:M.b,sec:M.n,v:M.v}),start:d=>{if(d){M.m=d.m;M.a=d.da;M.b=d.db;M.n=d.sec;M.v=d.v}M.log=[];stop();g.clear();M.key='';step(0)}};
+}
+
 /* ---- 音の大小と高低（モノコードとオシロスコープ） ---- */
 {
 const LS=[40,30,20],M={len:30,ten:0,str:1,ref:null,snd:false,env:0,ph:0,pl:null,key:''},g=glide(),X0=70,PX=10.5,OY=318,BR=512;

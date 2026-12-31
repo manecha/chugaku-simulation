@@ -1,7 +1,7 @@
 <!-- 理科：力と運動 -->
 <main data-view="motion" class="sci unit" hidden>
-<style>.j2,.j3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.j3{grid-template-columns:repeat(3,minmax(0,1fr))}.j3>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.5}.j3 b{display:block;font-size:20px}.j2 button{padding:9px 6px}.jeqn{background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px;text-align:center;font-size:24px;font-weight:700}</style>
-<div class="head"><h1>運動とエネルギー</h1><div class="tabs"><div class="grp"><span>力の合成と分解</span><div><a href="#fline">力の矢印</a><a href="#fsum">力の合成</a><a href="#fsplit">力の分解</a></div></div><div class="grp"><span>斜面の運動</span><div><a href="#slopef">斜面の力</a><a href="#slopem">斜面を下る運動</a><a href="#inertia">下りたあと</a></div></div><div class="grp"><span>力のはたらき合い</span><div><a href="#action">作用・反作用</a></div></div><div class="grp"><span>水中の力</span><div><a href="#wpress">水圧</a><a href="#buoy">浮力</a></div></div><div class="grp"><span>仕事</span><div><a href="#work">仕事の原理</a><a href="#wrate">仕事率</a></div></div><div class="grp"><span>エネルギー</span><div><a href="#enehit">位置と運動のエネルギー</a><a href="#enecons">エネルギーの保存</a><a href="#enetrans">エネルギーの変換</a><a href="#heatway">熱の伝わり方</a></div></div></div></div>
+<style>.j2,.j3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.j3{grid-template-columns:repeat(3,minmax(0,1fr))}.kst5{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}.kst5 button{padding:9px 2px}.j3>div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:15px;line-height:1.5}.j3 b{display:block;font-size:20px}.j2 button{padding:9px 6px}.jeqn{background:#fff6dc;color:#233b47;color-scheme:light;border-radius:14px;padding:10px;text-align:center;font-size:24px;font-weight:700}</style>
+<div class="head"><h1>運動とエネルギー</h1><div class="tabs"><div class="grp"><span>力の合成と分解</span><div><a href="#fline">力の矢印</a><a href="#fsum">力の合成</a><a href="#fsplit">力の分解</a><a href="#twostring">2本の糸</a></div></div><div class="grp"><span>斜面の運動</span><div><a href="#slopef">斜面の力</a><a href="#slopem">斜面を下る運動</a><a href="#inertia">下りたあと</a></div></div><div class="grp"><span>力のはたらき合い</span><div><a href="#action">作用・反作用</a></div></div><div class="grp"><span>水中の力</span><div><a href="#wpress">水圧</a><a href="#buoy">浮力</a></div></div><div class="grp"><span>仕事</span><div><a href="#work">仕事の原理</a><a href="#wrate">仕事率</a></div></div><div class="grp"><span>エネルギー</span><div><a href="#enehit">位置と運動のエネルギー</a><a href="#enecons">エネルギーの保存</a><a href="#enetrans">エネルギーの変換</a><a href="#heatway">熱の伝わり方</a></div></div></div></div>
 
 <section data-tab="fline"><h2 data-reset="fline">2つの力を、1つの力にまとめる</h2><p>矢印の先を、指で引っ張ってみよう。</p>
 <div class="lab"><svg id="ja1" viewBox="0 0 620 450" role="img" aria-label="箱を引く2つの力と、その合力"></svg>
@@ -14,6 +14,13 @@
 <section data-tab="fsplit" hidden><h2 data-reset="fsplit">1つの力を、2つの力に分ける</h2><p>赤い矢印の先と、2本の線の○を、指で動かせます。1マスは1Nです。</p>
 <div class="lab"><svg id="jc1" viewBox="0 0 620 450" role="img" aria-label="力を2つの向きに分ける図"></svg>
 <div class="ctl"><p class="say wide" id="jcsay"></p><button id="jcn" class="go wide">作図</button><div class="j3 wide" id="jccell"></div><div class="j2 wide"><button id="jcr0">たてと横に分ける</button><button id="jcr1">ななめに分ける</button></div></div></div></section>
+
+<section data-tab="twostring" hidden><h2 data-reset="twostring">糸を広げるほど、1本の糸にかかる力は大きくなる</h2><p id="kstp"></p>
+<div class="lab"><svg id="kst1" viewBox="0 0 620 450" role="img" aria-label="2本の糸でつるしたおもりと、3つの力"></svg>
+<div class="ctl"><div class="two wide modes"><button id="kstm0">左右を同じ角度で</button><button id="kstm1">左右をべつべつに</button></div><button id="kstgo" class="go wide">合力を見る</button><button id="kstnew" class="go wide" hidden>新しい糸にする</button>
+<div class="wide" id="kstqb"><p><b>糸の間の角</b></p><div class="kst5" id="kstq"></div></div>
+<div class="kec wide" id="kstcell"></div><p class="say wide" id="kstsay"></p>
+<div class="wide"><label for="kstw">おもりの重さ <output id="kstwo"></output></label><input type="range" id="kstw" min="2" max="10" step="1" value="10"></div></div></div></section>
 
 <section data-tab="slopef" hidden><h2 data-reset="slopef">斜面の上では、重力を2つに分けて考える</h2><p>斜面の上の○や、箱を指で動かしてみよう。</p>
 <div class="lab"><svg id="jd1" viewBox="0 0 620 450" role="img" aria-label="斜面の上の物体にはたらく力"></svg>
