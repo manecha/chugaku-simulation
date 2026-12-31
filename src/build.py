@@ -32,13 +32,13 @@ XI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M19.5 4L4.5
 YI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6V15.4L15.8 12Z" fill="var(--bg)"/></svg>'
 II = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H7.6L9.4 4.4H14.6L16.4 7H20A2 2 0 0 1 22 9V18A2 2 0 0 1 20 20H4A2 2 0 0 1 2 18V9A2 2 0 0 1 4 7Z" fill="currentColor"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="var(--bg)" stroke-width="2"/></svg>'
 s = s.replace('@@INFO@@', rd(os.path.join(S, 'parts', 'info.html')))
-# 「この教材について」の下の「更新のお知らせ」。src/news.txt の新しい5件を見せ、残りは折りたたむ
+# 「この教材について」の下の「更新のお知らせ」。src/news.txt（1日1行）の新しい5日分を見せ、残りは折りたたむ
 def news(L):
-    G = {}
+    o = ''
     for l in L:
-        d, t = l.split(' ', 1); m = re.search(r' (#[\w-]+)$', t); t = t[:m.start()] if m else t
-        G.setdefault(d, []).append(f'<a href="{m[1]}">{t}</a>' if m else t)
-    return '<ul class="news">' + ''.join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><div>{"".join(f"<p>{t}</p>" for t in T)}</div></li>' for d, T in G.items()) + '</ul>'
+        d, t = l.split(' ', 1); t = re.sub(r'\[([^\]]+)\]\((#[\w-]+)\)', r'<a href="\2">\1</a>', t)
+        o += f'<li><time datetime="{d}">{d.replace("-", ".")}</time><p>{t}</p></li>'
+    return f'<ul class="news">{o}</ul>'
 nw = [l.strip() for l in open(os.path.join(S, 'news.txt'), encoding='utf-8') if l.strip()]
 s = s.replace('@@NEWS@@', news(nw[:5]) + (f'<details class="news"><summary>これまでのお知らせ</summary>{news(nw[5:])}</details>' if nw[5:] else ''))
 s = s.replace('@@FORM@@', f'<p><a class="big" href="{H.escape(LK["form"])}" target="_blank" rel="noopener">ご意見フォームを開く</a></p>' if LK['form'] else '<p><span class="big off">ご意見フォーム（準備中）</span></p>')
