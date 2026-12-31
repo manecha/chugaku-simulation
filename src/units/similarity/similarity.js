@@ -505,7 +505,7 @@ parts.volratio={get:()=>({mode:M.m,cuts:M.c,sa:M.a,sb:M.b,dep:M.h}),start:d=>{if
 /* ---- 12.5 縦・横・奥行きをのばす ---- */
 {
 // もとの立体は、縦・横・奥行きが1の箱にぴったり入る大きさ。x：横、y：奥行き（手前がマイナス）、z：縦
-const M={s:2,m:0,a:1,b:1,c:1,sq:null,yw:28,el:20,key:''},g=glide(),K=['a','b','c'],KC=[RC,BC,GC],NMV=['直方体','円柱','円錐','角錐','球'],HK=['sjvh0','sjvh1','sjvh2'],S=69;
+const M={s:0,m:0,a:1,b:1,c:1,sq:null,yw:28,el:20,key:''},g=glide(),K=['a','b','c'],KC=[RC,BC,GC],NMV=['直方体','円柱','円錐','角錐','球'],HK=['sjvh0','sjvh1','sjvh2'],S=66;
 setup('sjv1',...HK);
 const cam=()=>{const a=M.yw*RD,b=M.el*RD,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);return{p:(o,x,y,z)=>{const w=x*sa+y*ca;return[o[0]+(x*ca-y*sa)*S,o[1]-(z*cb+w*sb)*S]},f:(x,y,z)=>z*sb-(x*sa+y*ca)*cb}}; // f：手前を向いているほど大きい
 const hull=L=>{L=[...L].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=q=>{const o=[];for(const p of q){while(o.length>1&&crs(sub(o[o.length-1],o[o.length-2]),sub(p,o[o.length-2]))<=0)o.pop();o.push(p)}o.pop();return o};return h(L).concat(h([...L].reverse()))};
@@ -531,17 +531,17 @@ let AX3=null;
 const step=dt=>{if(M.sq!==null){M.sq+=dt;const n=M.sq<.5?0:M.sq<1.6?1:M.sq<2.7?2:3;K.forEach((k,i)=>M[k]=i<n?2:1);if(n===3)M.sq=null}
  const gk=gs(g,{a:M.a,b:M.b,c:M.c},dt),k=[gk,M.s,M.m,M.a,M.b,M.c,M.sq===null,M.yw,M.el].join();if(k===M.key)return;M.key=k;
  const{a,b,c}=g.V,C=cam(),dn=(b*Math.abs(Math.sin(M.yw*RD))+c*Math.cos(M.yw*RD))/2*Math.sin(M.el*RD)*S,O=[392,392-dn],Q=[88,392-(Math.abs(Math.sin(M.yw*RD))+Math.cos(M.yw*RD))/2*Math.sin(M.el*RD)*S];
- let o=card()+tx(88,40,'もとの立体',BL,19)+tx(392,40,'のばした立体',PT.E,19)+body(C,Q,M.s,1,1,1,[BF,BL])+tx(88,432,'体積 1',BL,20)+body(C,O,M.s,a,b,c,[OL,OR],true);
+ let o=card()+tx(88,36,'もとの立体',BL,19)+tx(392,36,'のばした立体',PT.E,19)+body(C,Q,M.s,1,1,1,[BF,BL])+tx(88,432,'体積 1',BL,20)+body(C,O,M.s,a,b,c,[OL,OR],true);
  const v=+(M.a*M.b*M.c).toFixed(3),same=M.a===M.b&&M.b===M.c,one=v===1;if(!one)o+=tx(88,150,'体積は',INK,20)+tx(88,196,v+'倍',PT.E,v%1?34:44)+(same?tx(88,226,`（${M.a}³）`,PT.E,20):'');
  // 矢印：横は手前、奥行きは手前に見える側、縦はその反対側
  const d=.24,x=b/2,y=c/2,sx=C.f(1,0,0)>=0?1:-1,far=C.p(O,x*sx,y,0),near=C.p(O,-x*sx,-y,0),V0=[-(x+d)*sx,-y,0];
  AX3=[[V0,[V0[0],V0[1],a]],[[-x,-y-d,0],[x,-y-d,0]],[[(x+d)*sx,-y,0],[(x+d)*sx,y,0]]].map(([p,q])=>[C.p(O,...p),C.p(O,...q)]);
  const N=['縦','横','奥行き'],Vv=[a,b,c];
- AX3.forEach(([p,q],i)=>{const m=lerp2(p,q,.5),l=dist(p,q)||1,u=[(q[0]-p[0])/l,(q[1]-p[1])/l],h=i<2?m:q,e=i===0?[-(sx*40+(sx<0?14:0)),7]:i===1?[u[1]*Math.sign(u[0]||1)*-26,Math.abs(u[0])*24+9]:[(u[0]<0?-1:1)*30,36];o+=ln(p,q,KC[i],5)+dot(p,KC[i],5)+knob(q,KC[i])+tx(i===2?clamp(h[0]+e[0],0,562):h[0]+e[0],h[1]+e[1],`${N[i]}×${n1(Vv[i])}`,KC[i],18);at(HK[i],q)});
+ AX3.forEach(([p,q],i)=>{const m=lerp2(p,q,.5),l=dist(p,q)||1,u=[(q[0]-p[0])/l,(q[1]-p[1])/l],h=i<2?m:q,e=i===0?[-(sx*(40+(M.a%1?9:0))+(sx<0?14:0)),7]:i===1?[u[1]*Math.sign(u[0]||1)*-26,Math.abs(u[0])*24+9]:[(u[0]<0?-1:1)*30,36];o+=ln(p,q,KC[i],5)+dot(p,KC[i],5)+knob(q,KC[i])+tx(i===2?clamp(h[0]+e[0],0,562):h[0]+e[0],h[1]+e[1],`${N[i]}×${n1(Vv[i])}`,KC[i],18);at(HK[i],q)});
  paint('sjv1',o);segOn('sjvs',M.s);segOn('sjvm',M.m);K.forEach((k,i)=>{$('sjv'+k+'o').textContent=M[k]+'倍';setv('sjv'+k,M[k],M.sq!==null)});
  $('sjvgo').disabled=M.sq!==null;$('sjvre').disabled=M.sq===null&&one;
- cells('sjvt',[['縦×横×奥行き',`<span class="sjr">${M.a}</span>×<span class="sjb">${M.b}</span>×<span class="sjg">${M.c}</span>`,''],['体積',v+'倍','sjo',!one]]);
- stk('sjvsay',['縦だけを2倍にすると、体積は何倍になるかな？ 横も、奥行きも2倍にしたら？ 予想してから動かそう。',`のばした分だけ、体積もかけ算で増えます。縦${M.a}倍、横${M.b}倍、奥行き${M.c}倍だから、体積は${M.a}×${M.b}×${M.c}＝<b>${v}倍</b>です。${M.s===0?'':'どんな形の立体でも同じです。'}`,`縦・横・奥行きがどれも${M.a}倍なので、もとの立体と<b>相似</b>です。体積は${M.a}×${M.a}×${M.a}で、<b>${M.a}³＝${v}倍</b>になります。`],one?0:same?2:1)};
+ put('sjvt',`縦×横×奥行き<b><span class="sjr">${M.a}</span>×<span class="sjb">${M.b}</span>×<span class="sjg">${M.c}</span>＝<span class="sjo">${v}倍</span></b>`);
+ stk('sjvsay',['縦だけ2倍にすると、体積は何倍？ 横も、奥行きも2倍なら？ 予想してから動かそう。',M.s===0&&M.a%1+M.b%1+M.c%1===0?`もとの立体の<b>${v}個分</b>になったので、体積は<b>${v}倍</b>です。ほかの形でも試してみよう。`:`のばした分だけ、体積もかけ算で<b>${v}倍</b>になります。${M.s?'どんな形の立体でも同じです。':''}`,M.s===0&&M.a%1===0?`どれも${M.a}倍なので、もとと<b>相似</b>です。もとの立体の<b>${v}個分</b>で、体積は<b>${M.a}³＝${v}倍</b>です。`:`どれも${M.a}倍なので、もとの立体と<b>相似</b>です。だから、体積は<b>${M.a}³＝${v}倍</b>です。`],one?0:same?2:1)};
 const set=(k,v)=>{M.sq=null;(M.m?K:[k]).forEach(i=>M[i]=v)},hold=(k,v)=>(M.m?K:[k]).forEach(i=>v===null?g.free(i):g.hold(i,v));
 K.forEach((k,i)=>{inp('sjv'+k,v=>set(k,v),v=>hold(k,v));let s=null;
  // ○を、矢印の向きに引っぱる。横と奥行きは両側に広がるので、○の動きの2倍のびる
@@ -550,7 +550,7 @@ segs('sjvs',k=>M.s=k);segs('sjvm',k=>{M.m=k;M.sq=null;if(k){const v=Math.max(M.a
 const clr=()=>{M.sq=null;K.forEach(k=>M[k]=1);g.free(...K)};$('sjvre').onclick=clr;$('sjvgo').onclick=()=>{clr();M.m=0;M.sq=0};
 // 何もない所をなぞると、見る向きが変わる
 {const v=$('sjv1'),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let l=null;v.addEventListener('pointerdown',e=>{if(l||e.target.closest('.grab'))return;e.preventDefault();l=pt(e);l.id=e.pointerId;v.setPointerCapture(e.pointerId)});
- v.addEventListener('pointermove',e=>{if(!l||e.pointerId!==l.id)return;const p=pt(e);M.yw=clamp(M.yw-(p.x-l.x)*.4,-60,60);M.el=clamp(M.el+(p.y-l.y)*.35,4,45);l.x=p.x;l.y=p.y});const u=e=>{if(l&&e.pointerId===l.id)l=null};v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
+ v.addEventListener('pointermove',e=>{if(!l||e.pointerId!==l.id)return;const p=pt(e);M.yw=clamp(M.yw-(p.x-l.x)*.4,-60,60);M.el=clamp(M.el+(p.y-l.y)*.35,4,38);l.x=p.x;l.y=p.y});const u=e=>{if(l&&e.pointerId===l.id)l=null};v.addEventListener('pointerup',u);v.addEventListener('pointercancel',u)}
 animate($('sjv1'),step);
 parts.stretch={get:()=>({shape:M.s,mode:M.m,ka:M.a,kb:M.b,kc:M.c}),start:d=>{if(d){M.s=d.shape;M.m=d.mode;M.a=d.ka;M.b=d.kb;M.c=d.kc}M.sq=null;M.yw=28;M.el=20;g.clear();M.key='';K.forEach(k=>setv('sjv'+k,M[k],1));step(0)}};
 }
